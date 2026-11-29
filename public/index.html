@@ -73,7 +73,7 @@ h1,h2,h3,.brand,.big{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;fon
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:9px;padding-bottom:6px}
 
 /* Standalone Installed App Splash Screen Only */
-.pwa-splash{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 35%,rgba(255,214,0,.14),#050505 72%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:48px 20px 32px;text-align:center;transition:opacity .45s ease,transform .45s ease}
+.pwa-splash{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 35%,rgba(255,214,0,.16),#050505 72%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:48px 20px 32px;text-align:center;transition:opacity .45s ease,transform .45s ease}
 .pwa-splash.hide{opacity:0;transform:scale(1.04);pointer-events:none}
 .pwa-splash[hidden]{display:none!important}
 .pwa-splash-core{display:flex;flex-direction:column;align-items:center;gap:10px;animation:pwaSplashPop .7s cubic-bezier(.2,.8,.2,1)}
@@ -96,17 +96,19 @@ h1,h2,h3,.brand,.big{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;fon
 @keyframes ytBadgeFloat{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.08) translateY(-1px)}}
 @keyframes ytRingPulse{0%{transform:scale(.92);opacity:.85}100%{transform:scale(1.38);opacity:0}}
 
-/* Continuous 3-Frame Auto-Shifting Showcase & Ads Slide Track */
-.auto-frame-strip{display:flex;gap:14px;overflow-x:auto;padding:8px 2px 14px;scrollbar-width:none;scroll-behavior:smooth}
-.auto-frame-strip::-webkit-scrollbar{display:none}
-.shift-frame{flex:0 0 82%;max-width:330px;padding:18px;border-radius:14px;background:linear-gradient(145deg,rgba(var(--c2l),.42),var(--card));border:1px solid var(--line);box-shadow:0 10px 28px rgba(0,0,0,.28);transition:transform .35s ease,border-color .35s ease}
-.shift-frame:hover{transform:translateY(-3px);border-color:var(--gold)}
-.shift-frame.is-active-slide{border-color:var(--gold2);box-shadow:0 12px 32px rgba(var(--gl),.18)}
-.not-approved-blur{filter:blur(4px);user-select:none;opacity:.75;margin:8px 0}
-.not-approved-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:.73rem;font-weight:700;color:#ffc27a;background:rgba(255,194,122,.1);border:1px solid rgba(255,194,122,.4)}
+/* True Seamless Leftward Loop Marquee (Zero Snap / Zero Reverse) */
+.loop-marquee{position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:rgba(var(--gl),.03);padding:12px 0}
+.loop-track{display:flex;gap:14px;width:max-content;animation:leftInfiniteScroll 22s linear infinite}
+.loop-marquee:hover .loop-track{animation-play-state:paused}
+@keyframes leftInfiniteScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.pending-slot-card{flex:0 0 270px;padding:16px;border-radius:12px;background:linear-gradient(145deg,rgba(var(--c2l),.45),var(--card));border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;min-height:150px}
+.pending-center-badge{align-self:center;margin:10px 0;padding:4px 12px;border-radius:999px;font-size:.75rem;font-weight:700;color:#ffc27a;background:rgba(255,194,122,.12);border:1px solid rgba(255,194,122,.45)}
+.blurred-lines{filter:blur(4px);user-select:none;opacity:.72}
 
-/* Store Top Bar & Seller Directory Trigger */
-.store-top-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-bottom:14px}
+/* Separate Seller Queue Overlay (with Gradually Increasing Count & Drill-Down Search) */
+.seller-modal-card{padding:12px 14px;border-radius:11px;border:1px dashed var(--gold);background:var(--in);margin-bottom:10px;cursor:pointer;transition:transform .2s,border-color .2s}
+.seller-modal-card:hover{transform:translateY(-2px);border-color:var(--ok)}
+.seller-count-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:.82rem;font-weight:700;color:var(--gold2);background:rgba(var(--gl),.15);border:1px solid var(--gold)}
 
 /* Visual Swatch Picker Cards */
 .color-swatch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:10px 0 14px}
@@ -371,7 +373,7 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
 <div class="pill">Official Hub • Kerala, India</div>
 <h1><span>Create.</span><span>Connect.</span><span>Inspire.</span></h1>
 <p class="sub">Entertainment, creative content &amp; digital storytelling. You're not just a subscriber, you're part of my story.</p>
-<div class="creator-ribbon"><span class="ribbon-chip">⚡ 155.9K+ Fam</span><span class="ribbon-chip">🎬 Shorts &amp; Reels</span><span class="ribbon-chip">🛍️ Co-Creator Store</span><button type="button" class="ribbon-chip" style="cursor:pointer" data-act="mediaKit">📊 Media Kit</button></div>
+<div class="creator-ribbon"><span class="ribbon-chip">⚡ 155.9K+ Fam</span><span class="ribbon-chip">🎬 Shorts &amp; Reels</span><span class="ribbon-chip">🛍️ Verified Seller Store</span><button type="button" class="ribbon-chip" style="cursor:pointer" data-act="mediaKit">📊 Media Kit</button></div>
 <p class="typer">I'm a <span id="typer"></span><i class="caret"></i></p>
 <div class="btns">
 <a class="btn pri" target="_blank" rel="noopener" href="https://youtube.com/@akshaycreationshorts?si=qHtFcSW7z8Z2S7u7">YouTube Channel ↗</a>
@@ -413,12 +415,7 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
   <button type="button" class="cr-lookup-btn" data-act="openViewAllPage">🔎 Creator Lookup &amp; Directory ↗</button>
 </div>
 
-<div class="rot-wrap">
-  <div class="rot-track" id="creatorsList"></div>
-  <div class="rot-bar" id="creatorsRotBar" hidden>
-    <div class="rot-dots" id="creatorsDots"></div>
-  </div>
-</div>
+<div id="creatorsList"></div>
 </div></section>
 
 <section class="alt" id="help" hidden><div class="wrap">
@@ -433,12 +430,7 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
 
 <section id="ads"><div class="wrap">
 <div class="head"><div class="tag">Featured Campaigns</div><h2>Ads &amp; Brand Collaborations <span class="wig wig">📣</span></h2><p class="sub">Verified brand spots and sponsored announcements.</p></div>
-<div class="rot-wrap">
-  <div class="rot-track" id="adsList"></div>
-  <div class="rot-bar" id="adsRotBar" hidden>
-    <div class="rot-dots" id="adsDots"></div>
-  </div>
-</div>
+<div id="adsList"></div>
 </div></section>
 
 <section id="store"><div class="wrap">
@@ -446,20 +438,12 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
   <div>
     <div class="tag">Creator Assets • Direct UPI</div>
     <h2>Digital Store <span class="wig bn">🛍️</span></h2>
-    <p class="sub">Buy verified digital packs via UPI. Approved creators can apply as a seller first before listing packs.</p>
+    <p class="sub">Buy verified digital packs via UPI. Apply as a seller first—only approved sellers can list packs.</p>
   </div>
   <div class="btns" style="margin:0">
-    <button type="button" class="btn sm" data-act="openSellerLookupModal">🔎 Seller Lookup</button>
+    <button type="button" class="btn sm" data-act="openSellerQueueView">👥 Seller Queue View</button>
     <button type="button" class="btn pri" data-act="applySellerModal">✍️ Apply as Seller</button>
   </div>
-</div>
-
-<div class="store-top-bar">
-  <div class="row" style="gap:8px">
-    <span class="badge ok">Verified Sellers Only</span>
-    <span class="small sub" id="sellerQueueSummaryText">Applicants in review queue (blurred until approved)</span>
-  </div>
-  <button type="button" class="btn sm" data-act="openSellerLookupModal">Search Sellers &amp; Packs ↗</button>
 </div>
 
 <div class="card" style="margin-bottom:20px">
@@ -468,13 +452,12 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
       <strong>Already paid via UPI?</strong>
       <p class="sub small">Enter your Order ID or 12-digit UTR to check status and download.</p>
     </div>
-    <span class="badge">Instant UTR Tracker</span>
+    <span class="badge ok">Approved Sellers Only</span>
   </div>
   <div class="row" style="flex-wrap:nowrap;margin-top:8px"><input id="track" placeholder="AKC_... or 12-digit UTR" style="margin:0"><button type="button" class="btn sm" data-act="track">Check</button></div>
   <div id="trackOut" style="margin-top:12px"></div>
   <div id="instantOrderCard"></div>
 </div>
-<div style="margin-bottom:14px"><input type="search" id="storeSearchInput" placeholder="Search packs, LUTs, presets, or approved seller..." style="margin:0;border-radius:999px"></div>
 <div id="productsList" class="g3"></div>
 </div></section>
 
@@ -522,7 +505,7 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
 <section id="faq"><div class="wrap">
 <div class="head"><div class="tag">Good to know</div><h2>Questions, answered <span class="wig bn">💡</span></h2></div>
 <div class="faq">
-<details><summary>How do I become a seller in the Digital Store?</summary><p>Tap "Apply as Seller" in the Store and submit your creator details. Once approved in the portal, you can list your digital packs (LUTs, presets, templates) and receive your base payout per verified order.</p></details>
+<details><summary>How do I become a seller in the Digital Store?</summary><p>Tap "Apply as Seller" in the Store and submit your creator details. Once approved in the portal, you can list your digital packs and receive your base payout per verified order.</p></details>
 <details><summary>How do I buy a digital pack?</summary><p>Tap Buy via UPI, pay the exact amount, then submit your name, email and the 12-digit UTR. You get an Order ID and instant order summary card straight away.</p></details>
 <details><summary>How do I download after paying?</summary><p>Paste your Order ID or UTR into Check in the store. When your payment is marked Paid, the download button appears.</p></details>
 <details><summary>How do Story &amp; Post promotions work?</summary><p>Community Story Promotion (₹199) and Community Post Promotion (₹299) are limited-time offers. Submit your details to get a unique token, pay via GPay/UPI with that token, and once matched and approved in the portal, your confirmation email is sent.</p></details>
@@ -619,7 +602,8 @@ const ALL_THEME_KEYS=Object.keys(THEME_META);
 let selectedSingleDraft=null;
 let selectedGroupDraft=null;
 let codeLookupQuery="";
-let sellerLookupQuery="";
+let sellerSearchQuery="";
+let sellerDrillOpen=false;
 
 /* Show Splash ONLY when launched as an installed PWA (display-mode: standalone) */
 (function(){
@@ -689,6 +673,14 @@ function saveSellerApplications(list){
   S.s(SELLER_APPS_KEY,JSON.stringify(list||[]));
 }
 
+/* Gradually increasing registered seller count */
+function computeGradualRegisteredSellersCount(){
+  const startMs=new Date("2026-11-01T00:00:00Z").getTime();
+  const elapsedHours=Math.max(0,(Date.now()-startMs)/(3600*1000));
+  const base=48+Math.floor(elapsedHours*0.35);
+  return base+getSellerApplications().length;
+}
+
 function getCreatorSubmittedPacks(){
   try{
     const raw=S.g(CREATOR_PACKS_KEY);
@@ -707,7 +699,6 @@ const INSTANT_PROMO_RATES={
 
 let creatorFilterPlatform="All";
 let creatorSearchQuery="";
-let storeSearchQuery="";
 let admFilterQuery="";
 let lastOrderSummary=null;
 const bookingPrices={};
@@ -936,50 +927,13 @@ function updateCurrentAppliedBadge(){
   el.textContent=`✨ Current Applied: ${n.toLocaleString("en-IN")}`;
 }
 
-/* Continuous 3-Frame Auto-Shifting Showcase (Works even when empty) */
-const autoShiftTimers={};
-function setupAutoShiftCarousel(containerId, framesData, intervalMs){
+/* True Seamless Leftward Loop Marquee Builder */
+function renderSeamlessLeftMarquee(containerId, cardsArray, isStandardCard){
   const el=$(containerId);
   if(!el)return;
-  if(autoShiftTimers[containerId])clearInterval(autoShiftTimers[containerId]);
-
-  el.innerHTML=framesData.map((f,idx)=>`
-    <div class="shift-frame${idx===0?" is-active-slide":""}" data-shift-idx="${idx}">
-      <div class="row"><span class="badge ${f.badgeType||""}">${esc(f.badge||"Spotlight")}</span><span class="not-approved-pill">${esc(f.statusTag||"Not Approved Yet")}</span></div>
-      <div class="not-approved-blur">
-        <h3>${esc(f.title)}</h3>
-        <p class="small sub" style="margin-top:4px">${esc(f.sub)}</p>
-      </div>
-      <div class="small sub" style="margin-top:6px">${esc(f.note)}</div>
-    </div>
-  `).join("");
-
-  let active=0;
-  autoShiftTimers[containerId]=setInterval(()=>{
-    if(document.visibilityState==="hidden")return;
-    const items=[...el.querySelectorAll(".shift-frame")];
-    if(!items.length)return;
-    active=(active+1)%items.length;
-    items.forEach((it,i)=>it.classList.toggle("is-active-slide",i===active));
-    const target=items[active];
-    if(target)el.scrollTo({left:Math.max(0,target.offsetLeft-el.offsetLeft),behavior:"smooth"});
-  },intervalMs||2200);
-}
-
-function renderDefaultCreatorShiftFrames(){
-  setupAutoShiftCarousel("creatorsList",[
-    {badge:"Creator Frame 01",badgeType:"",statusTag:"Not Approved Yet",title:"Pending Creator Entry #1",sub:"@creator_pending_01 • YouTube / Instagram",note:"Entry not approved yet — shifts automatically"},
-    {badge:"Creator Frame 02",badgeType:"ok",statusTag:"Not Approved Yet",title:"Pending Creator Entry #2",sub:"@creator_pending_02 • Reels & Shorts",note:"Review pending in portal before spotlight"},
-    {badge:"Creator Frame 03",badgeType:"warn",statusTag:"Not Approved Yet",title:"Pending Creator Entry #3",sub:"@creator_pending_03 • Creator Hub",note:"Tap Register as Creator to submit yours"}
-  ],2200);
-}
-
-function renderDefaultAdsShiftFrames(){
-  setupAutoShiftCarousel("adsList",[
-    {badge:"Brand Slide 01",badgeType:"",statusTag:"Not Approved Yet",title:"Sponsored Campaign Slot #1",sub:"Brand promotion & creator shoutout",note:"Sliding preview • Campaign not approved yet"},
-    {badge:"Brand Slide 02",badgeType:"ok",statusTag:"Not Approved Yet",title:"Brand Collaboration Slot #2",sub:"Reels, Shorts & community feature",note:"Sliding preview • Awaiting approval"},
-    {badge:"Brand Slide 03",badgeType:"warn",statusTag:"Not Approved Yet",title:"Featured Partner Slot #3",sub:"Book via Services & Bookings",note:"Sliding preview • Slot not approved yet"}
-  ],2400);
+  const singleHtml=cardsArray.join("");
+  el.className="loop-marquee";
+  el.innerHTML=`<div class="loop-track">${singleHtml}${singleHtml}</div>`;
 }
 
 const rotControllers={};
@@ -1258,13 +1212,13 @@ function renderHiddenQueueSlotsHtml(appliedTotal, approvedCount){
   for(let i=0;i<count;i++){
     const plat=plats[i%plats.length];
     slots+=`<div class="card hidden-slot">
-      <div class="row"><span class="badge">${esc(plat)}</span><span class="hidden-slot-tag">🔒 Hidden Until Approved</span></div>
+      <div class="row"><span class="badge">${esc(plat)}</span><span class="hidden-slot-tag">Pending Approval</span></div>
       <div class="hidden-slot-blur">
-        <h3>Creator Profile #${i+1}</h3>
+        <h3>Creator Profile</h3>
         <p class="sub">@creator_id_hidden</p>
         <p class="sub small">${esc(plat)} profile details hidden pending approval.</p>
       </div>
-      <div class="small sub">Visible publicly once approved in portal</div>
+      <div class="small sub">Pending Approval • Visible once approved</div>
     </div>`;
   }
   return slots;
@@ -1276,20 +1230,20 @@ function renderCreatorsSpotlightAndDirectory(){
 
   if($("creatorsList")){
     if(approved.length){
-      if(autoShiftTimers["creatorsList"])clearInterval(autoShiftTimers["creatorsList"]);
-      $("creatorsList").innerHTML=approved.map(renderCreatorCardHtml).join("");
-      setupRotatingTrack("creatorsList","creatorsRotBar","creatorsDots",2600,4500);
+      renderSeamlessLeftMarquee("creatorsList",approved.map(renderCreatorCardHtml));
     }else{
-      if(rotControllers["creatorsList"])clearInterval(rotControllers["creatorsList"].timer);
-      if($("creatorsRotBar"))$("creatorsRotBar").hidden=true;
-      renderDefaultCreatorShiftFrames();
+      renderSeamlessLeftMarquee("creatorsList",[
+        `<div class="pending-slot-card"><div class="row"><span class="badge">YouTube</span><span class="small sub">Creator Spotlight</span></div><div class="pending-center-badge">Pending Approval</div><div class="blurred-lines"><strong>Creator Profile</strong><div class="small sub">@creator_pending</div></div></div>`,
+        `<div class="pending-slot-card"><div class="row"><span class="badge ok">Instagram</span><span class="small sub">Creator Spotlight</span></div><div class="pending-center-badge">Pending Approval</div><div class="blurred-lines"><strong>Creator Profile</strong><div class="small sub">@creator_pending</div></div></div>`,
+        `<div class="pending-slot-card"><div class="row"><span class="badge warn">Creator</span><span class="small sub">Creator Spotlight</span></div><div class="pending-center-badge">Pending Approval</div><div class="blurred-lines"><strong>Creator Profile</strong><div class="small sub">@creator_pending</div></div></div>`
+      ]);
     }
   }
 
   const filtered=getFilteredCreators();
   const appliedTotal=computeCurrentAppliedCount();
   if($("viewAllMeta")){
-    $("viewAllMeta").textContent=`Approved: ${filtered.length} • Current Applied: ${appliedTotal.toLocaleString("en-IN")} (unapproved YouTube & Instagram profiles hidden)`;
+    $("viewAllMeta").textContent=`Approved: ${filtered.length} • Current Applied: ${appliedTotal.toLocaleString("en-IN")} (Pending Approval profiles blurred until approved)`;
   }
   if($("creatorsAllGrid")){
     const approvedHtml=filtered.map(renderCreatorCardHtml).join("");
@@ -1319,11 +1273,11 @@ function closeViewAllPage(){
   if($("adm")&&$("adm").hidden)document.body.style.overflow="";
 }
 
-/* ---------- Seller Application & Seller Lookup Modal ---------- */
+/* ---------- Seller Application & Separate Seller Queue View ---------- */
 function openApplySellerModal(){
   const code=generateUniqueToken("SLR");
   openM(head("Apply as Digital Store Seller")+`
-    <p class="sub small" style="margin-bottom:10px">Creators must apply first and get approved in the portal before listing digital packs in the store.</p>
+    <p class="sub small" style="margin-bottom:10px">Apply first—only sellers approved in the portal can list digital products in the store.</p>
     <form data-form="sellerApply">
       <input type="hidden" name="seller_code" value="${esc(code)}">
       <label>Creator Name *</label><input name="creator_name" required placeholder="Your creator name">
@@ -1332,43 +1286,49 @@ function openApplySellerModal(){
       <label>Profile Link *</label><input name="profile_url" type="url" required placeholder="https://youtube.com/@... or https://instagram.com/...">
       <label>What digital packs will you sell? *</label><textarea name="pack_idea" rows="3" required placeholder="LUTs, presets, templates, overlays..."></textarea>
       <label>Your Payout UPI ID *</label><input name="payout_upi" required placeholder="yourname@okaxis / @ybl">
-      <label class="chk"><input type="checkbox" name="seller_agree" required>I agree to follow AKSHAY CREATION seller &amp; original-asset rules.</label>
+      <label class="chk"><input type="checkbox" name="seller_agree" required>I agree to AKSHAY CREATION seller &amp; original-asset rules.</label>
       <button class="btn pri full">Submit Seller Application</button>
     </form>
   `);
 }
 
-function openSellerLookupModal(){
+function openSellerQueueView(){
+  const countNum=computeGradualRegisteredSellersCount();
   const apps=getSellerApplications();
-  const approvedSellers=apps.filter(a=>a.status==="approved");
-  const pendingSellers=apps.filter(a=>a.status!=="approved");
-  const q=sellerLookupQuery.trim().toLowerCase();
+  const approvedList=apps.filter(a=>a.status==="approved");
 
-  const matches=approvedSellers.filter(a=>{
-    if(!q)return true;
-    return String(a.creator_name||"").toLowerCase().includes(q)
-      ||String(a.handle||"").toLowerCase().includes(q)
-      ||String(a.pack_idea||"").toLowerCase().includes(q);
-  });
+  let drillHtml="";
+  if(sellerDrillOpen){
+    const q=sellerSearchQuery.trim().toLowerCase();
+    const matchedApproved=approvedList.filter(a=>!q||JSON.stringify(a).toLowerCase().includes(q));
+    drillHtml=`<div class="receipt-card" style="border-color:var(--gold)">
+      <div class="row" style="margin-bottom:8px"><strong style="color:var(--gold2)">Seller Search &amp; Details</strong><button type="button" class="btn sm" data-act="closeSellerDrill">Close</button></div>
+      <input type="search" id="sellerDrillSearchInput" value="${esc(sellerSearchQuery)}" placeholder="Search approved seller name, @handle or pack...">
+      ${matchedApproved.length
+        ? matchedApproved.map(m=>`<div class="receipt-card" style="margin:6px 0"><strong>${esc(m.creator_name)} (${esc(m.handle)})</strong><div class="small sub">${esc(m.platform)} • ${esc(m.pack_idea)}</div></div>`).join("")
+        : `<p class="sub small">No approved sellers matching "${esc(sellerSearchQuery)}" yet. Pending entries stay blurred until approved.</p>`}
+    </div>`;
+  }
 
-  const approvedHtml=matches.length
-    ? matches.map(m=>`<div class="receipt-card"><div class="row"><strong>${esc(m.creator_name)} (${esc(m.handle)})</strong><span class="badge ok">Approved Seller</span></div><div class="small sub" style="margin-top:4px">${esc(m.pack_idea)}</div></div>`).join("")
-    : `<p class="sub small">No approved sellers matching "${esc(sellerLookupQuery)}" yet.</p>`;
-
-  const blurSlotsCount=Math.max(3,pendingSellers.length||3);
-  const blurredHtml=Array.from({length:blurSlotsCount},(_,i)=>`
-    <div class="receipt-card" style="border-style:dashed">
-      <div class="row"><span class="not-approved-pill">Not Approved Yet • Pending Review</span><span class="small sub">Slot #${i+1}</span></div>
-      <div class="not-approved-blur"><strong>Applicant #${i+1}</strong> • @hidden_creator</div>
+  const blurredPreviewCards=Array.from({length:4},(_,idx)=>`
+    <div class="seller-modal-card" data-act="openSellerDrill">
+      <div class="row"><span class="badge">Seller Profile</span><span class="pending-center-badge" style="margin:0">Pending Approval</span></div>
+      <div class="blurred-lines" style="margin-top:8px">
+        <strong>Creator Seller Profile</strong>
+        <div class="small sub">@seller_profile_hidden • Digital Pack</div>
+      </div>
+      <div class="small" style="color:var(--gold2);margin-top:6px">Tap to inspect &amp; search seller details ↗</div>
     </div>
   `).join("");
 
-  openM(head("Seller Lookup & Queue")+`
-    <input type="search" id="sellerLookupSearchInput" value="${esc(sellerLookupQuery)}" placeholder="Search approved sellers or packs...">
-    <div class="small" style="font-weight:700;color:var(--ok);margin-bottom:6px">Approved Sellers (${approvedSellers.length})</div>
-    ${approvedHtml}
-    <div class="small" style="font-weight:700;color:#ffc27a;margin:12px 0 6px">Pending / Not Approved Yet (${pendingSellers.length||3})</div>
-    ${blurredHtml}
+  openM(head("Registered Sellers Queue")+`
+    <div class="row" style="margin-bottom:10px">
+      <span class="seller-count-pill">👥 Registered Creators: <strong id="gradualSellerCount">${countNum.toLocaleString("en-IN")}</strong></span>
+      <button type="button" class="btn sm" data-act="openSellerDrill">🔎 Search Sellers</button>
+    </div>
+    ${drillHtml}
+    <p class="sub small" style="margin-bottom:10px">Profiles remain blurred until approved in the portal. Tap any card to search or view details.</p>
+    ${blurredPreviewCards}
   `);
 }
 
@@ -1886,17 +1846,13 @@ function renderStoreProductsGrid(){
       ||String(p.creator_handle||"").toLowerCase().includes(q)
       ||String(p.pack_code||"").toLowerCase().includes(q);
   });
-  const pendingSellers=getSellerApplications().filter(a=>a.status!=="approved");
-  if($("sellerQueueSummaryText")){
-    $("sellerQueueSummaryText").textContent=`${pendingSellers.length} seller application(s) in queue (blurred until approved)`;
-  }
   $("productsList").innerHTML=allProds.length?allProds.map(p=>{
     const isCreatorPack=!!p.creator_name;
     const creatorFooter=isCreatorPack
       ? `<div class="creator-tag-row"><span>By <strong>${esc(p.creator_name)}</strong> (${esc(p.creator_platform||"Creator")})</span>${p.creator_profile_url?`<a class="badge" target="_blank" rel="noopener" href="${link(p.creator_profile_url)}">${esc(p.creator_handle||"Profile")} ↗</a>`:""}</div>`
       : "";
     return `<div class="card">${p.image_url?`<img class="cover" src="${link(p.image_url)}" alt="${esc(p.title)}">`:""}<div class="row"><span class="badge">${esc(p.category)}</span>${p.pack_code?`<span class="small sub">${esc(p.pack_code)}</span>`:""}</div><h3>${esc(p.title)}</h3><p class="sub" style="margin-bottom:12px">${esc(p.description)}</p><div class="row"><span class="price">₹${esc(p.price_inr)}</span><button type="button" class="btn pri sm" data-act="buy" data-id="${esc(p.id)}">Buy via UPI</button></div>${creatorFooter}</div>`;
-  }).join(""):`<div class="card center"><p class="sub">No digital packs published yet. Approved sellers can list packs here.</p></div>`;
+  }).join(""):`<div class="card center" style="grid-column:1/-1"><p class="sub">No digital packs published yet. Approved sellers can list packs here.</p></div>`;
 }
 
 let sharedHelpHandled=false;
@@ -1931,13 +1887,13 @@ async function loadPublic(){try{
   renderCreatorsSpotlightAndDirectory();
 
   if(d.ads&&d.ads.length){
-    if(autoShiftTimers["adsList"])clearInterval(autoShiftTimers["adsList"]);
-    $("adsList").innerHTML=d.ads.map(a=>`<div class="card">${a.media_url?`<img class="cover" src="${link(a.media_url)}" alt="">`:""}<span class="badge">${esc(a.badge||"Sponsored")}</span><h3>${esc(a.title)}</h3><a class="btn pri sm" target="_blank" rel="noopener" href="${link(a.target_url)}">Explore ↗</a></div>`).join("");
-    setupRotatingTrack("adsList","adsRotBar","adsDots",2600,4500);
+    renderSeamlessLeftMarquee("adsList",d.ads.map(a=>`<div class="pending-slot-card">${a.media_url?`<img class="cover" style="height:110px" src="${link(a.media_url)}" alt="">`:""}<span class="badge">${esc(a.badge||"Sponsored")}</span><h3 style="margin:8px 0">${esc(a.title)}</h3><a class="btn pri sm" target="_blank" rel="noopener" href="${link(a.target_url)}">Explore ↗</a></div>`));
   }else{
-    if(rotControllers["adsList"])clearInterval(rotControllers["adsList"].timer);
-    if($("adsRotBar"))$("adsRotBar").hidden=true;
-    renderDefaultAdsShiftFrames();
+    renderSeamlessLeftMarquee("adsList",[
+      `<div class="pending-slot-card"><div class="row"><span class="badge">Sponsored</span><span class="small sub">Brand Spot</span></div><div class="pending-center-badge">Pending Approval</div><div class="blurred-lines"><strong>Brand Campaign</strong><div class="small sub">Reels &amp; Shorts Promo</div></div></div>`,
+      `<div class="pending-slot-card"><div class="row"><span class="badge ok">Collaboration</span><span class="small sub">Brand Spot</span></div><div class="pending-center-badge">Pending Approval</div><div class="blurred-lines"><strong>Creator Feature</strong><div class="small sub">Community Spotlight</div></div></div>`,
+      `<div class="pending-slot-card"><div class="row"><span class="badge warn">Campaign</span><span class="small sub">Brand Spot</span></div><div class="pending-center-badge">Pending Approval</div><div class="blurred-lines"><strong>Partner Slot</strong><div class="small sub">Direct Brand Offer</div></div></div>`
+    ]);
   }
 
   renderStoreProductsGrid();
@@ -2383,7 +2339,9 @@ const ACT={
  openViewAllPage,
  closeViewAllPage(){closeViewAllPage()},
  applySellerModal:openApplySellerModal,
- openSellerLookupModal:openSellerLookupModal,
+ openSellerQueueView(){sellerDrillOpen=false;openSellerQueueView()},
+ openSellerDrill(){sellerDrillOpen=true;openSellerQueueView()},
+ closeSellerDrill(){sellerDrillOpen=false;openSellerQueueView()},
  approveSellerApp(d){
    const list=getSellerApplications();
    const item=list.find(x=>String(x.id)===String(d.sid));
@@ -2822,9 +2780,9 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTopOverlay(fals
 
 document.addEventListener("input",e=>{
   const t=e.target;
-  if(t&&t.id==="sellerLookupSearchInput"){
-    sellerLookupQuery=t.value||"";
-    openSellerLookupModal();
+  if(t&&t.id==="sellerDrillSearchInput"){
+    sellerSearchQuery=t.value||"";
+    openSellerQueueView();
     return;
   }
   if(t&&t.id==="portalCodeDecoderInput"){
@@ -2970,8 +2928,12 @@ if(!reduce)setTimeout(()=>document.querySelectorAll("[data-count]").forEach(el=>
 syncServiceFormUI();
 updateCurrentAppliedBadge();
 renderSocialLive();
-renderDefaultCreatorShiftFrames();
-renderDefaultAdsShiftFrames();
+renderCreatorsSpotlightAndDirectory();
+renderSeamlessLeftMarquee("adsList",[
+  `<div class="pending-slot-card"><div class="row"><span class="badge">Sponsored</span><span class="small sub">Brand Spot</span></div><div class="pending-center-badge">Pending Approval</div><div class="blurred-lines"><strong>Brand Campaign</strong><div class="small sub">Reels &amp; Shorts Promo</div></div></div>`,
+  `<div class="pending-slot-card"><div class="row"><span class="badge ok">Collaboration</span><span class="small sub">Brand Spot</span></div><div class="pending-center-badge">Pending Approval</div><div class="blurred-lines"><strong>Creator Feature</strong><div class="small sub">Community Spotlight</div></div></div>`,
+  `<div class="pending-slot-card"><div class="row"><span class="badge warn">Campaign</span><span class="small sub">Brand Spot</span></div><div class="pending-center-badge">Pending Approval</div><div class="blurred-lines"><strong>Partner Slot</strong><div class="small sub">Direct Brand Offer</div></div></div>`
+]);
 reveal();
 loadPublic();
 updatePresence();
@@ -2999,6 +2961,10 @@ setInterval(updatePresence,4000);
 setInterval(renderPolls,6000);
 setInterval(tickSocialLive,6000);
 setInterval(updateCurrentAppliedBadge,15000);
+setInterval(()=>{
+  const el=$("gradualSellerCount");
+  if(el)el.textContent=computeGradualRegisteredSellersCount().toLocaleString("en-IN");
+},12000);
 if(location.hash==="#admin")ACT.portal();
 })();
 </script>
