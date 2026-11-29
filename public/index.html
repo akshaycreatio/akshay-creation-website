@@ -72,20 +72,6 @@ h1,h2,h3,.brand,.big{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;fon
 .nav{position:sticky;top:0;z-index:50;background:var(--navbg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:9px;padding-bottom:6px}
 
-/* Standalone Installed App Splash Screen Only */
-.pwa-splash{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 35%,rgba(255,214,0,.16),#050505 72%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:48px 20px 32px;text-align:center;transition:opacity .45s ease,transform .45s ease}
-.pwa-splash.hide{opacity:0;transform:scale(1.04);pointer-events:none}
-.pwa-splash[hidden]{display:none!important}
-.pwa-splash-core{display:flex;flex-direction:column;align-items:center;gap:10px;animation:pwaSplashPop .7s cubic-bezier(.2,.8,.2,1)}
-.pwa-splash-sub{font-family:"Bodoni Moda",serif;font-size:1.35rem;font-weight:700;color:#ffffff;letter-spacing:.08em}
-.pwa-splash-main{font-family:"Bodoni Moda",serif;font-size:2.3rem;font-weight:700;color:#ffd600;letter-spacing:.04em;text-shadow:0 0 28px rgba(255,214,0,.45)}
-.pwa-splash-line{width:140px;height:3px;border-radius:99px;background:linear-gradient(90deg,transparent,#ffd600,transparent)}
-.pwa-splash-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);font-size:.82rem;font-weight:700;letter-spacing:.1em;color:#fff}
-.pwa-splash-pill i{display:inline-block;width:18px;height:13px;border-radius:4px;background:#ff2e2e;position:relative}
-.pwa-splash-pill i:after{content:"";position:absolute;left:7px;top:3px;border-style:solid;border-width:3.5px 0 3.5px 6px;border-color:transparent transparent transparent #fff}
-.pwa-splash-foot{font-family:"Bodoni Moda",serif;font-size:.95rem;letter-spacing:.22em;color:rgba(255,255,255,.85)}
-@keyframes pwaSplashPop{from{opacity:0;transform:translateY(16px) scale(.95)}to{opacity:1;transform:none}}
-
 /* Classic YouTube Badge + Shimmer Brand */
 .brand{position:relative;font-weight:700;letter-spacing:.12em;display:inline-flex;gap:10px;align-items:center;padding:3px 8px 3px 2px;border-radius:999px;background:linear-gradient(110deg,var(--gold2) 0%,#ffffff 45%,var(--gold2) 90%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brandShimmer 5s ease-in-out infinite}
 .brand:before{display:none}
@@ -96,14 +82,21 @@ h1,h2,h3,.brand,.big{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;fon
 @keyframes ytBadgeFloat{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.08) translateY(-1px)}}
 @keyframes ytRingPulse{0%{transform:scale(.92);opacity:.85}100%{transform:scale(1.38);opacity:0}}
 
-/* True Seamless Leftward Loop Marquee (Zero Snap / Zero Reverse) */
-.loop-marquee{position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:rgba(var(--gl),.03);padding:12px 0}
-.loop-track{display:flex;gap:14px;width:max-content;animation:leftInfiniteScroll 22s linear infinite}
-.loop-marquee:hover .loop-track{animation-play-state:paused}
-@keyframes leftInfiniteScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-.pending-slot-card{flex:0 0 270px;padding:16px;border-radius:12px;background:linear-gradient(145deg,rgba(var(--c2l),.45),var(--card));border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;min-height:150px}
-.pending-center-badge{align-self:center;margin:10px 0;padding:4px 12px;border-radius:999px;font-size:.75rem;font-weight:700;color:#ffc27a;background:rgba(255,194,122,.12);border:1px solid rgba(255,194,122,.45)}
-.blurred-lines{filter:blur(4px);user-select:none;opacity:.72}
+/* 3 Separate Swipeable / Animated Blocks (Creators) */
+.three-blocks-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-behavior:smooth;padding:6px 2px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.three-blocks-row::-webkit-scrollbar{display:none}
+.sq-block{flex:0 0 78%;max-width:290px;scroll-snap-align:start;aspect-ratio:1/1.05;padding:18px;border-radius:16px;background:linear-gradient(145deg,rgba(var(--c2l),.45),var(--card));border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;transition:transform .45s cubic-bezier(.22,.8,.36,1),border-color .35s,box-shadow .35s}
+@media(min-width:760px){.sq-block{flex:0 0 31%;max-width:none}}
+.sq-block.pulse-active{border-color:var(--gold2);transform:translateY(-4px);box-shadow:0 12px 30px rgba(var(--gl),.18)}
+.block-mid-tag{align-self:center;padding:4px 12px;border-radius:999px;font-size:.75rem;font-weight:700;color:#ffc27a;background:rgba(255,194,122,.12);border:1px solid rgba(255,194,122,.45)}
+.blur-block-body{filter:blur(4px);user-select:none;opacity:.72}
+
+/* Full Horizontal Landscape Banner Slider (Ads / Collaborations) */
+.horiz-banner-stage{position:relative;width:100%;aspect-ratio:16/9;max-height:260px;border-radius:16px;overflow:hidden;border:1px solid var(--gold);background:linear-gradient(135deg,rgba(var(--c2l),.55),var(--card));box-shadow:0 14px 36px rgba(0,0,0,.4)}
+.horiz-slide{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;justify-content:space-between;opacity:0;transform:translateX(28px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,.8,.36,1);pointer-events:none}
+.horiz-slide.active{opacity:1;transform:translateX(0);pointer-events:auto}
+.horiz-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;z-index:0}
+.horiz-slide>*{position:relative;z-index:1}
 
 /* Separate Seller Queue Overlay (with Gradually Increasing Count & Drill-Down Search) */
 .seller-modal-card{padding:12px 14px;border-radius:11px;border:1px dashed var(--gold);background:var(--in);margin-bottom:10px;cursor:pointer;transition:transform .2s,border-color .2s}
@@ -349,18 +342,6 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
 @media(prefers-reduced-motion:reduce){.hero .typer{opacity:1!important}*{animation:none!important;transition:none!important}.rv,h1 span,.hero .pill,.hero p.sub,.hero .btns,.hero .stats{opacity:1!important;transform:none!important}h1 span:nth-child(3){color:var(--gold2)!important;background:none!important}}
 </style></head>
 <body>
-<!-- Installed Mobile App (PWA Standalone) Splash Only -->
-<div class="pwa-splash" id="pwaSplash" hidden>
-  <div></div>
-  <div class="pwa-splash-core">
-    <div class="pwa-splash-sub">ARE YOU</div>
-    <div class="pwa-splash-main">READY?</div>
-    <div class="pwa-splash-line"></div>
-    <div class="pwa-splash-pill"><i></i><span>AKSHAY CREATION</span></div>
-  </div>
-  <div class="pwa-splash-foot">AKSHAY CREATION</div>
-</div>
-
 <div class="progress" id="progress"></div>
 <header class="nav"><div class="wrap">
 <a href="#home" class="brand"><span class="yt-brand-badge" aria-hidden="true"><span class="yt-tri"></span></span><span>AKSHAY CREATION</span></a>
@@ -429,7 +410,7 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
 </div></section>
 
 <section id="ads"><div class="wrap">
-<div class="head"><div class="tag">Featured Campaigns</div><h2>Ads &amp; Brand Collaborations <span class="wig wig">📣</span></h2><p class="sub">Verified brand spots and sponsored announcements.</p></div>
+<div class="head"><div class="tag">Featured Campaigns</div><h2>Ads &amp; Brand Collaborations <span class="wig wig">📣</span></h2><p class="sub">Full horizontal campaign banners &amp; brand promotions.</p></div>
 <div id="adsList"></div>
 </div></section>
 
@@ -441,7 +422,7 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
     <p class="sub">Buy verified digital packs via UPI. Apply as a seller first—only approved sellers can list packs.</p>
   </div>
   <div class="btns" style="margin:0">
-    <button type="button" class="btn sm" data-act="openSellerQueueView">👥 Seller Queue View</button>
+    <button type="button" class="btn sm" data-act="openSellerQueueView">👥 Sellers View</button>
     <button type="button" class="btn pri" data-act="applySellerModal">✍️ Apply as Seller</button>
   </div>
 </div>
@@ -519,7 +500,7 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
     <div class="wrap row">
       <div>
         <span class="brand"><span class="yt-brand-badge" aria-hidden="true"><span class="yt-tri"></span></span><span>CREATOR DIRECTORY</span></span>
-        <div class="small sub" id="viewAllMeta">Approved creators &amp; hidden pending queue slots</div>
+        <div class="small sub" id="viewAllMeta">Approved creators &amp; pending approval slots</div>
       </div>
       <button type="button" class="btn sm pri" data-act="closeViewAllPage">← Back to Main Page</button>
     </div>
@@ -604,21 +585,7 @@ let selectedGroupDraft=null;
 let codeLookupQuery="";
 let sellerSearchQuery="";
 let sellerDrillOpen=false;
-
-/* Show Splash ONLY when launched as an installed PWA (display-mode: standalone) */
-(function(){
-  try{
-    const isStandalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;
-    const sp=$("pwaSplash");
-    if(isStandalone&&sp){
-      sp.hidden=false;
-      setTimeout(()=>{
-        sp.classList.add("hide");
-        setTimeout(()=>{sp.hidden=true},460);
-      },1300);
-    }
-  }catch(e){}
-})();
+let adsSlideTimer=null;
 
 function getSavedCreatorPhoto(){
   const v=S.g(CREATOR_PHOTO_KEY);
@@ -673,7 +640,6 @@ function saveSellerApplications(list){
   S.s(SELLER_APPS_KEY,JSON.stringify(list||[]));
 }
 
-/* Gradually increasing registered seller count */
 function computeGradualRegisteredSellersCount(){
   const startMs=new Date("2026-11-01T00:00:00Z").getTime();
   const elapsedHours=Math.max(0,(Date.now()-startMs)/(3600*1000));
@@ -927,108 +893,57 @@ function updateCurrentAppliedBadge(){
   el.textContent=`✨ Current Applied: ${n.toLocaleString("en-IN")}`;
 }
 
-/* True Seamless Leftward Loop Marquee Builder */
-function renderSeamlessLeftMarquee(containerId, cardsArray, isStandardCard){
+/* 3 Separate Blocks with Smooth Swipe & Sequential Pulse Animation */
+let blockAnimTimer=null;
+function setupThreeSeparateBlocks(containerId, blocksHtmlList){
   const el=$(containerId);
   if(!el)return;
-  const singleHtml=cardsArray.join("");
-  el.className="loop-marquee";
-  el.innerHTML=`<div class="loop-track">${singleHtml}${singleHtml}</div>`;
+  if(blockAnimTimer)clearInterval(blockAnimTimer);
+  el.className="three-blocks-row";
+  el.innerHTML=blocksHtmlList.join("");
+
+  const blocks=[...el.querySelectorAll(".sq-block")];
+  if(!blocks.length)return;
+  let step=0;
+  blocks[0].classList.add("pulse-active");
+  blockAnimTimer=setInterval(()=>{
+    if(document.visibilityState==="hidden")return;
+    step=(step+1)%blocks.length;
+    blocks.forEach((b,i)=>b.classList.toggle("pulse-active",i===step));
+  },2200);
 }
 
-const rotControllers={};
-function setupRotatingTrack(trackId, barId, dotsId, intervalMs, pauseMs){
-  const track=$(trackId);
-  const bar=$(barId);
-  const dotsEl=$(dotsId);
-  if(!track)return;
+/* Full Horizontal Landscape Banner Carousel for Ads */
+function renderHorizontalAdsBanner(adsArray){
+  const el=$("adsList");
+  if(!el)return;
+  if(adsSlideTimer)clearInterval(adsSlideTimer);
 
-  if(rotControllers[trackId]){
-    clearInterval(rotControllers[trackId].timer);
-    clearTimeout(rotControllers[trackId].resumeTimeout);
-  }
+  const slides=(adsArray&&adsArray.length)
+    ? adsArray.map(a=>`<div class="horiz-slide">
+        ${a.media_url?`<img src="${link(a.media_url)}" alt="">`:""}
+        <div class="row"><span class="badge">${esc(a.badge||"Sponsored")}</span><span class="small sub">Horizontal Campaign</span></div>
+        <div><h3 style="font-size:1.5rem;margin:6px 0">${esc(a.title)}</h3><a class="btn pri sm" target="_blank" rel="noopener" href="${link(a.target_url)}">Explore ↗</a></div>
+      </div>`)
+    : [
+        `<div class="horiz-slide"><div class="row"><span class="badge">Horizontal Banner</span><span class="pending-center-badge" style="margin:0">Pending Approval</span></div><div><h3 style="font-size:1.45rem;margin:6px 0">Brand Collaboration Banner</h3><p class="small sub">Landscape ad slot • Upload horizontal banner from Portal → Ads</p></div></div>`,
+        `<div class="horiz-slide"><div class="row"><span class="badge ok">Widescreen Promo</span><span class="pending-center-badge" style="margin:0">Pending Approval</span></div><div><h3 style="font-size:1.45rem;margin:6px 0">Featured Creator Campaign</h3><p class="small sub">Full-width horizontal showcase slide</p></div></div>`,
+        `<div class="horiz-slide"><div class="row"><span class="badge warn">Partner Spot</span><span class="pending-center-badge" style="margin:0">Pending Approval</span></div><div><h3 style="font-size:1.45rem;margin:6px 0">Sponsored Spotlight</h3><p class="small sub">Book or upload banner image via Portal</p></div></div>`
+      ];
 
-  const cards=[...track.querySelectorAll(".card")];
-  const count=cards.length;
-  if(count<=1){
-    track.classList.add("single");
-    track.classList.remove("animating");
-    if(bar)bar.hidden=true;
-    return;
-  }
+  el.className="horiz-banner-stage";
+  el.innerHTML=slides.join("");
 
-  track.classList.remove("single");
-  track.classList.add("animating");
-  if(bar)bar.hidden=false;
-
-  let activeIdx=0;
-  let pauseUntil=0;
-
-  if(dotsEl){
-    dotsEl.innerHTML=cards.map((_,i)=>`<button type="button" class="rot-dot${i===0?" on":""}" data-rot-dot="${i}" aria-label="Slide ${i+1}"></button>`).join("");
-  }
-
-  function updateDots(){
-    if(dotsEl){
-      [...dotsEl.querySelectorAll(".rot-dot")].forEach((d,i)=>d.classList.toggle("on",i===activeIdx));
-    }
-  }
-
-  function goTo(idx, fromUser){
-    activeIdx=((idx%count)+count)%count;
-    const targetCard=cards[activeIdx];
-    if(targetCard){
-      const leftPos=Math.max(0,targetCard.offsetLeft-track.offsetLeft);
-      track.scrollTo({left:leftPos,behavior:"smooth"});
-    }
-    if(fromUser){
-      pauseTemporary();
-    }else{
-      updateDots();
-    }
-  }
-
-  function pauseTemporary(){
-    pauseUntil=Date.now()+(pauseMs||4500);
-    if(rotControllers[trackId]&&rotControllers[trackId].resumeTimeout){
-      clearTimeout(rotControllers[trackId].resumeTimeout);
-    }
-    rotControllers[trackId].resumeTimeout=setTimeout(()=>{
-      if(Date.now()>=pauseUntil)pauseUntil=0;
-    },(pauseMs||4500)+60);
-  }
-
-  track.onpointerdown=()=>pauseTemporary();
-  track.onclick=()=>pauseTemporary();
-  track.onscroll=()=>{
-    const scrollLeft=track.scrollLeft;
-    let best=0,bestDist=Infinity;
-    cards.forEach((c,i)=>{
-      const dist=Math.abs(c.offsetLeft-track.offsetLeft-scrollLeft);
-      if(dist<bestDist){bestDist=dist;best=i}
-    });
-    if(best!==activeIdx){
-      activeIdx=best;
-      updateDots();
-    }
-  };
-
-  if(dotsEl){
-    dotsEl.onclick=e=>{
-      const btn=e.target.closest("[data-rot-dot]");
-      if(!btn)return;
-      goTo(+btn.dataset.rotDot,true);
-    };
-  }
-
-  const timer=setInterval(()=>{
+  const slideEls=[...el.querySelectorAll(".horiz-slide")];
+  if(!slideEls.length)return;
+  let idx=0;
+  slideEls[0].classList.add("active");
+  adsSlideTimer=setInterval(()=>{
     if(document.visibilityState==="hidden")return;
-    if(Date.now()<pauseUntil)return;
-    goTo(activeIdx+1,false);
-  },intervalMs||2600);
-
-  rotControllers[trackId]={timer,resumeTimeout:null,goTo,pauseTemporary};
-  updateDots();
+    slideEls[idx].classList.remove("active");
+    idx=(idx+1)%slideEls.length;
+    slideEls[idx].classList.add("active");
+  },3200);
 }
 
 let currentVisitors=0;
@@ -1229,13 +1144,17 @@ function renderCreatorsSpotlightAndDirectory(){
   updateCurrentAppliedBadge();
 
   if($("creatorsList")){
-    if(approved.length){
-      renderSeamlessLeftMarquee("creatorsList",approved.map(renderCreatorCardHtml));
+    if(approved.length>=3){
+      setupThreeSeparateBlocks("creatorsList",approved.slice(0,3).map(c=>`<div class="sq-block"><div class="row"><span class="badge">${esc(c.platform)}</span></div><div><h3>${esc(c.name)}</h3><div class="small" style="color:var(--gold2)">${esc(c.handle||"")}</div></div><a class="btn sm pri" target="_blank" rel="noopener" href="${link(c.profile_url)}">Profile ↗</a></div>`));
+    }else if(approved.length>0){
+      const rem=3-approved.length;
+      const pads=Array.from({length:rem},()=>`<div class="sq-block"><div class="row"><span class="badge">Creator</span></div><div class="block-mid-tag">Pending Approval</div><div class="blur-block-body"><strong>Creator Profile</strong><div class="small sub">@creator_pending</div></div></div>`);
+      setupThreeSeparateBlocks("creatorsList",[...approved.map(c=>`<div class="sq-block"><div class="row"><span class="badge">${esc(c.platform)}</span></div><div><h3>${esc(c.name)}</h3><div class="small" style="color:var(--gold2)">${esc(c.handle||"")}</div></div><a class="btn sm pri" target="_blank" rel="noopener" href="${link(c.profile_url)}">Profile ↗</a></div>`),...pads]);
     }else{
-      renderSeamlessLeftMarquee("creatorsList",[
-        `<div class="pending-slot-card"><div class="row"><span class="badge">YouTube</span><span class="small sub">Creator Spotlight</span></div><div class="pending-center-badge">Pending Approval</div><div class="blurred-lines"><strong>Creator Profile</strong><div class="small sub">@creator_pending</div></div></div>`,
-        `<div class="pending-slot-card"><div class="row"><span class="badge ok">Instagram</span><span class="small sub">Creator Spotlight</span></div><div class="pending-center-badge">Pending Approval</div><div class="blurred-lines"><strong>Creator Profile</strong><div class="small sub">@creator_pending</div></div></div>`,
-        `<div class="pending-slot-card"><div class="row"><span class="badge warn">Creator</span><span class="small sub">Creator Spotlight</span></div><div class="pending-center-badge">Pending Approval</div><div class="blurred-lines"><strong>Creator Profile</strong><div class="small sub">@creator_pending</div></div></div>`
+      setupThreeSeparateBlocks("creatorsList",[
+        `<div class="sq-block"><div class="row"><span class="badge">YouTube</span></div><div class="block-mid-tag">Pending Approval</div><div class="blur-block-body"><strong>Creator Profile</strong><div class="small sub">@creator_pending</div></div></div>`,
+        `<div class="sq-block"><div class="row"><span class="badge ok">Instagram</span></div><div class="block-mid-tag">Pending Approval</div><div class="blur-block-body"><strong>Creator Profile</strong><div class="small sub">@creator_pending</div></div></div>`,
+        `<div class="sq-block"><div class="row"><span class="badge warn">Creator</span></div><div class="block-mid-tag">Pending Approval</div><div class="blur-block-body"><strong>Creator Profile</strong><div class="small sub">@creator_pending</div></div></div>`
       ]);
     }
   }
@@ -1273,7 +1192,6 @@ function closeViewAllPage(){
   if($("adm")&&$("adm").hidden)document.body.style.overflow="";
 }
 
-/* ---------- Seller Application & Separate Seller Queue View ---------- */
 function openApplySellerModal(){
   const code=generateUniqueToken("SLR");
   openM(head("Apply as Digital Store Seller")+`
@@ -1312,8 +1230,8 @@ function openSellerQueueView(){
 
   const blurredPreviewCards=Array.from({length:4},(_,idx)=>`
     <div class="seller-modal-card" data-act="openSellerDrill">
-      <div class="row"><span class="badge">Seller Profile</span><span class="pending-center-badge" style="margin:0">Pending Approval</span></div>
-      <div class="blurred-lines" style="margin-top:8px">
+      <div class="row"><span class="badge">Seller Profile</span><span class="block-mid-tag" style="margin:0">Pending Approval</span></div>
+      <div class="blur-block-body" style="margin-top:8px">
         <strong>Creator Seller Profile</strong>
         <div class="small sub">@seller_profile_hidden • Digital Pack</div>
       </div>
@@ -1323,7 +1241,7 @@ function openSellerQueueView(){
 
   openM(head("Registered Sellers Queue")+`
     <div class="row" style="margin-bottom:10px">
-      <span class="seller-count-pill">👥 Registered Creators: <strong id="gradualSellerCount">${countNum.toLocaleString("en-IN")}</strong></span>
+      <span class="seller-count-pill">👥 Registered Sellers: <strong id="gradualSellerCount">${countNum.toLocaleString("en-IN")}</strong></span>
       <button type="button" class="btn sm" data-act="openSellerDrill">🔎 Search Sellers</button>
     </div>
     ${drillHtml}
@@ -1885,16 +1803,7 @@ async function loadPublic(){try{
   }
 
   renderCreatorsSpotlightAndDirectory();
-
-  if(d.ads&&d.ads.length){
-    renderSeamlessLeftMarquee("adsList",d.ads.map(a=>`<div class="pending-slot-card">${a.media_url?`<img class="cover" style="height:110px" src="${link(a.media_url)}" alt="">`:""}<span class="badge">${esc(a.badge||"Sponsored")}</span><h3 style="margin:8px 0">${esc(a.title)}</h3><a class="btn pri sm" target="_blank" rel="noopener" href="${link(a.target_url)}">Explore ↗</a></div>`));
-  }else{
-    renderSeamlessLeftMarquee("adsList",[
-      `<div class="pending-slot-card"><div class="row"><span class="badge">Sponsored</span><span class="small sub">Brand Spot</span></div><div class="pending-center-badge">Pending Approval</div><div class="blurred-lines"><strong>Brand Campaign</strong><div class="small sub">Reels &amp; Shorts Promo</div></div></div>`,
-      `<div class="pending-slot-card"><div class="row"><span class="badge ok">Collaboration</span><span class="small sub">Brand Spot</span></div><div class="pending-center-badge">Pending Approval</div><div class="blurred-lines"><strong>Creator Feature</strong><div class="small sub">Community Spotlight</div></div></div>`,
-      `<div class="pending-slot-card"><div class="row"><span class="badge warn">Campaign</span><span class="small sub">Brand Spot</span></div><div class="pending-center-badge">Pending Approval</div><div class="blurred-lines"><strong>Partner Slot</strong><div class="small sub">Direct Brand Offer</div></div></div>`
-    ]);
-  }
+  renderHorizontalAdsBanner(d.ads||[]);
 
   renderStoreProductsGrid();
   const totalStoreCount=getAllStoreProducts().length;
@@ -1929,7 +1838,7 @@ const TABS=[
   ["staff","Staff","staff_users"],
   ["themestats","Theme & Stats"]
 ];
-const NEW={creators:"Add creator",ads:"New ad",charity:"New campaign",products:"New product",polls:"New poll"};
+const NEW={creators:"Add creator",ads:"New horizontal ad",charity:"New campaign",products:"New product",polls:"New poll"};
 const DK={creators:"creators",ads:"ads",charity:"charity_campaigns",products:"products",orders:"orders",bookings:"bookings",care:"care",polls:"polls",staff:"staff_users"};
 const tg=r=>[["Edit","form"],[r.active==null||+r.active?"Hide":"Show","set",{active:r.active==null||+r.active?0:1}],["Delete","del"]];
 const CFG={
@@ -1942,7 +1851,7 @@ const CFG={
  staff:{t:"username",acts:r=>[["Delete","del"]]}};
 const F={
  creators:[["name","Name"],["platform","Platform (YouTube / Instagram / Twitter)"],["handle","Handle"],["sub_count","Subscribers / Followers (optional)"],["instagram_id","Instagram ID (for follow check)"],["profile_url","Profile URL"],["avatar_url","Avatar photo","i"],["bio","Bio","t"]],
- ads:[["title","Title"],["badge","Badge (e.g. Sponsored)"],["media_url","Banner photo","i"],["target_url","Link URL"],["sort","Order (0 = first)","n"]],
+ ads:[["title","Campaign Title"],["badge","Badge (e.g. Sponsored)"],["media_url","Horizontal Banner Photo (Upload from Gallery)","i"],["target_url","Link URL"],["sort","Order (0 = first)","n"]],
  products:[["title","Title"],["category","Category"],["description","Description","t"],["price_inr","Price (₹)","n"],["image_url","Cover photo","i"],["download_url","Private download link (shown only after payment)"]],
  charity:[["title","Campaign title"],["banner_url","Photo of the person / cause","i"],["target_amount","Target (₹)","n"],["raised_amount","Raised so far (₹)","n"],["upi_id","Their UPI ID (donations go here)"],["upi_name","Name on that UPI account"],["donate_link","Official fundraiser link"],["description","Description","t"],["active","Active (1 = show, 0 = hide)","n"]],
  polls:[["question","Question"],["options","Options (one per line, 2 to 6)","t"],["priority_index","Priority / Lead Option index (0 = 1st option, 1 = 2nd, etc.)","n"],["duration_hours","Poll duration in hours (e.g. 48 for 30K-50K target)","n"]]};
@@ -2929,11 +2838,7 @@ syncServiceFormUI();
 updateCurrentAppliedBadge();
 renderSocialLive();
 renderCreatorsSpotlightAndDirectory();
-renderSeamlessLeftMarquee("adsList",[
-  `<div class="pending-slot-card"><div class="row"><span class="badge">Sponsored</span><span class="small sub">Brand Spot</span></div><div class="pending-center-badge">Pending Approval</div><div class="blurred-lines"><strong>Brand Campaign</strong><div class="small sub">Reels &amp; Shorts Promo</div></div></div>`,
-  `<div class="pending-slot-card"><div class="row"><span class="badge ok">Collaboration</span><span class="small sub">Brand Spot</span></div><div class="pending-center-badge">Pending Approval</div><div class="blurred-lines"><strong>Creator Feature</strong><div class="small sub">Community Spotlight</div></div></div>`,
-  `<div class="pending-slot-card"><div class="row"><span class="badge warn">Campaign</span><span class="small sub">Brand Spot</span></div><div class="pending-center-badge">Pending Approval</div><div class="blurred-lines"><strong>Partner Slot</strong><div class="small sub">Direct Brand Offer</div></div></div>`
-]);
+renderHorizontalAdsBanner([]);
 reveal();
 loadPublic();
 updatePresence();
