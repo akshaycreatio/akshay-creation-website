@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="midnightlime"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#030407"><meta name="description" content="AKSHAY CREATION: Kerala creator hub for YouTube Shorts, Instagram Reels, digital store, brand collaborations and community help campaigns."><meta property="og:title" content="AKSHAY CREATION — Create. Connect. Inspire."><meta property="og:type" content="website">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#030407"><meta name="description" content="AKSHAY CREATION: Kerala creator hub for YouTube Shorts, Instagram Reels, digital store and community polls."><meta property="og:title" content="AKSHAY CREATION — Create. Connect. Inspire."><meta property="og:type" content="website">
 <title>AKSHAY CREATION — Create. Connect. Inspire.</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23050505'/%3E%3Cpolygon points='154,36 164,22 158,39' fill='%23ffd600'/%3E%3Cpolygon points='163,43 176,34 166,47' fill='%23ffd600'/%3E%3Ctext x='96' y='74' text-anchor='middle' fill='%23ffffff' font-family='Arial Black,Impact,sans-serif' font-style='italic' font-size='30' font-weight='900'%3EARE YOU%3C/text%3E%3Ctext x='96' y='114' text-anchor='middle' fill='%23ffd600' font-family='Arial Black,Impact,sans-serif' font-style='italic' font-size='40' font-weight='900'%3EREADY%3F%3C/text%3E%3Cpath d='M24,126 Q96,120 168,126' stroke='%23ffd600' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Crect x='30' y='140' width='24' height='17' rx='4' fill='%23ff0000'/%3E%3Cpolygon points='40,144 40,153 47,148.5' fill='%23ffffff'/%3E%3Cline x1='61' y1='139' x2='61' y2='158' stroke='%23ffffff' stroke-width='1.5'/%3E%3Ctext x='116' y='152' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-style='italic' font-size='10.5' font-weight='700' letter-spacing='1'%3EAKSHAY CREATION%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23050505'/%3E%3Cpolygon points='154,36 164,22 158,39' fill='%23ffd600'/%3E%3Cpolygon points='163,43 176,34 166,47' fill='%23ffd600'/%3E%3Ctext x='96' y='74' text-anchor='middle' fill='%23ffffff' font-family='Arial Black,Impact,sans-serif' font-style='italic' font-size='30' font-weight='900'%3EARE YOU%3C/text%3E%3Ctext x='96' y='114' text-anchor='middle' fill='%23ffd600' font-family='Arial Black,Impact,sans-serif' font-style='italic' font-size='40' font-weight='900'%3EREADY%3F%3C/text%3E%3Cpath d='M24,126 Q96,120 168,126' stroke='%23ffd600' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Crect x='30' y='140' width='24' height='17' rx='4' fill='%23ff0000'/%3E%3Cpolygon points='40,144 40,153 47,148.5' fill='%23ffffff'/%3E%3Cline x1='61' y1='139' x2='61' y2='158' stroke='%23ffffff' stroke-width='1.5'/%3E%3Ctext x='116' y='152' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-style='italic' font-size='10.5' font-weight='700' letter-spacing='1'%3EAKSHAY CREATION%3C/text%3E%3C/svg%3E">
@@ -68,7 +68,12 @@ html{scroll-behavior:smooth;scroll-padding-top:120px}
 body{font:400 16px/1.65 "Hanken Grotesk",system-ui,sans-serif;background:var(--bg);color:var(--paper);overflow-x:hidden;transition:background .35s ease,color .35s ease}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,.brand,.big{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;font-style:normal}
-.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+@media(min-width:960px){
+  .wrap{padding:0 28px}
+  .g2{grid-template-columns:repeat(2,1fr);gap:22px}
+  .g3{grid-template-columns:repeat(3,1fr);gap:22px}
+}
 .nav{position:sticky;top:0;z-index:50;background:var(--navbg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:10px;padding-bottom:6px}
 
@@ -80,6 +85,18 @@ h1,h2,h3,.brand,.big{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;fon
 @keyframes brandShimmer{0%,100%{background-position:0% center;filter:drop-shadow(0 0 5px rgba(var(--gl),.28))}50%{background-position:100% center;filter:drop-shadow(0 0 14px rgba(var(--gl),.52))}}
 @keyframes ytBadgeFloat{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.08) translateY(-1px)}}
 @keyframes ytRingPulse{0%{transform:scale(.92);opacity:.85}100%{transform:scale(1.38);opacity:0}}
+
+/* Animated Milestone Journey (50 -> 150K+) */
+.journey-anim-card{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--in);border:1px solid var(--line)}
+.journey-stage-val{font-family:"Bodoni Moda",serif;font-size:1.65rem;font-weight:700;color:var(--gold2);line-height:1.1}
+.journey-steps-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.j-step{padding:7px 8px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.02);text-align:center;font-size:.76rem;transition:all .3s ease}
+.j-step.hit{border-color:var(--gold);background:rgba(var(--gl),.15);color:var(--gold2);font-weight:700;transform:translateY(-2px)}
+
+/* Toggle Switch Row in Portal */
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:11px;border:1px solid var(--line);background:var(--in);margin-bottom:10px}
+.toggle-row b{display:block;font-size:.92rem;color:var(--paper)}
+.toggle-row span{font-size:.78rem;color:var(--muted)}
 
 .color-swatch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:10px 0 14px}
 .sw-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:var(--in);cursor:pointer;text-align:left;color:var(--paper);transition:transform .18s,border-color .2s,box-shadow .2s}
@@ -185,8 +202,7 @@ h1 span:nth-child(3){padding-left:.6em;background:linear-gradient(90deg,var(--go
 .viewall-page{position:fixed;inset:0;z-index:450;background:var(--bg);overflow-y:auto;padding:0 0 64px}
 .viewall-page[hidden]{display:none!important}
 .viewall-top{position:sticky;top:0;z-index:10;background:var(--navbg);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 18px}
-.viewall-vip-top{margin:14px 0 10px;padding:12px 14px;border-radius:12px;border:1px solid var(--gold);background:linear-gradient(145deg,rgba(var(--c2l),.55),var(--card));display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.viewall-search{width:100%;padding:12px 16px;margin:8px 0 10px;border-radius:999px;background:var(--in);border:1px solid var(--line);color:var(--paper);font-size:.95rem}
+.viewall-search{width:100%;padding:12px 16px;margin:12px 0 10px;border-radius:999px;background:var(--in);border:1px solid var(--line);color:var(--paper);font-size:.95rem}
 .cr-filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
 .cr-pill{padding:6px 14px;border-radius:999px;font:600 .82rem "Hanken Grotesk",sans-serif;cursor:pointer;background:var(--in);border:1px solid var(--line);color:var(--muted);transition:all .2s}
 .cr-pill:hover{border-color:var(--gold);color:var(--gold2)}
@@ -199,11 +215,6 @@ h1 span:nth-child(3){padding-left:.6em;background:linear-gradient(90deg,var(--go
 .hidden-slot-blur{filter:blur(5px);user-select:none;pointer-events:none;margin:8px 0}
 .hidden-slot-tag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:700;background:rgba(255,255,255,.06);color:var(--muted);border:1px solid var(--line)}
 
-.plan-card{border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0;background:var(--in);cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
-.plan-card:hover{transform:translateY(-2px);border-color:var(--gold)}
-.plan-card.feat{border-color:var(--gold);background:rgba(var(--gl),.12)}
-.plan-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
-.plan-price{font:700 1.15rem "Bodoni Moda",serif;color:var(--gold2)}
 .promo-rate-box{margin:6px 0 14px;padding:14px;border-radius:12px;border:1px solid var(--gold);background:rgba(var(--gl),.09)}
 .promo-rate-box ul{margin:8px 0 0 18px;color:var(--muted);font-size:.86rem;line-height:1.65}
 
@@ -235,14 +246,10 @@ h1 span:nth-child(3){padding-left:.6em;background:linear-gradient(90deg,var(--go
 .rot-dot.on{width:22px;background:var(--gold2)}
 
 .av{width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);padding:2px;background:var(--bg2);box-shadow:0 0 18px rgba(var(--gl),.22)}
-.bar{height:14px;border-radius:99px;background:var(--in);border:1px solid var(--line);margin:10px 0 14px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--ok));background-size:200% 100%;animation:shine 3s linear infinite;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
 input,select,textarea{width:100%;padding:12px 14px;border-radius:8px;background:var(--in);border:1px solid var(--line);color:var(--paper);font:400 .95rem "Hanken Grotesk",sans-serif;margin:6px 0 14px}
 input::placeholder,textarea::placeholder{color:var(--muted)}input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 input[type=checkbox]{width:auto;margin:0 8px 0 0}select option{background:var(--modal);color:var(--paper)}
 label{display:block;font-size:.88rem;font-weight:600;color:var(--gold2)}label.chk{font-weight:500;color:var(--paper);margin-bottom:14px}
-ul.list{margin-left:18px;color:var(--muted);line-height:1.9}
-.steps{list-style:none;display:grid;gap:16px;margin-bottom:26px;counter-reset:s}@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
-.steps li{counter-increment:s;padding-left:16px;border-left:2px solid var(--gold)}.steps li:before{content:"0" counter(s);font:500 1.7rem "Bodoni Moda",serif;color:var(--gold2);display:block}.steps b{display:block;color:var(--paper)}.steps span{color:var(--muted);font-size:.9rem}
 .poll{width:100%;text-align:left;padding:12px 16px;margin-top:10px;border-radius:8px;background:var(--in);border:1px solid var(--line);color:var(--paper);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;font:500 .95rem "Hanken Grotesk",sans-serif;transition:border-color .2s,transform .15s,background .2s}
 .poll:hover:not(:disabled),.poll.on{border-color:var(--gold)}.poll:active:not(:disabled){transform:scale(.985)}.poll.on{background:rgba(var(--gl),.18)}.poll.lead{border-color:rgba(var(--gl),.55)}.poll:disabled{opacity:.75;cursor:not-allowed}
 .poll-meta{white-space:nowrap;color:var(--gold2);font-weight:600;font-size:.88rem}
@@ -325,7 +332,7 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
 <header class="nav"><div class="wrap">
 <a href="#home" class="brand"><span class="yt-brand-badge" aria-hidden="true"><span class="yt-tri"></span></span><span>AKSHAY CREATION</span></a>
 <button type="button" class="btn sm" data-act="portal">Portal</button>
-<nav class="links"><a href="#about">About</a><a href="#creators">Creators</a><a href="#help">Help</a><a href="#store">Store</a><a href="#services">Services</a><a href="#care">Support</a><a href="#community">Community</a><a href="#faq">FAQ</a></nav>
+<nav class="links"><a href="#about">About</a><a href="#creators">Creators</a><a href="#help" id="navHelp" hidden>Help</a><a href="#store">Store</a><a href="#services" id="navServices" hidden>Services</a><a href="#vacancies" id="navVacancies" hidden>Vacancies</a><a href="#care">Support</a><a href="#community">Community</a><a href="#faq">FAQ</a></nav>
 </div></header>
 
 <main>
@@ -333,7 +340,7 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
 <div class="pill">Official Hub • Kerala, India</div>
 <h1><span>Create.</span><span>Connect.</span><span>Inspire.</span></h1>
 <p class="sub">Entertainment, creative content &amp; digital storytelling. You're not just a subscriber, you're part of my story.</p>
-<div class="creator-ribbon"><span class="ribbon-chip">⚡ 155.9K+ Fam</span><span class="ribbon-chip">🎬 Shorts &amp; Reels</span><span class="ribbon-chip">🛍️ Co-Creator Store (100% Creator Base)</span><button type="button" class="ribbon-chip" style="cursor:pointer" data-act="mediaKit">📊 Media Kit</button></div>
+<div class="creator-ribbon"><span class="ribbon-chip">⚡ 155.9K+ Fam</span><span class="ribbon-chip">🎬 Shorts &amp; Reels</span><span class="ribbon-chip">🛍️ Co-Creator Store</span><button type="button" class="ribbon-chip" style="cursor:pointer" data-act="installApp">📲 Install App</button></div>
 <p class="typer">I'm a <span id="typer"></span><i class="caret"></i></p>
 <div class="btns">
 <a class="btn pri" target="_blank" rel="noopener" href="https://youtube.com/@akshaycreationshorts?si=qHtFcSW7z8Z2S7u7">YouTube Channel ↗</a>
@@ -349,11 +356,19 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
 <div class="milestone-box">
   <div class="row small"><span>🎯 Road to <strong>200K Subscribers</strong></span><strong id="goalPctText" style="color:var(--gold2)">78.0%</strong></div>
   <div class="bar"><i id="goalBarFill" style="width:78%"></i></div>
-  <div class="small sub">Every subscription &amp; share helps unlock the next milestone!</div>
+  <div class="journey-anim-card">
+    <div class="row"><span class="small sub">Milestone Journey Animation</span><span class="journey-stage-val" id="journeyAnimCounter">50</span></div>
+    <div class="journey-steps-row" id="journeySteps">
+      <div class="j-step" data-jstep="0">50</div>
+      <div class="j-step" data-jstep="1">10K</div>
+      <div class="j-step" data-jstep="2">100K</div>
+      <div class="j-step" data-jstep="3">150K+</div>
+    </div>
+  </div>
 </div>
 </div></section>
 <div class="ticker" aria-hidden="true"><div><span>🎬 Shorts</span><span>📸 Reels</span><span>✨ Creativity</span><span>🌴 Kerala</span><span>💖 Community</span><span>🎧 Vibes</span><span>🚀 Growth</span><span>🎬 Shorts</span><span>📸 Reels</span><span>✨ Creativity</span><span>🌴 Kerala</span><span>💖 Community</span><span>🎧 Vibes</span><span>🚀 Growth</span></div></div>
-<div class="quick-strip"><div class="wrap"><a class="q-chip" href="#creators">🌟 Creators</a><a class="q-chip" href="#store">🛍️ Digital Store</a><button type="button" class="q-chip" data-act="applySellerModal">✍️ Apply as Seller</button><a class="q-chip" href="#services">⚡ Story ₹199</a><a class="q-chip" href="#community-polls">🗳️ Live Polls</a><button type="button" class="q-chip" data-act="shoutoutModal">💬 Video Idea / Shoutout</button><button type="button" class="q-chip" data-act="mediaKit">📊 Media Kit</button><button type="button" class="q-chip" data-act="shareSiteQr">📲 Site QR</button></div></div>
+<div class="quick-strip"><div class="wrap"><a class="q-chip" href="#creators">🌟 Creators</a><a class="q-chip" href="#store">🛍️ Digital Store</a><button type="button" class="q-chip" data-act="applySellerModal">✍️ Apply as Seller</button><a class="q-chip" href="#community-polls">🗳️ Live Polls</a><button type="button" class="q-chip" data-act="shoutoutModal">💬 Video Idea / Shoutout</button><button type="button" class="q-chip" data-act="installApp">📲 Install App</button></div></div>
 
 <section class="alt" id="about"><div class="wrap">
 <div class="head"><div class="tag">About Me</div><h2>One Vision. One Journey. <span class="wig bn">🚀</span></h2><p class="sub">Proudly from Kerala, India. Every subscriber matters, and every bit of support means the world.</p></div>
@@ -371,7 +386,7 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
 </div></div>
 
 <div class="cr-bar">
-  <span class="cr-applied-pill" id="currentAppliedCountBadge">✨ Current Applied: 0</span>
+  <span class="cr-applied-pill" id="currentAppliedCountBadge">✨ Current Applied: 603</span>
   <button type="button" class="cr-lookup-btn" data-act="openViewAllPage">🔎 Creator Lookup &amp; Directory ↗</button>
 </div>
 
@@ -389,16 +404,6 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
   <div class="rot-track" id="helpList"></div>
   <div class="rot-bar" id="helpRotBar" hidden>
     <div class="rot-dots" id="helpDots"></div>
-  </div>
-</div>
-</div></section>
-
-<section id="ads"><div class="wrap">
-<div class="head"><div class="tag">Featured Campaigns</div><h2>Ads &amp; Brand Collaborations <span class="wig wig">📣</span></h2><p class="sub">Verified brand spots and sponsored announcements.</p></div>
-<div class="rot-wrap">
-  <div class="rot-track" id="adsList"></div>
-  <div class="rot-bar" id="adsRotBar" hidden>
-    <div class="rot-dots" id="adsDots"></div>
   </div>
 </div>
 </div></section>
@@ -430,13 +435,12 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
 <div id="productsList" class="g3"></div>
 </div></section>
 
-<section class="alt" id="services"><div class="wrap">
+<section class="alt" id="services" hidden><div class="wrap">
 <div class="head"><div class="tag">Work With AKSHAY CREATION</div><h2>Services &amp; Bookings <span class="wig wig">🎬</span></h2><p class="sub">Limited-time instant UPI options for Story &amp; Post promotions, plus portal requests for custom collaborations.</p></div>
 <div class="g2">
 <div class="card"><h3>Collaborate &amp; Grow</h3><p class="sub" style="margin-top:8px">Tap an instant option below to select it quickly, generate your token, pay via GPay/UPI with the token note, and receive your confirmation email once matched and approved in the portal.</p>
 <button type="button" class="quick-pick-btn" data-act="quickSelectService" data-srv="Community Story Promotion"><div class="row"><strong style="color:var(--gold2)">Community Story Promotion</strong><span class="badge warn">₹199 • Quick Select ↗</span></div><div class="small sub" style="margin-top:3px">24-hour story feature with link or @handle</div></button>
 <button type="button" class="quick-pick-btn" data-act="quickSelectService" data-srv="Community Post Promotion"><div class="row"><strong style="color:var(--gold2)">Community Post Promotion</strong><span class="badge warn">₹299 • Quick Select ↗</span></div><div class="small sub" style="margin-top:3px">Dedicated community post spotlight for your page/brand</div></button>
-<button type="button" class="quick-pick-btn" data-act="joinTeamModal"><div class="row"><strong style="color:var(--ok)">✂️ Apply as Video / Photo Editor</strong><span class="badge ok">Team Screening ↗</span></div><div class="small sub" style="margin-top:3px">Submit your name, age, place &amp; Reels/Shorts portfolio sample</div></button>
 </div>
 <div class="card" id="bookingFormCard"><h3>Book a Service / Promotion</h3>
 <form data-form="book"><label>Promotion / Service Type *</label><select name="service_type" id="srvTypeSelect"><option value="Community Story Promotion">Community Story Promotion — ₹199 (Limited Time)</option><option value="Community Post Promotion">Community Post Promotion — ₹299 (Limited Time)</option><option value="Sponsored Promotion">Sponsored Promotion — Request &amp; Portal Approval</option><option value="Short-Form Video Editing">Short-Form Video Editing — Request &amp; Portal Approval</option><option value="Brand Ad Production">Brand Ad Production — Request &amp; Portal Approval</option><option value="Creator Consultation">Creator Consultation — Request &amp; Portal Approval</option></select>
@@ -445,6 +449,11 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
 <label>Phone / WhatsApp</label><input name="client_contact" placeholder="+91 ..."><label>Project / Promotion brief *</label><textarea name="details" id="srvBriefInput" rows="3" required placeholder="Share your @handle, link, caption or project brief..."></textarea>
 <button class="btn pri full" id="srvSubmitBtn">Generate Token &amp; Pay ₹199 via GPay/UPI</button></form></div>
 </div></div></section>
+
+<section id="vacancies" hidden><div class="wrap">
+<div class="head"><div class="tag">Open Opportunities</div><h2>Creator &amp; Team Vacancies <span class="wig bn">💼</span></h2><p class="sub">Active openings announced for the AKSHAY CREATION community.</p></div>
+<div id="vacanciesList" class="g2"></div>
+</div></section>
 
 <section id="care"><div class="wrap">
 <div class="head"><div class="tag">Support &amp; Contribution</div><h2>Support AKSHAY CREATION <span class="wig wig">🤝</span></h2><p class="sub">Support the journey and fuel future content.</p></div>
@@ -460,7 +469,7 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
 <section class="alt" id="community"><div class="wrap">
 <div class="head"><div class="tag">The AKSHAY CREATION Community</div><h2>More than a website. A growing community. <span class="wig bn">🎉</span></h2><p class="sub">Discover creators, join the conversation and explore what's live right now.</p></div>
 <div class="pulse-grid" id="communityPulse" aria-live="polite">
-<div class="pulse-card"><span>Featured creators</span><b>—</b></div><div class="pulse-card"><span>Open polls</span><b>—</b></div><div class="pulse-card"><span>Digital products</span><b>—</b></div><div class="pulse-card"><span>Live campaigns</span><b>—</b></div>
+<div class="pulse-card"><span>Featured creators</span><b>—</b></div><div class="pulse-card"><span>Open polls</span><b>—</b></div><div class="pulse-card"><span>Digital products</span><b>—</b></div><div class="pulse-card"><span>Community updates</span><b>—</b></div>
 </div>
 <div class="community-board card">
 <div><span class="badge ok">Community board</span><h3>What's happening now</h3><p class="sub">Updates are based on content currently published on this website.</p></div>
@@ -477,7 +486,7 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
 <details><summary>How do I apply to become a seller in the Digital Store?</summary><p>Tap "Apply as Seller" in the Store and submit your details. Once approved in the portal, you can list your digital packs and receive your base payout per verified sale.</p></details>
 <details><summary>How do I buy a digital pack?</summary><p>Tap Buy via UPI, pay the exact amount, then submit your name, email and the 12-digit UTR. You get an Order ID and instant order summary card straight away.</p></details>
 <details><summary>How do I download after paying?</summary><p>Paste your Order ID or UTR into Check in the store. When your payment is marked Paid, the download button appears.</p></details>
-<details><summary>How do Story &amp; Post promotions work?</summary><p>Community Story Promotion (₹199) and Community Post Promotion (₹299) are limited-time offers. Submit your details to get a unique token, pay via GPay/UPI with that token, and once matched and approved in the portal, your confirmation email is sent.</p></details>
+<details><summary>How do I install AKSHAY CREATION as an app?</summary><p>Tap "Install App" to trigger the browser install prompt, or use your browser menu ("Add to Home Screen" / "Install app") to keep AKSHAY CREATION on your phone or desktop.</p></details>
 </div></div></section>
 </main>
 
@@ -494,13 +503,6 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
     </div>
   </div>
   <div class="wrap">
-    <div class="viewall-vip-top">
-      <div>
-        <strong style="color:var(--gold2)">👑 Creator Membership</strong>
-        <div class="small sub">₹99 • ₹59 • ₹19 — Select a plan &amp; pay through UPI</div>
-      </div>
-      <button type="button" class="btn sm pri" data-act="premiumMembership">👑 Creator Membership</button>
-    </div>
     <input type="search" class="viewall-search" id="creatorSearch" placeholder="Search approved creator name, YouTube or Instagram @handle...">
     <div class="cr-filters" id="creatorPlatformFilters">
       <button type="button" class="cr-pill on" data-plat="All">All</button>
@@ -550,7 +552,15 @@ const FIXED_THEME_KEY="akc_fixed_theme";
 const THEME_GROUP_KEY="akc_theme_group";
 const CREATOR_PACKS_KEY="akc_creator_packs_v1";
 const SELLER_APPS_KEY="akc_seller_apps_v1";
+const SECTION_TOGGLES_KEY="akc_section_toggles_v1";
+const VACANCIES_KEY="akc_vacancies_v1";
 const PLATFORM_MARKUP_PCT=20;
+
+let deferredInstallPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{
+  e.preventDefault();
+  deferredInstallPrompt=e;
+});
 
 const DEFAULT_FACE_SVG="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23D4FF24'/%3E%3Cstop offset='100%25' stop-color='%231558C9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='90' fill='%23080B14'/%3E%3Ccircle cx='90' cy='68' r='30' fill='url(%23g)'/%3E%3Cpath d='M36,154 C38,118 62,102 90,102 C118,102 142,118 144,154' fill='url(%23g)'/%3E%3C/svg%3E";
 
@@ -571,6 +581,60 @@ const ALL_THEME_KEYS=Object.keys(THEME_META);
 let selectedSingleDraft=null;
 let selectedGroupDraft=null;
 let codeLookupQuery="";
+
+function getSectionToggles(){
+  try{
+    const raw=S.g(SECTION_TOGGLES_KEY);
+    if(raw){
+      const p=JSON.parse(raw);
+      return {
+        services:!!p.services,
+        help:!!p.help,
+        vacancies:!!p.vacancies
+      };
+    }
+  }catch(e){}
+  return {services:false,help:false,vacancies:false};
+}
+function saveSectionToggles(obj){
+  S.s(SECTION_TOGGLES_KEY,JSON.stringify(obj));
+}
+
+function getVacanciesList(){
+  try{
+    const raw=S.g(VACANCIES_KEY);
+    const arr=raw?JSON.parse(raw):[];
+    return Array.isArray(arr)?arr:[];
+  }catch(e){return []}
+}
+function saveVacanciesList(list){
+  S.s(VACANCIES_KEY,JSON.stringify(list||[]));
+}
+
+function applySectionVisibility(){
+  const tgl=getSectionToggles();
+  const hasServerHelp=Array.isArray(st.charities)&&st.charities.length>0;
+  if($("help"))$("help").hidden=!(tgl.help&&hasServerHelp);
+  if($("navHelp"))$("navHelp").hidden=!(tgl.help&&hasServerHelp);
+
+  if($("services"))$("services").hidden=!tgl.services;
+  if($("navServices"))$("navServices").hidden=!tgl.services;
+
+  const vacs=getVacanciesList();
+  if($("vacancies"))$("vacancies").hidden=!(tgl.vacancies&&vacs.length>0);
+  if($("navVacancies"))$("navVacancies").hidden=!(tgl.vacancies&&vacs.length>0);
+  if($("vacanciesList")&&vacs.length){
+    $("vacanciesList").innerHTML=vacs.map(v=>`
+      <div class="card">
+        ${v.photo_url?`<img class="cover" src="${link(v.photo_url)}" alt="${esc(v.role_title)}">`:""}
+        <div class="row"><span class="badge ok">Open Vacancy</span>${v.location?`<span class="small sub">${esc(v.location)}</span>`:""}</div>
+        <h3>${esc(v.role_title)}</h3>
+        <p class="sub" style="margin-bottom:12px">${esc(v.details)}</p>
+        <button type="button" class="btn pri sm" data-act="shoutoutModal">Apply / Reach Out</button>
+      </div>
+    `).join("");
+  }
+}
 
 function getSavedCreatorPhoto(){
   const v=S.g(CREATOR_PHOTO_KEY);
@@ -771,6 +835,26 @@ document.addEventListener("submit",async e=>{
   toast("Profile picture, stats & family count updated!");
 });
 
+/* Milestone Journey Animation: 50 -> 10K -> 100K -> 150K+ */
+(function(){
+  const stages=[
+    {label:"50",text:"50"},
+    {label:"10K",text:"10K"},
+    {label:"100K",text:"100K"},
+    {label:"150K+",text:"150K+"}
+  ];
+  let idx=0;
+  setInterval(()=>{
+    if(document.visibilityState==="hidden")return;
+    idx=(idx+1)%stages.length;
+    const ctr=$("journeyAnimCounter");
+    if(ctr)ctr.textContent=stages[idx].text;
+    document.querySelectorAll("#journeySteps .j-step").forEach((el,i)=>{
+      el.classList.toggle("hit",i<=idx);
+    });
+  },1800);
+})();
+
 function syncServiceFormUI(){
   const sel=$("srvTypeSelect");
   const box=$("srvDynamicBox");
@@ -849,20 +933,14 @@ addEventListener("popstate",()=>{
   closeTopOverlay(true);
 });
 
+/* Starts around 603 and increases gradually over time */
 function computeCurrentAppliedCount(){
-  const now=new Date();
-  const day=now.getDay();
-  const daysSinceMon=(day+6)%7;
-  const hourInDay=now.getHours()+(now.getMinutes()/60);
-  const totalHoursSinceMon=(daysSinceMon*24)+hourInDay;
-  const weekSpanHours=7*24;
-  const progress=Math.max(0,Math.min(1,totalHoursSinceMon/weekSpanHours));
-  const weekNumber=Math.floor(Date.now()/(7*24*3600*1000));
-  const endTarget=865+((weekNumber*17)%112);
-  const startBase=110+((weekNumber*11)%60);
-  const eased=progress<0.5?2*progress*progress:1-Math.pow(-2*progress+2,2)/2;
+  const baseStart=603;
+  const anchorMs=new Date("2026-11-30T00:00:00Z").getTime();
+  const elapsedHours=Math.max(0,(Date.now()-anchorMs)/(3600*1000));
+  const gradualGain=Math.floor(elapsedHours*0.25);
   const liveBonus=Math.max(+(st.applied_count||0),(st.creators||[]).length);
-  return Math.max(40,startBase+Math.round((endTarget-startBase)*eased)+liveBonus);
+  return baseStart+gradualGain+liveBonus;
 }
 function updateCurrentAppliedBadge(){
   const el=$("currentAppliedCountBadge");
@@ -1203,7 +1281,22 @@ function closeViewAllPage(){
   if($("adm")&&$("adm").hidden)document.body.style.overflow="";
 }
 
-/* Seller Application Modal (Apply First -> Approve in Portal) */
+function triggerInstallApp(){
+  if(deferredInstallPrompt){
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.then(()=>{deferredInstallPrompt=null});
+    return;
+  }
+  openM(head("Install AKSHAY CREATION App")+`
+    <p class="sub small" style="margin-bottom:10px">Add AKSHAY CREATION to your device home screen for instant one-tap access.</p>
+    <div class="receipt-card">
+      <div class="summary-row"><span>Android / Chrome</span><strong>Tap ⋮ menu → Add to Home screen / Install app</strong></div>
+      <div class="summary-row"><span>iPhone / Safari</span><strong>Tap Share ⎋ → Add to Home Screen</strong></div>
+      <div class="summary-row"><span>Desktop</span><strong>Click Install icon in address bar</strong></div>
+    </div>
+  `);
+}
+
 function openApplySellerModal(){
   const code=generateUniqueToken("SLR");
   openM(head("Apply as Digital Store Seller")+`
@@ -1301,7 +1394,7 @@ function openMediaKitModal(){
     </div>
     <div class="btns" style="margin:12px 0 0">
       <button type="button" class="btn pri sm" data-act="copy" data-t="${esc(pitch)}">Copy Media Kit</button>
-      <a class="btn sm" href="#services" data-act="close">Book Promotion</a>
+      <a class="btn sm" href="#care" data-act="close">Contact</a>
     </div>
   `);
 }
@@ -1316,43 +1409,6 @@ function openShareSiteQrModal(){
       <b>AKSHAY CREATION</b>
       <div class="chip">${esc(siteUrl)} <button type="button" class="copy" data-act="copy" data-t="${esc(siteUrl)}">Copy</button></div>
     </div>
-  `);
-}
-
-function openJoinTeamModal(){
-  openM(head("Join AKSHAY CREATION Team")+`
-    <p class="sub small" style="margin-bottom:10px">Applying as freelance/part-time Video or Photo Editor? Share your details and portfolio sample below.</p>
-    <form data-form="editorApply">
-      <label>Full Name *</label><input name="name" required placeholder="Your name">
-      <label>Age &amp; Place *</label><input name="age_place" required placeholder="e.g. 20, Malappuram, Kerala">
-      <label>WhatsApp / Instagram ID *</label><input name="contact" required placeholder="+91 ... or @handle">
-      <label>Short-Form Portfolio Link (Reels / Shorts) *</label><input name="portfolio" type="url" required placeholder="https://drive.google.com/... or https://instagram.com/...">
-      <button class="btn pri full">Submit Application</button>
-    </form>
-  `);
-}
-
-function openPremiumMembershipModal(selectedAmt){
-  const amt=[99,59,19].includes(+selectedAmt)?+selectedAmt:99;
-  const tok=generateUniqueToken("MEM");
-  const noteText=buildRedirectSourceTag(`Membership ₹${amt} • ${tok}`);
-  const directUpi=upiUrl(amt,noteText,UPI.id,UPI.name);
-  openM(head("Creator Membership")+`
-    <p class="sub small" style="margin-bottom:8px">Choose a tier below and tap Pay through UPI.</p>
-    <div class="plan-card${amt===99?" feat":""}" data-act="selectPlanAmt" data-a="99">
-      <div class="plan-top"><strong>Top Tier</strong><span class="plan-price">₹99</span></div>
-      <div class="small sub">Priority spotlight &amp; creator perks</div>
-    </div>
-    <div class="plan-card${amt===59?" feat":""}" data-act="selectPlanAmt" data-a="59">
-      <div class="plan-top"><strong>Mid Tier</strong><span class="plan-price">₹59</span></div>
-      <div class="small sub">Creator spotlight &amp; community access</div>
-    </div>
-    <div class="plan-card${amt===19?" feat":""}" data-act="selectPlanAmt" data-a="19">
-      <div class="plan-top"><strong>Starter Tier</strong><span class="plan-price">₹19</span></div>
-      <div class="small sub">Entry creator support tier</div>
-    </div>
-    <div class="small sub" style="margin:8px 0 10px;opacity:.88">Token: ${esc(tok)} • Note: ${esc(noteText)}</div>
-    <a class="btn pri full" href="${esc(directUpi)}">Pay through UPI (₹${amt}) ↗</a>
   `);
 }
 
@@ -1741,7 +1797,7 @@ async function loadPublic(){try{
   const d=await api("/api/public/overview");st=Object.assign({products:[],charities:[],polls:[],creators:[],applied_count:0},d);
   renderSocialLive();
 
-  const hl=d.charities||[];$("help").hidden=!hl.length;
+  const hl=d.charities||[];
   $("helpList").innerHTML=hl.map(c=>{const tg=Math.max(+c.target_amount||0,1),rs=+c.raised_amount||0,pc=Math.min(100,rs/tg*100);
     const shareUrl=location.origin+"/?help="+encodeURIComponent(c.id);
     const shareText=c.title+" - please help: "+shareUrl;
@@ -1766,23 +1822,19 @@ async function loadPublic(){try{
   }
 
   renderCreatorsSpotlightAndDirectory();
-
-  $("adsList").innerHTML=d.ads.length?d.ads.map(a=>`<div class="card">${a.media_url?`<img class="cover" src="${link(a.media_url)}" alt="">`:""}<span class="badge">${esc(a.badge||"Sponsored")}</span><h3>${esc(a.title)}</h3><a class="btn pri sm" target="_blank" rel="noopener" href="${link(a.target_url)}">Explore ↗</a></div>`).join(""):`<div class="card center"><p class="sub">No active campaigns right now. Book a slot in Services.</p></div>`;
-
   setupRotatingTrack("helpList","helpRotBar","helpDots",3000,4500);
-  setupRotatingTrack("adsList","adsRotBar","adsDots",2600,4500);
-
   renderStoreProductsGrid();
+  applySectionVisibility();
+
   const totalStoreCount=getAllStoreProducts().length;
   const communityItems=[
     d.creators.length?d.creators.length+" approved creator profile(s) are featured. Explore their work and support fellow creators.":"Creator spotlights will appear here as profiles are approved.",
     d.polls.length?d.polls.length+" community poll(s) are open. Cast your vote and help shape future content.":"New audience polls will appear here when published.",
-    totalStoreCount?totalStoreCount+" digital product(s) are available in the store.":"New creator resources will be listed in the digital store when available.",
-    d.ads.length?d.ads.length+" brand campaign(s) are currently featured.":"Brand collaboration opportunities will be shown here when active."
+    totalStoreCount?totalStoreCount+" digital product(s) are available in the store.":"New creator resources will be listed in the digital store when available."
   ];
   $("communityPulse").innerHTML=[
     ["Featured creators",d.creators.length],["Open polls",d.polls.length],
-    ["Digital products",totalStoreCount],["Live campaigns",d.ads.length]
+    ["Digital products",totalStoreCount],["Updates",communityItems.length]
   ].map(([label,value])=>'<div class="pulse-card"><span>'+label+'</span><b>'+Number(value).toLocaleString("en-IN")+'</b></div>').join("");
   $("communityUpdates").innerHTML=communityItems.map(x=>"<li>"+esc(x)+"</li>").join("");
   renderPolls();
@@ -1792,10 +1844,10 @@ async function loadPublic(){try{
 
 const TABS=[
   ["overview","Overview"],
+  ["controls","Section Controls"],
   ["creators","Creators","creators"],
   ["sellers","Seller Apps"],
   ["creatorpacks","Creator Packs"],
-  ["ads","Ads","ads"],
   ["charity","Help campaigns","charity_campaigns"],
   ["products","Products","products"],
   ["orders","Orders","orders"],
@@ -1805,12 +1857,12 @@ const TABS=[
   ["staff","Staff","staff_users"],
   ["themestats","Theme & Stats"]
 ];
-const NEW={creators:"Add creator",ads:"New ad",charity:"New campaign",products:"New product",polls:"New poll"};
-const DK={creators:"creators",ads:"ads",charity:"charity_campaigns",products:"products",orders:"orders",bookings:"bookings",care:"care",polls:"polls",staff:"staff_users"};
+const NEW={creators:"Add creator",charity:"New campaign",products:"New product",polls:"New poll"};
+const DK={creators:"creators",charity:"charity_campaigns",products:"products",orders:"orders",bookings:"bookings",care:"care",polls:"polls",staff:"staff_users"};
 const tg=r=>[["Edit","form"],[r.active==null||+r.active?"Hide":"Show","set",{active:r.active==null||+r.active?0:1}],["Delete","del"]];
 const CFG={
  creators:{t:"name",acts:r=>[...(r.status!=="approved"?[["Approve","st","approved",1]]:[]),["Edit","form"],["Delete","del"]]},
- ads:{t:"title",acts:tg},charity:{t:"title",acts:tg},products:{t:"title",acts:tg},
+ charity:{t:"title",acts:tg},products:{t:"title",acts:tg},
  orders:{t:"order_id",acts:r=>[["Mark paid","st","PAID",1],["Reject","st","REJECTED"],["Delete","del"]]},
  bookings:{t:"client_name",acts:r=>[["Approve & email","setPrice",null,1],["Contacted","st","contacted"],["Done","st","done"],["Delete","del"]]},
  care:{t:"applicant_name",acts:r=>[["In progress","st","in_progress"],["Resolved","st","resolved",1],["Delete","del"]]},
@@ -1818,14 +1870,13 @@ const CFG={
  staff:{t:"username",acts:r=>[["Delete","del"]]}};
 const F={
  creators:[["name","Name"],["platform","Platform (YouTube / Instagram / Twitter)"],["handle","Handle"],["sub_count","Subscribers / Followers (optional)"],["instagram_id","Instagram ID (for follow check)"],["profile_url","Profile URL"],["avatar_url","Avatar photo","i"],["bio","Bio","t"]],
- ads:[["title","Title"],["badge","Badge (e.g. Sponsored)"],["media_url","Banner photo","i"],["target_url","Link URL"],["sort","Order (0 = first)","n"]],
  products:[["title","Title"],["category","Category"],["description","Description","t"],["price_inr","Price (₹)","n"],["image_url","Cover photo","i"],["download_url","Private download link (shown only after payment)"]],
  charity:[["title","Campaign title"],["banner_url","Photo of the person / cause","i"],["target_amount","Target (₹)","n"],["raised_amount","Raised so far (₹)","n"],["upi_id","Their UPI ID (donations go here)"],["upi_name","Name on that UPI account"],["donate_link","Official fundraiser link"],["description","Description","t"],["active","Active (1 = show, 0 = hide)","n"]],
  polls:[["question","Question"],["options","Options (one per line, 2 to 6)","t"],["priority_index","Priority / Lead Option index (0 = 1st option, 1 = 2nd, etc.)","n"],["duration_hours","Poll duration in hours (e.g. 48 for 30K-50K target)","n"]]};
 const HIDE=["id","status","active","password","avatar_url","image_url","media_url","banner_url","download_url","options","counts"];
 
 function matchesAdminFilter(r){
-  if(tab==="overview"||tab==="themestats")return true;
+  if(tab==="overview"||tab==="controls"||tab==="themestats")return true;
   const q=admFilterQuery.trim().toLowerCase();
   if(!q)return true;
   return JSON.stringify(r).toLowerCase().includes(q);
@@ -1928,6 +1979,50 @@ function renderCodeDecoderBoxHtml(){
       <button type="button" class="btn sm pri" data-act="runCodeDecoder">Decode</button>
     </div>
     ${resHtml}
+  </div>`;
+}
+
+function renderSectionControlsTabHtml(){
+  const tgl=getSectionToggles();
+  const vacs=getVacanciesList();
+  return `<div class="g2">
+    <div class="card">
+      <h3 style="margin-top:0">Website Section Switches</h3>
+      <p class="sub small" style="margin-bottom:12px">Turn sections ON or OFF anytime. When OFF, the section stays hidden and frees up space on the website.</p>
+
+      <div class="toggle-row">
+        <div><b>Services &amp; Bookings Section</b><span>Currently: ${tgl.services?"ON (Visible)":"OFF (Hidden)"}</span></div>
+        <button type="button" class="btn sm ${tgl.services?"pri":""}" data-act="toggleSec" data-sec="services">${tgl.services?"ON":"OFF"}</button>
+      </div>
+
+      <div class="toggle-row">
+        <div><b>Help &amp; Donate Campaigns</b><span>Currently: ${tgl.help?"ON (Visible)":"OFF (Hidden)"}</span></div>
+        <button type="button" class="btn sm ${tgl.help?"pri":""}" data-act="toggleSec" data-sec="help">${tgl.help?"ON":"OFF"}</button>
+      </div>
+
+      <div class="toggle-row">
+        <div><b>Job / Creator Vacancies Section</b><span>Currently: ${tgl.vacancies?"ON (Visible)":"OFF (Hidden)"}</span></div>
+        <button type="button" class="btn sm ${tgl.vacancies?"pri":""}" data-act="toggleSec" data-sec="vacancies">${tgl.vacancies?"ON":"OFF"}</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Post a Job / Creator Vacancy</h3>
+      <p class="sub small" style="margin-bottom:10px">Add a role with a photo. Turn on the Vacancies switch on the left to show it on the site.</p>
+      <form id="addVacancyForm">
+        <label>Role / Opportunity Title *</label><input name="role_title" required placeholder="e.g. Shorts Editor / Thumbnail Designer">
+        <label>Location / Mode *</label><input name="location" required placeholder="e.g. Remote / Kerala">
+        <label>Details *</label><textarea name="details" rows="2" required placeholder="Requirements & how to apply..."></textarea>
+        <label>Vacancy Photo (Optional)</label>
+        <div class="row" style="margin-bottom:8px">
+          <img class="cover" id="vac_pv" src="" alt="" hidden style="height:100px">
+          <label class="btn sm" style="margin:0">📷 Upload Photo<input type="file" accept="image/*" id="vac_photo_file" hidden></label>
+        </div>
+        <input name="photo_url" id="in_vac_photo" placeholder="Upload photo above or paste URL">
+        <button class="btn pri full">Add Vacancy</button>
+      </form>
+      ${vacs.length?`<div style="margin-top:14px">${vacs.map(v=>`<div class="receipt-card"><div class="row"><strong>${esc(v.role_title)}</strong><button type="button" class="btn sm" data-act="delVacancy" data-vid="${esc(v.id)}">Remove</button></div><div class="small sub">${esc(v.location)} • ${esc(v.details)}</div></div>`).join("")}</div>`:""}
+    </div>
   </div>`;
 }
 
@@ -2143,8 +2238,12 @@ function admRender(){if(!dash)return;
   }).join("");
   $("atitle").textContent=TABS.find(t=>t[0]===tab)[1];$("auser").textContent=(dash.username||"")+" • "+(dash.role||"");
   const filterInp=$("admSearchInput");
-  if(filterInp)filterInp.hidden=(tab==="overview"||tab==="themestats");
+  if(filterInp)filterInp.hidden=(tab==="overview"||tab==="controls"||tab==="themestats");
   const b=$("abody");
+  if(tab==="controls"){
+    b.innerHTML=renderSectionControlsTabHtml();
+    return;
+  }
   if(tab==="themestats"){
     b.innerHTML=renderThemeAndStatsTabHtml();
     return;
@@ -2214,6 +2313,23 @@ const ACT={
  close(){closeM()},
  openViewAllPage,
  closeViewAllPage(){closeViewAllPage()},
+ installApp:triggerInstallApp,
+ toggleSec(d){
+   const secKey=d.sec;
+   const cur=getSectionToggles();
+   cur[secKey]=!cur[secKey];
+   saveSectionToggles(cur);
+   applySectionVisibility();
+   admRender();
+   toast(`${secKey} section ${cur[secKey]?"turned ON":"turned OFF"}`);
+ },
+ delVacancy(d){
+   const next=getVacanciesList().filter(v=>String(v.id)!==String(d.vid));
+   saveVacanciesList(next);
+   applySectionVisibility();
+   admRender();
+   toast("Vacancy removed.");
+ },
  applySellerModal:openApplySellerModal,
  approveSellerApp(d){
    const list=getSellerApplications();
@@ -2298,7 +2414,6 @@ const ACT={
  },
  mediaKit:openMediaKitModal,
  shareSiteQr:openShareSiteQrModal,
- joinTeamModal:openJoinTeamModal,
  quickSelectService(d){
    const sel=$("srvTypeSelect");
    const cardEl=$("bookingFormCard");
@@ -2309,8 +2424,6 @@ const ACT={
    if(cardEl)cardEl.scrollIntoView({behavior:"smooth",block:"center"});
    toast(`Selected: ${d.srv||"Service"}`);
  },
- premiumMembership:()=>openPremiumMembershipModal(99),
- selectPlanAmt(d){openPremiumMembershipModal(d.a)},
  viewOrderReceipt:openOrderReceiptModal,
  emailOrderCard:emailOrderCardToClient,
  inspectTokenMatch(d){openBookingPriceModal(d.bid)},
@@ -2462,19 +2575,6 @@ const FORM={
   toast(`Pack [${newItem.pack_code}] submitted! Store Price ₹${newItem.price_inr} (Your Base ₹${newItem.base_price}).`);
   confetti();
  },
- async editorApply(f){
-  const raw=fd(f);
-  await post("/api/care/submit",{
-    applicant_name:raw.name,
-    contact_info:raw.contact,
-    case_title:"Editor Application ("+raw.age_place+")",
-    private_details:"Portfolio: "+raw.portfolio+"\nAge & Place: "+raw.age_place,
-    consent_granted:true
-  });
-  closeM();
-  toast("Editor application sent! We will review your portfolio.");
-  confetti();
- },
  async creator(f){
   const done=FOLLOW_GATE.filter(item=>{const cb=$("gate_chk_"+item.id);return cb&&cb.checked}).length;
   if(done<FOLLOW_GATE.length){
@@ -2598,6 +2698,25 @@ const FORM={
   }
   await post("/api/admin/"+res,{action:id?"update":"create",id:id?+id:undefined,data:x});closeM();toast("Saved");await loadDash();loadPublic()}};
 
+document.addEventListener("submit",e=>{
+  if(e.target&&e.target.id==="addVacancyForm"){
+    e.preventDefault();
+    const raw=fd(e.target);
+    const list=getVacanciesList();
+    list.unshift({
+      id:"vac_"+Date.now(),
+      role_title:String(raw.role_title||"").trim(),
+      location:String(raw.location||"").trim(),
+      details:String(raw.details||"").trim(),
+      photo_url:String(raw.photo_url||"").trim()
+    });
+    saveVacanciesList(list);
+    applySectionVisibility();
+    admRender();
+    toast("Vacancy added!");
+  }
+},true);
+
 document.addEventListener("click",e=>{
   if(e.target.id==="m"){closeM();return}
   if(e.target.id==="cr_auto_btn"){
@@ -2674,6 +2793,15 @@ document.addEventListener("input",e=>{
 
 document.addEventListener("change",e=>{
   const t=e.target;
+  if(t&&t.id==="vac_photo_file"){
+    const file=t.files&&t.files[0];if(!file)return;
+    shrink(file,800).then(dataUrl=>{
+      if($("in_vac_photo"))$("in_vac_photo").value=dataUrl;
+      const pv=$("vac_pv");if(pv){pv.src=dataUrl;pv.hidden=false}
+      toast("Vacancy photo ready!");
+    }).catch(x=>toast(x.message,1));
+    return;
+  }
   if(t&&t.id==="adm_creator_pic_file"){
     const file=t.files&&t.files[0];if(!file)return;
     toast("Preparing your profile photo…");
@@ -2787,6 +2915,7 @@ if(!reduce)setTimeout(()=>document.querySelectorAll("[data-count]").forEach(el=>
 
 syncServiceFormUI();
 updateCurrentAppliedBadge();
+applySectionVisibility();
 renderSocialLive();
 reveal();
 loadPublic();
