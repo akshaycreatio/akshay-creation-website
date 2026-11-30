@@ -70,7 +70,6 @@ a{color:inherit;text-decoration:none}
 h1,h2,h3,.brand,.big{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;font-style:normal}
 .wrap{max-width:1100px;margin:0 auto;padding:0 18px}
 
-/* Desktop Mode Upgrade (Wide Screens >= 992px) */
 @media(min-width:992px){
   .wrap{max-width:1240px;padding:0 36px}
   .hero{padding:88px 0 74px;background:radial-gradient(circle at 82% 14%,rgba(var(--gl),.25),transparent 48%),radial-gradient(circle at 14% 88%,rgba(var(--okl),.2),transparent 50%)}
@@ -82,12 +81,12 @@ h1,h2,h3,.brand,.big{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;fon
 .desktop-showcase-panel{display:none}
 @media(min-width:992px){.desktop-showcase-panel{display:block}}
 
-/* Separate Milestone Story Page (#milestoneStoryPage) */
 .milestone-story-page{position:fixed;inset:0;z-index:480;background:radial-gradient(circle at 50% 0%,rgba(245,158,11,.18),#0a0704 58%);overflow-y:auto;padding:0 0 80px;color:#fff7ed}
 .milestone-story-page[hidden]{display:none!important}
 .ms-top{position:sticky;top:0;z-index:12;background:rgba(10,7,4,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(245,158,11,.35);padding:12px 18px}
 .ms-timeline{position:relative;max-width:740px;margin:28px auto 0;padding-left:28px;border-left:2px solid rgba(245,158,11,.45)}
-.ms-node{position:relative;margin-bottom:26px;padding:18px 20px;border-radius:14px;background:rgba(28,19,8,.88);border:1px solid rgba(245,158,11,.35);animation:msDropIn .65s cubic-bezier(.2,.8,.2,1) both}
+.ms-node{position:relative;margin-bottom:24px;padding:18px 20px;border-radius:14px;background:rgba(28,19,8,.88);border:1px solid rgba(245,158,11,.35);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;animation:msDropIn .65s cubic-bezier(.2,.8,.2,1) both}
+.ms-node.active-beat{border-color:#fcd34d;transform:translateX(6px);box-shadow:0 12px 30px rgba(245,158,11,.18)}
 .ms-node:before{content:"";position:absolute;left:-35px;top:22px;width:12px;height:12px;border-radius:50%;background:#fcd34d;box-shadow:0 0 14px #f59e0b}
 .ms-num{font-family:"Bodoni Moda",serif;font-size:2rem;font-weight:700;color:#fcd34d;line-height:1}
 .ms-quote{font-size:.96rem;color:#fffbeb;margin-top:8px;line-height:1.6}
@@ -336,6 +335,8 @@ footer{padding:36px 0;text-align:center;background:var(--foot);border-top:1px so
 .fab:active{transform:scale(.9)}
 #themeBtn{bottom:78px}#themeBtn span{display:inline-block;animation:wiggle 3s ease-in-out infinite}
 #topBtn{bottom:18px;opacity:0;pointer-events:none}#topBtn.show{opacity:1;pointer-events:auto}
+.wk-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--in);margin-bottom:8px}
+.wk-card.active-wk{border-color:var(--gold);background:rgba(var(--gl),.12)}
 body.adm-open .fab,body.adm-open .tpanel{display:none!important}
 @media(prefers-reduced-motion:reduce){.hero .typer{opacity:1!important}*{animation:none!important;transition:none!important}.rv,h1 span,.hero .pill,.hero p.sub,.hero .btns,.hero .stats{opacity:1!important;transform:none!important}h1 span:nth-child(3){color:var(--gold2)!important;background:none!important}}
 </style></head>
@@ -363,35 +364,35 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
 </div>
 
 <div class="desktop-showcase-panel">
-  <span class="badge ok">Creator Portfolio Highlight</span>
+  <span class="badge ok">Creator Portfolio</span>
   <h3 style="margin-top:10px;font-size:1.5rem">AKSHAY CREATION</h3>
-  <p class="sub small" style="margin:6px 0 14px">Shorts, Reels, editing tools, community polls &amp; verified creator assets in one clean hub.</p>
+  <p class="sub small" style="margin:6px 0 14px">Shorts, Reels, creator tools, community polls &amp; verified digital packs in one place.</p>
   <div class="receipt-card" style="margin:0 0 14px">
-    <div class="summary-row"><span>Main Channel</span><strong>AKSHAY CREATION</strong></div>
-    <div class="summary-row"><span>Next Target</span><strong>200K Milestone</strong></div>
+    <div class="summary-row"><span>Current Stage</span><strong>150K+ Subscribers</strong></div>
+    <div class="summary-row"><span>Vision Target</span><strong>1 Million (1M)</strong></div>
     <div class="summary-row"><span>Collaborations</span><strong>collab.akshaycreation@gmail.com</strong></div>
   </div>
-  <button type="button" class="btn pri sm full" data-act="openMilestoneStory">📖 Open 0 → 150K+ Milestone Story ↗</button>
+  <button type="button" class="btn pri sm full" data-act="openMilestoneStory">📖 Open 0 → 1M Milestone Journey ↗</button>
 </div>
 
 <div class="stats">
   <div><b id="ytCount">155.9K</b><span><i class="live"></i>YouTube subscribers <span class="live-tag">LIVE</span></span></div>
   <div><b id="igCount">955</b><span><i class="live"></i>Instagram followers <span class="live-tag">LIVE</span></span></div>
   <div><b id="liveN">456</b><span><i class="live"></i>Active visitors now</span></div>
-  <div><b>Creator Hub</b><span>Discover • Connect • Grow</span></div>
+  <div><b>1M Vision</b><span>0 → 150K+ → 1M</span></div>
 </div>
 <div class="milestone-box">
-  <div class="row small"><span>🎯 Road to <strong>200K Subscribers</strong></span><strong id="goalPctText" style="color:var(--gold2)">78.0%</strong></div>
+  <div class="row small"><span>🎯 Journey Toward <strong>1 Million Subscribers</strong></span><strong id="goalPctText" style="color:var(--gold2)">78.0%</strong></div>
   <div class="bar"><i id="goalBarFill" style="width:78%"></i></div>
   <div class="row" style="margin-top:6px">
-    <span class="small sub">Every subscription &amp; share helps unlock the next milestone!</span>
-    <button type="button" class="btn sm" data-act="openMilestoneStory">📖 Open Milestone Journey Page ↗</button>
+    <span class="small sub">Tap to explore every milestone from 0 to 150K+ and on to 1M.</span>
+    <button type="button" class="btn sm" data-act="openMilestoneStory">📖 Open Milestone Journey ↗</button>
   </div>
 </div>
 </div></section>
 
 <div class="ticker" aria-hidden="true"><div><span>🎬 Shorts</span><span>📸 Reels</span><span>✨ Creativity</span><span>🌴 Kerala</span><span>💖 Community</span><span>🎧 Vibes</span><span>🚀 Growth</span><span>🎬 Shorts</span><span>📸 Reels</span><span>✨ Creativity</span><span>🌴 Kerala</span><span>💖 Community</span><span>🎧 Vibes</span><span>🚀 Growth</span></div></div>
-<div class="quick-strip"><div class="wrap"><a class="q-chip" href="#creators">🌟 Creators</a><a class="q-chip" href="#store">🛍️ Digital Store</a><a class="q-chip" href="#editorapps">✂️ Creator Apps</a><button type="button" class="q-chip" data-act="applySellerModal">✍️ Apply as Seller</button><button type="button" class="q-chip" data-act="openMilestoneStory">📖 0 → 150K+ Story</button><a class="q-chip" href="#community-polls">🗳️ Live Polls</a><button type="button" class="q-chip" data-act="shoutoutModal">💬 Video Idea / Shoutout</button><button type="button" class="q-chip" data-act="installApp">📲 Install App</button></div></div>
+<div class="quick-strip"><div class="wrap"><a class="q-chip" href="#creators">🌟 Creators</a><a class="q-chip" href="#store">🛍️ Digital Store</a><a class="q-chip" href="#editorapps">✂️ Creator Apps</a><button type="button" class="q-chip" data-act="applySellerModal">✍️ Apply as Seller</button><button type="button" class="q-chip" data-act="openMilestoneStory">📖 0 → 1M Journey</button><a class="q-chip" href="#community-polls">🗳️ Live Polls</a><button type="button" class="q-chip" data-act="shoutoutModal">💬 Video Idea / Shoutout</button><button type="button" class="q-chip" data-act="installApp">📲 Install App</button></div></div>
 
 <section class="alt" id="about"><div class="wrap">
 <div class="head"><div class="tag">About Me</div><h2>One Vision. One Journey. <span class="wig bn">🚀</span></h2><p class="sub">Proudly from Kerala, India. Every subscriber matters, and every bit of support means the world.</p></div>
@@ -492,7 +493,7 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
 <section id="care"><div class="wrap">
 <div class="head"><div class="tag">Support &amp; Contribution</div><h2>Support AKSHAY CREATION <span class="wig wig">🤝</span></h2><p class="sub">Support the journey and fuel future content.</p></div>
 <div class="g2">
-<div class="card center" style="display:flex;flex-direction:column;justify-content:center;gap:10px;background:var(--card2)"><img class="ak-face-badge" id="creatorProfilePicView" src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23D4FF24'/%3E%3Cstop offset='100%25' stop-color='%231558C9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='90' fill='%23080B14'/%3E%3Ccircle cx='90' cy='68' r='30' fill='url(%23g)'/%3E%3Cpath d='M36,154 C38,118 62,102 90,102 C118,102 142,118 144,154' fill='url(%23g)'/%3E%3C/svg%3E" alt="Akshay"><span class="badge ok" style="align-self:center">100% Direct UPI • Zero Fees</span><h3>Fuel the Journey</h3><p>Open the UPI QR and support via GPay, PhonePe, Paytm or Navi.</p><button type="button" class="btn pri full" data-act="support">💖 Open UPI QR &amp; Support</button></div>
+<div class="card center" style="display:flex;flex-direction:column;justify-content:center;gap:10px;background:var(--card2)"><img class="ak-face-badge" id="supportCardAvatar" src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23D4FF24'/%3E%3Cstop offset='100%25' stop-color='%231558C9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='90' fill='%23080B14'/%3E%3Ccircle cx='90' cy='68' r='30' fill='url(%23g)'/%3E%3Cpath d='M36,154 C38,118 62,102 90,102 C118,102 142,118 144,154' fill='url(%23g)'/%3E%3C/svg%3E" alt="Akshay"><span class="badge ok" style="align-self:center">100% Direct UPI • Zero Fees</span><h3>Fuel the Journey</h3><p>Open the UPI QR and support via GPay, PhonePe, Paytm or Navi.</p><button type="button" class="btn pri full" data-act="support">💖 Open UPI QR &amp; Support</button></div>
 <div class="card"><h3 style="margin-top:0">Request Support / Partner</h3><p class="sub small" style="margin-bottom:12px">Your message is private.</p>
 <form data-form="care"><label>Full name *</label><input name="applicant_name" required><label>Private contact *</label><input name="contact_info" required placeholder="Phone / Email">
 <label>Subject *</label><input name="case_title" required><label>Message *</label><textarea name="private_details" rows="3" required></textarea>
@@ -526,13 +527,13 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
 
 <footer><div class="wrap"><p><strong>AKSHAY CREATION</strong> • Create. Connect. Inspire.</p><p>Business: collab.akshaycreation@gmail.com</p></div></footer>
 
-<!-- Separate Milestone Story Page (0 -> 50 -> 100 -> 500 -> 1K -> 150K+ -> 200K) -->
+<!-- Separate Milestone Story Page (0 -> 50 -> 100 -> 500 -> 1K -> 10K -> 50K -> 100K -> 150K+ -> 200K -> 500K -> 1M) -->
 <div class="milestone-story-page" id="milestoneStoryPage" hidden>
   <div class="ms-top">
     <div class="wrap row">
       <div>
-        <strong style="color:#fcd34d;font-family:'Bodoni Moda',serif;font-size:1.15rem">AKSHAY CREATION • Milestone Journey</strong>
-        <div class="small" style="color:#d6c4a5">From 0 to 150K+ — and building toward 200K</div>
+        <strong style="color:#fcd34d;font-family:'Bodoni Moda',serif;font-size:1.15rem">AKSHAY CREATION • 0 to 1M Journey</strong>
+        <div class="small" style="color:#d6c4a5">Every milestone is a step of faith, hard work &amp; community</div>
       </div>
       <button type="button" class="btn sm pri" data-act="closeMilestoneStory">← Back to Hub</button>
     </div>
@@ -632,6 +633,7 @@ const ALL_THEME_KEYS=Object.keys(THEME_META);
 let selectedSingleDraft=null;
 let selectedGroupDraft=null;
 let codeLookupQuery="";
+let milestonePulseTimer=null;
 
 function getDefaultEditorApps(){
   return [
@@ -721,38 +723,56 @@ function applySectionVisibility(){
   }
 }
 
-/* Separate Milestone Story Page (0 -> 50 -> 100 -> 500 -> 1K -> 150K+ -> 200K) */
+/* Separate Milestone Story Page: 0 -> 50 -> 100 -> 500 -> 1K -> 10K -> 50K -> 100K -> 150K+ -> 200K -> 500K -> 1M */
 function openMilestoneStoryPage(){
   const pg=$("milestoneStoryPage");
   const tl=$("milestoneStoryTimeline");
   if(!pg||!tl)return;
   const pic=getSavedCreatorPhoto();
-  const nodes=[
-    {num:"0",title:"Starting at Zero",quote:"Every journey begins with zero views and a quiet dream. No shortcut, just honest effort."},
-    {num:"50",title:"First 50 Subscribers",quote:"The first 50 people who believed in a random creator proved that real connection matters more than numbers."},
-    {num:"100",title:"First 100 — First Spark",quote:"Crossing 100 felt huge. Small steps every single day started compounding into momentum."},
-    {num:"500",title:"500 Strong",quote:"Consistency beats perfection. Even on slow days, showing up kept the story alive."},
-    {num:"1K",title:"1,000 Milestones",quote:"The first 1K taught patience, craft, and listening closely to what viewers truly enjoy."},
-    {num:"150K+",title:"150K+ Family Today",quote:"150K+ hearts behind AKSHAY CREATION—grateful for every share, comment, and moment together."},
-    {num:"200K",title:"Next Goal: 200K & Beyond",quote:"Keep creating, stay grounded, and inspire others to start before they feel 100% ready."}
+  const milestones=[
+    {num:"0",state:"Starting Line",title:"Zero Subscribers, Pure Intention",quote:"Everyone starts at zero. The only mistake is waiting for perfection instead of taking the first honest step."},
+    {num:"50",state:"First Believers",title:"50 — Proof of Connection",quote:"Those first 50 subscribers showed that real people connect with real effort, even before big numbers arrive."},
+    {num:"100",state:"First Spark",title:"100 — Momentum Begins",quote:"Crossing 100 reminds you that small daily actions compound quietly when you don't quit."},
+    {num:"500",state:"Growing Voice",title:"500 — Staying Consistent",quote:"Consistency is where most people stop. Showing up on quiet days is what builds lasting trust."},
+    {num:"1K",state:"First Major Mark",title:"1,000 — Gratitude & Craft",quote:"1K isn't the finish line—it's proof that your voice matters and your craft is evolving."},
+    {num:"10K",state:"Community Wave",title:"10K — Turning Viewers into Fam",quote:"At 10K, every comment and share becomes a reminder to keep creating with heart."},
+    {num:"50K",state:"Scaling Up",title:"50K — Discipline Over Hype",quote:"Bigger reach asks for deeper focus. Stay humble, keep learning, and respect the audience's time."},
+    {num:"100K",state:"Silver Milestone",title:"100K — Dreams Turning Real",quote:"Reaching six figures proves that ordinary beginnings can carry extraordinary resilience."},
+    {num:"150K+",state:"Current Milestone",title:"150K+ — Grateful Right Here",quote:"Standing at 150K+ today—thankful for every single person walking with AKSHAY CREATION."},
+    {num:"200K",state:"Next Checkpoint",title:"200K — Push Beyond Comfort",quote:"Don't slow down because you came far; push harder because you now know what's possible."},
+    {num:"500K",state:"Half a Million",title:"500K — Building a Movement",quote:"Half a million minds inspired by fearless creativity, authenticity, and relentless work."},
+    {num:"1M",state:"Ultimate Vision",title:"1 Million — Dream Big, Stay Grounded",quote:"One Million is the vision—stay hungry, stay real, and keep inspiring the next wave of creators."}
   ];
-  tl.innerHTML=nodes.map((n,i)=>`
-    <div class="ms-node" style="animation-delay:${i*90}ms">
-      <div class="row"><span class="ms-num">${esc(n.num)}</span><span class="badge">Milestone</span></div>
-      <h3 style="margin:6px 0 0">${esc(n.title)}</h3>
-      <p class="ms-quote">${esc(n.quote)}</p>
+
+  tl.innerHTML=milestones.map((m,i)=>`
+    <div class="ms-node${i===8?" active-beat":""}" data-ms-idx="${i}" style="animation-delay:${i*65}ms">
+      <div class="row"><span class="ms-num">${esc(m.num)}</span><span class="badge">${esc(m.state)}</span></div>
+      <h3 style="margin:6px 0 0">${esc(m.title)}</h3>
+      <p class="ms-quote">${esc(m.quote)}</p>
       <div class="ms-avatar-row">
         <img src="${link(pic)}" alt="Akshay">
-        <span class="small" style="color:#d6c4a5">AKSHAY CREATION • Step ${i+1} of ${nodes.length}</span>
+        <span class="small" style="color:#d6c4a5">AKSHAY CREATION • Milestone ${i+1} of ${milestones.length}</span>
       </div>
     </div>
   `).join("");
+
   pg.hidden=false;
   document.body.style.overflow="hidden";
   syncHistoryTrap();
+
+  if(milestonePulseTimer)clearInterval(milestonePulseTimer);
+  let curBeat=0;
+  milestonePulseTimer=setInterval(()=>{
+    if(pg.hidden||document.visibilityState==="hidden")return;
+    const nodes=[...tl.querySelectorAll(".ms-node")];
+    if(!nodes.length)return;
+    nodes.forEach((n,idx)=>n.classList.toggle("active-beat",idx===curBeat));
+    curBeat=(curBeat+1)%nodes.length;
+  },1600);
 }
 function closeMilestoneStoryPage(){
   const pg=$("milestoneStoryPage");
+  if(milestonePulseTimer)clearInterval(milestonePulseTimer);
   if(!pg)return;
   pg.hidden=true;
   if($("adm")&&$("adm").hidden)document.body.style.overflow="";
@@ -763,7 +783,7 @@ function getSavedCreatorPhoto(){
   return (v&&v.trim())?v.trim():DEFAULT_FACE_SVG;
 }
 function applyCreatorPhotoToPage(src){
-  const el=$("creatorProfilePicView");
+  const el=$("supportCardAvatar");
   if(el)el.src=link(src||getSavedCreatorPhoto());
   const prev=$("adm_creator_pic_pv");
   if(prev){prev.src=link(src||getSavedCreatorPhoto());prev.hidden=false}
@@ -925,7 +945,7 @@ function applySocialStatsToPage(stats){
   if($("in_ig_count"))$("in_ig_count").value=s.ig||"";
   if($("in_fam_title"))$("in_fam_title").value=s.fam||"";
   const numSubs=parseNumericSubs(s.yt);
-  const pct=Math.min(100,Math.max(1,(numSubs/200000)*100));
+  const pct=Math.min(100,Math.max(1,(numSubs/1000000)*100));
   if($("goalPctText"))$("goalPctText").textContent=pct.toFixed(1)+"%";
   if($("goalBarFill"))$("goalBarFill").style.width=pct.toFixed(1)+"%";
 }
@@ -938,24 +958,6 @@ function tickSocialLive(){
   if(Math.random()<0.25)ytExact+=1;
   renderSocialLive();
 }
-document.addEventListener("submit",async e=>{
-  if(!e.target||e.target.id!=="socialStatsForm")return;
-  e.preventDefault();
-  const data=fd(e.target);
-  const ytVal=(data.yt_count||"").trim()||formatYtLive(ytExact);
-  const igVal=(data.ig_count||"").trim()||Number(igExact).toLocaleString("en-IN");
-  const famVal=(data.fam_title||"").trim()||(ytVal+"+ Strong Fam");
-  const picVal=(data.creator_pic||"").trim()||getSavedCreatorPhoto();
-  const nextStats={yt:ytVal,ig:igVal,fam:famVal};
-  S.s(SOCIAL_STATS_KEY,JSON.stringify(nextStats));
-  S.s(CREATOR_PHOTO_KEY,picVal);
-  applySocialStatsToPage(nextStats);
-  applyCreatorPhotoToPage(picVal);
-  try{
-    await post("/api/admin/settings",{action:"update",data:{yt_count:ytVal,ig_count:igVal,fam_title:famVal}});
-  }catch(err){}
-  toast("Profile picture, stats & family count updated!");
-});
 
 function syncServiceFormUI(){
   const sel=$("srvTypeSelect");
@@ -1385,6 +1387,22 @@ function closeViewAllPage(){
   if(!pg)return;
   pg.hidden=true;
   if($("adm")&&$("adm").hidden)document.body.style.overflow="";
+}
+
+function triggerInstallApp(){
+  if(deferredInstallPrompt){
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.then(()=>{deferredInstallPrompt=null});
+    return;
+  }
+  openM(head("Install AKSHAY CREATION App")+`
+    <p class="sub small" style="margin-bottom:10px">Add AKSHAY CREATION to your device home screen for instant one-tap access.</p>
+    <div class="receipt-card">
+      <div class="summary-row"><span>Android / Chrome</span><strong>Tap ⋮ menu → Add to Home screen / Install app</strong></div>
+      <div class="summary-row"><span>iPhone / Safari</span><strong>Tap Share ⎋ → Add to Home Screen</strong></div>
+      <div class="summary-row"><span>Desktop</span><strong>Click Install icon in address bar</strong></div>
+    </div>
+  `);
 }
 
 function openApplySellerModal(){
@@ -2825,9 +2843,27 @@ const FORM={
   await post("/api/admin/"+res,{action:id?"update":"create",id:id?+id:undefined,data:x});closeM();toast("Saved");await loadDash();loadPublic()}};
 
 document.addEventListener("submit",e=>{
-  if(e.target&&e.target.id==="addEditorAppForm"){
+  const target=e.target;
+  if(!target)return;
+  if(target.id==="socialStatsForm"){
     e.preventDefault();
-    const raw=fd(e.target);
+    const data=fd(target);
+    const ytVal=(data.yt_count||"").trim()||formatYtLive(ytExact);
+    const igVal=(data.ig_count||"").trim()||Number(igExact).toLocaleString("en-IN");
+    const famVal=(data.fam_title||"").trim()||(ytVal+"+ Strong Fam");
+    const picVal=(data.creator_pic||"").trim()||getSavedCreatorPhoto();
+    const nextStats={yt:ytVal,ig:igVal,fam:famVal};
+    S.s(SOCIAL_STATS_KEY,JSON.stringify(nextStats));
+    S.s(CREATOR_PHOTO_KEY,picVal);
+    applySocialStatsToPage(nextStats);
+    applyCreatorPhotoToPage(picVal);
+    post("/api/admin/settings",{action:"update",data:{yt_count:ytVal,ig_count:igVal,fam_title:famVal}}).catch(()=>{});
+    toast("Profile picture, stats & family count updated!");
+    return;
+  }
+  if(target.id==="addEditorAppForm"){
+    e.preventDefault();
+    const raw=fd(target);
     const list=getEditorApps();
     list.unshift({
       id:"app_"+Date.now(),
@@ -2840,10 +2876,11 @@ document.addEventListener("submit",e=>{
     renderEditorAppsSection();
     admRender();
     toast("Editor app added!");
+    return;
   }
-  if(e.target&&e.target.id==="addVacancyForm"){
+  if(target.id==="addVacancyForm"){
     e.preventDefault();
-    const raw=fd(e.target);
+    const raw=fd(target);
     const list=getVacanciesList();
     list.unshift({
       id:"vac_"+Date.now(),
