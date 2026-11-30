@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="midnightlime"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#030407"><meta name="description" content="AKSHAY CREATION: Kerala creator hub for YouTube Shorts, Instagram Reels, digital store and community polls."><meta property="og:title" content="AKSHAY CREATION — Create. Connect. Inspire."><meta property="og:type" content="website">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#030407"><meta name="description" content="AKSHAY CREATION: Creator portfolio, YouTube Shorts, Instagram Reels, creator apps, digital store and community polls."><meta property="og:title" content="AKSHAY CREATION — Create. Connect. Inspire."><meta property="og:type" content="website">
 <title>AKSHAY CREATION — Create. Connect. Inspire.</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23050505'/%3E%3Cpolygon points='154,36 164,22 158,39' fill='%23ffd600'/%3E%3Cpolygon points='163,43 176,34 166,47' fill='%23ffd600'/%3E%3Ctext x='96' y='74' text-anchor='middle' fill='%23ffffff' font-family='Arial Black,Impact,sans-serif' font-style='italic' font-size='30' font-weight='900'%3EARE YOU%3C/text%3E%3Ctext x='96' y='114' text-anchor='middle' fill='%23ffd600' font-family='Arial Black,Impact,sans-serif' font-style='italic' font-size='40' font-weight='900'%3EREADY%3F%3C/text%3E%3Cpath d='M24,126 Q96,120 168,126' stroke='%23ffd600' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Crect x='30' y='140' width='24' height='17' rx='4' fill='%23ff0000'/%3E%3Cpolygon points='40,144 40,153 47,148.5' fill='%23ffffff'/%3E%3Cline x1='61' y1='139' x2='61' y2='158' stroke='%23ffffff' stroke-width='1.5'/%3E%3Ctext x='116' y='152' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-style='italic' font-size='10.5' font-weight='700' letter-spacing='1'%3EAKSHAY CREATION%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23050505'/%3E%3Cpolygon points='154,36 164,22 158,39' fill='%23ffd600'/%3E%3Cpolygon points='163,43 176,34 166,47' fill='%23ffd600'/%3E%3Ctext x='96' y='74' text-anchor='middle' fill='%23ffffff' font-family='Arial Black,Impact,sans-serif' font-style='italic' font-size='30' font-weight='900'%3EARE YOU%3C/text%3E%3Ctext x='96' y='114' text-anchor='middle' fill='%23ffd600' font-family='Arial Black,Impact,sans-serif' font-style='italic' font-size='40' font-weight='900'%3EREADY%3F%3C/text%3E%3Cpath d='M24,126 Q96,120 168,126' stroke='%23ffd600' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Crect x='30' y='140' width='24' height='17' rx='4' fill='%23ff0000'/%3E%3Cpolygon points='40,144 40,153 47,148.5' fill='%23ffffff'/%3E%3Cline x1='61' y1='139' x2='61' y2='158' stroke='%23ffffff' stroke-width='1.5'/%3E%3Ctext x='116' y='152' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-style='italic' font-size='10.5' font-weight='700' letter-spacing='1'%3EAKSHAY CREATION%3C/text%3E%3C/svg%3E">
@@ -68,12 +68,33 @@ html{scroll-behavior:smooth;scroll-padding-top:120px}
 body{font:400 16px/1.65 "Hanken Grotesk",system-ui,sans-serif;background:var(--bg);color:var(--paper);overflow-x:hidden;transition:background .35s ease,color .35s ease}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,.brand,.big{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;font-style:normal}
-.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
-@media(min-width:960px){
-  .wrap{padding:0 28px}
-  .g2{grid-template-columns:repeat(2,1fr);gap:22px}
-  .g3{grid-template-columns:repeat(3,1fr);gap:22px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+
+/* Desktop Mode Upgrade (Wide Screens >= 992px) */
+@media(min-width:992px){
+  .wrap{max-width:1240px;padding:0 36px}
+  .hero{padding:88px 0 74px;background:radial-gradient(circle at 82% 14%,rgba(var(--gl),.25),transparent 48%),radial-gradient(circle at 14% 88%,rgba(var(--okl),.2),transparent 50%)}
+  .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+  .hero .stats{grid-column:1/-1}
+  .hero .milestone-box{grid-column:1/-1}
+  .desktop-showcase-panel{background:linear-gradient(155deg,rgba(var(--c2l),.45),var(--card));border:1px solid var(--gold);border-radius:18px;padding:24px;box-shadow:0 20px 46px rgba(0,0,0,.42)}
 }
+.desktop-showcase-panel{display:none}
+@media(min-width:992px){.desktop-showcase-panel{display:block}}
+
+/* Separate Milestone Story Page (#milestoneStoryPage) */
+.milestone-story-page{position:fixed;inset:0;z-index:480;background:radial-gradient(circle at 50% 0%,rgba(245,158,11,.18),#0a0704 58%);overflow-y:auto;padding:0 0 80px;color:#fff7ed}
+.milestone-story-page[hidden]{display:none!important}
+.ms-top{position:sticky;top:0;z-index:12;background:rgba(10,7,4,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(245,158,11,.35);padding:12px 18px}
+.ms-timeline{position:relative;max-width:740px;margin:28px auto 0;padding-left:28px;border-left:2px solid rgba(245,158,11,.45)}
+.ms-node{position:relative;margin-bottom:26px;padding:18px 20px;border-radius:14px;background:rgba(28,19,8,.88);border:1px solid rgba(245,158,11,.35);animation:msDropIn .65s cubic-bezier(.2,.8,.2,1) both}
+.ms-node:before{content:"";position:absolute;left:-35px;top:22px;width:12px;height:12px;border-radius:50%;background:#fcd34d;box-shadow:0 0 14px #f59e0b}
+.ms-num{font-family:"Bodoni Moda",serif;font-size:2rem;font-weight:700;color:#fcd34d;line-height:1}
+.ms-quote{font-size:.96rem;color:#fffbeb;margin-top:8px;line-height:1.6}
+.ms-avatar-row{display:flex;align-items:center;gap:12px;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(245,158,11,.28)}
+.ms-avatar-row img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:center 14%;border:2px solid #f59e0b;animation:akCalmDrift 3.6s ease-in-out infinite}
+@keyframes msDropIn{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+
 .nav{position:sticky;top:0;z-index:50;background:var(--navbg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:10px;padding-bottom:6px}
 
@@ -86,14 +107,6 @@ h1,h2,h3,.brand,.big{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;fon
 @keyframes ytBadgeFloat{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.08) translateY(-1px)}}
 @keyframes ytRingPulse{0%{transform:scale(.92);opacity:.85}100%{transform:scale(1.38);opacity:0}}
 
-/* Animated Milestone Journey (50 -> 150K+) */
-.journey-anim-card{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--in);border:1px solid var(--line)}
-.journey-stage-val{font-family:"Bodoni Moda",serif;font-size:1.65rem;font-weight:700;color:var(--gold2);line-height:1.1}
-.journey-steps-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
-.j-step{padding:7px 8px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.02);text-align:center;font-size:.76rem;transition:all .3s ease}
-.j-step.hit{border-color:var(--gold);background:rgba(var(--gl),.15);color:var(--gold2);font-weight:700;transform:translateY(-2px)}
-
-/* Toggle Switch Row in Portal */
 .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:11px;border:1px solid var(--line);background:var(--in);margin-bottom:10px}
 .toggle-row b{display:block;font-size:.92rem;color:var(--paper)}
 .toggle-row span{font-size:.78rem;color:var(--muted)}
@@ -246,6 +259,7 @@ h1 span:nth-child(3){padding-left:.6em;background:linear-gradient(90deg,var(--go
 .rot-dot.on{width:22px;background:var(--gold2)}
 
 .av{width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);padding:2px;background:var(--bg2);box-shadow:0 0 18px rgba(var(--gl),.22)}
+.bar{height:14px;border-radius:99px;background:var(--in);border:1px solid var(--line);margin:10px 0 14px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--ok));background-size:200% 100%;animation:shine 3s linear infinite;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
 input,select,textarea{width:100%;padding:12px 14px;border-radius:8px;background:var(--in);border:1px solid var(--line);color:var(--paper);font:400 .95rem "Hanken Grotesk",sans-serif;margin:6px 0 14px}
 input::placeholder,textarea::placeholder{color:var(--muted)}input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 input[type=checkbox]{width:auto;margin:0 8px 0 0}select option{background:var(--modal);color:var(--paper)}
@@ -322,8 +336,6 @@ footer{padding:36px 0;text-align:center;background:var(--foot);border-top:1px so
 .fab:active{transform:scale(.9)}
 #themeBtn{bottom:78px}#themeBtn span{display:inline-block;animation:wiggle 3s ease-in-out infinite}
 #topBtn{bottom:18px;opacity:0;pointer-events:none}#topBtn.show{opacity:1;pointer-events:auto}
-.wk-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--in);margin-bottom:8px}
-.wk-card.active-wk{border-color:var(--gold);background:rgba(var(--gl),.12)}
 body.adm-open .fab,body.adm-open .tpanel{display:none!important}
 @media(prefers-reduced-motion:reduce){.hero .typer{opacity:1!important}*{animation:none!important;transition:none!important}.rv,h1 span,.hero .pill,.hero p.sub,.hero .btns,.hero .stats{opacity:1!important;transform:none!important}h1 span:nth-child(3){color:var(--gold2)!important;background:none!important}}
 </style></head>
@@ -332,12 +344,13 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
 <header class="nav"><div class="wrap">
 <a href="#home" class="brand"><span class="yt-brand-badge" aria-hidden="true"><span class="yt-tri"></span></span><span>AKSHAY CREATION</span></a>
 <button type="button" class="btn sm" data-act="portal">Portal</button>
-<nav class="links"><a href="#about">About</a><a href="#creators">Creators</a><a href="#help" id="navHelp" hidden>Help</a><a href="#store">Store</a><a href="#services" id="navServices" hidden>Services</a><a href="#vacancies" id="navVacancies" hidden>Vacancies</a><a href="#care">Support</a><a href="#community">Community</a><a href="#faq">FAQ</a></nav>
+<nav class="links"><a href="#about">About</a><a href="#creators">Creators</a><a href="#help" id="navHelp" hidden>Help</a><a href="#store">Store</a><a href="#editorapps">Creator Apps</a><a href="#services" id="navServices" hidden>Services</a><a href="#vacancies" id="navVacancies" hidden>Vacancies</a><a href="#care">Support</a><a href="#community">Community</a><a href="#faq">FAQ</a></nav>
 </div></header>
 
 <main>
 <section class="hero" id="home"><div class="orb o1"></div><div class="orb o2"></div><span class="floaty" style="left:8%;top:12%;animation-delay:0s">🎬</span><span class="floaty" style="left:78%;top:8%;animation-delay:-1.2s">🎧</span><span class="floaty" style="left:88%;top:34%;animation-delay:-2.4s">📸</span><span class="floaty" style="left:62%;top:58%;animation-delay:-3.1s">✨</span><span class="floaty" style="left:10%;top:70%;animation-delay:-4s">💖</span><span class="floaty" style="left:80%;top:74%;animation-delay:-1.8s">🎥</span><span class="floaty" style="left:44%;top:6%;animation-delay:-2.9s">🚀</span><div class="wrap">
-<div class="pill">Official Hub • Kerala, India</div>
+<div>
+<div class="pill">Creator Portfolio &amp; Hub • Kerala, India</div>
 <h1><span>Create.</span><span>Connect.</span><span>Inspire.</span></h1>
 <p class="sub">Entertainment, creative content &amp; digital storytelling. You're not just a subscriber, you're part of my story.</p>
 <div class="creator-ribbon"><span class="ribbon-chip">⚡ 155.9K+ Fam</span><span class="ribbon-chip">🎬 Shorts &amp; Reels</span><span class="ribbon-chip">🛍️ Co-Creator Store</span><button type="button" class="ribbon-chip" style="cursor:pointer" data-act="installApp">📲 Install App</button></div>
@@ -347,6 +360,20 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
 <a class="btn" target="_blank" rel="noopener" href="https://www.instagram.com/akshaycreation_offl?evlk=cXVmeWdsaWJ0aXpz">Instagram ↗</a>
 <a class="btn" href="#care">Support 💖</a></div>
 <div class="return-banner" id="returnBanner" hidden>Welcome back! Take a look at the latest creators, community polls and updates.</div>
+</div>
+
+<div class="desktop-showcase-panel">
+  <span class="badge ok">Creator Portfolio Highlight</span>
+  <h3 style="margin-top:10px;font-size:1.5rem">AKSHAY CREATION</h3>
+  <p class="sub small" style="margin:6px 0 14px">Shorts, Reels, editing tools, community polls &amp; verified creator assets in one clean hub.</p>
+  <div class="receipt-card" style="margin:0 0 14px">
+    <div class="summary-row"><span>Main Channel</span><strong>AKSHAY CREATION</strong></div>
+    <div class="summary-row"><span>Next Target</span><strong>200K Milestone</strong></div>
+    <div class="summary-row"><span>Collaborations</span><strong>collab.akshaycreation@gmail.com</strong></div>
+  </div>
+  <button type="button" class="btn pri sm full" data-act="openMilestoneStory">📖 Open 0 → 150K+ Milestone Story ↗</button>
+</div>
+
 <div class="stats">
   <div><b id="ytCount">155.9K</b><span><i class="live"></i>YouTube subscribers <span class="live-tag">LIVE</span></span></div>
   <div><b id="igCount">955</b><span><i class="live"></i>Instagram followers <span class="live-tag">LIVE</span></span></div>
@@ -356,19 +383,15 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
 <div class="milestone-box">
   <div class="row small"><span>🎯 Road to <strong>200K Subscribers</strong></span><strong id="goalPctText" style="color:var(--gold2)">78.0%</strong></div>
   <div class="bar"><i id="goalBarFill" style="width:78%"></i></div>
-  <div class="journey-anim-card">
-    <div class="row"><span class="small sub">Milestone Journey Animation</span><span class="journey-stage-val" id="journeyAnimCounter">50</span></div>
-    <div class="journey-steps-row" id="journeySteps">
-      <div class="j-step" data-jstep="0">50</div>
-      <div class="j-step" data-jstep="1">10K</div>
-      <div class="j-step" data-jstep="2">100K</div>
-      <div class="j-step" data-jstep="3">150K+</div>
-    </div>
+  <div class="row" style="margin-top:6px">
+    <span class="small sub">Every subscription &amp; share helps unlock the next milestone!</span>
+    <button type="button" class="btn sm" data-act="openMilestoneStory">📖 Open Milestone Journey Page ↗</button>
   </div>
 </div>
 </div></section>
+
 <div class="ticker" aria-hidden="true"><div><span>🎬 Shorts</span><span>📸 Reels</span><span>✨ Creativity</span><span>🌴 Kerala</span><span>💖 Community</span><span>🎧 Vibes</span><span>🚀 Growth</span><span>🎬 Shorts</span><span>📸 Reels</span><span>✨ Creativity</span><span>🌴 Kerala</span><span>💖 Community</span><span>🎧 Vibes</span><span>🚀 Growth</span></div></div>
-<div class="quick-strip"><div class="wrap"><a class="q-chip" href="#creators">🌟 Creators</a><a class="q-chip" href="#store">🛍️ Digital Store</a><button type="button" class="q-chip" data-act="applySellerModal">✍️ Apply as Seller</button><a class="q-chip" href="#community-polls">🗳️ Live Polls</a><button type="button" class="q-chip" data-act="shoutoutModal">💬 Video Idea / Shoutout</button><button type="button" class="q-chip" data-act="installApp">📲 Install App</button></div></div>
+<div class="quick-strip"><div class="wrap"><a class="q-chip" href="#creators">🌟 Creators</a><a class="q-chip" href="#store">🛍️ Digital Store</a><a class="q-chip" href="#editorapps">✂️ Creator Apps</a><button type="button" class="q-chip" data-act="applySellerModal">✍️ Apply as Seller</button><button type="button" class="q-chip" data-act="openMilestoneStory">📖 0 → 150K+ Story</button><a class="q-chip" href="#community-polls">🗳️ Live Polls</a><button type="button" class="q-chip" data-act="shoutoutModal">💬 Video Idea / Shoutout</button><button type="button" class="q-chip" data-act="installApp">📲 Install App</button></div></div>
 
 <section class="alt" id="about"><div class="wrap">
 <div class="head"><div class="tag">About Me</div><h2>One Vision. One Journey. <span class="wig bn">🚀</span></h2><p class="sub">Proudly from Kerala, India. Every subscriber matters, and every bit of support means the world.</p></div>
@@ -435,7 +458,18 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
 <div id="productsList" class="g3"></div>
 </div></section>
 
-<section class="alt" id="services" hidden><div class="wrap">
+<section class="alt" id="editorapps"><div class="wrap">
+<div class="head row" style="align-items:flex-end">
+  <div>
+    <div class="tag">Editing &amp; Creator Tools</div>
+    <h2>Creator Apps <span class="wig wig">✂️</span></h2>
+    <p class="sub">Handy editing &amp; creator apps like CapCut and tools recommended for editors.</p>
+  </div>
+</div>
+<div id="editorAppsList" class="g3"></div>
+</div></section>
+
+<section id="services" hidden><div class="wrap">
 <div class="head"><div class="tag">Work With AKSHAY CREATION</div><h2>Services &amp; Bookings <span class="wig wig">🎬</span></h2><p class="sub">Limited-time instant UPI options for Story &amp; Post promotions, plus portal requests for custom collaborations.</p></div>
 <div class="g2">
 <div class="card"><h3>Collaborate &amp; Grow</h3><p class="sub" style="margin-top:8px">Tap an instant option below to select it quickly, generate your token, pay via GPay/UPI with the token note, and receive your confirmation email once matched and approved in the portal.</p>
@@ -491,6 +525,22 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
 </main>
 
 <footer><div class="wrap"><p><strong>AKSHAY CREATION</strong> • Create. Connect. Inspire.</p><p>Business: collab.akshaycreation@gmail.com</p></div></footer>
+
+<!-- Separate Milestone Story Page (0 -> 50 -> 100 -> 500 -> 1K -> 150K+ -> 200K) -->
+<div class="milestone-story-page" id="milestoneStoryPage" hidden>
+  <div class="ms-top">
+    <div class="wrap row">
+      <div>
+        <strong style="color:#fcd34d;font-family:'Bodoni Moda',serif;font-size:1.15rem">AKSHAY CREATION • Milestone Journey</strong>
+        <div class="small" style="color:#d6c4a5">From 0 to 150K+ — and building toward 200K</div>
+      </div>
+      <button type="button" class="btn sm pri" data-act="closeMilestoneStory">← Back to Hub</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="ms-timeline" id="milestoneStoryTimeline"></div>
+  </div>
+</div>
 
 <div class="viewall-page" id="viewAllPage" hidden>
   <div class="viewall-top">
@@ -554,6 +604,7 @@ const CREATOR_PACKS_KEY="akc_creator_packs_v1";
 const SELLER_APPS_KEY="akc_seller_apps_v1";
 const SECTION_TOGGLES_KEY="akc_section_toggles_v1";
 const VACANCIES_KEY="akc_vacancies_v1";
+const EDITOR_APPS_KEY="akc_editor_apps_v1";
 const PLATFORM_MARKUP_PCT=20;
 
 let deferredInstallPrompt=null;
@@ -581,6 +632,40 @@ const ALL_THEME_KEYS=Object.keys(THEME_META);
 let selectedSingleDraft=null;
 let selectedGroupDraft=null;
 let codeLookupQuery="";
+
+function getDefaultEditorApps(){
+  return [
+    {id:"app_capcut",name:"CapCut",tag:"Mobile & Desktop Edit",desc:"Popular video editor for fast cuts, transitions, captions & trendy reels/shorts.",url:"https://www.capcut.com/"},
+    {id:"app_vn",name:"VN Video Editor",tag:"Timeline Editing",desc:"Clean multi-track mobile editing with smooth keyframes and custom LUT support.",url:"https://www.vlognow.me/"},
+    {id:"app_canva",name:"Canva",tag:"Thumbnails & Graphics",desc:"Quick creator thumbnails, social posts, banners and visual templates.",url:"https://www.canva.com/"}
+  ];
+}
+function getEditorApps(){
+  try{
+    const raw=S.g(EDITOR_APPS_KEY);
+    if(raw){
+      const arr=JSON.parse(raw);
+      if(Array.isArray(arr)&&arr.length)return arr;
+    }
+  }catch(e){}
+  return getDefaultEditorApps();
+}
+function saveEditorApps(list){
+  S.s(EDITOR_APPS_KEY,JSON.stringify(list||[]));
+}
+function renderEditorAppsSection(){
+  const el=$("editorAppsList");
+  if(!el)return;
+  const list=getEditorApps();
+  el.innerHTML=list.map(a=>`
+    <div class="card">
+      <span class="badge">${esc(a.tag||"Creator Tool")}</span>
+      <h3>${esc(a.name)}</h3>
+      <p class="sub" style="margin-bottom:12px">${esc(a.desc)}</p>
+      ${a.url?`<a class="btn pri sm" target="_blank" rel="noopener" href="${link(a.url)}">Open Tool ↗</a>`:""}
+    </div>
+  `).join("");
+}
 
 function getSectionToggles(){
   try{
@@ -634,6 +719,43 @@ function applySectionVisibility(){
       </div>
     `).join("");
   }
+}
+
+/* Separate Milestone Story Page (0 -> 50 -> 100 -> 500 -> 1K -> 150K+ -> 200K) */
+function openMilestoneStoryPage(){
+  const pg=$("milestoneStoryPage");
+  const tl=$("milestoneStoryTimeline");
+  if(!pg||!tl)return;
+  const pic=getSavedCreatorPhoto();
+  const nodes=[
+    {num:"0",title:"Starting at Zero",quote:"Every journey begins with zero views and a quiet dream. No shortcut, just honest effort."},
+    {num:"50",title:"First 50 Subscribers",quote:"The first 50 people who believed in a random creator proved that real connection matters more than numbers."},
+    {num:"100",title:"First 100 — First Spark",quote:"Crossing 100 felt huge. Small steps every single day started compounding into momentum."},
+    {num:"500",title:"500 Strong",quote:"Consistency beats perfection. Even on slow days, showing up kept the story alive."},
+    {num:"1K",title:"1,000 Milestones",quote:"The first 1K taught patience, craft, and listening closely to what viewers truly enjoy."},
+    {num:"150K+",title:"150K+ Family Today",quote:"150K+ hearts behind AKSHAY CREATION—grateful for every share, comment, and moment together."},
+    {num:"200K",title:"Next Goal: 200K & Beyond",quote:"Keep creating, stay grounded, and inspire others to start before they feel 100% ready."}
+  ];
+  tl.innerHTML=nodes.map((n,i)=>`
+    <div class="ms-node" style="animation-delay:${i*90}ms">
+      <div class="row"><span class="ms-num">${esc(n.num)}</span><span class="badge">Milestone</span></div>
+      <h3 style="margin:6px 0 0">${esc(n.title)}</h3>
+      <p class="ms-quote">${esc(n.quote)}</p>
+      <div class="ms-avatar-row">
+        <img src="${link(pic)}" alt="Akshay">
+        <span class="small" style="color:#d6c4a5">AKSHAY CREATION • Step ${i+1} of ${nodes.length}</span>
+      </div>
+    </div>
+  `).join("");
+  pg.hidden=false;
+  document.body.style.overflow="hidden";
+  syncHistoryTrap();
+}
+function closeMilestoneStoryPage(){
+  const pg=$("milestoneStoryPage");
+  if(!pg)return;
+  pg.hidden=true;
+  if($("adm")&&$("adm").hidden)document.body.style.overflow="";
 }
 
 function getSavedCreatorPhoto(){
@@ -835,26 +957,6 @@ document.addEventListener("submit",async e=>{
   toast("Profile picture, stats & family count updated!");
 });
 
-/* Milestone Journey Animation: 50 -> 10K -> 100K -> 150K+ */
-(function(){
-  const stages=[
-    {label:"50",text:"50"},
-    {label:"10K",text:"10K"},
-    {label:"100K",text:"100K"},
-    {label:"150K+",text:"150K+"}
-  ];
-  let idx=0;
-  setInterval(()=>{
-    if(document.visibilityState==="hidden")return;
-    idx=(idx+1)%stages.length;
-    const ctr=$("journeyAnimCounter");
-    if(ctr)ctr.textContent=stages[idx].text;
-    document.querySelectorAll("#journeySteps .j-step").forEach((el,i)=>{
-      el.classList.toggle("hit",i<=idx);
-    });
-  },1800);
-})();
-
 function syncServiceFormUI(){
   const sel=$("srvTypeSelect");
   const box=$("srvDynamicBox");
@@ -895,9 +997,10 @@ let ignoreNextPop=false;
 function isAnyOverlayOpen(){
   const mOpen=!!($("m")&&$("m").classList.contains("open"));
   const vaOpen=!!($("viewAllPage")&&!$("viewAllPage").hidden);
+  const msOpen=!!($("milestoneStoryPage")&&!$("milestoneStoryPage").hidden);
   const admOpen=!!($("adm")&&!$("adm").hidden);
   const tpOpen=!!($("tpanel")&&$("tpanel").classList.contains("open"));
-  return mOpen||vaOpen||admOpen||tpOpen;
+  return mOpen||vaOpen||msOpen||admOpen||tpOpen;
 }
 function closeTopOverlay(fromPop){
   if($("m")&&$("m").classList.contains("open")){
@@ -906,6 +1009,10 @@ function closeTopOverlay(fromPop){
   }
   if($("tpanel")&&$("tpanel").classList.contains("open")){
     $("tpanel").classList.remove("open");
+    return true;
+  }
+  if($("milestoneStoryPage")&&!$("milestoneStoryPage").hidden){
+    closeMilestoneStoryPage();
     return true;
   }
   if($("viewAllPage")&&!$("viewAllPage").hidden){
@@ -933,7 +1040,6 @@ addEventListener("popstate",()=>{
   closeTopOverlay(true);
 });
 
-/* Starts around 603 and increases gradually over time */
 function computeCurrentAppliedCount(){
   const baseStart=603;
   const anchorMs=new Date("2026-11-30T00:00:00Z").getTime();
@@ -1279,22 +1385,6 @@ function closeViewAllPage(){
   if(!pg)return;
   pg.hidden=true;
   if($("adm")&&$("adm").hidden)document.body.style.overflow="";
-}
-
-function triggerInstallApp(){
-  if(deferredInstallPrompt){
-    deferredInstallPrompt.prompt();
-    deferredInstallPrompt.userChoice.then(()=>{deferredInstallPrompt=null});
-    return;
-  }
-  openM(head("Install AKSHAY CREATION App")+`
-    <p class="sub small" style="margin-bottom:10px">Add AKSHAY CREATION to your device home screen for instant one-tap access.</p>
-    <div class="receipt-card">
-      <div class="summary-row"><span>Android / Chrome</span><strong>Tap ⋮ menu → Add to Home screen / Install app</strong></div>
-      <div class="summary-row"><span>iPhone / Safari</span><strong>Tap Share ⎋ → Add to Home Screen</strong></div>
-      <div class="summary-row"><span>Desktop</span><strong>Click Install icon in address bar</strong></div>
-    </div>
-  `);
 }
 
 function openApplySellerModal(){
@@ -1824,6 +1914,7 @@ async function loadPublic(){try{
   renderCreatorsSpotlightAndDirectory();
   setupRotatingTrack("helpList","helpRotBar","helpDots",3000,4500);
   renderStoreProductsGrid();
+  renderEditorAppsSection();
   applySectionVisibility();
 
   const totalStoreCount=getAllStoreProducts().length;
@@ -1848,6 +1939,7 @@ const TABS=[
   ["creators","Creators","creators"],
   ["sellers","Seller Apps"],
   ["creatorpacks","Creator Packs"],
+  ["editorapps","Creator Apps"],
   ["charity","Help campaigns","charity_campaigns"],
   ["products","Products","products"],
   ["orders","Orders","orders"],
@@ -1876,7 +1968,7 @@ const F={
 const HIDE=["id","status","active","password","avatar_url","image_url","media_url","banner_url","download_url","options","counts"];
 
 function matchesAdminFilter(r){
-  if(tab==="overview"||tab==="controls"||tab==="themestats")return true;
+  if(tab==="overview"||tab==="controls"||tab==="editorapps"||tab==="themestats")return true;
   const q=admFilterQuery.trim().toLowerCase();
   if(!q)return true;
   return JSON.stringify(r).toLowerCase().includes(q);
@@ -1979,6 +2071,26 @@ function renderCodeDecoderBoxHtml(){
       <button type="button" class="btn sm pri" data-act="runCodeDecoder">Decode</button>
     </div>
     ${resHtml}
+  </div>`;
+}
+
+function renderEditorAppsAdminTabHtml(){
+  const apps=getEditorApps();
+  return `<div class="g2">
+    <div class="card">
+      <h3 style="margin-top:0">Add Editor / Creator App</h3>
+      <form id="addEditorAppForm">
+        <label>App Name *</label><input name="name" required placeholder="e.g. CapCut">
+        <label>Tag / Category *</label><input name="tag" required placeholder="e.g. Video Editing">
+        <label>Description *</label><textarea name="desc" rows="2" required placeholder="Short note for editors..."></textarea>
+        <label>Official Link (Optional)</label><input name="url" type="url" placeholder="https://...">
+        <button class="btn pri full">Add App to Site</button>
+      </form>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Listed Apps (${apps.length})</h3>
+      ${apps.map(a=>`<div class="receipt-card"><div class="row"><strong>${esc(a.name)}</strong><button type="button" class="btn sm" data-act="delEditorApp" data-aid="${esc(a.id)}">Remove</button></div><div class="small sub">${esc(a.tag)} • ${esc(a.desc)}</div></div>`).join("")}
+    </div>
   </div>`;
 }
 
@@ -2232,16 +2344,21 @@ function admRender(){if(!dash)return;
   const allBookings=getAllBookingsList();
   const cPacks=getCreatorSubmittedPacks();
   const sApps=getSellerApplications();
+  const eApps=getEditorApps();
   $("anav").innerHTML=TABS.map(([k,l,d])=>{
-    const cnt=k==="bookings"?allBookings.length:(k==="creatorpacks"?cPacks.length:(k==="sellers"?sApps.length:(d?(dash[d]||[]).length:null)));
+    const cnt=k==="bookings"?allBookings.length:(k==="creatorpacks"?cPacks.length:(k==="sellers"?sApps.length:(k==="editorapps"?eApps.length:(d?(dash[d]||[]).length:null))));
     return `<button type="button" data-act="tab" data-k="${k}" class="${tab===k?"on":""}">${l}${cnt!=null?`<i>${cnt}</i>`:""}</button>`;
   }).join("");
   $("atitle").textContent=TABS.find(t=>t[0]===tab)[1];$("auser").textContent=(dash.username||"")+" • "+(dash.role||"");
   const filterInp=$("admSearchInput");
-  if(filterInp)filterInp.hidden=(tab==="overview"||tab==="controls"||tab==="themestats");
+  if(filterInp)filterInp.hidden=(tab==="overview"||tab==="controls"||tab==="editorapps"||tab==="themestats");
   const b=$("abody");
   if(tab==="controls"){
     b.innerHTML=renderSectionControlsTabHtml();
+    return;
+  }
+  if(tab==="editorapps"){
+    b.innerHTML=renderEditorAppsAdminTabHtml();
     return;
   }
   if(tab==="themestats"){
@@ -2259,7 +2376,7 @@ function admRender(){if(!dash)return;
   if(tab==="overview"){
     const pc=(dash.creators||[]).filter(c=>c.status!=="approved"),po=(dash.orders||[]).filter(o=>o.status==="PENDING"),pb=allBookings.filter(x=>x.price_approval_status!=="approved"),pp=cPacks.filter(x=>x.status!=="approved"),ps=sApps.filter(x=>x.status!=="approved");
     b.innerHTML=renderCodeDecoderBoxHtml()+`<div class="tiles">${TABS.slice(1).map(([k,l,d])=>{
-      const cnt=k==="bookings"?allBookings.length:(k==="creatorpacks"?cPacks.length:(k==="sellers"?sApps.length:(d?(dash[d]||[]).length:null)));
+      const cnt=k==="bookings"?allBookings.length:(k==="creatorpacks"?cPacks.length:(k==="sellers"?sApps.length:(k==="editorapps"?eApps.length:(d?(dash[d]||[]).length:null))));
       return `<button type="button" class="tile" data-act="tab" data-k="${k}"><b>${cnt!=null?cnt:"10"}</b>${l}</button>`;
     }).join("")}</div><div class="real-box" style="margin-bottom:18px"><strong>Portal Quick Pulse:</strong> ${pc.length} creator(s) • ${ps.length} seller app(s) • ${pp.length} pack(s) • ${po.length} order(s) • ${pb.length} booking(s) awaiting review.</div><h3>Creators waiting for approval (${pc.length})</h3>${pc.length?`<div class="recs">${pc.map(r=>card("creators",r)).join("")}</div>`:`<p class="sub">Nothing waiting.</p>`}<h3 style="margin-top:22px">Orders waiting for payment check (${po.length})</h3>${po.length?`<div class="recs">${po.map(r=>card("orders",r)).join("")}</div>`:`<p class="sub">No pending orders.</p>`}`;
     return;
@@ -2313,6 +2430,8 @@ const ACT={
  close(){closeM()},
  openViewAllPage,
  closeViewAllPage(){closeViewAllPage()},
+ openMilestoneStory:openMilestoneStoryPage,
+ closeMilestoneStory:closeMilestoneStoryPage,
  installApp:triggerInstallApp,
  toggleSec(d){
    const secKey=d.sec;
@@ -2329,6 +2448,13 @@ const ACT={
    applySectionVisibility();
    admRender();
    toast("Vacancy removed.");
+ },
+ delEditorApp(d){
+   const next=getEditorApps().filter(a=>String(a.id)!==String(d.aid));
+   saveEditorApps(next);
+   renderEditorAppsSection();
+   admRender();
+   toast("Tool removed.");
  },
  applySellerModal:openApplySellerModal,
  approveSellerApp(d){
@@ -2699,6 +2825,22 @@ const FORM={
   await post("/api/admin/"+res,{action:id?"update":"create",id:id?+id:undefined,data:x});closeM();toast("Saved");await loadDash();loadPublic()}};
 
 document.addEventListener("submit",e=>{
+  if(e.target&&e.target.id==="addEditorAppForm"){
+    e.preventDefault();
+    const raw=fd(e.target);
+    const list=getEditorApps();
+    list.unshift({
+      id:"app_"+Date.now(),
+      name:String(raw.name||"").trim(),
+      tag:String(raw.tag||"Tool").trim(),
+      desc:String(raw.desc||"").trim(),
+      url:String(raw.url||"").trim()
+    });
+    saveEditorApps(list);
+    renderEditorAppsSection();
+    admRender();
+    toast("Editor app added!");
+  }
   if(e.target&&e.target.id==="addVacancyForm"){
     e.preventDefault();
     const raw=fd(e.target);
@@ -2915,6 +3057,7 @@ if(!reduce)setTimeout(()=>document.querySelectorAll("[data-count]").forEach(el=>
 
 syncServiceFormUI();
 updateCurrentAppliedBadge();
+renderEditorAppsSection();
 applySectionVisibility();
 renderSocialLive();
 reveal();
