@@ -70,17 +70,29 @@ a{color:inherit;text-decoration:none}
 h1,h2,h3,.brand,.big{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;font-style:normal}
 .wrap{max-width:1100px;margin:0 auto;padding:0 18px}
 
+/* Oversized Kinetic Watermark + Asymmetric Bento + Chapter Rail */
+.hero-watermark{position:absolute;inset:auto 0 -18px 0;text-align:center;font-family:"Bodoni Moda",serif;font-weight:700;font-size:clamp(4.5rem,20vw,15rem);line-height:.82;letter-spacing:.08em;color:rgba(var(--gl),.055);pointer-events:none;user-select:none;z-index:0;transition:transform .25s ease-out}
+.chapter-rail{display:flex;gap:8px;overflow-x:auto;padding:10px 18px;background:rgba(var(--gl),.03);border-bottom:1px solid var(--line);scrollbar-width:none}
+.chapter-rail::-webkit-scrollbar{display:none}
+.chap-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;background:var(--in);border:1px solid var(--line);color:var(--muted);font-size:.78rem;font-weight:700;white-space:nowrap;transition:all .2s ease}
+.chap-btn:hover,.chap-btn.active{border-color:var(--gold);color:var(--gold2);background:rgba(var(--gl),.14);transform:translateY(-1px)}
+.bento-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:14px}
+@media(min-width:860px){
+  .bento-grid{grid-template-columns:1.35fr 1fr}
+  .bento-main{grid-row:span 2}
+}
+.pillar-num{font-family:"Bodoni Moda",serif;font-size:1.75rem;color:var(--gold2);line-height:1}
+
 @media(min-width:992px){
   .wrap{max-width:1240px;padding:0 36px}
-  .hero{padding:88px 0 74px;background:radial-gradient(circle at 82% 14%,rgba(var(--gl),.25),transparent 48%),radial-gradient(circle at 14% 88%,rgba(var(--okl),.2),transparent 50%)}
+  .hero{padding:88px 0 76px;background:radial-gradient(circle at 82% 14%,rgba(var(--gl),.25),transparent 48%),radial-gradient(circle at 14% 88%,rgba(var(--okl),.2),transparent 50%)}
   .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
-  .hero .stats{grid-column:1/-1}
-  .hero .milestone-box{grid-column:1/-1}
-  .desktop-showcase-panel{background:linear-gradient(155deg,rgba(var(--c2l),.45),var(--card));border:1px solid var(--gold);border-radius:18px;padding:24px;box-shadow:0 20px 46px rgba(0,0,0,.42)}
+  .hero .stats,.hero .milestone-box{grid-column:1/-1}
+  .desktop-showcase-panel{display:block;background:linear-gradient(155deg,rgba(var(--c2l),.45),var(--card));border:1px solid var(--gold);border-radius:18px;padding:24px;box-shadow:0 20px 46px rgba(0,0,0,.42)}
 }
 .desktop-showcase-panel{display:none}
-@media(min-width:992px){.desktop-showcase-panel{display:block}}
 
+/* Separate Milestone Story Page */
 .milestone-story-page{position:fixed;inset:0;z-index:480;background:radial-gradient(circle at 50% 0%,rgba(245,158,11,.18),#0a0704 58%);overflow-y:auto;padding:0 0 80px;color:#fff7ed}
 .milestone-story-page[hidden]{display:none!important}
 .ms-top{position:sticky;top:0;z-index:12;background:rgba(10,7,4,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(245,158,11,.35);padding:12px 18px}
@@ -348,8 +360,18 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
 <nav class="links"><a href="#about">About</a><a href="#creators">Creators</a><a href="#help" id="navHelp" hidden>Help</a><a href="#store">Store</a><a href="#editorapps">Creator Apps</a><a href="#services" id="navServices" hidden>Services</a><a href="#vacancies" id="navVacancies" hidden>Vacancies</a><a href="#care">Support</a><a href="#community">Community</a><a href="#faq">FAQ</a></nav>
 </div></header>
 
+<div class="chapter-rail" aria-label="Chapter quick jump">
+  <div class="wrap" style="display:flex;gap:8px;padding:0;align-items:center">
+    <a class="chap-btn active" href="#home">01 INTRO</a>
+    <a class="chap-btn" href="#about">02 PORTFOLIO</a>
+    <a class="chap-btn" href="#creators">03 CREATORS</a>
+    <a class="chap-btn" href="#store">04 STORE</a>
+    <a class="chap-btn" href="#community">05 COMMUNITY</a>
+  </div>
+</div>
+
 <main>
-<section class="hero" id="home"><div class="orb o1"></div><div class="orb o2"></div><span class="floaty" style="left:8%;top:12%;animation-delay:0s">🎬</span><span class="floaty" style="left:78%;top:8%;animation-delay:-1.2s">🎧</span><span class="floaty" style="left:88%;top:34%;animation-delay:-2.4s">📸</span><span class="floaty" style="left:62%;top:58%;animation-delay:-3.1s">✨</span><span class="floaty" style="left:10%;top:70%;animation-delay:-4s">💖</span><span class="floaty" style="left:80%;top:74%;animation-delay:-1.8s">🎥</span><span class="floaty" style="left:44%;top:6%;animation-delay:-2.9s">🚀</span><div class="wrap">
+<section class="hero" id="home"><div class="hero-watermark" id="heroWatermark">AKSHAY</div><div class="orb o1"></div><div class="orb o2"></div><span class="floaty" style="left:8%;top:12%;animation-delay:0s">🎬</span><span class="floaty" style="left:78%;top:8%;animation-delay:-1.2s">🎧</span><span class="floaty" style="left:88%;top:34%;animation-delay:-2.4s">📸</span><span class="floaty" style="left:62%;top:58%;animation-delay:-3.1s">✨</span><span class="floaty" style="left:10%;top:70%;animation-delay:-4s">💖</span><span class="floaty" style="left:80%;top:74%;animation-delay:-1.8s">🎥</span><span class="floaty" style="left:44%;top:6%;animation-delay:-2.9s">🚀</span><div class="wrap">
 <div>
 <div class="pill">Creator Portfolio &amp; Hub • Kerala, India</div>
 <h1><span>Create.</span><span>Connect.</span><span>Inspire.</span></h1>
@@ -395,12 +417,32 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
 <div class="quick-strip"><div class="wrap"><a class="q-chip" href="#creators">🌟 Creators</a><a class="q-chip" href="#store">🛍️ Digital Store</a><a class="q-chip" href="#editorapps">✂️ Creator Apps</a><button type="button" class="q-chip" data-act="applySellerModal">✍️ Apply as Seller</button><button type="button" class="q-chip" data-act="openMilestoneStory">📖 0 → 1M Journey</button><a class="q-chip" href="#community-polls">🗳️ Live Polls</a><button type="button" class="q-chip" data-act="shoutoutModal">💬 Video Idea / Shoutout</button><button type="button" class="q-chip" data-act="installApp">📲 Install App</button></div></div>
 
 <section class="alt" id="about"><div class="wrap">
-<div class="head"><div class="tag">About Me</div><h2>One Vision. One Journey. <span class="wig bn">🚀</span></h2><p class="sub">Proudly from Kerala, India. Every subscriber matters, and every bit of support means the world.</p></div>
-<div class="g3">
-<div class="card"><span class="badge">The Family</span><h3 id="aboutFamTitle">155.9K+ Strong Fam</h3><p class="sub">You're part of my story. Your time and trust will never be taken for granted.</p></div>
-<div class="card"><span class="badge">The Content</span><h3>Fresh Ideas &amp; Vibes</h3><p class="sub">Entertainment, creative storytelling, and a community that grows together.</p></div>
-<div class="card"><span class="badge">Collaborations</span><h3>Let's Connect</h3><p class="sub" style="margin-bottom:12px">Business inquiries: <strong>collab.akshaycreation@gmail.com</strong></p><button type="button" class="btn sm" data-act="mediaKit">📊 Open Brand Media Kit</button></div>
-</div></div></section>
+<div class="head"><div class="tag">Portfolio &amp; Chapters</div><h2>Crafted to Inspire. Built to Connect. <span class="wig bn">🚀</span></h2><p class="sub">Proudly from Kerala, India. Every subscriber matters, and every bit of support means the world.</p></div>
+
+<div class="bento-grid">
+  <div class="card bento-main" style="display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(150deg,rgba(var(--c2l),.45),var(--card))">
+    <div>
+      <span class="badge ok">01 • Creator Journey</span>
+      <h3 id="aboutFamTitle" style="font-size:1.75rem;margin-top:12px">155.9K+ Strong Fam</h3>
+      <p class="sub" style="margin-top:8px">From starting at zero to crossing 150K+ on the road to 1 Million—every video, reel, and community moment is shaped with passion.</p>
+    </div>
+    <div class="btns" style="margin:18px 0 0">
+      <button type="button" class="btn pri sm" data-act="openMilestoneStory">📖 Read 0 → 1M Story ↗</button>
+      <button type="button" class="btn sm" data-act="mediaKit">📊 Brand Media Kit</button>
+    </div>
+  </div>
+  <div class="card">
+    <span class="pillar-num">02</span>
+    <h3>Shorts, Reels &amp; Tech</h3>
+    <p class="sub small">Fast-paced storytelling, creator tools, and relatable content designed for mobile &amp; desktop.</p>
+  </div>
+  <div class="card">
+    <span class="pillar-num">03</span>
+    <h3>Digital Store &amp; Tools</h3>
+    <p class="sub small">Verified creator assets, editing apps like CapCut, and direct community interaction.</p>
+  </div>
+</div>
+</div></section>
 
 <section id="creators"><div class="wrap">
 <div class="head row" style="align-items:flex-end"><div><div class="tag">Creator Spotlight</div><h2>Creators of the Week <span class="wig wig">🌟</span></h2><p class="sub">Approved community creators appear here once reviewed and published.</p></div>
@@ -527,7 +569,6 @@ body.adm-open .fab,body.adm-open .tpanel{display:none!important}
 
 <footer><div class="wrap"><p><strong>AKSHAY CREATION</strong> • Create. Connect. Inspire.</p><p>Business: collab.akshaycreation@gmail.com</p></div></footer>
 
-<!-- Separate Milestone Story Page (0 -> 50 -> 100 -> 500 -> 1K -> 10K -> 50K -> 100K -> 150K+ -> 200K -> 500K -> 1M) -->
 <div class="milestone-story-page" id="milestoneStoryPage" hidden>
   <div class="ms-top">
     <div class="wrap row">
@@ -723,7 +764,6 @@ function applySectionVisibility(){
   }
 }
 
-/* Separate Milestone Story Page: 0 -> 50 -> 100 -> 500 -> 1K -> 10K -> 50K -> 100K -> 150K+ -> 200K -> 500K -> 1M */
 function openMilestoneStoryPage(){
   const pg=$("milestoneStoryPage");
   const tl=$("milestoneStoryTimeline");
@@ -3044,15 +3084,15 @@ goTop();addEventListener("pageshow",goTop);addEventListener("load",goTop);
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function burst(x,y,set,n){if(reduce)return;const em=set||["❤️","✨","⭐","🎉","💖","🎬"];n=n||6;for(let i=0;i<n;i++){const s=document.createElement("span");s.className="pt";s.textContent=em[(Math.random()*em.length)|0];const a=Math.random()*Math.PI*2,d=50+Math.random()*80;s.style.cssText="left:"+x+"px;top:"+y+"px;--dx:"+Math.cos(a)*d+"px;--dy:"+(Math.sin(a)*d-30)+"px;--rot:"+((Math.random()*120-60)|0)+"deg";document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}}
 function confetti(){burst(innerWidth/2,innerHeight/2.3,["🎉","✨","🎊","💖","⭐"],18)}
-document.addEventListener("click",e=>{const b=e.target.closest(".btn,.poll:not(:disabled),.tab,.fab,.cr-pill,.cr-lookup-btn,.q-chip");if(b&&!b.closest("#adm"))burst(e.clientX,e.clientY,null,5)},true);
+document.addEventListener("click",e=>{const b=e.target.closest(".btn,.poll:not(:disabled),.tab,.fab,.cr-pill,.cr-lookup-btn,.q-chip,.chap-btn");if(b&&!b.closest("#adm"))burst(e.clientX,e.clientY,null,5)},true);
 (function(){const el=$("typer");if(!el)return;const words=["Shorts Creator 🎬","Reels Storyteller 📸","Video Editor ✂️","Kerala Creator 🌴","Community Builder 💖"];
   if(reduce){el.textContent=words[0];return}
   let w=0,i=0,del=false;(function tick(){const cur=Array.from(words[w]);el.textContent=cur.slice(0,i).join("");
     if(!del&&i<cur.length){i++;setTimeout(tick,90)}else if(!del){del=true;setTimeout(tick,1500)}else if(i>0){i--;setTimeout(tick,40)}else{del=false;w=(w+1)%words.length;setTimeout(tick,300)}})()})();
 if(!reduce)setTimeout(()=>document.querySelectorAll("[data-count]").forEach(el=>{const to=+el.dataset.count,suf=el.dataset.suf||"";let t0=null;(function f(t){t0=t0||t;const k=Math.min(1,(t-t0)/1500);el.textContent=Math.round(to*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(f)})(performance.now())}),900);
 (function(){const hero=$("home");if(!hero||reduce)return;for(let i=0;i<14;i++){const s=document.createElement("i");s.className="star";s.style.cssText="left:"+(Math.random()*100)+"%;top:"+(Math.random()*100)+"%;animation-delay:"+(Math.random()*3).toFixed(2)+"s;animation-duration:"+(2+Math.random()*3).toFixed(1)+"s";hero.appendChild(s)}})();
-(function(){const bar=$("progress"),top=$("topBtn");let busy=false;
-  addEventListener("scroll",()=>{if(busy)return;busy=true;requestAnimationFrame(()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+"%";top.classList.toggle("show",scrollY>700);busy=false})},{passive:true});
+(function(){const bar=$("progress"),top=$("topBtn"),wm=$("heroWatermark");let busy=false;
+  addEventListener("scroll",()=>{if(busy)return;busy=true;requestAnimationFrame(()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+"%";top.classList.toggle("show",scrollY>700);if(wm&&scrollY<900)wm.style.transform="translate3d(0,"+(scrollY*0.18).toFixed(1)+"px,0)";busy=false})},{passive:true});
   top.addEventListener("click",()=>{burst(innerWidth-40,innerHeight-40,["🚀","✨","💨"],8);scrollTo({top:0,behavior:"smooth"})})})();
 (function(){
   const panel=$("tpanel"),btn=$("themeBtn");
