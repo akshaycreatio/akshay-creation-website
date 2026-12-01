@@ -1,622 +1,133 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#08050a">
-<title>AKSHAY CREATION — 2027 Comeback</title>
+<meta name="description" content="AKSHAY CREATION — Cinematic Shorts, Reels and creator stories from Kerala. Create. Connect. Inspire.">
+<meta property="og:title" content="AKSHAY CREATION — Create. Connect. Inspire.">
+<meta property="og:description" content="Cinematic Shorts, Reels and tech stories from Kerala.">
+<meta property="og:type" content="website">
+<title>AKSHAY CREATION — Create. Connect. Inspire.</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%2308050a'/%3E%3Ctext x='96' y='118' text-anchor='middle' fill='%23ff4d6d' font-family='Impact,Arial,sans-serif' font-size='78'%3EAK%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Kaushan+Script&family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Kaushan+Script&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#08050a;--card:#150b13;--red:#e11d48;--pink:#ff4d6d;--gold:#ffc233;--ok:#4ade80;--paper:#f7f2ee;--mut:#a89aa4;--line:rgba(255,255,255,.13);--disp:"Bebas Neue",Impact,"Arial Narrow",sans-serif;--scr:"Kaushan Script",cursive;color-scheme:dark}
-html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);background:var(--ink)}
-*{box-sizing:border-box;margin:0}
-body{background:var(--ink);color:var(--paper);font:400 16px/1.65 Montserrat,system-ui,sans-serif;overflow-x:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-a{color:inherit;text-decoration:none}
-.w{max-width:1240px;margin:0 auto;padding:0 22px}
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:55;background:rgba(8,5,10,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav .w{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;padding-top:10px;padding-bottom:8px}
-.brand{display:flex;align-items:center;gap:10px;font:400 1.5rem var(--disp);letter-spacing:.12em;white-space:nowrap}
-.yt{width:28px;height:20px;border-radius:6px;background:#e50914;display:grid;place-items:center;flex:0 0 28px}.yt:after{content:"";border:4.5px solid transparent;border-left:8px solid #fff;border-right:0;margin-left:2px}
-.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;width:100%;order:3}.links::-webkit-scrollbar{display:none}
-.links a{padding:6px 12px;font-size:.82rem;font-weight:600;color:var(--mut);white-space:nowrap}.links a:hover{color:var(--paper)}
-@media(min-width:860px){.links{width:auto;order:0;margin-left:auto}}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;border-radius:999px;border:1px solid var(--line);font:600 .86rem Montserrat,sans-serif;color:var(--paper);background:transparent;cursor:pointer;transition:.2s}
-.btn:hover{border-color:var(--pink);background:rgba(225,29,72,.16)}.btn.p{background:var(--red);border-color:var(--red)}.btn.p:hover{background:var(--pink)}.btn.sm{padding:7px 14px;font-size:.8rem}.btn.full{width:100%}.btn:disabled{opacity:.4;cursor:not-allowed}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-
-/* hero scene */
-.hero{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;background:var(--ink)}
-.ly{position:absolute;inset:-2% -3%;will-change:transform;pointer-events:none}
-.sky{background:linear-gradient(#1a0612,#3b0a1c 45%,#14060f 75%,var(--ink))}
-.sky i{position:absolute;border-radius:50%;background:#fff;opacity:.5;animation:tw 3s infinite alternate}@keyframes tw{to{opacity:.1}}
-.moon{position:absolute;right:11%;top:13%;width:clamp(150px,23vw,330px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 62% 60%,rgba(0,0,0,.18) 0 9%,transparent 10%),radial-gradient(circle at 30% 66%,rgba(0,0,0,.14) 0 6%,transparent 7%),radial-gradient(circle at 35% 30%,#ff6b84,#d4153f 55%,#8c0a28);box-shadow:0 0 90px 30px rgba(225,29,72,.38),0 0 240px 90px rgba(225,29,72,.2)}
-.ly svg{position:absolute;display:block}
-.mtn{left:0;bottom:12%;width:100%;height:44%}
-.temple{left:6%;bottom:13%;width:clamp(300px,42vw,640px)}.win{fill:var(--gold);filter:drop-shadow(0 0 5px #ffb000)}
-.torii{right:9%;bottom:9%;width:clamp(120px,16vw,250px)}
-.hills{left:0;bottom:0;width:100%;height:22%}
-.brl{left:0;bottom:4%;width:clamp(200px,34vw,480px)}.brr{right:0;bottom:4%;width:clamp(200px,34vw,480px);transform:scaleX(-1)}
-.big{position:absolute;left:0;right:0;bottom:-.06em;z-index:3;text-align:center;font:400 clamp(6rem,25vw,23rem)/.8 var(--disp);letter-spacing:.07em;background:linear-gradient(180deg,#fff 30%,rgba(255,255,255,.08));-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none;user-select:none;will-change:transform}
-#petals{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
-.vig{position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.65))}
-.hin{position:relative;z-index:7;padding-top:11vh;padding-bottom:140px}
-.ht{font:400 clamp(3.6rem,10vw,8.4rem)/.86 var(--disp);letter-spacing:.01em;text-shadow:0 4px 40px rgba(0,0,0,.6)}
-.ht em{display:block;font:400 .85em/1.05 var(--scr);color:var(--pink);font-style:normal;margin-top:.08em}
-.hp{max-width:480px;color:#d9ced3;margin:22px 0;text-shadow:0 2px 14px #000}
-.typer{font-weight:800;color:var(--gold);margin-bottom:22px;min-height:1.7em}.typer i{display:inline-block;width:2px;height:1.05em;background:var(--gold);margin-left:3px;vertical-align:-3px;animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.hero:not(.go) .rise{opacity:0}.go .rise{animation:rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*.14s)}@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
-.chap{position:absolute;left:22px;bottom:20px;z-index:8;display:flex;gap:18px;font:600 .8rem Montserrat}
-.chap a{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.35);transition:.2s}.chap a:first-child,.chap a:hover{background:var(--red);border-color:var(--red)}
-.vt{position:absolute;right:16px;top:50%;z-index:8;writing-mode:vertical-rl;font:400 1.3rem var(--disp);letter-spacing:.35em;color:rgba(255,255,255,.75);transform:translateY(-50%)}
-
-/* sections */
-.tick{overflow:hidden;border-block:1px solid var(--line);background:#0e060c;padding:12px 0}.tick div{display:flex;gap:46px;width:max-content;animation:mq 34s linear infinite}.tick span{font:400 1.5rem var(--disp);letter-spacing:.1em;color:var(--pink);white-space:nowrap}@keyframes mq{to{transform:translateX(-50%)}}
-section{padding:84px 0;border-top:1px solid var(--line)}
-.k{font:400 1.2rem var(--scr);color:var(--pink)}
-h2{font:400 clamp(2.6rem,6.5vw,5rem)/.95 var(--disp);letter-spacing:.015em;margin:6px 0 12px}
-.sub{color:var(--mut);max-width:620px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:34px 0 18px}@media(min-width:860px){.stats{grid-template-columns:repeat(4,1fr)}}
-.stat{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--card)}.stat b{display:block;font:400 2.8rem/1 var(--disp);color:var(--gold)}.stat span{font-size:.8rem;color:var(--mut)}
-.bar{height:10px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
-.tl{position:relative;max-width:920px;margin:44px auto 0;padding-left:30px;border-left:2px solid var(--line)}
-.nd{position:relative;margin-bottom:26px;padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(150deg,#1d0c17,var(--card));opacity:0;transform:translateY(30px);transition:.8s cubic-bezier(.16,1,.3,1)}.nd.in{opacity:1;transform:none}
-.nd:before{content:"";position:absolute;left:-39px;top:30px;width:14px;height:14px;border-radius:50%;background:var(--pink);box-shadow:0 0 16px var(--red)}
-.nd.now{border-color:var(--gold)}.nd.now:before{background:var(--gold);box-shadow:0 0 18px var(--gold)}
-.nd .n{font:400 3.4rem/1 var(--disp);color:var(--pink)}.nd.now .n{color:var(--gold)}.nd h3{font:600 1.05rem Montserrat;margin:6px 0 4px}.nd p{color:var(--mut);font-size:.92rem}
-@media(min-width:900px){.tl{border:0;padding:0}.tl:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--line)}.nd{width:46%}.nd:nth-child(even){margin-left:auto}.nd:before{left:auto;right:calc(-8.7% - 8px)}.nd:nth-child(even):before{right:auto;left:calc(-8.7% - 8px)}}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:30px}
-.card{border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--card);transition:.25s}.card:hover{border-color:var(--pink);transform:translateY(-3px)}
-.card h3{font:400 1.9rem/1 var(--disp);letter-spacing:.04em;margin:10px 0 6px}.card p{color:var(--mut);font-size:.92rem;margin-bottom:14px}
-.ic{width:54px;height:54px;color:var(--pink)}
-.tag{display:inline-block;padding:3px 12px;border:1px solid var(--line);border-radius:999px;font-size:.72rem;font-weight:600;color:var(--gold)}
-.tag.ok{color:var(--ok);border-color:rgba(74,222,128,.45)}
-.price{font:400 2rem/1 var(--disp);color:var(--gold)}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}.pill{padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mut);font:600 .82rem Montserrat;cursor:pointer}.pill.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
-.split{display:grid;gap:30px;margin-top:30px}@media(min-width:900px){.split{grid-template-columns:1fr 1fr;align-items:start}}
-.poll{width:100%;text-align:left;padding:12px 14px;margin-top:10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--paper);font:500 .9rem Montserrat;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}.poll:hover:not(:disabled),.poll.on{border-color:var(--gold);background:rgba(255,194,51,.12)}.poll:disabled{opacity:.7;cursor:not-allowed}
-label{display:block;font-size:.8rem;font-weight:600;color:var(--gold);margin-top:12px}
-input,select,textarea{width:100%;margin-top:5px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--paper);font:400 .95rem Montserrat,sans-serif}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pink)}select option{background:#150b13}
-.chk{display:flex;gap:10px;align-items:center;font-weight:400;color:var(--paper);margin-top:10px}.chk input{width:auto;margin:0}
-.qrb{background:#fff;border-radius:16px;padding:16px;display:grid;place-items:center;width:232px;min-height:232px;margin:16px auto;color:#222;font-size:.8rem;text-align:center}
-.chip{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:.84rem;word-break:break-all}
-footer{padding:40px 0;border-top:1px solid var(--red);text-align:center;color:var(--mut);font-size:.88rem}footer b{font:400 1.6rem var(--disp);letter-spacing:.14em;color:var(--paper)}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;background:var(--red);color:#fff;padding:12px 22px;border-radius:12px;z-index:200;font-weight:600;transition:.3s;pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
-
-/* modal & admin portal */
-.m{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(0,0,0,.84);overflow:auto}.m.open{display:flex}
-.mbox{width:100%;max-width:460px;max-height:90vh;overflow:auto;background:#140912;border:1px solid var(--pink);border-radius:16px;padding:22px;color:var(--paper)}
-.adm{position:fixed;inset:0;z-index:110;background:var(--ink);overflow:auto}.adm[hidden]{display:none!important}
-.atop{position:sticky;top:0;z-index:5;background:#0e060c;border-bottom:1px solid var(--line);padding:12px 16px}
-.anav{display:flex;gap:6px;overflow-x:auto;padding-top:10px;scrollbar-width:none}.anav::-webkit-scrollbar{display:none}
-.anav button{white-space:nowrap;padding:7px 14px;border-radius:8px;background:none;border:0;color:var(--mut);font:600 .84rem Montserrat;cursor:pointer}.anav button.on{background:rgba(225,29,72,.22);color:var(--gold)}
-.abody{padding:20px 16px 60px;max-width:1120px;margin:0 auto}
-.kv{display:flex;justify-content:space-between;gap:12px;font-size:.82rem;padding:5px 0;border-bottom:1px solid var(--line)}.kv span{color:var(--mut)}.kv b{text-align:right;overflow-wrap:anywhere;max-width:62%}
-
-/* 2027 intro */
-#intro{position:fixed;inset:0;z-index:100;background:#000;overflow:hidden;transition:opacity .9s}#intro.off{opacity:0;pointer-events:none}
-.st{position:absolute;left:0;right:0;text-align:center;padding:0 16px;font-size:clamp(1.8rem,6.2vw,4.6rem);line-height:1.1;animation:wipe .9s cubic-bezier(.7,0,.2,1) both}
-@keyframes wipe{from{clip-path:inset(-15% 100% -15% 0);opacity:0}to{clip-path:inset(-15% 0 -15% 0);opacity:1}}
-.bb{font:400 1em var(--disp);letter-spacing:.02em}.rd{font:300 .85em Montserrat;color:#e50914;font-style:normal}.sc{font:400 1.05em var(--scr);text-decoration:none;color:#fff}.sc.r{color:#e50914}.lt{font:300 .8em Montserrat}
-.fin{position:absolute;inset:0;display:grid;place-content:center;text-align:center;animation:rise 1.2s cubic-bezier(.16,1,.3,1) both}.fin b{font:400 clamp(7rem,30vw,22rem)/.8 var(--disp);letter-spacing:.04em;text-shadow:0 0 80px rgba(229,9,20,.7)}.fin span{font:400 clamp(2rem,8vw,5rem) var(--disp);color:#e50914;letter-spacing:.5em;margin-right:-.5em}.fin p{font:300 .85rem Montserrat;letter-spacing:.4em;margin-top:18px;color:#aaa}
-#skip{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;z-index:2}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
-</style></head><body>
-<div id="intro" aria-label="2027 comeback intro" hidden><button class="btn" id="skip" type="button">Skip ✕</button></div>
-
-<header class="nav"><div class="w">
-<a class="brand" href="#home"><span class="yt"></span>AKSHAY CREATION</a>
-<button class="btn sm" type="button" id="openPortal">Portal</button>
-<nav class="links">
-  <a href="#journey">0→1M Journey</a>
-  <a href="#craft">Craft</a>
-  <a href="#hub">Resource Hub</a>
-  <a href="#store">Store</a>
-  <a href="#services" id="navServices" hidden>Services</a>
-  <a href="#help" id="navHelp" hidden>Help</a>
-  <a href="#vacancies" id="navVacancies" hidden>Vacancies</a>
-  <a href="#creators">Creators</a>
-  <a href="#community">Community</a>
-  <a href="#support">Support</a>
-  <a href="#collab">Collab</a>
-</nav>
-</div></header>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="br" viewBox="0 0 300 300"><path d="M-10 300Q40 210 120 160T290 40M120 160Q150 110 200 100M60 240Q110 230 150 200" stroke="#14070e" stroke-width="9" fill="none" stroke-linecap="round"/><g fill="#ff4d6d"><circle cx="290" cy="40" r="15"/><circle cx="262" cy="62" r="12" fill="#ff9bb0"/><circle cx="200" cy="100" r="16"/><circle cx="224" cy="84" r="11" fill="#ff9bb0"/><circle cx="170" cy="128" r="13"/><circle cx="150" cy="200" r="15" fill="#ff9bb0"/><circle cx="118" cy="168" r="12"/><circle cx="96" cy="222" r="12"/><circle cx="240" cy="30" r="10"/><circle cx="180" cy="70" r="9" fill="#ff9bb0"/></g></symbol></defs></svg>
-
-<main>
-<section class="hero go" id="home" style="padding:0;border:0">
-<div class="ly sky" data-d=".01" id="sky"></div>
-<div class="ly" data-d=".03"><div class="moon"></div></div>
-<div class="ly" data-d=".06"><svg class="mtn" viewBox="0 0 1600 400" preserveAspectRatio="none"><path d="M0 220L160 110 300 190 470 60 650 180 820 90 1000 200 1180 70 1350 190 1480 110 1600 180V400H0Z" fill="#240a19"/><path d="M0 300L200 200 380 280 560 170 760 290 960 190 1160 290 1360 200 1600 290V400H0Z" fill="#170811"/></svg></div>
-<div class="ly" data-d=".1">
-<svg class="temple" viewBox="-20 20 420 290" aria-hidden="true"><g fill="#0b050b"><path d="M20 290H340L360 310H0Z"/><rect x="40" y="200" width="280" height="90"/><path d="M-20 200Q180 178 380 200L340 160H20Z"/><rect x="80" y="110" width="200" height="50"/><path d="M50 110Q180 84 310 110L280 75H80Z"/><path d="M172 75L180 28 188 75Z"/></g><g class="win"><rect x="62" y="216" width="24" height="38"/><rect x="108" y="216" width="24" height="38"/><rect x="154" y="216" width="24" height="38"/><rect x="200" y="216" width="24" height="38"/><rect x="246" y="216" width="24" height="38"/><rect x="104" y="122" width="22" height="30"/><rect x="169" y="122" width="22" height="30"/><rect x="234" y="122" width="22" height="30"/></g></svg>
-<svg class="torii" viewBox="0 0 200 260" aria-hidden="true"><g fill="#a30f2d"><rect x="30" y="40" width="14" height="220"/><rect x="156" y="40" width="14" height="220"/><path d="M0 28Q100 52 200 28L196 46Q100 66 4 46Z"/><rect x="22" y="80" width="156" height="10"/><rect x="94" y="52" width="12" height="28"/></g></svg></div>
-<div class="big" id="big" aria-hidden="true">AKSHAY</div>
-<div class="ly" data-d=".2"><svg class="hills" viewBox="0 0 1600 200" preserveAspectRatio="none"><path d="M0 120Q300 40 620 100T1240 90T1600 110V200H0Z" fill="#050205"/></svg><svg class="brl"><use href="#br"/></svg><svg class="brr"><use href="#br"/></svg></div>
-<canvas id="petals"></canvas><div class="vig"></div>
-<div class="w hin">
-<h1 class="ht rise" style="--i:0">Create.<br>Connect.<em>Inspire.</em></h1>
-<p class="hp rise" style="--i:1">Cinematic Shorts, Reels and tech stories from Kerala. 155.9K people are in, one million to go, and 2027 is the comeback.</p>
-<p class="typer rise" style="--i:2">I’m a <span id="typer"></span><i></i></p>
-<div class="btns rise" style="--i:3">
-  <a class="btn p" target="_blank" rel="noopener" href="https://youtube.com/@akshaycreationshorts?si=qHtFcSW7z8Z2S7u7">Watch on YouTube ↗</a>
-  <a class="btn" href="#journey">See the 0 → 1M story</a>
-  <button class="btn" id="replay" type="button">▶ Replay 2027 intro</button>
-  <button class="btn" id="installBtn" type="button">📲 Install App</button>
-</div>
-</div>
-<nav class="chap" aria-label="Chapters"><a href="#home" aria-label="Home">01</a><a href="#journey" aria-label="Journey">02</a><a href="#hub" aria-label="Resources">03</a><a href="#support" aria-label="Support">04</a></nav>
-<div class="vt" aria-hidden="true">COMEBACK 2027</div>
-</section>
-
-<div class="tick" aria-hidden="true"><div id="tk"></div></div>
-
-<section id="journey"><div class="w">
-<div class="k">The long road</div><h2>From 0 to 150K+, and the next million</h2>
-<p class="sub">Every chapter started the same way: one honest upload, then another. Scroll the road.</p>
-<div class="stats">
-<div class="stat"><b id="stYt">155.9K</b><span>YouTube subscribers</span></div>
-<div class="stat"><b id="stIg">955</b><span>Instagram followers</span></div>
-<div class="stat"><b id="stLive">456</b><span>Active visitors now</span></div>
-<div class="stat"><b>2027</b><span>The comeback year</span></div></div>
-<div class="row" style="font-size:.85rem;color:var(--mut)"><span>Progress to 1 million subscribers</span><b id="pct" style="color:var(--gold)"></b></div><div class="bar"><i id="fill"></i></div>
-<div class="tl" id="tl"></div>
-</div></section>
-
-<section id="craft" style="background:#0d060b"><div class="w">
-<div class="k">What I make</div><h2>Frames built to stop the scroll</h2>
-<div class="g">
-<div class="card"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="14" y="4" width="20" height="40" rx="5"/><path d="M21 19l9 5-9 5z" fill="currentColor"/></svg><h3>Shorts</h3><p>Fast, vertical, high-retention edits with kinetic type and clean sound design.</p></div>
-<div class="card"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="5" width="38" height="38" rx="10"/><circle cx="24" cy="24" r="8"/><circle cx="35" cy="13" r="1.8" fill="currentColor"/></svg><h3>Reels</h3><p>Visual storytelling shaped for Instagram, with colour grading that feels like film.</p></div>
-<div class="card"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="12" y="12" width="24" height="24" rx="4"/><path d="M18 5v7M30 5v7M18 36v7M30 36v7M5 18h7M5 30h7M36 18h7M36 30h7"/></svg><h3>Tech</h3><p>Plain-language tech stories and creator tools, explained like a friend would.</p></div>
-</div>
-<div class="card" style="margin-top:18px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between"><div><h3 style="margin:0">Brand media kit</h3><p style="margin:4px 0 0">Copy the numbers and contact details for your pitch deck.</p></div><button class="btn p" type="button" id="kit">Copy media kit</button></div>
-</div></section>
-
-<section id="hub"><div class="w">
-<div class="k">Free &amp; pro tools</div><h2>Creator Resource Hub</h2>
-<p class="sub">Fonts, copyright-free tracks, LUTs, AI captions and editing apps. The same stack behind the edits.</p>
-<div class="pills" id="pills"></div><div class="g" id="res"></div>
-</div></section>
-
-<section id="store" style="background:#0d060b"><div class="w">
-<div class="k">Creator assets &amp; co-creator packs</div><div class="row" style="align-items:flex-end"><h2>Digital Store</h2><button class="btn p" type="button" id="applySellerBtn">✍️ Apply as Seller</button></div>
-<p class="sub">Buy creator packs via direct UPI, or check an existing Order ID / 12-digit UTR below.</p>
-<div class="card" style="margin-top:20px">
-  <div class="row"><strong>Order &amp; UTR Status Check</strong><span class="tag ok">Direct UPI</span></div>
-  <div style="display:flex;gap:10px;margin-top:10px"><input id="trackInput" placeholder="Enter Order ID or 12-digit UTR" style="margin:0"><button class="btn sm" type="button" id="trackBtn">Check</button></div>
-  <div id="trackOut" style="margin-top:10px"></div>
-</div>
-<div class="g" id="storeGrid"></div>
-</div></section>
-
-<section id="services" hidden><div class="w">
-<div class="k">Portal controlled</div><h2>Services &amp; Promotions</h2>
-<p class="sub">Enabled via Portal → Section Controls.</p>
-<div class="g">
-  <div class="card"><h3>Community Story Promotion</h3><div class="price">₹199</div><p>24-hour story feature with link or @handle.</p><button class="btn p sm" type="button" data-book-srv="Community Story Promotion (₹199)">Book Story Promo</button></div>
-  <div class="card"><h3>Community Post Promotion</h3><div class="price">₹299</div><p>Dedicated community post feature for your brand or page.</p><button class="btn p sm" type="button" data-book-srv="Community Post Promotion (₹299)">Book Post Promo</button></div>
-</div>
-</div></section>
-
-<section id="help" style="background:#0d060b" hidden><div class="w">
-<div class="k">Portal controlled</div><h2>Help &amp; Donate</h2>
-<p class="sub">Enabled via Portal → Section Controls.</p>
-<div class="g" id="helpGrid"></div>
-</div></section>
-
-<section id="vacancies" hidden><div class="w">
-<div class="k">Portal controlled</div><h2>Creator &amp; Team Vacancies</h2>
-<div class="g" id="vacGrid"></div>
-</div></section>
-
-<section id="creators" style="background:#0d060b"><div class="w">
-<div class="k">Creator spotlight</div><div class="row" style="align-items:flex-end"><h2>Creators of the Week</h2><span class="tag" id="appliedBadge">✨ Current Applied: 603</span></div>
-<p class="sub">Follow the three accounts, send your details, and your profile goes up for review.</p>
-<div class="split">
-<div class="card"><h3>Step 1 — Follow</h3><p>Tick each one after you follow.</p>
-<label class="chk"><input type="checkbox" class="gate"><a target="_blank" rel="noopener" href="https://www.instagram.com/its.akshay.here_">Instagram @its.akshay.here_ ↗</a></label>
-<label class="chk"><input type="checkbox" class="gate"><a target="_blank" rel="noopener" href="https://www.instagram.com/akshaycreation_offl">Instagram @akshaycreation_offl ↗</a></label>
-<label class="chk"><input type="checkbox" class="gate"><a target="_blank" rel="noopener" href="https://youtube.com/@akshaycreationshorts?si=qHtFcSW7z8Z2S7u7">YouTube @akshaycreationshorts ↗</a></label></div>
-<form class="card" id="crf"><h3>Step 2 — Your details</h3>
-<label>Name<input name="name" required></label><label>Platform<select name="platform"><option>YouTube</option><option>Instagram</option><option>Twitter</option></select></label>
-<label>Handle<input name="handle" required placeholder="@yourhandle"></label><label>Profile link<input name="url" type="url" required></label><label>Subscribers / followers<input name="subs" placeholder="e.g. 12.4K"></label><label>Short bio<textarea name="bio" rows="3" required></textarea></label>
-<button class="btn p" id="crb" style="margin-top:16px" disabled>Send for review</button></form>
-</div></div></section>
-
-<section id="community"><div class="w">
-<div class="k">Audience voice</div><h2>Community Polls</h2>
-<p class="sub">Vote on upcoming videos and topics (up to 5 votes per poll).</p>
-<div class="g" id="pollsGrid"></div>
-</div></section>
-
-<section id="support" style="background:#0d060b"><div class="w" style="text-align:center">
-<div class="k">Fuel the comeback</div><h2>Support AKSHAY CREATION</h2>
-<p class="sub" style="margin:0 auto">Direct UPI, zero fees. Works with GPay, PhonePe, Paytm and Navi.</p>
-<div class="pills" id="amts" style="justify-content:center"></div>
-<div class="qrb" id="qr"></div>
-<div class="btns" style="justify-content:center"><a class="btn p" id="upiGo" href="#">Open UPI app &amp; pay</a><span class="chip" id="upiId"></span><button class="btn" id="cp" type="button">Copy UPI ID</button></div>
-</div></section>
-
-<section id="collab"><div class="w">
-<div class="k">Work with me</div><h2>Collabs, promotions &amp; video ideas</h2>
-<form class="card" id="cf" style="max-width:680px;margin-top:26px">
-<label>Name / brand<input name="name" required></label><label>Your email<input name="email" type="email" required></label>
-<label>What is this about?<select name="type"><option>Brand collaboration</option><option>Story / post promotion</option><option>Video idea or shoutout</option><option>Something else</option></select></label>
-<label>Message<textarea name="msg" rows="4" required></textarea></label><button class="btn p" style="margin-top:16px">Send by email</button></form>
-</div></section>
-</main>
-
-<footer><div class="w"><b>AKSHAY CREATION</b><p>Create. Connect. Inspire. · collab.akshaycreation@gmail.com</p></div></footer>
-<div class="toast" id="toast" role="status"></div>
-
-<div class="m" id="modal"><div class="mbox" id="modalBox"></div></div>
-
-<div class="adm" id="adm" hidden>
-  <div class="atop">
-    <div class="w row">
-      <strong style="font:400 1.4rem var(--disp);letter-spacing:.1em">AKSHAY PORTAL</strong>
-      <div style="display:flex;gap:8px">
-        <button class="btn sm" type="button" id="closePortal">← Back to Site</button>
-      </div>
-    </div>
-    <nav class="anav" id="admNav"></nav>
-  </div>
-  <div class="abody" id="admBody"></div>
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script>
-(function(){"use strict";
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const C={yt:155900,ig:955,upi:"akshaycreation7@naviaxis",name:"Akshay K P",mail:"collab.akshaycreation@gmail.com"};
-const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const S={
-  g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},
-  s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}
-};
-let tt;
-const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2800)};
-const mail=(sub,body)=>{location.href="mailto:"+C.mail+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body)};
-
-const KEY_TOG="akc_27_toggles_v1";
-const KEY_SLR="akc_27_sellers_v1";
-const KEY_PCK="akc_27_packs_v1";
-const KEY_VAC="akc_27_vac_v1";
-const KEY_HLP="akc_27_help_v1";
-const KEY_POLL="akc_27_polls_v1";
-const KEY_ORD="akc_27_orders_v1";
-
-const loadArr=k=>{try{const a=JSON.parse(S.g(k)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}};
-const saveArr=(k,v)=>S.s(k,JSON.stringify(v||[]));
-const getToggles=()=>{try{return Object.assign({services:false,help:false,vacancies:false},JSON.parse(S.g(KEY_TOG)||"{}"))}catch(e){return{services:false,help:false,vacancies:false}}};
-const saveToggles=o=>S.s(KEY_TOG,JSON.stringify(o));
-
-if(!S.g(KEY_POLL)){
-  saveArr(KEY_POLL,[
-    {id:1,q:"What should be the first 2027 comeback series?",opts:["Tech & Gadget Deep Dives","Shorts & Comedy Sketches","Behind the Scenes & Vlog"],votes:[142,198,86]}
-  ]);
+:root {
+  --ink: #08050a;
+  --card: #150b13;
+  --card2: #1d0c17;
+  --red: #e11d48;
+  --pink: #ff4d6d;
+  --gold: #ffc233;
+  --ok: #4ade80;
+  --paper: #f7f2ee;
+  --mut: #a89aa4;
+  --line: rgba(255,255,255,.12);
+  --disp: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --scr: "Kaushan Script", cursive;
+  color-scheme: dark;
 }
 
-function openModal(html){$("#modalBox").innerHTML=html;$("#modal").classList.add("open")}
-function closeModal(){$("#modal").classList.remove("open")}
-$("#modal").addEventListener("click",e=>{if(e.target.id==="modal"||e.target.closest("[data-close-m]"))closeModal()});
-
-/* 2027 comeback intro */
-const intro=$("#intro"),hero=$("#home");let timers=[];
-const STEPS=[
- ["16%",'<b class="bb">A NEW JOURNEY</b> <i class="rd">Begins</i>',1900],
- ["16%",'<span class="sc">This Time</span>',1500],
- ["44%",'<b class="bb">WE’RE NOT JUST</b> <i class="rd">Dreaming</i>',1900],
- ["44%",'<b class="bb">WE’RE BUILDING SOMETHING</b> <i class="rd">BIGGER</i>',2200],
- ["74%",'<span class="lt">Wait…</span>',1200],
- ["74%",'<span class="lt">The Story</span> <span class="sc r">Starts</span> <b class="bb">SOON</b>',2200]];
-function endIntro(){
-  timers.forEach(clearTimeout);timers=[];
-  intro.classList.add("off");document.body.style.overflow="";hero.classList.add("go");
-  sessionStorage.setItem("akc27","1");
-  setTimeout(()=>{intro.hidden=true},850);
+html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 72px); background: var(--ink); }
+* { box-sizing: border-box; margin: 0; }
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font: 400 16px/1.65 Montserrat, system-ui, sans-serif;
+  overflow-x: hidden;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
-function playIntro(){
-  timers.forEach(clearTimeout);timers=[];
-  intro.hidden=false;intro.classList.remove("off");
-  intro.querySelectorAll(".st,.fin").forEach(n=>n.remove());
-  hero.classList.remove("go");document.body.style.overflow="hidden";
-  let t=300;
-  STEPS.forEach(([top,html,ms])=>{
-    timers.push(setTimeout(()=>{const d=document.createElement("div");d.className="st";d.style.top=top;d.innerHTML=html;intro.append(d)},t));
-    t+=ms;
-  });
-  timers.push(setTimeout(()=>{
-    intro.querySelectorAll(".st").forEach(n=>n.remove());
-    const f=document.createElement("div");f.className="fin";
-    f.innerHTML="<div><b>2027</b><br><span>COMEBACK</span><p>AKSHAY CREATION</p></div>";
-    intro.append(f);
-  },t));
-  timers.push(setTimeout(endIntro,t+2600));
+a { color: inherit; text-decoration: none; }
+.w { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* ===== NAV ===== */
+.nav {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 60;
+  background: rgba(8,5,10,.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
 }
-$("#skip").onclick=endIntro;
-addEventListener("keydown",e=>{if(e.key==="Escape"&&!intro.hidden)endIntro()});
-$("#replay").onclick=()=>{scrollTo({top:0});playIntro()};
-if(!RM&&!sessionStorage.getItem("akc27"))playIntro();
-
-/* Install App button */
-let deferredPrompt=null;
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e});
-$("#installBtn").onclick=()=>{
-  if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null});return}
-  openModal(`<div class="row"><h3 style="font:400 1.8rem var(--disp)">Install AKSHAY CREATION</h3><button class="btn sm" type="button" data-close-m>Close</button></div><p style="color:var(--mut);margin-top:10px;font-size:.9rem">Open your browser menu (⋮ or Share) and tap <b>Add to Home screen</b> / <b>Install app</b> to launch like a native app.</p>`);
-};
-
-/* Hero parallax & petals */
-const sky=$("#sky");for(let i=0;i<70;i++){const s=document.createElement("i"),z=1+Math.random()*2;s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*55}%;width:${z}px;height:${z}px;animation-delay:${Math.random()*3}s`;sky.append(s)}
-const lys=$$(".ly"),big=$("#big");let mx=0,my=0,sy=0,q=0;
-const par=()=>{q=0;lys.forEach(l=>{const d=+l.dataset.d;l.style.transform=`translate3d(${-mx*d*70}px,${-my*d*30+sy*d*.5}px,0)`});big.style.transform=`translate3d(${mx*-14}px,${sy*.12}px,0)`};
-const req=()=>{if(!q&&!RM)q=requestAnimationFrame(par)};
-addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;req()},{passive:true});
-addEventListener("scroll",()=>{if(scrollY<1400){sy=scrollY;req()}},{passive:true});
-(function(){const c=$("#petals"),x=c.getContext("2d");let w,h;const P=[];
- const rs=()=>{w=c.width=c.offsetWidth;h=c.height=c.offsetHeight};rs();addEventListener("resize",rs);
- for(let i=0;i<42;i++)P.push({x:Math.random()*w,y:Math.random()*h,r:3+Math.random()*5,v:.4+Math.random()*.9,s:Math.random()*6,a:.4+Math.random()*.5});
- (function f(){x.clearRect(0,0,w,h);P.forEach(p=>{if(!RM){p.y+=p.v;p.s+=.02;p.x+=Math.sin(p.s)*.8+.35;if(p.y>h+10||p.x>w+10){p.y=-10;p.x=Math.random()*w}}
-  x.save();x.translate(p.x,p.y);x.rotate(p.s);x.fillStyle=`rgba(255,77,109,${p.a})`;x.beginPath();x.ellipse(0,0,p.r,p.r*.55,0,0,7);x.fill();x.restore()});if(!RM)requestAnimationFrame(f)})()})();
-(function(){const el=$("#typer"),W=["Shorts Creator 🎬","Visual Storyteller 📸","Video Editor ✂️","Kerala Creator 🌴"];let w=0,i=0,d=false;
- (function t(){const cur=Array.from(W[w]);el.textContent=cur.slice(0,i).join("");if(!d&&i<cur.length){i++;setTimeout(t,85)}else if(!d){d=true;setTimeout(t,1400)}else if(i>0){i--;setTimeout(t,38)}else{d=false;w=(w+1)%W.length;setTimeout(t,260)}})()})();
-$("#tk").innerHTML=Array(2).fill(["CINEMATIC SHORTS","REELS","VISUAL STORYTELLING","KERALA","CREATOR TOOLS","150K+ TO 1M","2027 COMEBACK"].map(s=>`<span>${s} ✦</span>`).join("")).join("");
-
-/* Journey */
-const pct=Math.min(100,C.yt/10000);$("#pct").textContent=pct.toFixed(1)+"%";
-const J=[["0","Zero, with pure intention","Everyone starts at zero. The only mistake is waiting for perfect instead of taking the first honest step."],["50","Proof of connection","The first 50 showed that real people respond to real effort, long before the big numbers."],["100","Momentum begins","Small daily actions compound quietly when you refuse to quit."],["1K","Gratitude and craft","1K was never the finish line. It proved the voice mattered and the craft was growing."],["10K","Viewers become fam","Every comment and share became a reason to keep creating with heart."],["100K","Dreams turning real","Six figures proved an ordinary beginning can carry extraordinary resilience."],["150K+","You are here","Thankful for every person walking with AKSHAY CREATION, right now at 155.9K.",1],["1M","The next chapter","One million is the vision. In 2027 the story starts again, bigger and still grounded."]];
-$("#tl").innerHTML=J.map(([n,t,p,now])=>`<article class="nd${now?" now":""}"><div class="n">${esc(n)}</div><h3>${esc(t)}</h3><p>${esc(p)}</p></article>`).join("");
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.2});
-$$(".nd").forEach(n=>io.observe(n));
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){$("#fill").style.width=pct+"%";o.disconnect()}}).observe($("#fill"));
-
-/* Applied counter starting at 603 */
-function updateAppliedBadge(){
-  const base=603;
-  const hrs=Math.max(0,(Date.now()-new Date("2026-11-30T00:00:00Z").getTime())/(3600*1000));
-  const total=base+Math.floor(hrs*0.25)+loadArr(KEY_SLR).length;
-  $("#appliedBadge").textContent="✨ Current Applied: "+total.toLocaleString("en-IN");
+.nav .w {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 11px 20px;
 }
-updateAppliedBadge();
-
-/* Resource Hub */
-const R=[["Fontshare","Fonts","Free pro fonts","Display and geometric fonts like Clash Display and General Sans for premium edits.","https://www.fontshare.com/"],["Mixkit","Stock & Music","Copyright-free","Cinematic tracks, sound effects, stock clips and editing templates, all free.","https://mixkit.co/"],["CaptionMaker","AI & LUTs","AI captions","Auto-generate kinetic captions in seconds to lift Shorts and Reels retention.","https://captionmaker.app/"],["FreshLUTs","AI & LUTs","Colour grading","One-click cinematic LUTs that turn flat footage into film-grade visuals.","https://freshluts.com/"],["VoiceEnhancer","AI & LUTs","Studio audio","Remove background noise for crisp voiceovers from phone recordings.","https://voiceenhancer.ai/"],["CapCut","Editing Apps","Mobile & desktop","Fast timeline cuts, keyframes, speed ramps and trending transitions.","https://www.capcut.com/"],["VN Video Editor","Editing Apps","Mobile timeline","Clean multi-track editing with LUT import and no watermark.","https://www.vlognow.me/"],["Canva","Editing Apps","Thumbnails","Quick YouTube thumbnails, posters and social graphics.","https://www.canva.com/"]];
-let cat="All";const cats=["All",...new Set(R.map(r=>r[1]))];
-function drawRes(){$("#pills").innerHTML=cats.map(c=>`<button class="pill${c===cat?" on":""}" type="button" data-c="${esc(c)}">${esc(c)}</button>`).join("");
- $("#res").innerHTML=R.filter(r=>cat==="All"||r[1]===cat).map(r=>`<div class="card"><span class="tag">${esc(r[2])}</span><h3>${esc(r[0])}</h3><p>${esc(r[3])}</p><a class="btn sm" target="_blank" rel="noopener" href="${esc(r[4])}">Open ↗</a></div>`).join("")}
-$("#pills").onclick=e=>{const b=e.target.closest("[data-c]");if(b){cat=b.dataset.c;drawRes()}};drawRes();
-
-/* Store + Seller Application + UTR Check */
-const DEFAULT_PACKS=[
-  {id:"p1",title:"Creator Cut LUT & Sound Pack",category:"Editing Pack",price_inr:99,desc:"Color presets & clean SFX for Shorts and Reels.",seller:"AKSHAY CREATION"}
-];
-function getAllPacks(){
-  const approved=loadArr(KEY_PCK).filter(x=>x.status==="approved").map(x=>{
-    const base=Math.max(10,+x.base_price||49);
-    const price=base+Math.max(1,Math.round(base*0.2));
-    return {id:x.id,title:x.title,category:x.category||"Creator Pack",price_inr:price,desc:x.desc||"",seller:x.name||"Approved Seller",code:x.code||""};
-  });
-  return [...DEFAULT_PACKS,...approved];
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 400 1.45rem var(--disp);
+  letter-spacing: .1em;
+  white-space: nowrap;
 }
-function drawStore(){
-  const list=getAllPacks();
-  $("#storeGrid").innerHTML=list.map(p=>`
-    <div class="card">
-      <span class="tag">${esc(p.category)}</span>
-      <h3>${esc(p.title)}</h3>
-      <p>${esc(p.desc)}</p>
-      <div class="row"><span class="price">₹${esc(p.price_inr)}</span><button class="btn p sm" type="button" data-buy-id="${esc(p.id)}">Buy via UPI</button></div>
-    </div>
-  `).join("");
+.yt {
+  width: 26px; height: 18px;
+  border-radius: 5px;
+  background: #e50914;
+  display: grid;
+  place-items: center;
+  flex: 0 0 26px;
+  box-shadow: 0 0 12px rgba(229,9,20,.45);
 }
-drawStore();
-
-$("#applySellerBtn").onclick=()=>{
-  const code="SLR-"+Math.random().toString(36).slice(2,6).toUpperCase();
-  openModal(`
-    <div class="row"><h3 style="font:400 1.8rem var(--disp)">Apply as Store Seller</h3><button class="btn sm" type="button" data-close-m>Close</button></div>
-    <p style="color:var(--mut);font-size:.86rem;margin-top:6px">Submit first. Once approved in Portal, you can list digital packs.</p>
-    <form id="sellerForm">
-      <input type="hidden" name="code" value="${esc(code)}">
-      <label>Creator Name *<input name="name" required></label>
-      <label>Handle *<input name="handle" required placeholder="@handle"></label>
-      <label>Pack Idea *<textarea name="idea" rows="2" required placeholder="LUTs, presets, templates..."></textarea></label>
-      <label>Payout UPI ID *<input name="upi" required placeholder="name@upi"></label>
-      <button class="btn p full" style="margin-top:16px">Submit Seller Application (${esc(code)})</button>
-    </form>
-  `);
-};
-
-document.addEventListener("submit",e=>{
-  if(e.target.id==="sellerForm"){
-    e.preventDefault();
-    const d=Object.fromEntries(new FormData(e.target));
-    const list=loadArr(KEY_SLR);
-    list.unshift({id:"slr_"+Date.now(),code:d.code,name:d.name,handle:d.handle,idea:d.idea,upi:d.upi,status:"pending"});
-    saveArr(KEY_SLR,list);
-    updateAppliedBadge();
-    closeModal();
-    toast("Seller application sent to Portal!");
-  }
-  if(e.target.id==="buyForm"){
-    e.preventDefault();
-    const d=Object.fromEntries(new FormData(e.target));
-    const oid="AKC_"+Date.now().toString().slice(-6);
-    const orders=loadArr(KEY_ORD);
-    orders.unshift({order_id:oid,title:d.title,amount:d.amount,customer:d.name,email:d.email,utr:d.utr,status:"PENDING"});
-    saveArr(KEY_ORD,orders);
-    closeModal();
-    $("#trackOut").innerHTML=`<div class="chip">Order ID: <b>${esc(oid)}</b> · UTR: <b>${esc(d.utr)}</b> · PENDING</div>`;
-    toast("Order submitted! Check status with Order ID or UTR.");
-  }
-});
-
-$("#storeGrid").addEventListener("click",e=>{
-  const b=e.target.closest("[data-buy-id]");if(!b)return;
-  const p=getAllPacks().find(x=>String(x.id)===String(b.dataset.buyId));if(!p)return;
-  const u=`upi://pay?pa=${encodeURIComponent(C.upi)}&pn=${encodeURIComponent(C.name)}&am=${p.price_inr}&cu=INR&tn=${encodeURIComponent(p.title)}`;
-  openModal(`
-    <div class="row"><h3 style="font:400 1.8rem var(--disp)">${esc(p.title)}</h3><button class="btn sm" type="button" data-close-m>Close</button></div>
-    <div class="price" style="margin-top:8px">₹${esc(p.price_inr)}</div>
-    <a class="btn p full" style="margin-top:12px" href="${esc(u)}">Pay ₹${esc(p.price_inr)} via UPI ↗</a>
-    <form id="buyForm">
-      <input type="hidden" name="title" value="${esc(p.title)}">
-      <input type="hidden" name="amount" value="${esc(p.price_inr)}">
-      <label>Your Name *<input name="name" required></label>
-      <label>Your Email *<input name="email" type="email" required></label>
-      <label>12-Digit UPI UTR *<input name="utr" required pattern="[0-9]{12}" maxlength="12" inputmode="numeric"></label>
-      <button class="btn p full" style="margin-top:16px">Submit Order Details</button>
-    </form>
-  `);
-});
-
-$("#trackBtn").onclick=()=>{
-  const q=$("#trackInput").value.trim().toLowerCase();
-  if(!q)return toast("Enter Order ID or 12-digit UTR");
-  const found=loadArr(KEY_ORD).find(o=>String(o.order_id).toLowerCase()===q||String(o.utr).toLowerCase()===q);
-  if(!found){
-    $("#trackOut").innerHTML=`<span style="color:var(--mut);font-size:.86rem">No local order found for "${esc(q)}".</span>`;
-    return;
-  }
-  $("#trackOut").innerHTML=`<div class="card" style="padding:14px"><div class="row"><strong>${esc(found.order_id)}</strong><span class="tag ${found.status==="PAID"?"ok":""}">${esc(found.status)}</span></div><p style="margin:6px 0 0;font-size:.86rem">${esc(found.title)} · ₹${esc(found.amount)} · UTR: ${esc(found.utr)}</p></div>`;
-};
-
-/* Section visibility (Portal controlled) */
-function applySections(){
-  const t=getToggles();
-  $("#services").hidden=!t.services; $("#navServices").hidden=!t.services;
-  const helps=loadArr(KEY_HLP);
-  $("#help").hidden=!(t.help&&helps.length); $("#navHelp").hidden=!(t.help&&helps.length);
-  $("#helpGrid").innerHTML=helps.map(h=>`<div class="card"><span class="tag">Help Campaign</span><h3>${esc(h.title)}</h3><p>${esc(h.desc)}</p><div class="chip">UPI: ${esc(h.upi)}</div></div>`).join("");
-  const vacs=loadArr(KEY_VAC);
-  $("#vacancies").hidden=!(t.vacancies&&vacs.length); $("#navVacancies").hidden=!(t.vacancies&&vacs.length);
-  $("#vacGrid").innerHTML=vacs.map(v=>`<div class="card"><span class="tag ok">Open Role</span><h3>${esc(v.role)}</h3><p>${esc(v.info)}</p></div>`).join("");
+.yt:after {
+  content: "";
+  border: 4px solid transparent;
+  border-left: 7px solid #fff;
+  border-right: 0;
+  margin-left: 2px;
 }
-applySections();
-
-$$("[data-book-srv]").forEach(btn=>{
-  btn.onclick=()=>{
-    const srv=btn.dataset.bookSrv;
-    document.querySelector('#cf [name="type"]').value="Story / post promotion";
-    document.querySelector('#cf [name="msg"]').value="Booking request: "+srv+"\n";
-    $("#collab").scrollIntoView({behavior:"smooth"});
-  };
-});
-
-/* Community Polls */
-function drawPolls(){
-  const polls=loadArr(KEY_POLL);
-  $("#pollsGrid").innerHTML=polls.map(p=>{
-    const total=p.votes.reduce((a,b)=>a+b,0)||1;
-    return `<div class="card"><h3>${esc(p.q)}</h3>${p.opts.map((o,i)=>{
-      const pct=Math.round((p.votes[i]||0)/total*100);
-      return `<button class="poll" type="button" data-pid="${esc(p.id)}" data-oi="${i}"><span>${esc(o)}</span><b>${p.votes[i]||0} (${pct}%)</b></button>`;
-    }).join("")}</div>`;
-  }).join("");
+.links {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  width: 100%;
+  order: 3;
 }
-drawPolls();
-$("#pollsGrid").addEventListener("click",e=>{
-  const b=e.target.closest("[data-pid]");if(!b)return;
-  const pid=b.dataset.pid, oi=+b.dataset.oi;
-  const list=loadArr(KEY_POLL);
-  const p=list.find(x=>String(x.id)===String(pid));if(!p)return;
-  p.votes[oi]=(+p.votes[oi]||0)+1;
-  saveArr(KEY_POLL,list);
-  drawPolls();
-  toast("Vote counted!");
-});
-
-/* Creators & Collab forms + Media Kit */
-const gates=$$(".gate");gates.forEach(g=>g.onchange=()=>{$("#crb").disabled=!gates.every(x=>x.checked)});
-$("#crf").onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));mail("Creator of the Week: "+d.name,Object.entries(d).map(([k,v])=>k+": "+v).join("\n")+"\n\nI follow all 3 accounts.")};
-$("#cf").onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));mail(d.type+" — "+d.name,"From: "+d.name+" ("+d.email+")\n\n"+d.msg)};
-$("#kit").onclick=()=>navigator.clipboard.writeText(`AKSHAY CREATION — MEDIA KIT\nYouTube: 155.9K (@akshaycreationshorts)\nInstagram: 955 (@akshaycreation_offl)\nBase: Kerala, India\nEmail: ${C.mail}`).then(()=>toast("Media kit copied"),()=>toast("Copy blocked by browser"));
-
-/* Support QR */
-$("#upiId").textContent=C.upi;$("#cp").onclick=()=>navigator.clipboard.writeText(C.upi).then(()=>toast("UPI ID copied"),()=>toast("Copy blocked by browser"));
-function pay(a){const u=`upi://pay?pa=${encodeURIComponent(C.upi)}&pn=${encodeURIComponent(C.name)}${a?"&am="+a:""}&cu=INR&tn=${encodeURIComponent("Support AKSHAY CREATION")}`;
- $("#amts").innerHTML=[50,100,500,1000,0].map(x=>`<button class="pill${x===a?" on":""}" type="button" data-a="${x}">${x?"₹"+x:"Any amount"}</button>`).join("");
- $("#upiGo").href=u;$("#upiGo").textContent=a?`Pay ₹${a} via UPI`:"Open UPI app & pay";
- const q=$("#qr");q.innerHTML="";try{new QRCode(q,{text:u,width:200,height:200})}catch(e){q.textContent="QR unavailable. Use the button or copy the UPI ID."}}
-$("#amts").onclick=e=>{const b=e.target.closest("[data-a]");if(b)pay(+b.dataset.a)};pay(0);
-
-/* Portal drawer */
-let admTab="controls";
-function renderPortal(){
-  const tabs=[["controls","Sections"],["sellers","Seller Apps"],["packs","Creator Packs"],["orders","Orders"],["help","Help"],["vac","Vacancies"]];
-  $("#admNav").innerHTML=tabs.map(([k,l])=>`<button type="button" class="${admTab===k?"on":""}" data-atab="${k}">${l}</button>`).join("");
-  const b=$("#admBody");
-  if(admTab==="controls"){
-    const t=getToggles();
-    b.innerHTML=`<div class="g">
-      <div class="card"><h3>Services Section</h3><p>Currently: <b>${t.services?"ON":"OFF"}</b></p><button class="btn p sm" type="button" data-tgl="services">${t.services?"Turn OFF":"Turn ON"}</button></div>
-      <div class="card"><h3>Help &amp; Donate</h3><p>Currently: <b>${t.help?"ON":"OFF"}</b></p><button class="btn p sm" type="button" data-tgl="help">${t.help?"Turn OFF":"Turn ON"}</button></div>
-      <div class="card"><h3>Vacancies</h3><p>Currently: <b>${t.vacancies?"ON":"OFF"}</b></p><button class="btn p sm" type="button" data-tgl="vacancies">${t.vacancies?"Turn OFF":"Turn ON"}</button></div>
-    </div>`;
-  }else if(admTab==="sellers"){
-    const list=loadArr(KEY_SLR);
-    b.innerHTML=list.length?`<div class="g">${list.map(s=>`<div class="card"><span class="tag ${s.status==="approved"?"ok":""}">${esc(s.status)}</span><h3>${esc(s.name)}</h3><p>${esc(s.handle)} · ${esc(s.idea)}</p><div class="kv"><span>Code</span><b>${esc(s.code)}</b></div><div class="kv"><span>UPI</span><b>${esc(s.upi)}</b></div><div class="row" style="margin-top:12px">${s.status!=="approved"?`<button class="btn p sm" type="button" data-app-slr="${esc(s.id)}">Approve Seller</button>`:`<button class="btn sm" type="button" data-add-pack="${esc(s.id)}">＋ List Pack</button>`}</div></div>`).join("")}</div>`:`<p style="color:var(--mut)">No seller applications yet.</p>`;
-  }else if(admTab==="packs"){
-    const list=loadArr(KEY_PCK);
-    b.innerHTML=list.length?`<div class="g">${list.map(p=>{
-      const base=Math.max(10,+p.base_price||49);
-      const price=base+Math.max(1,Math.round(base*0.2));
-      return `<div class="card"><span class="tag ${p.status==="approved"?"ok":""}">${esc(p.status)}</span><h3>${esc(p.title)}</h3><p>${esc(p.desc||"")}</p><div class="kv"><span>Seller</span><b>${esc(p.name)}</b></div><div class="kv"><span>Creator Base (100%)</span><b>₹${base}</b></div><div class="kv"><span>Store Price (+20%)</span><b>₹${price}</b></div><div class="kv"><span>Seller UPI</span><b>${esc(p.upi)}</b></div><div class="row" style="margin-top:12px">${p.status!=="approved"?`<button class="btn p sm" type="button" data-app-pck="${esc(p.id)}">Approve &amp; Publish</button>`:""}</div></div>`;
-    }).join("")}</div>`:`<p style="color:var(--mut)">No creator packs submitted yet.</p>`;
-  }else if(admTab==="orders"){
-    const list=loadArr(KEY_ORD);
-    b.innerHTML=list.length?`<div class="g">${list.map(o=>`<div class="card"><span class="tag ${o.status==="PAID"?"ok":""}">${esc(o.status)}</span><h3>${esc(o.order_id)}</h3><p>${esc(o.title)} · ₹${esc(o.amount)}</p><div class="kv"><span>Buyer</span><b>${esc(o.customer)}</b></div><div class="kv"><span>UTR</span><b>${esc(o.utr)}</b></div>${o.status!=="PAID"?`<button class="btn p sm" style="margin-top:12px" type="button" data-paid-ord="${esc(o.order_id)}">Mark PAID</button>`:""}</div>`).join("")}</div>`:`<p style="color:var(--mut)">No orders yet.</p>`;
-  }else if(admTab==="help"){
-    const list=loadArr(KEY_HLP);
-    b.innerHTML=`<form class="card" id="addHelpForm" style="max-width:520px;margin-bottom:20px"><h3>Add Help Campaign</h3><label>Title *<input name="title" required></label><label>Details *<textarea name="desc" rows="2" required></textarea></label><label>Recipient UPI ID *<input name="upi" required></label><button class="btn p" style="margin-top:14px">Add Campaign</button></form><div class="g">${list.map(h=>`<div class="card"><h3>${esc(h.title)}</h3><p>${esc(h.desc)}</p><div class="chip">${esc(h.upi)}</div></div>`).join("")}</div>`;
-  }else if(admTab==="vac"){
-    const list=loadArr(KEY_VAC);
-    b.innerHTML=`<form class="card" id="addVacForm" style="max-width:520px;margin-bottom:20px"><h3>Add Vacancy</h3><label>Role *<input name="role" required></label><label>Details *<textarea name="info" rows="2" required></textarea></label><button class="btn p" style="margin-top:14px">Add Vacancy</button></form><div class="g">${list.map(v=>`<div class="card"><h3>${esc(v.role)}</h3><p>${esc(v.info)}</p></div>`).join("")}</div>`;
-  }
+.links::-webkit-scrollbar { display: none; }
+.links a {
+  padding: 6px 12px;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--mut);
+  white-space: nowrap;
+  border-radius: 6px;
+  transition: color .2s, background .2s;
+}
+.links a:hover { color: var(--paper); background: rgba(255,255,255,.06); }
+@media (min-width: 900px) {
+  .links { width: auto; order: 0; margin-left: auto; }
 }
 
-$("#openPortal").onclick=()=>{renderPortal();$("#adm").hidden=false};
-$("#closePortal").onclick=()=>{$("#adm").hidden=true};
-$("#admNav").onclick=e=>{const b=e.target.closest("[data-atab]");if(b){admTab=b.dataset.atab;renderPortal()}};
-$("#admBody").addEventListener("click",e=>{
-  const tgl=e.target.closest("[data-tgl]");
-  if(tgl){const o=getToggles();o[tgl.dataset.tgl]=!o[tgl.dataset.tgl];saveToggles(o);applySections();renderPortal();toast("Section updated");return}
-  const appSlr=e.target.closest("[data-app-slr]");
-  if(appSlr){const list=loadArr(KEY_SLR);const it=list.find(x=>String(x.id)===String(appSlr.dataset.appSlr));if(it)it.status="approved";saveArr(KEY_SLR,list);renderPortal();toast("Seller approved");return}
-  const addPck=e.target.closest("[data-add-pack]");
-  if(addPck){
-    const s=loadArr(KEY_SLR).find(x=>String(x.id)===String(addPck.dataset.addPack));if(!s)return;
-    openModal(`<div class="row"><h3 style="font:400 1.8rem var(--disp)">List Pack for ${esc(s.name)}</h3><button class="btn sm" type="button" data-close-m>Close</button></div><form id="newPackForm"><input type="hidden" name="name" value="${esc(s.name)}"><input type="hidden" name="upi" value="${esc(s.upi)}"><label>Pack Title *<input name="title" required></label><label>Category *<input name="category" value="Creator Pack" required></label><label>Creator Base Payout (₹) *<input name="base_price" type="number" min="10" value="50" required></label><label>Description *<textarea name="desc" rows="2" required></textarea></label><button class="btn p full" style="margin-top:14px">Submit Pack</button></form>`);
-    return;
-  }
-  const appPck=e.target.closest("[data-app-pck]");
-  if(appPck){const list=loadArr(KEY_PCK);const it=list.find(x=>String(x.id)===String(appPck.dataset.appPck));if(it)it.status="approved";saveArr(KEY_PCK,list);drawStore();renderPortal();toast("Pack live in Store");return}
-  const paidOrd=e.target.closest("[data-paid-ord]");
-  if(paidOrd){const list=loadArr(KEY_ORD);const it=list.find(x=>String(x.order_id)===String(paidOrd.dataset.paidOrd));if(it)it.status="PAID";saveArr(KEY_ORD,list);renderPortal();toast("Order marked PAID");return}
-});
-document.addEventListener("submit",e=>{
-  if(e.target.id==="newPackForm"){
-    e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
-    const list=loadArr(KEY_PCK);
-    list.unshift({id:"pck_"+Date.now(),code:"PACK-"+Math.random().toString(36).slice(2,6).toUpperCase(),name:d.name,upi:d.upi,title:d.title,category:d.category,base_price:d.base_price,desc:d.desc,status:"pending"});
-    saveArr(KEY_PCK,list);closeModal();renderPortal();toast("Pack added for approval");
-  }
-  if(e.target.id==="addHelpForm"){
-    e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
-    const list=loadArr(KEY_HLP);list.unshift({id:"h_"+Date.now(),title:d.title,desc:d.desc,upi:d.upi});
-    saveArr(KEY_HLP,list);applySections();renderPortal();toast("Help campaign added");
-  }
-  if(e.target.id==="addVacForm"){
-    e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
-    const list=loadArr(KEY_VAC);list.unshift({id:"v_"+Date.now(),role:d.role,info:d.info});
-    saveArr(KEY_VAC,list);applySections();renderPortal();toast("Vacancy added");
-  }
-});
-})();
-</script></body></html>
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font: 600 .85rem Montserrat, sans-serif;
+  color: var(--paper);
+  background: transparent;
+  cursor: pointer;
+  transition: .2s;
+}
+.btn:hover { border-color: var(--pink); background: rgba(225,29,72,.14); }
+.btn.p { background: var(--red); border-color: var(--red); }
+.btn.p:hover { background: var(--pink); }
+.btn.sm { padding: 7px 14px; font-size: .78rem; }
+.btn.full { width: 100%; }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* ===== HER
+... 
