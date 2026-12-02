@@ -22,6 +22,7 @@
   --silver:#B6C2D4;
   --muted:#8795AC;
   --accent:#38BDF8;
+  --accent-2:#A855F7;
   --accent-ink:#051018;
   --line:rgba(255,255,255,.12);
   --line-accent:rgba(56,189,248,.42);
@@ -38,6 +39,7 @@
   --silver:#B8B8BE;
   --muted:#85858D;
   --accent:#FF4D00;
+  --accent-2:#F59E0B;
   --accent-ink:#0A0A0A;
   --line:rgba(245,245,245,.12);
   --line-accent:rgba(255,77,0,.48);
@@ -50,6 +52,7 @@
   --silver:#3F3F46;
   --muted:#64646E;
   --accent:#D97706;
+  --accent-2:#7C3AED;
   --accent-ink:#FAF9F6;
   --line:rgba(24,24,27,.13);
   --line-accent:rgba(217,119,6,.45);
@@ -62,6 +65,7 @@
   --silver:#A1A1AA;
   --muted:#71717A;
   --accent:#CCFF00;
+  --accent-2:#38BDF8;
   --accent-ink:#000000;
   --line:rgba(228,228,231,.14);
   --line-accent:rgba(204,255,0,.48);
@@ -74,6 +78,7 @@
   --silver:#3F3F46;
   --muted:#64646E;
   --accent:#6366F1;
+  --accent-2:#EC4899;
   --accent-ink:#FFFFFF;
   --line:rgba(9,9,11,.12);
   --line-accent:rgba(99,102,241,.42);
@@ -97,13 +102,14 @@ body{
   position:fixed;inset:0;pointer-events:none;z-index:-1;
   background:
     radial-gradient(880px 520px at 14% 8%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 64%),
-    radial-gradient(780px 500px at 88% 22%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 62%);
+    radial-gradient(780px 500px at 88% 22%, color-mix(in srgb, var(--accent-2) 13%, transparent), transparent 62%);
 }
 a{color:inherit;text-decoration:none}
 img,video,iframe,canvas{max-width:100%;display:block}
 button,input,select,textarea{font:inherit;color:var(--text)}
 .wrap{width:min(var(--max),calc(100% - 40px));margin:0 auto}
 
+/* Custom Magnetic Cursor + Follower with PLAY / VIEW / OPEN states */
 .cursor-follower{
   position:fixed;top:0;left:0;pointer-events:none;z-index:260;
   width:36px;height:36px;border-radius:999px;
@@ -129,6 +135,7 @@ body.cursor-badge .cursor-label{opacity:1}
 body.cursor-badge .cursor-dot{opacity:0}
 @media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.cursor-follower,.cursor-dot{display:none!important}}
 
+/* Page Transition Wipe */
 .wipe-curtain{
   position:fixed;inset:0;z-index:250;background:var(--bg);
   display:grid;place-items:center;padding:24px;
@@ -142,7 +149,7 @@ body.cursor-badge .cursor-dot{opacity:0}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
 .eyebrow::before{content:"";width:18px;height:1px;background:var(--accent)}
 .serif-italic{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;color:var(--accent)}
-.accent-grad{background:linear-gradient(115deg,var(--text) 15%,var(--silver) 52%,var(--accent) 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.accent-grad{background:linear-gradient(115deg,var(--text) 15%,var(--accent-2) 52%,var(--accent) 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .muted{color:var(--silver)}
 .small-note{font-size:12px;color:var(--muted)}
 .tag{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.04em;border:1px solid var(--line);background:var(--surface-2);color:var(--silver)}
@@ -168,25 +175,20 @@ body.cursor-badge .cursor-dot{opacity:0}
 .btn.danger{border-color:rgba(248,113,113,.4);color:var(--err)}
 .mag-icon{width:38px;height:38px;padding:0;font-size:13px}
 
+/* Glassmorphism Sticky Navbar */
 .nav{position:sticky;top:0;z-index:120;background:color-mix(in srgb, var(--bg) 78%, transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:backdrop-filter .25s ease,background .25s ease}
 .nav.scrolled{background:color-mix(in srgb, var(--bg) 66%, transparent);backdrop-filter:blur(22px)}
 .nav-in{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .brand{display:flex;align-items:center;gap:10px;font:700 15px/1 'Space Grotesk',sans-serif;letter-spacing:.09em;white-space:nowrap}
 .brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb, var(--accent) 16%, var(--surface));border:1px solid var(--line-accent);color:var(--accent);font-weight:700;font-size:13px}
-.nav-links{display:flex;align-items:center;gap:15px;font-size:12px;font-weight:500;color:var(--silver);flex-wrap:wrap}
+.nav-links{display:flex;align-items:center;gap:16px;font-size:12px;font-weight:500;color:var(--silver);flex-wrap:wrap}
 .nav-links a:hover{color:var(--text)}
 .nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .burger{display:none;width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:var(--surface);font-size:18px;cursor:pointer}
 .drawer{display:none;padding:16px 20px 22px;background:var(--surface);border-bottom:1px solid var(--line)}
 .drawer.open{display:grid;gap:11px}
 
-.palette-bar{border-bottom:1px solid var(--line);background:color-mix(in srgb, var(--surface) 75%, transparent);padding:8px 0}
-.palette-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:11.5px}
-.swatch-group{display:flex;flex-wrap:wrap;gap:6px}
-.swatch-btn{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--silver);font-size:11px;font-weight:600;cursor:pointer}
-.swatch-btn.active{border-color:var(--accent);color:var(--text)}
-.swatch-dot{width:10px;height:10px;border-radius:50%;border:1px solid rgba(128,128,128,.35)}
-
+/* Hero & 3D Tilt Profile Card */
 .hero{padding:52px 0 64px}
 .hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:46px;align-items:center}
 .hero h1{font:700 clamp(44px,6.8vw,84px)/.95 'Space Grotesk',sans-serif;letter-spacing:-.045em;margin:14px 0 14px}
@@ -202,7 +204,7 @@ body.cursor-badge .cursor-dot{opacity:0}
 .tilt-shell{perspective:1100px;max-width:450px;width:100%;margin:0 auto}
 .tilt-card{
   position:relative;border-radius:28px;padding:12px;
-  background:linear-gradient(155deg,color-mix(in srgb, var(--accent) 32%, transparent),var(--surface) 58%);
+  background:linear-gradient(155deg,color-mix(in srgb, var(--accent) 32%, transparent),color-mix(in srgb, var(--accent-2) 18%, var(--surface)));
   border:1px solid var(--line-accent);
   box-shadow:0 28px 72px rgba(0,0,0,.45);
   transform-style:preserve-3d;
@@ -214,10 +216,23 @@ body.cursor-badge .cursor-dot{opacity:0}
 .tilt-caption{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;color:#fff;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .tilt-caption h2{margin:4px 0 0;font:700 22px/1.1 'Space Grotesk',sans-serif}
 
-.teaser-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}
-.teaser-player{border-radius:22px;overflow:hidden;border:1px solid var(--line-accent);background:#05070e;aspect-ratio:16/9;position:relative}
-.teaser-player video{width:100%;height:100%;object-fit:cover}
-.teaser-brand-foot{margin-top:12px;padding:12px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* Creative 2027 Chapter & Motivation Text Stage */
+.chapter-stage{
+  border-radius:26px;padding:28px;
+  background:
+    radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--accent-2) 20%, transparent), transparent 55%),
+    radial-gradient(circle at 15% 85%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 55%),
+    var(--surface);
+  border:1px solid var(--line-accent);
+}
+.pulse-line{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px;
+}
+.pulse-tile{
+  padding:16px;border-radius:16px;background:var(--bg);border:1px solid var(--line);
+  transition:transform .25s ease,border-color .25s ease;
+}
+.pulse-tile:hover{transform:translateY(-3px);border-color:var(--line-accent)}
 
 .marquee-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface);overflow:hidden;padding:13px 0}
 .marquee-track{display:flex;gap:34px;white-space:nowrap;width:max-content;animation:marquee 24s linear infinite;font:600 12px/1 'Space Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--silver)}
@@ -257,7 +272,36 @@ body.cursor-badge .cursor-dot{opacity:0}
 .poll-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:11px 14px;margin-top:9px;border-radius:13px;border:1px solid var(--line);background:var(--bg);cursor:pointer;text-align:left;transition:.2s}
 .poll-opt:hover{border-color:var(--line-accent)}
 .bar-track{height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-top:6px}
-.bar-fill{height:100%;background:var(--accent);border-radius:999px}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px}
+
+/* Portal Analytics Charts & Multi-View Cards (inspired by 1000230237.png) */
+.chart-bars{display:flex;align-items:flex-end;gap:10px;height:148px;padding:14px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+.c-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.c-bar{width:100%;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--accent),var(--accent-2));min-height:8px;transition:height .4s ease}
+.c-bar-lbl{font-size:10px;color:var(--muted)}
+.ring-progress{
+  width:84px;height:84px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--accent) var(--pct, 68%), var(--surface-2) 0);
+  position:relative;
+}
+.ring-progress::before{
+  content:"";position:absolute;inset:8px;border-radius:50%;background:var(--surface);
+}
+.ring-progress span{position:relative;z-index:1;font:700 15px 'Space Grotesk',sans-serif}
+
+/* Spinning Portal Theme Dial */
+.theme-dial{
+  width:118px;height:118px;border-radius:50%;
+  border:2px dashed var(--line-accent);
+  display:grid;place-items:center;margin:0 auto 14px;
+  transition:transform .55s cubic-bezier(.22,1,.36,1);
+}
+.theme-dial-core{
+  width:82px;height:82px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:var(--accent-ink);display:grid;place-items:center;
+  font:700 12px 'Space Grotesk',sans-serif;text-align:center;
+}
 
 label{display:block;font-size:12px;font-weight:600;color:var(--silver);margin:12px 0 6px}
 label:first-child{margin-top:0}
@@ -290,15 +334,15 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
 .foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
 
 @media(max-width:960px){
-  .hero-grid,.teaser-grid,.grid-3,.grid-4{grid-template-columns:1fr 1fr}
-  .hero-grid,.teaser-grid{grid-template-columns:1fr}
+  .hero-grid,.grid-3,.grid-4{grid-template-columns:1fr 1fr}
+  .hero-grid{grid-template-columns:1fr}
   .bento-span-7,.bento-span-5,.bento-span-4{grid-column:span 12}
 }
 @media(max-width:780px){
   .nav-links{display:none}
   .nav-actions .hide-sm{display:none}
   .burger{display:grid;place-items:center}
-  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .grid-2,.grid-3,.grid-4,.pulse-line{grid-template-columns:1fr}
   .hero-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .kpi-box{padding:11px}
   .kpi-box b{font-size:18px}
@@ -334,7 +378,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
     </a>
 
     <nav class="nav-links" aria-label="Primary navigation">
-      <a href="#teaser" onclick="showPublicSite()">2027 Signal</a>
+      <a href="#chapter" onclick="showPublicSite()">2027 Chapter</a>
       <a href="#about" onclick="showPublicSite()">About</a>
       <a href="#content" onclick="showPublicSite()">Content</a>
       <a href="#gallery" onclick="showPublicSite()">Gallery</a>
@@ -351,21 +395,8 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
     </div>
   </div>
 
-  <div class="palette-bar">
-    <div class="wrap palette-in">
-      <span class="small-note">Palette Presets:</span>
-      <div class="swatch-group" id="paletteGroup">
-        <button class="swatch-btn" data-set-theme="cinematic-obsidian" onclick="setTheme('cinematic-obsidian')"><i class="swatch-dot" style="background:#FF4D00"></i>1. Cinematic Obsidian</button>
-        <button class="swatch-btn active" data-set-theme="midnight-neon" onclick="setTheme('midnight-neon')"><i class="swatch-dot" style="background:#38BDF8"></i>2. Midnight Neon</button>
-        <button class="swatch-btn" data-set-theme="minimalist-editorial" onclick="setTheme('minimalist-editorial')"><i class="swatch-dot" style="background:#D97706"></i>3. Minimalist Editorial</button>
-        <button class="swatch-btn" data-set-theme="studio-monochrome" onclick="setTheme('studio-monochrome')"><i class="swatch-dot" style="background:#CCFF00"></i>4. Studio Monochrome</button>
-        <button class="swatch-btn" data-set-theme="clean-saas" onclick="setTheme('clean-saas')"><i class="swatch-dot" style="background:#6366F1"></i>5. Clean Tech SaaS</button>
-      </div>
-    </div>
-  </div>
-
   <div class="drawer" id="mobileDrawer">
-    <a href="#teaser" onclick="closeDrawer();showPublicSite()">2027 Signal</a>
+    <a href="#chapter" onclick="closeDrawer();showPublicSite()">2027 Chapter</a>
     <a href="#about" onclick="closeDrawer();showPublicSite()">About</a>
     <a href="#content" onclick="closeDrawer();showPublicSite()">Content</a>
     <a href="#gallery" onclick="closeDrawer();showPublicSite()">Gallery</a>
@@ -377,6 +408,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
   </div>
 </header>
 
+<!-- PORTAL WORKSPACE (Owner & Moderator) -->
 <section class="portal-shell" id="portalShell">
   <div class="wrap">
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
@@ -394,6 +426,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
   </div>
 </section>
 
+<!-- PUBLIC SITE -->
 <main id="publicMain">
   <section class="hero" id="home">
     <div class="wrap hero-grid">
@@ -409,7 +442,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
 
         <div class="hero-cta">
           <a class="btn primary magnetic" data-cursor="VIEW" id="heroYtBtn" href="https://youtube.com/@akshaycreationshorts" target="_blank" rel="noopener">Explore Portfolio ↗</a>
-          <a class="btn magnetic" href="#teaser">2027 Teaser & Audio</a>
+          <a class="btn magnetic" href="#chapter">2027 Signal</a>
           <a class="btn magnetic" href="#connect">Work With Me</a>
         </div>
 
@@ -454,34 +487,39 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
     </div>
   </section>
 
-  <!-- 2027 TEASER VIDEO + AUDIO + INSPIRING LINES -->
-  <section class="sec" id="teaser">
+  <!-- 2027 CHAPTER & POSITIVE ENERGY TEXT STAGE -->
+  <section class="sec" id="chapter">
     <div class="wrap">
-      <div class="teaser-grid">
-        <div class="stagger-item">
-          <div class="teaser-player" id="teaserPlayerBox" data-cursor="PLAY"></div>
-          <div class="teaser-brand-foot">
-            <div>
-              <strong style="font:700 14px 'Space Grotesk',sans-serif;letter-spacing:.08em" id="teaserBrandLabel">AKSHAY CREATION</strong>
-              <div class="small-note" id="teaserHintNote">Subtle signal for what’s building ahead toward 2027 · Click play for sound</div>
-            </div>
-            <button class="btn sm primary" type="button" id="teaserPlayAudioBtn" onclick="playTeaserWithSound()">▶ Play with Sound</button>
+      <div class="chapter-stage stagger-item">
+        <div class="eyebrow" id="chapterBadge">2027 CHAPTER LOADING · SIGNAL</div>
+        <h2 style="font:600 clamp(28px,4.2vw,46px)/1.08 'Space Grotesk',sans-serif;margin:12px 0 10px" id="chapterHeadline">
+          A new journey begins — <span class="serif-italic">2027 is loading.</span>
+        </h2>
+        <p class="muted" style="max-width:720px;margin:0" id="chapterQuote">
+          We’re not just dreaming — we’re building something real step by step. Stay focused on your own pace, turn quiet consistency into strength, and get ready for the next wave ahead.
+        </p>
+
+        <div class="pulse-line">
+          <div class="pulse-tile">
+            <span class="tag accent">01 / MINDSET</span>
+            <h3 style="margin:10px 0 6px;font:600 18px 'Space Grotesk',sans-serif">Quiet Momentum</h3>
+            <p class="muted small-note" style="margin:0">Every day you show up adds real weight to what comes next.</p>
+          </div>
+          <div class="pulse-tile">
+            <span class="tag">02 / 2027 SIGNAL</span>
+            <h3 style="margin:10px 0 6px;font:600 18px 'Space Grotesk',sans-serif">The Story Starts Soon</h3>
+            <p class="muted small-note" style="margin:0">New ideas, sharper craft, and bigger chapters unlocking ahead.</p>
+          </div>
+          <div class="pulse-tile">
+            <span class="tag">03 / ENERGY</span>
+            <h3 style="margin:10px 0 6px;font:600 18px 'Space Grotesk',sans-serif">Keep Moving Forward</h3>
+            <p class="muted small-note" style="margin:0">Protect your focus, learn fast, and build things that last.</p>
           </div>
         </div>
 
-        <div class="card stagger-item">
-          <div class="eyebrow" id="teaserBadge">2027 CHAPTER LOADING · SIGNAL</div>
-          <h2 style="font:600 clamp(26px,3.6vw,40px)/1.12 'Space Grotesk',sans-serif;margin:12px 0 12px" id="teaserHeadline">
-            A new journey begins — keep building your quiet momentum.
-          </h2>
-          <p class="muted" style="margin:0 0 16px" id="teaserQuote">
-            You don’t need noise to prove your direction. Keep showing up, stay sharp, and let the work speak when the next chapter opens.
-          </p>
-          <div style="display:grid;gap:8px;font-size:13px;color:var(--silver);border-top:1px solid var(--line);padding-top:14px">
-            <div><strong style="color:var(--accent)">01 /</strong> We’re not just dreaming — we’re building something real.</div>
-            <div><strong style="color:var(--accent)">02 /</strong> Every small step today sets up the next big chapter.</div>
-            <div><strong style="color:var(--accent)">03 /</strong> Stay focused, stay grounded, and grow forward.</div>
-          </div>
+        <div style="margin-top:20px;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+          <strong style="font:700 13px 'Space Grotesk',sans-serif;letter-spacing:.12em;color:var(--accent)">AKSHAY CREATION · CREATE CONNECT GROW</strong>
+          <span class="small-note">Subtle signal toward 2027 · Editable anytime in Website CMS</span>
         </div>
       </div>
     </div>
@@ -709,7 +747,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
       <div class="small-note" style="margin-top:4px">Kerala, India · All rights reserved.</div>
     </div>
     <div style="display:flex;gap:14px;flex-wrap:wrap">
-      <a href="#teaser" onclick="showPublicSite()">2027 Signal</a>
+      <a href="#chapter" onclick="showPublicSite()">2027 Chapter</a>
       <a href="#store" onclick="showPublicSite()">Digital Store</a>
       <a href="#help" onclick="showPublicSite()">Community Help</a>
       <button class="btn sm" onclick="openPortalModal()">Portal Login</button>
@@ -754,6 +792,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
     staffToken: sessionStorage.getItem('akc_staff_token') || '',
     adminDash: null,
     activeTab: 'overview',
+    dialDeg: 0,
   };
 
   const $ = (s) => document.querySelector(s);
@@ -771,18 +810,11 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
     toast._t = setTimeout(() => el.classList.remove('show'), 3400);
   }
 
-  window.playTeaserWithSound = () => {
-    const v = $('#teaserVideo');
-    if (!v || !v.src) return toast('Upload or set a Teaser Video URL in Website CMS first.', 'err');
-    v.muted = false;
-    v.play().catch(() => toast('Tap directly on the video player to start playback.', 'err'));
-  };
-
   window.uploadMediaFile = async (inputEl, targetInputId) => {
     const file = inputEl?.files?.[0];
     if (!file) return;
     const maxBytes = file.type.startsWith('video/') ? 45 * 1024 * 1024 : 3.5 * 1024 * 1024;
-    if (file.size > maxBytes) return toast('File is too large for direct upload. Use a link or smaller file.', 'err');
+    if (file.size > maxBytes) return toast('File is too large for direct upload.', 'err');
     toast('Uploading media...');
     const reader = new FileReader();
     reader.onload = async () => {
@@ -805,6 +837,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
     reader.readAsDataURL(file);
   };
 
+  // Theme Presets (controlled inside Portal -> Theme & Style with spinning dial)
   const metaColors = {
     'cinematic-obsidian': '#0A0A0A',
     'midnight-neon': '#0B0F19',
@@ -812,19 +845,21 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
     'studio-monochrome': '#000000',
     'clean-saas': '#FFFFFF',
   };
-  window.setTheme = (name) => {
+  window.applyThemeVisual = (name, spin = false) => {
     document.documentElement.setAttribute('data-theme', name);
     localStorage.setItem('akc_theme', name);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta && metaColors[name]) meta.setAttribute('content', metaColors[name]);
-    document.querySelectorAll('.swatch-btn').forEach((b) => {
-      b.classList.toggle('active', b.dataset.setTheme === name);
-    });
+    if (spin && !reducedMotion) {
+      state.dialDeg += 72;
+      const dial = document.getElementById('portalThemeDial');
+      if (dial) dial.style.transform = `rotate(${state.dialDeg}deg)`;
+    }
     applySettings(state.settings);
     renderGallery();
   };
   const savedTheme = localStorage.getItem('akc_theme');
-  if (savedTheme && metaColors[savedTheme]) window.setTheme(savedTheme);
+  if (savedTheme && metaColors[savedTheme]) document.documentElement.setAttribute('data-theme', savedTheme);
 
   window.dismissWipe = () => $('#wipeCurtain')?.classList.add('done');
   setTimeout(window.dismissWipe, reducedMotion ? 0 : 850);
@@ -983,7 +1018,6 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
     const brand = s.brand_name || 'AKSHAY CREATION', tagline = s.tagline || 'Create Connect Grow';
     document.title = `${brand} — ${tagline}`;
     $('#brandTitle').textContent = brand; $('#wipeWord').textContent = brand; $('#footBrand').textContent = brand; $('#footTagline').textContent = tagline;
-    $('#teaserBrandLabel').textContent = brand;
     $('#heroEyebrow').textContent = s.hero_eyebrow || 'CREATOR BRAND · KERALA, INDIA';
     $('#heroTagline').textContent = tagline;
     $('#heroSubcopy').textContent = s.hero_subcopy || '';
@@ -998,16 +1032,9 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
     heroImg.src = s.portrait_url || makeArtDataUrl('AKSHAY', 'Kerala · 150K+ Community', acc);
     heroImg.onerror = () => { heroImg.onerror = null; heroImg.src = makeArtDataUrl('AKSHAY', 'Kerala · 150K+ Community', acc); };
 
-    if (s.teaser_badge) $('#teaserBadge').textContent = s.teaser_badge;
-    if (s.teaser_headline) $('#teaserHeadline').textContent = s.teaser_headline;
-    if (s.teaser_quote) $('#teaserQuote').textContent = s.teaser_quote;
-
-    const playerBox = $('#teaserPlayerBox');
-    if (s.teaser_video_url) {
-      playerBox.innerHTML = `<video id="teaserVideo" src="${esc(s.teaser_video_url)}" playsinline preload="metadata" controls style="width:100%;height:100%;object-fit:cover"></video>`;
-    } else {
-      playerBox.innerHTML = `<div style="height:100%;display:grid;place-items:center;padding:24px;text-align:center;background:radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--accent) 16%, transparent), #060913)"><div><span class="tag accent">2027 TEASER SLOT</span><p class="muted small-note" style="margin:10px 0 0">Upload your teaser video or paste its URL in <strong>Website CMS</strong> to play it with audio.</p></div></div>`;
-    }
+    if (s.teaser_badge) $('#chapterBadge').textContent = s.teaser_badge;
+    if (s.teaser_headline) $('#chapterHeadline').innerHTML = esc(s.teaser_headline);
+    if (s.teaser_quote) $('#chapterQuote').textContent = s.teaser_quote;
 
     if (s.youtube_url) { $('#heroYtBtn').href = s.youtube_url; $('#linkYt').href = s.youtube_url; if (!state.live) $('#liveWatchBtn').href = s.youtube_url; }
     if (s.instagram_url) { $('#linkIg').href = s.instagram_url; $('#bizIgLink').href = s.instagram_url; $('#bizIgLink').textContent = s.instagram_url; }
@@ -1015,7 +1042,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
     if (s.business_email) { $('#bizEmailLink').href = `mailto:${s.business_email}`; $('#bizEmailLink').textContent = s.business_email; }
     const ann = $('#announcementBar');
     if (s.banner_announcement) { ann.textContent = s.banner_announcement; ann.classList.add('show'); } else ann.classList.remove('show');
-    const secMap = { teaser: '#teaser', about: '#about', content: '#content', live: '#live', community: '#community', store: '#store', help: '#help', contact: '#connect' };
+    const secMap = { teaser: '#chapter', about: '#about', content: '#content', live: '#live', community: '#community', store: '#store', help: '#help', contact: '#connect' };
     const secFlags = s.sections || {};
     for (const [k, sel] of Object.entries(secMap)) { const el = $(sel); if (el) el.style.display = secFlags[k] === false ? 'none' : ''; }
   }
@@ -1168,9 +1195,9 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
       </div>
       <form onsubmit="doStaffLogin(event)">
         <label>Username</label>
-        <input name="username" required autocomplete="username" value="${isOwner ? 'OWNER_SETUP_KRY' : ''}" placeholder="${isOwner ? 'OWNER_SETUP_KRY' : 'Moderator username'}">
+        <input name="username" required autocomplete="username" placeholder="${isOwner ? 'Enter Owner username' : 'Enter Moderator username'}">
         <label>Password</label>
-        <input name="password" type="password" required autocomplete="current-password" value="${isOwner ? 'AKSHAY2007ADMIN' : ''}" placeholder="Enter password">
+        <input name="password" type="password" required autocomplete="current-password" placeholder="Enter password">
         <button class="btn primary" type="submit" style="margin-top:14px">${isOwner ? 'Sign In as Owner' : 'Sign In as Moderator'}</button>
       </form>`);
   };
@@ -1188,7 +1215,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
       $('#portalRoleBadge').textContent = isOwner ? 'OWNER PORTAL · FULL CONTROL' : 'MODERATOR PORTAL · SCOPED ACCESS';
       $('#portalHeading').textContent = d.username;
       const tabs = isOwner
-        ? [['overview','Overview & Analytics'],['website','Website CMS'],['content','Content & Live'],['creators','Creators'],['store','Store & UTR'],['polls','Polls'],['campaigns','Campaigns & Care'],['bookings','Bookings'],['staff','Staff & Audit']]
+        ? [['overview','Analytics & Insights'],['website','Website CMS'],['theme','Theme & Style'],['content','Content & Live'],['creators','Creators'],['store','Store & UTR'],['polls','Polls'],['campaigns','Campaigns & Care'],['bookings','Bookings'],['staff','Staff & Audit']]
         : [['overview','Assigned Overview'],...(d.permissions.includes('creators')?[['creators','Creators']]:[]),...(d.permissions.includes('content')?[['content','Content & Live']]:[]),...(d.permissions.includes('bookings')?[['bookings','Bookings']]:[]),...(d.permissions.includes('campaigns')?[['campaigns','Campaigns']]:[]),...(d.permissions.includes('polls')?[['polls','Polls']]:[])];
       if (!tabs.some((t) => t[0] === state.activeTab)) state.activeTab = tabs[0][0];
       $('#portalTabs').innerHTML = tabs.map(([id, label]) => `<button class="tab-btn ${state.activeTab === id ? 'active' : ''}" onclick="switchStaffTab('${id}')">${esc(label)}</button>`).join('');
@@ -1201,12 +1228,66 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
     const d = state.adminDash, isOwner = d.role === 'admin', body = $('#portalBody');
     if (state.activeTab === 'overview') {
       const an = d.analytics || {};
-      body.innerHTML = isOwner ? `<div class="grid-4" style="margin-bottom:20px"><div class="card"><span class="small-note">Live Active (5m · Verified)</span><h3 style="margin:6px 0 0;font:700 28px 'Space Grotesk',sans-serif;color:var(--ok)">${esc(an.active_visitors_5m ?? 0)}</h3></div><div class="card"><span class="small-note">Page Views (30d · Verified)</span><h3 style="margin:6px 0 0;font:700 28px 'Space Grotesk',sans-serif">${esc(an.views_30d ?? 0)}</h3></div><div class="card"><span class="small-note">Unique Visitors (30d · Est.)</span><h3 style="margin:6px 0 0;font:700 28px 'Space Grotesk',sans-serif">${esc(an.visitors_30d ?? 0)}</h3></div><div class="card"><span class="small-note">YouTube Milestone (Manual)</span><h3 style="margin:6px 0 0;font:700 28px 'Space Grotesk',sans-serif;color:var(--accent)">${esc(d.settings?.subscriber_milestone_label || '150K+')}</h3></div></div><div class="grid-2"><div class="card"><h4>Daily Traffic (30d)</h4><div class="table-wrap"><table><thead><tr><th>Date</th><th>Views</th><th>Est. Visitors</th></tr></thead><tbody>${(an.daily || []).map((r) => `<tr><td>${esc(r.day)}</td><td>${esc(r.views)}</td><td>${esc(r.visitors)}</td></tr>`).join('') || '<tr><td colspan="3">No data.</td></tr>'}</tbody></table></div></div><div class="card"><h4>Devices</h4><div class="table-wrap"><table><thead><tr><th>Device</th><th>Events</th></tr></thead><tbody>${(an.devices || []).map((r) => `<tr><td>${esc(r.device)}</td><td>${esc(r.events)}</td></tr>`).join('') || '<tr><td colspan="2">No data.</td></tr>'}</tbody></table></div></div></div>` : `<div class="grid-3"><div class="card"><h4>Creator Apps</h4><strong>${(d.creators || []).filter((c) => c.status === 'pending').length} pending</strong></div><div class="card"><h4>Bookings</h4><strong>${(d.bookings || []).length} total</strong></div><div class="card"><h4>Active Polls</h4><strong>${(d.polls || []).filter((p) => p.active).length} active</strong></div></div>`;
+      const days = (an.daily || []).slice(0, 7).reverse();
+      const maxViews = Math.max(1, ...days.map((r) => +r.views || 0));
+      const approvedCreators = (d.creators || []).filter((c) => c.status === 'approved').length;
+      const totalCreators = (d.creators || []).length || 1;
+      const approvalPct = Math.round((approvedCreators / totalCreators) * 100);
+      body.innerHTML = isOwner ? `
+        <div class="grid-4" style="margin-bottom:20px">
+          <div class="card"><span class="small-note">Live Active (5m · Verified)</span><h3 style="margin:6px 0 0;font:700 28px 'Space Grotesk',sans-serif;color:var(--ok)">${esc(an.active_visitors_5m ?? 0)}</h3></div>
+          <div class="card"><span class="small-note">Page Views (30d · Verified)</span><h3 style="margin:6px 0 0;font:700 28px 'Space Grotesk',sans-serif">${esc(an.views_30d ?? 0)}</h3></div>
+          <div class="card"><span class="small-note">Unique Visitors (30d · Est.)</span><h3 style="margin:6px 0 0;font:700 28px 'Space Grotesk',sans-serif;color:var(--accent)">${esc(an.visitors_30d ?? 0)}</h3></div>
+          <div class="card"><span class="small-note">YouTube Milestone (Manual)</span><h3 style="margin:6px 0 0;font:700 28px 'Space Grotesk',sans-serif;color:var(--accent-2)">${esc(d.settings?.subscriber_milestone_label || '150K+')}</h3></div>
+        </div>
+        <div class="grid-3" style="margin-bottom:20px">
+          <div class="card" style="grid-column:span 2">
+            <h4>7-Day Views Bar Graph</h4>
+            <div class="chart-bars">
+              ${days.length ? days.map((r) => {
+                const h = Math.max(10, Math.round(((+r.views || 0) / maxViews) * 105));
+                return `<div class="c-bar-col"><span class="small-note">${esc(r.views)}</span><div class="c-bar" style="height:${h}px"></div><span class="c-bar-lbl">${esc((r.day || '').slice(5))}</span></div>`;
+              }).join('') : '<div class="small-note muted">No daily events recorded yet.</div>'}
+            </div>
+          </div>
+          <div class="card" style="display:grid;place-items:center;text-align:center">
+            <div class="ring-progress" style="--pct:${approvalPct}%"><span>${approvalPct}%</span></div>
+            <div style="margin-top:10px"><strong>Creator Approval Rate</strong><div class="small-note">${approvedCreators} / ${(d.creators || []).length} approved</div></div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card"><h4>Device Breakdown</h4><div class="table-wrap"><table><thead><tr><th>Device</th><th>Events</th></tr></thead><tbody>${(an.devices || []).map((r) => `<tr><td>${esc(r.device)}</td><td>${esc(r.events)}</td></tr>`).join('') || '<tr><td colspan="2">No device data.</td></tr>'}</tbody></table></div></div>
+          <div class="card"><h4>Top Pages</h4><div class="table-wrap"><table><thead><tr><th>Page</th><th>Views</th></tr></thead><tbody>${(an.pages || []).map((r) => `<tr><td>${esc(r.page)}</td><td>${esc(r.views)}</td></tr>`).join('') || '<tr><td colspan="2">No page data.</td></tr>'}</tbody></table></div></div>
+        </div>` : `<div class="grid-3"><div class="card"><h4>Creator Apps</h4><strong>${(d.creators || []).filter((c) => c.status === 'pending').length} pending</strong></div><div class="card"><h4>Bookings</h4><strong>${(d.bookings || []).length} total</strong></div><div class="card"><h4>Active Polls</h4><strong>${(d.polls || []).filter((p) => p.active).length} active</strong></div></div>`;
+      return;
+    }
+    if (state.activeTab === 'theme' && isOwner) {
+      const currentTheme = localStorage.getItem('akc_theme') || 'midnight-neon';
+      const themes = [
+        ['cinematic-obsidian','1. Cinematic Obsidian','#FF4D00'],
+        ['midnight-neon','2. Midnight Neon','#38BDF8'],
+        ['minimalist-editorial','3. Minimalist Editorial','#D97706'],
+        ['studio-monochrome','4. Studio Monochrome','#CCFF00'],
+        ['clean-saas','5. Clean Tech SaaS','#6366F1'],
+      ];
+      body.innerHTML = `
+        <div class="card" style="max-width:640px;text-align:center">
+          <div class="theme-dial" id="portalThemeDial"><div class="theme-dial-core">SPIN<br>PALETTE</div></div>
+          <h3>Portal Theme & Color Control</h3>
+          <p class="small-note muted">Hidden from the public top bar so visitors see your clean site; spin and pick the active look for this browser.</p>
+          <div class="grid-2" style="text-align:left;margin-top:16px">
+            ${themes.map(([key, label, hex]) => `
+              <button class="btn ${currentTheme === key ? 'primary' : ''}" type="button" onclick="applyThemeVisual('${key}',true);switchStaffTab('theme')" style="justify-content:flex-start">
+                <span style="width:12px;height:12px;border-radius:50%;background:${hex};display:inline-block"></span>
+                <span>${label}</span>
+              </button>`).join('')}
+          </div>
+        </div>`;
       return;
     }
     if (state.activeTab === 'website' && isOwner) {
       const s = d.settings || {}, sec = s.sections || {};
-      body.innerHTML = `<form class="card" onsubmit="saveSiteSettings(event)"><h3>Homepage, 2027 Teaser & Brand CMS</h3><div class="grid-2"><div><label>Brand Name</label><input name="brand_name" value="${esc(s.brand_name || '')}"></div><div><label>Tagline</label><input name="tagline" value="${esc(s.tagline || '')}"></div><div><label>Hero Eyebrow</label><input name="hero_eyebrow" value="${esc(s.hero_eyebrow || '')}"></div><div><label>Creator Portrait URL or File</label><input id="cmsPortraitUrl" name="portrait_url" value="${esc(s.portrait_url || '')}" placeholder="https://... or upload below"><input type="file" accept="image/*" style="margin-top:6px" onchange="uploadMediaFile(this,'cmsPortraitUrl')"></div><div><label>Teaser Video URL or File (with audio)</label><input id="cmsTeaserUrl" name="teaser_video_url" value="${esc(s.teaser_video_url || '')}" placeholder="https://...mp4"><input type="file" accept="video/mp4,video/*" style="margin-top:6px" onchange="uploadMediaFile(this,'cmsTeaserUrl')"></div><div><label>Teaser Badge</label><input name="teaser_badge" value="${esc(s.teaser_badge || '')}"></div><div><label>Manual Subscriber Milestone</label><input name="subscriber_milestone_label" value="${esc(s.subscriber_milestone_label || '150K+')}"></div><div><label>Announcement Banner</label><input name="banner_announcement" value="${esc(s.banner_announcement || '')}"></div></div><label>Teaser Headline</label><input name="teaser_headline" value="${esc(s.teaser_headline || '')}"><label>Teaser Inspiring Note</label><textarea name="teaser_quote">${esc(s.teaser_quote || '')}</textarea><label>Hero Subcopy</label><textarea name="hero_subcopy">${esc(s.hero_subcopy || '')}</textarea><h4 style="margin-top:16px">Section Visibility</h4><div style="display:flex;flex-wrap:wrap;gap:14px">${['teaser','about','content','live','community','store','help','contact'].map((k) => `<label class="check-row" style="margin:0"><input type="checkbox" name="sec_${k}" ${sec[k] !== false ? 'checked' : ''}><span>${k}</span></label>`).join('')}</div><button class="btn primary" type="submit" style="margin-top:16px">Save Settings</button></form>`;
+      body.innerHTML = `<form class="card" onsubmit="saveSiteSettings(event)"><h3>Homepage, 2027 Chapter & Brand CMS</h3><div class="grid-2"><div><label>Brand Name</label><input name="brand_name" value="${esc(s.brand_name || '')}"></div><div><label>Tagline</label><input name="tagline" value="${esc(s.tagline || '')}"></div><div><label>Hero Eyebrow</label><input name="hero_eyebrow" value="${esc(s.hero_eyebrow || '')}"></div><div><label>Creator Portrait URL or File</label><input id="cmsPortraitUrl" name="portrait_url" value="${esc(s.portrait_url || '')}" placeholder="https://... or upload below"><input type="file" accept="image/*" style="margin-top:6px" onchange="uploadMediaFile(this,'cmsPortraitUrl')"></div><div><label>2027 Chapter Badge</label><input name="teaser_badge" value="${esc(s.teaser_badge || '')}"></div><div><label>Manual Subscriber Milestone</label><input name="subscriber_milestone_label" value="${esc(s.subscriber_milestone_label || '150K+')}"></div><div><label>Announcement Banner</label><input name="banner_announcement" value="${esc(s.banner_announcement || '')}"></div></div><label>2027 Chapter Headline</label><input name="teaser_headline" value="${esc(s.teaser_headline || '')}"><label>Positive Energy / Inspiring Note</label><textarea name="teaser_quote">${esc(s.teaser_quote || '')}</textarea><label>Hero Subcopy</label><textarea name="hero_subcopy">${esc(s.hero_subcopy || '')}</textarea><h4 style="margin-top:16px">Section Visibility</h4><div style="display:flex;flex-wrap:wrap;gap:14px">${['teaser','about','content','live','community','store','help','contact'].map((k) => `<label class="check-row" style="margin:0"><input type="checkbox" name="sec_${k}" ${sec[k] !== false ? 'checked' : ''}><span>${k}</span></label>`).join('')}</div><button class="btn primary" type="submit" style="margin-top:16px">Save Settings</button></form>`;
       return;
     }
     if (state.activeTab === 'content') {
@@ -1235,7 +1316,6 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
           tagline: fd.get('tagline'),
           hero_eyebrow: fd.get('hero_eyebrow'),
           portrait_url: fd.get('portrait_url'),
-          teaser_video_url: fd.get('teaser_video_url'),
           teaser_badge: fd.get('teaser_badge'),
           teaser_headline: fd.get('teaser_headline'),
           teaser_quote: fd.get('teaser_quote'),
