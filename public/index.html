@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="sakura-crimson">
+<html lang="en" data-theme="sakura-crimson" data-palette="electric-lime">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -11,7 +11,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root,[data-theme="sakura-crimson"]{
+/* =========================================================
+   SEPARATE COLOR PALETTES (3 INDEPENDENT COLOR COMBOS)
+   ========================================================= */
+:root,[data-palette="electric-lime"]{
   --bg:#060811;
   --surface:#0D1322;
   --surface-2:#151E33;
@@ -23,13 +26,12 @@
   --accent-3:#38BDF8;
   --accent-ink:#050802;
   --line:rgba(255,255,255,.11);
-  --line-accent:rgba(212,255,36,.42);
+  --line-accent:rgba(212,255,36,.44);
   --ok:#34D399;
   --err:#F87171;
-  --max:1200px;
-  --radius:22px;
 }
-[data-theme="cyber-flow"]{
+
+[data-palette="cyber-cyan"]{
   --bg:#030712;
   --surface:#091124;
   --surface-2:#111D3B;
@@ -40,10 +42,13 @@
   --accent-2:#A855F7;
   --accent-3:#3B82F6;
   --accent-ink:#021014;
-  --line:rgba(0,245,212,.15);
+  --line:rgba(0,245,212,.16);
   --line-accent:rgba(0,245,212,.52);
+  --ok:#34D399;
+  --err:#F87171;
 }
-[data-theme="solar-minimal"]{
+
+[data-palette="solar-gold"]{
   --bg:#FAF7F2;
   --surface:#F1ECE1;
   --surface-2:#E6DEC8;
@@ -56,8 +61,11 @@
   --accent-ink:#FFFFFF;
   --line:rgba(24,21,18,.13);
   --line-accent:rgba(217,119,6,.48);
+  --ok:#059669;
+  --err:#DC2626;
 }
 
+:root{--max:1200px;--radius:22px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{
@@ -66,29 +74,32 @@ body{
   color:var(--text);
   font:400 15px/1.68 'Plus Jakarta Sans',sans-serif;
   overflow-x:hidden;
-  transition:background-color .45s ease,color .45s ease;
+  transition:background-color .4s ease,color .4s ease;
   -webkit-font-smoothing:antialiased;
+  padding-bottom:74px;
 }
 
+/* =========================================================
+   SEPARATE SITE THEMES (3 INDEPENDENT VISUAL ENVIRONMENTS)
+   ========================================================= */
 .theme-backdrop{position:fixed;inset:0;pointer-events:none;z-index:-3;transition:opacity .5s ease}
 [data-theme="sakura-crimson"] .theme-backdrop{
   background:
-    radial-gradient(75% 60% at 88% 8%, rgba(255,77,109,.20), transparent 65%),
-    radial-gradient(65% 55% at 14% 22%, rgba(212,255,36,.12), transparent 68%),
-    radial-gradient(70% 60% at 50% 92%, rgba(56,189,248,.13), transparent 72%);
+    radial-gradient(75% 60% at 88% 8%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 65%),
+    radial-gradient(65% 55% at 14% 22%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 68%),
+    radial-gradient(70% 60% at 50% 92%, color-mix(in srgb, var(--accent-3) 13%, transparent), transparent 72%);
   animation:bgPulse 12s ease-in-out infinite alternate;
 }
 [data-theme="cyber-flow"] .theme-backdrop{
   background:
-    radial-gradient(70% 55% at 20% 15%, rgba(0,245,212,.18), transparent 65%),
-    radial-gradient(65% 55% at 85% 25%, rgba(168,85,247,.22), transparent 65%),
-    linear-gradient(180deg, #020617 0%, #060D24 100%);
+    radial-gradient(70% 55% at 20% 15%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 65%),
+    radial-gradient(65% 55% at 85% 25%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 65%);
   animation:bgPulse 9s ease-in-out infinite alternate;
 }
 [data-theme="solar-minimal"] .theme-backdrop{
   background:
-    radial-gradient(70% 55% at 82% 14%, rgba(245,158,11,.22), transparent 65%),
-    radial-gradient(65% 55% at 16% 80%, rgba(13,148,136,.12), transparent 68%);
+    radial-gradient(70% 55% at 82% 14%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 65%),
+    radial-gradient(65% 55% at 16% 80%, color-mix(in srgb, var(--accent-3) 14%, transparent), transparent 68%);
   animation:bgPulse 14s ease-in-out infinite alternate;
 }
 @keyframes bgPulse{0%{opacity:.78;transform:scale(1)}100%{opacity:1;transform:scale(1.04)}}
@@ -102,13 +113,44 @@ body{
 
 .cyber-grid-art{
   position:fixed;inset:0;pointer-events:none;z-index:-2;opacity:0;transition:opacity .4s ease;
-  background-image:linear-gradient(to right, rgba(0,245,212,.06) 1px, transparent 1px),
-                   linear-gradient(to bottom, rgba(168,85,247,.06) 1px, transparent 1px);
+  background-image:linear-gradient(to right, color-mix(in srgb, var(--accent) 8%, transparent) 1px, transparent 1px),
+                   linear-gradient(to bottom, color-mix(in srgb, var(--accent-2) 8%, transparent) 1px, transparent 1px);
   background-size:44px 44px;
 }
 [data-theme="cyber-flow"] .cyber-grid-art{opacity:1}
 
+.solar-rings-art{
+  position:fixed;top:-120px;left:-120px;width:460px;height:460px;border-radius:50%;
+  border:1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  box-shadow:0 0 0 60px color-mix(in srgb, var(--accent) 5%, transparent), 0 0 0 120px color-mix(in srgb, var(--accent-3) 4%, transparent);
+  pointer-events:none;z-index:-2;opacity:0;transition:opacity .4s ease;
+}
+[data-theme="solar-minimal"] .solar-rings-art{opacity:1}
+
 .fx-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+
+/* Desktop Contextual Cursor & Liquid Trail */
+.custom-cursor{
+  position:fixed;top:0;left:0;z-index:999;pointer-events:none;
+  width:22px;height:22px;border-radius:50%;
+  border:1.5px solid var(--accent);
+  background:color-mix(in srgb, var(--accent) 14%, transparent);
+  transform:translate(-50%,-50%);
+  transition:width .2s ease,height .2s ease,background .2s ease,opacity .2s ease;
+  display:none;align-items:center;justify-content:center;
+  font:700 9px/1 'Space Grotesk',sans-serif;color:var(--accent-ink);letter-spacing:.06em;
+}
+.custom-cursor.active-label{width:54px;height:54px;background:var(--accent);color:var(--accent-ink)}
+@media(hover:hover) and (pointer:fine){.custom-cursor{display:flex}}
+
+/* Pull-to-Refresh Pill */
+.ptr-pill{
+  position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-70px);z-index:260;
+  padding:8px 16px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line-accent);
+  font:700 11px/1 'Space Grotesk',sans-serif;color:var(--accent);letter-spacing:.1em;
+  transition:transform .25s ease;pointer-events:none;
+}
+.ptr-pill.show{transform:translateX(-50%) translateY(0)}
 
 a{color:inherit;text-decoration:none}
 img,video,iframe{max-width:100%;display:block}
@@ -132,7 +174,8 @@ button,input,select,textarea{font:inherit;color:var(--text)}
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   padding:11px 19px;border-radius:999px;border:1px solid var(--line);
   background:var(--surface);color:var(--text);font-size:13px;font-weight:600;
-  cursor:pointer;transition:transform .18s ease,border-color .2s ease,background .2s ease;
+  cursor:pointer;will-change:transform;
+  transition:transform .18s cubic-bezier(.22,1,.36,1),border-color .2s ease,background .2s ease;
 }
 .btn:hover,.mag-icon:hover{border-color:var(--line-accent);background:var(--surface-2)}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border:0}
@@ -151,9 +194,10 @@ button,input,select,textarea{font:inherit;color:var(--text)}
   background:linear-gradient(135deg,color-mix(in srgb, var(--accent) 22%, var(--surface)),var(--surface-2));
   border:1px solid var(--line-accent);
 }
-.nav-links{display:flex;align-items:center;gap:16px;font-size:12px;font-weight:500;color:var(--silver);flex-wrap:wrap}
+.nav-links{display:flex;align-items:center;gap:15px;font-size:12px;font-weight:500;color:var(--silver);flex-wrap:wrap}
 .nav-links a:hover{color:var(--accent)}
 .nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.kbd-hint{padding:3px 7px;border-radius:6px;border:1px solid var(--line);font-size:10px;color:var(--muted)}
 .burger{display:none;width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:var(--surface);font-size:18px;cursor:pointer}
 .drawer{display:none;padding:16px 20px 22px;background:var(--surface);border-bottom:1px solid var(--line)}
 .drawer.open{display:grid;gap:11px}
@@ -187,7 +231,7 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .studio-mini-bars{display:flex;align-items:flex-end;gap:8px;height:66px;padding:10px;border-radius:14px;background:var(--bg);border:1px solid var(--line);margin:14px 0}
 .studio-mini-bars span{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--accent),var(--accent-2))}
 
-/* Featured Video Stage — Locked Playback (No Pause/Skip/Seek; Double-Tap Mute Only) */
+/* Featured Video Stage */
 .showcase-stage{
   border-radius:26px;padding:24px;
   background:
@@ -208,16 +252,8 @@ button,input,select,textarea{font:inherit;color:var(--text)}
   display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;
   background:linear-gradient(to top, rgba(0,0,0,.55), transparent 45%);
 }
-.mute-badge{
-  padding:5px 11px;border-radius:999px;
-  background:rgba(6,8,17,.82);border:1px solid var(--line-accent);
-  color:var(--accent);font:700 11px/1 'Space Grotesk',sans-serif;letter-spacing:.08em;
-}
-.play-counter-badge{
-  padding:5px 11px;border-radius:999px;
-  background:rgba(6,8,17,.82);border:1px solid var(--line);
-  color:var(--silver);font:600 11px/1 'Space Grotesk',sans-serif;
-}
+.mute-badge{padding:5px 11px;border-radius:999px;background:rgba(6,8,17,.82);border:1px solid var(--line-accent);color:var(--accent);font:700 11px/1 'Space Grotesk',sans-serif;letter-spacing:.08em}
+.play-counter-badge{padding:5px 11px;border-radius:999px;background:rgba(6,8,17,.82);border:1px solid var(--line);color:var(--silver);font:600 11px/1 'Space Grotesk',sans-serif}
 
 .pulse-line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
 .pulse-tile{padding:14px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
@@ -232,13 +268,30 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .sec-head h2{font:600 clamp(30px,4.4vw,50px)/1.06 'Space Grotesk',sans-serif;letter-spacing:-.035em;margin:10px 0 8px}
 .sec-head p{max-width:600px;color:var(--silver);margin:0}
 
+/* Interactive Studio Gear Map Hotspots */
+.gear-map{
+  position:relative;border-radius:22px;padding:24px;min-height:230px;
+  background:radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--accent) 14%, var(--surface-2)), var(--surface));
+  border:1px solid var(--line-accent);display:grid;align-content:space-between;gap:14px;
+}
+.hotspot-row{display:flex;flex-wrap:wrap;gap:10px}
+.hotspot-pin{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
+  background:var(--bg);border:1px solid var(--line-accent);font-size:12px;font-weight:600;cursor:pointer;
+}
+.hotspot-pin.active{background:var(--accent);color:var(--accent-ink)}
+.hotspot-detail{padding:14px 16px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+
 .bento-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
 .bento-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
 .bento-span-7{grid-column:span 7}
 .bento-span-5{grid-column:span 5}
 
-.h-gallery{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px}
-.h-slide{flex:0 0 min(380px,82vw);scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+/* Swipeable Stories / Shorts Carousel */
+.h-gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:none}
+.h-gallery::-webkit-scrollbar{display:none}
+.h-slide{flex:0 0 min(320px,78vw);scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;transition:border-color .2s ease}
+.h-slide:hover{border-color:var(--line-accent)}
 
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
 .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -249,6 +302,8 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .media-thumb.ratio-9-16{aspect-ratio:9/16;max-height:360px;margin-inline:auto}
 .media-thumb.ratio-1-1{aspect-ratio:1/1}
 .media-thumb img,.media-thumb video,.media-thumb iframe{width:100%;height:100%;object-fit:cover;border:0}
+.media-thumb video.hover-vid{position:absolute;inset:0;opacity:0;transition:opacity .25s ease}
+.media-thumb:hover video.hover-vid{opacity:1}
 
 .poll-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:11px 14px;margin-top:9px;border-radius:13px;border:1px solid var(--line);background:var(--bg);cursor:pointer;text-align:left;transition:.2s}
 .poll-opt:hover{border-color:var(--line-accent)}
@@ -264,14 +319,24 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .amt-chip{padding:6px 12px;border-radius:999px;border:1px solid var(--line-accent);background:var(--bg);font-size:12px;font-weight:700;cursor:pointer}
 .amt-chip.active{background:var(--accent);color:var(--accent-ink)}
 
+/* Thumb-Friendly Mobile Bottom Navigation Bar (Public + Portal) */
+.mobile-bottom-bar{
+  position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:160;
+  width:min(450px,calc(100% - 24px));
+  display:flex;align-items:center;justify-content:space-around;gap:4px;
+  padding:8px 10px;border-radius:999px;
+  background:color-mix(in srgb, var(--surface-2) 92%, transparent);
+  backdrop-filter:blur(18px);border:1px solid var(--line-accent);
+  box-shadow:0 18px 42px rgba(0,0,0,.48);
+}
+.dock-btn{border:0;background:transparent;color:var(--silver);font-size:10.5px;font-weight:600;padding:6px 9px;border-radius:999px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.dock-btn.active,.dock-btn:hover{color:var(--accent)}
+.dock-fab{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);font:700 18px 'Space Grotesk',sans-serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px color-mix(in srgb, var(--accent) 36%, transparent)}
+
 /* Portal */
 .portal-shell{display:none;padding:24px 0 116px;min-height:85vh}
 .portal-shell.open{display:block}
-.app-topbar{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:14px 18px;border-radius:22px;background:var(--surface);border:1px solid var(--line);
-  margin-bottom:14px;
-}
+.app-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:22px;background:var(--surface);border:1px solid var(--line);margin-bottom:14px}
 .app-pill-strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:18px;scrollbar-width:none}
 .app-pill-strip::-webkit-scrollbar{display:none}
 .tab-btn{flex:0 0 auto;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--silver);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
@@ -287,23 +352,9 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .cap-track{width:100%;max-width:34px;height:94px;border-radius:999px;background:var(--surface-2);padding:3px;display:flex;align-items:flex-end}
 .cap-fill{width:100%;border-radius:999px;background:linear-gradient(180deg,var(--accent),var(--accent-2));transition:height .45s ease}
 .cap-lbl{font-size:10px;color:var(--muted);font-weight:600}
-
 .ring-progress{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) var(--pct, 78%), var(--surface-2) 0);position:relative;flex-shrink:0}
 .ring-progress::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--surface)}
 .ring-progress span{position:relative;z-index:1;font:700 14px 'Space Grotesk',sans-serif}
-
-.app-bottom-dock{
-  position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:150;
-  width:min(440px,calc(100% - 28px));
-  display:flex;align-items:center;justify-content:space-around;gap:6px;
-  padding:8px 12px;border-radius:999px;
-  background:color-mix(in srgb, var(--surface-2) 92%, transparent);
-  backdrop-filter:blur(16px);border:1px solid var(--line-accent);
-  box-shadow:0 18px 42px rgba(0,0,0,.45);
-}
-.dock-btn{border:0;background:transparent;color:var(--silver);font-size:11px;font-weight:600;padding:7px 10px;border-radius:999px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
-.dock-btn.active{color:var(--accent)}
-.dock-fab{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);font:700 18px 'Space Grotesk',sans-serif;display:grid;place-items:center;cursor:pointer}
 
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
 table{width:100%;border-collapse:collapse;font-size:12.5px}
@@ -318,16 +369,18 @@ textarea{min-height:92px;resize:vertical}
 .check-row{display:flex;align-items:flex-start;gap:10px;margin-top:12px;font-size:12px;color:var(--silver)}
 .check-row input{width:auto;margin-top:3px}
 
-.modal-backdrop{position:fixed;inset:0;z-index:200;background:rgba(2,4,9,.78);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:18px}
+/* Bottom-Sheet Modal on Mobile, Centered Card on Desktop */
+.modal-backdrop{position:fixed;inset:0;z-index:220;background:rgba(2,4,9,.78);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:18px}
 .modal-backdrop.open{display:flex}
-.modal-box{width:min(480px,100%);max-height:90vh;overflow-y:auto;background:radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 50%),var(--surface);border:1px solid var(--line-accent);border-radius:26px;padding:24px}
+.modal-box{width:min(490px,100%);max-height:88vh;overflow-y:auto;background:radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 50%),var(--surface);border:1px solid var(--line-accent);border-radius:26px;padding:24px;animation:modalUp .24s ease}
+@keyframes modalUp{from{transform:translateY(26px);opacity:0}to{transform:none;opacity:1}}
 .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .modal-head h3{margin:0;font:700 20px/1.2 'Space Grotesk',sans-serif}
 
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(14px);z-index:300;padding:11px 18px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line-accent);color:var(--text);font-size:12.5px;font-weight:500;opacity:0;pointer-events:none;transition:.25s ease}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);font-size:12.5px}
+footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);font-size:12.5px}
 .foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
 
 @media(max-width:960px){
@@ -335,20 +388,26 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
   .bento-span-7,.bento-span-5{grid-column:span 12}
 }
 @media(max-width:780px){
-  .nav-links{display:none}
-  .nav-actions .hide-sm{display:none}
+  .nav-links,.kbd-hint,.nav-actions .hide-sm{display:none}
   .burger{display:grid;place-items:center}
   .grid-2,.pulse-line{grid-template-columns:1fr}
   .hero-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .kpi-box{padding:11px}
   .kpi-box b{font-size:18px}
+  .modal-backdrop{align-items:flex-end;padding:0}
+  .modal-box{width:100%;border-radius:26px 26px 0 0;border-bottom:0;padding-bottom:32px}
 }
 </style>
 </head>
 <body>
 
+<div class="ptr-pill" id="ptrPill">↻ REFRESHING STUDIO...</div>
+<div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
+
+<!-- 3 Independent Visual Theme Environments -->
 <div class="theme-backdrop" aria-hidden="true"></div>
 <div class="cyber-grid-art" aria-hidden="true"></div>
+<div class="solar-rings-art" aria-hidden="true"></div>
 <svg class="anime-tree-art" viewBox="0 0 420 340" fill="none" aria-hidden="true">
   <path d="M430 18 C340 42, 275 88, 210 155 M350 56 C305 110, 275 155, 250 205 M295 92 C230 96, 175 114, 125 148" stroke="#3B1D2A" stroke-width="10" stroke-linecap="round"/>
   <path d="M275 102 C225 142, 195 178, 175 220" stroke="#3B1D2A" stroke-width="5" stroke-linecap="round"/>
@@ -377,31 +436,32 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
 
     <nav class="nav-links" aria-label="Primary navigation">
       <a href="#showcase" onclick="showPublicSite()">Featured Reel</a>
-      <a href="#about" onclick="showPublicSite()">About</a>
+      <a href="#about" onclick="showPublicSite()">Channels</a>
       <a href="#content" onclick="showPublicSite()">Content</a>
-      <a href="#gallery" onclick="showPublicSite()">Gallery</a>
-      <a href="#community" onclick="showPublicSite()">Creator Community</a>
-      <a href="#store" onclick="showPublicSite()">Digital Store</a>
-      <a href="#help" onclick="showPublicSite()">Support & Polls</a>
-      <a href="#connect" onclick="showPublicSite()">Collaborations</a>
+      <a href="#gallery" onclick="showPublicSite()">Stories</a>
+      <a href="#community" onclick="showPublicSite()">Community</a>
+      <a href="#store" onclick="showPublicSite()">Store</a>
+      <a href="#help" onclick="showPublicSite()">Polls</a>
+      <a href="#connect" onclick="showPublicSite()">Collab</a>
     </nav>
 
     <div class="nav-actions">
+      <button class="btn sm" onclick="openCommandPalette()" title="Quick Search">Search <span class="kbd-hint">Ctrl+K</span></button>
       <button class="btn sm" id="portalNavBtn" onclick="openPortalModal()">Portal</button>
-      <button class="btn sm primary hide-sm" onclick="openAuthTab('owner')">Owner Login</button>
+      <button class="btn sm primary hide-sm" onclick="openAuthTab('owner')">Owner</button>
       <button class="burger" id="burgerBtn" aria-label="Toggle menu">☰</button>
     </div>
   </div>
 
   <div class="drawer" id="mobileDrawer">
     <a href="#showcase" onclick="closeDrawer();showPublicSite()">Featured Reel</a>
-    <a href="#about" onclick="closeDrawer();showPublicSite()">About</a>
-    <a href="#content" onclick="closeDrawer();showPublicSite()">Content</a>
-    <a href="#gallery" onclick="closeDrawer();showPublicSite()">Gallery</a>
+    <a href="#about" onclick="closeDrawer();showPublicSite()">YouTube & Instagram</a>
+    <a href="#content" onclick="closeDrawer();showPublicSite()">Content Showcase</a>
+    <a href="#gallery" onclick="closeDrawer();showPublicSite()">Swipeable Stories</a>
     <a href="#community" onclick="closeDrawer();showPublicSite()">Creator Community</a>
     <a href="#store" onclick="closeDrawer();showPublicSite()">Digital Store</a>
     <a href="#help" onclick="closeDrawer();showPublicSite()">Support & Polls</a>
-    <a href="#connect" onclick="closeDrawer();showPublicSite()">Collaborations & Contact</a>
+    <a href="#connect" onclick="closeDrawer();showPublicSite()">Collaborations & Media Kit</a>
     <button class="btn sm primary" onclick="closeDrawer();openPortalModal()">Owner / Moderator Portal</button>
   </div>
 </header>
@@ -423,14 +483,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
     <div class="app-pill-strip" id="portalTabs"></div>
     <div id="portalBody"></div>
   </div>
-
-  <nav class="app-bottom-dock" aria-label="Studio App Navigation">
-    <button class="dock-btn" data-dock="overview" onclick="switchStaffTab('overview')"><span>◉</span><span>Insights</span></button>
-    <button class="dock-btn" data-dock="featured_cms" onclick="switchStaffTab('featured_cms')"><span>▶</span><span>Reel & Media</span></button>
-    <button class="dock-fab" onclick="switchStaffTab('content')" title="Smart Media Upload">+</button>
-    <button class="dock-btn" data-dock="themes" onclick="switchStaffTab('themes')"><span>◈</span><span>Themes</span></button>
-    <button class="dock-btn" data-dock="store" onclick="switchStaffTab('store')"><span>◆</span><span>Revenue</span></button>
-  </nav>
 </section>
 
 <!-- PUBLIC SITE -->
@@ -440,23 +492,23 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
       <div>
         <div class="eyebrow" id="heroEyebrow"><span class="live-pulse"></span> CREATOR BRAND · KERALA, INDIA</div>
         <h1 id="heroHeadline">
-          <span class="accent-grad" id="heroLine1">CREATE.</span><br>
-          <span class="accent-grad" id="heroLine2">CONNECT.</span><br>
-          <span class="accent-grad" id="heroLine3">GROW.</span>
+          <span class="accent-grad scramble-word" id="heroLine1">CREATE.</span><br>
+          <span class="accent-grad scramble-word" id="heroLine2">CONNECT.</span><br>
+          <span class="accent-grad scramble-word" id="heroLine3">GROW.</span>
         </h1>
         <p class="hero-tagline" id="heroTagline">Create Connect Grow</p>
         <p class="hero-sub" id="heroSubcopy">Creative videos, entertainment, technology, and trending ideas built in Kerala for a global community.</p>
 
         <div class="hero-cta">
-          <a class="btn primary" id="heroYtBtn" href="https://youtube.com/@akshaycreationshorts" target="_blank" rel="noopener">YouTube Channel ↗</a>
-          <a class="btn" id="heroIgBtn" href="https://www.instagram.com/akshaycreation_offl" target="_blank" rel="noopener">Instagram Hub ↗</a>
-          <a class="btn" href="#showcase">Watch Reel</a>
+          <a class="btn primary mag-btn" data-cursor="OPEN" id="heroYtBtn" href="https://youtube.com/@akshaycreationshorts" target="_blank" rel="noopener">YouTube Channel ↗</a>
+          <a class="btn mag-btn" data-cursor="OPEN" id="heroIgBtn" href="https://www.instagram.com/akshaycreation_offl" target="_blank" rel="noopener">Instagram Hub ↗</a>
+          <a class="btn mag-btn" data-cursor="PLAY" href="#showcase">Watch Reel</a>
         </div>
 
         <div class="hero-socials">
-          <a class="mag-icon" id="linkYt" href="https://youtube.com/@akshaycreationshorts" target="_blank" rel="noopener" aria-label="YouTube">▶</a>
-          <a class="mag-icon" id="linkIg" href="https://www.instagram.com/akshaycreation_offl" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
-          <a class="mag-icon" id="linkTree" href="https://linktr.ee/collab.akshaycreation" target="_blank" rel="noopener" aria-label="Linktree">⌁</a>
+          <a class="mag-icon mag-btn" id="linkYt" href="https://youtube.com/@akshaycreationshorts" target="_blank" rel="noopener" aria-label="YouTube">▶</a>
+          <a class="mag-icon mag-btn" id="linkIg" href="https://www.instagram.com/akshaycreation_offl" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
+          <a class="mag-icon mag-btn" id="linkTree" href="https://linktr.ee/collab.akshaycreation" target="_blank" rel="noopener" aria-label="Linktree">⌁</a>
           <span class="small-note">@akshaycreation_offl · Kerala → World</span>
         </div>
 
@@ -476,9 +528,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
         </div>
       </div>
 
-      <!-- INTERACTIVE 3D CREATOR PULSE & RATE CARD -->
+      <!-- INTERACTIVE 3D + GYROSCOPE TILT CREATOR PULSE CARD -->
       <div class="studio-3d-wrap">
-        <div class="studio-3d-card" id="studio3dCard">
+        <div class="studio-3d-card" id="studio3dCard" data-cursor="3D">
           <div class="studio-3d-inner">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
               <span class="tag sakura" id="cardBadgeLeft">ROAD TO 200K</span>
@@ -517,7 +569,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
       <div class="showcase-stage">
         <div class="showcase-grid">
           <div>
-            <div class="locked-video-box" id="featuredVideoBox"></div>
+            <div class="locked-video-box" id="featuredVideoBox" data-cursor="2x TAP"></div>
             <div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
               <strong style="font:700 13px 'Space Grotesk',sans-serif;letter-spacing:.1em;color:var(--accent)">AKSHAY CREATION · FEATURED REEL</strong>
               <span class="small-note">Double-tap video to Mute / Unmute · Auto-plays 2x on scroll</span>
@@ -572,14 +624,14 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
     </div>
   </div>
 
-  <!-- DEDICATED YOUTUBE & INSTAGRAM SHOWCASE CARDS (WITH SEPARATE EDITABLE MEDIA) -->
+  <!-- YOUTUBE & INSTAGRAM CHANNELS + INTERACTIVE STUDIO GEAR HOTSPOTS -->
   <section class="sec" id="about">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="eyebrow">PLATFORM CHANNELS & VISION</div>
-          <h2>YouTube & <span class="serif-italic">Instagram Hubs</span></h2>
-          <p>Dedicated media slots for YouTube and Instagram — customize each image or video separately in Portal → Featured Reel & Media.</p>
+          <div class="eyebrow">PLATFORM CHANNELS & STUDIO GEAR</div>
+          <h2>YouTube, Instagram & <span class="serif-italic">Studio Setup</span></h2>
+          <p>Separate media slots for YouTube and Instagram, plus interactive hotspots for our Kerala creator setup.</p>
         </div>
       </div>
 
@@ -607,25 +659,20 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
         </article>
       </div>
 
-      <div class="bento-grid">
-        <div class="bento-card bento-span-7">
-          <span class="tag accent">WHO AKSHAY IS</span>
-          <h3 style="margin:12px 0 8px;font:600 24px/1.2 'Space Grotesk',sans-serif">Independent creation built for community & scale.</h3>
-          <p class="muted" style="margin:0">I’m Akshay from Kerala, India. AKSHAY CREATION brings together creative edits, entertainment, technology, and trending ideas alongside a community hub with featured creators, polls, digital creator packs, and brand/service bookings.</p>
-          <p class="small-note" style="margin-top:12px" id="milestoneDisclaimer">*Manual creator milestone (not a live API count).</p>
+      <div class="gear-map">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <span class="tag accent">INTERACTIVE STUDIO & GEAR MAP</span>
+          <span class="small-note">Tap a hotspot to inspect gear</span>
         </div>
-
-        <div class="bento-card bento-span-5" style="display:grid;align-content:space-between">
-          <div>
-            <span class="tag sakura">CREATOR PILLARS</span>
-            <h3 style="margin:12px 0 8px;font:600 22px/1.2 'Space Grotesk',sans-serif">Core Formats</h3>
-            <p class="muted" style="font-size:13px">Creative Videos · Entertainment · Technology · Trending Topics · Creator Community.</p>
-          </div>
-          <div style="display:flex;gap:18px;margin-top:16px">
-            <div><strong style="font:700 26px/1 'Space Grotesk',sans-serif;color:var(--accent)">158K+</strong><div class="small-note">Milestone*</div></div>
-            <div><strong style="font:700 26px/1 'Space Grotesk',sans-serif">4+</strong><div class="small-note">Categories</div></div>
-            <div><strong style="font:700 26px/1 'Space Grotesk',sans-serif">3</strong><div class="small-note">Live Themes</div></div>
-          </div>
+        <div class="hotspot-row" id="gearHotspots">
+          <button class="hotspot-pin active" type="button" onclick="selectGear(0,this)">● 4K Camera Rig</button>
+          <button class="hotspot-pin" type="button" onclick="selectGear(1,this)">● Key Softbox Light</button>
+          <button class="hotspot-pin" type="button" onclick="selectGear(2,this)">● Chroma Green Stage</button>
+          <button class="hotspot-pin" type="button" onclick="selectGear(3,this)">● Edge Cloud Pipeline</button>
+        </div>
+        <div class="hotspot-detail" id="gearDetailBox">
+          <strong>Primary 4K Dual-Format Rig</strong>
+          <p class="small-note muted" style="margin:4px 0 0">Shoots crisp 16:9 horizontal YouTube episodes and 9:16 vertical Shorts/Reels with stabilized framing.</p>
         </div>
       </div>
     </div>
@@ -637,7 +684,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
         <div>
           <div class="eyebrow">CONTENT SHOWCASE</div>
           <h2>Featured formats & <span class="serif-italic">releases.</span></h2>
-          <p>YouTube is our primary platform—supporting portrait, landscape, and square media.</p>
+          <p>Hover for instant video previews on desktop or tap to play.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap" id="contentFilters">
           <button class="btn sm primary" onclick="filterContent('all',this)">All</button>
@@ -656,9 +703,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="eyebrow">HORIZONTAL SCROLL GALLERY</div>
+          <div class="eyebrow">SWIPEABLE STORIES & SHORTS CAROUSEL</div>
           <h2>Visual frames & <span class="serif-italic">highlights.</span></h2>
-          <p>Scroll horizontally across featured visuals, formats, and creator work.</p>
+          <p>Swipe or scroll horizontally across featured stories, Shorts, and creator highlights.</p>
         </div>
       </div>
       <div class="h-gallery" id="horizontalGallery"></div>
@@ -746,7 +793,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <a class="btn sm primary" id="upiDirectLaunchBtn" href="upi://pay?pa=akshaycreation7@naviaxis&pn=AKSHAY%20CREATION&am=99&cu=INR&tn=AKSHAY%20CREATION%20-%20Creator%20Fuel%20%26%20200K%20Journey">Open UPI App (₹99) ↗</a>
-              <button class="btn sm" type="button" onclick="copyUpiId()">Copy UPI ID</button>
+              <button class="btn sm" type="button" onclick="copyUpiId()">Tap to Copy UPI</button>
               <button class="btn sm" type="button" onclick="openCareModal()">Private Help</button>
             </div>
           </div>
@@ -757,20 +804,25 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
     </div>
   </section>
 
+  <!-- SPLIT-SCREEN MEDIA KIT & BOOKINGS -->
   <section class="sec" id="connect">
     <div class="wrap">
       <div class="grid-2">
         <div class="card">
-          <div class="eyebrow">BOOKINGS & COLLABORATIONS</div>
+          <div class="eyebrow">SPLIT-SCREEN MEDIA KIT & COLLABS</div>
           <h3 style="margin:10px 0 8px;font:600 26px/1.15 'Space Grotesk',sans-serif">Work with <span class="serif-italic">AKSHAY CREATION</span></h3>
-          <p class="muted">Brand collaborations, business enquiries, creative promotions, and digital service bookings.</p>
-          <div style="display:grid;gap:10px;margin-top:18px;font-size:13px">
-            <div><strong>Official Business Email:</strong> <a id="bizEmailLink" href="mailto:collab.akshaycreation@gmail.com?subject=Collaboration%20Enquiry%20-%20AKSHAY%20CREATION" style="color:var(--accent)">collab.akshaycreation@gmail.com</a></div>
-            <div><strong>Creator Instagram:</strong> <a id="bizIgLink" href="https://www.instagram.com/akshaycreation_offl" target="_blank" rel="noopener" style="color:var(--accent)">https://www.instagram.com/akshaycreation_offl</a></div>
-            <div><strong>Linktree:</strong> <a id="bizLtLink" href="https://linktr.ee/collab.akshaycreation" target="_blank" rel="noopener" style="color:var(--accent)">https://linktr.ee/collab.akshaycreation</a></div>
+          <p class="muted">Brand collaborations, YouTube & Instagram Reels promotions, video editing, and custom web builds.</p>
+          <div style="display:grid;gap:10px;margin-top:16px;font-size:13px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)">
+              <span><strong>Email:</strong> <a id="bizEmailLink" href="mailto:collab.akshaycreation@gmail.com?subject=Collaboration%20Enquiry%20-%20AKSHAY%20CREATION" style="color:var(--accent)">collab.akshaycreation@gmail.com</a></span>
+              <button class="btn sm" type="button" onclick="copyCollabEmail()">Copy</button>
+            </div>
+            <div><strong>Instagram:</strong> <a id="bizIgLink" href="https://www.instagram.com/akshaycreation_offl" target="_blank" rel="noopener" style="color:var(--accent)">@akshaycreation_offl</a></div>
+            <div><strong>Linktree:</strong> <a id="bizLtLink" href="https://linktr.ee/collab.akshaycreation" target="_blank" rel="noopener" style="color:var(--accent)">linktr.ee/collab.akshaycreation</a></div>
           </div>
-          <div style="margin-top:16px">
-            <a class="btn sm" href="mailto:collab.akshaycreation@gmail.com?subject=AKSHAY%20CREATION%20-%20Direct%20Collab%20Enquiry&body=Hi%20Akshay%2C%0A%0AI%20would%20like%20to%20connect%20regarding%3A%20">Open Email App Directly ↗</a>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+            <button class="btn sm primary" type="button" onclick="copyMediaKit()">Copy Full Media Kit</button>
+            <a class="btn sm" href="mailto:collab.akshaycreation@gmail.com?subject=AKSHAY%20CREATION%20-%20Direct%20Collab%20Enquiry">Email App ↗</a>
           </div>
         </div>
 
@@ -797,6 +849,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
     </div>
   </section>
 </main>
+
+<!-- THUMB-FRIENDLY FLOATING BOTTOM DOCK (ADAPTS BETWEEN PUBLIC & PORTAL) -->
+<nav class="mobile-bottom-bar" id="bottomDockBar" aria-label="Quick Thumb Navigation"></nav>
 
 <footer>
   <div class="wrap foot-in">
@@ -829,6 +884,11 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
 (() => {
   'use strict';
 
+  function haptic(ms = 14) {
+    if (navigator.vibrate) { try { navigator.vibrate(ms); } catch {} }
+  }
+
+  /* IndexedDB Local Video Store */
   const idb = {
     open() {
       return new Promise((res, rej) => {
@@ -857,6 +917,73 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
     }
   };
 
+  /* Desktop Custom Contextual Cursor */
+  const cursorEl = document.getElementById('customCursor');
+  if (cursorEl && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    window.addEventListener('mousemove', (e) => {
+      cursorEl.style.left = e.clientX + 'px';
+      cursorEl.style.top = e.clientY + 'px';
+      const target = e.target.closest('[data-cursor]');
+      if (target) {
+        cursorEl.classList.add('active-label');
+        cursorEl.textContent = target.dataset.cursor;
+      } else {
+        cursorEl.classList.remove('active-label');
+        cursorEl.textContent = '';
+      }
+    }, { passive: true });
+  }
+
+  /* Desktop Magnetic Buttons */
+  document.querySelectorAll('.mag-btn').forEach((btn) => {
+    btn.addEventListener('mousemove', (e) => {
+      const r = btn.getBoundingClientRect();
+      const dx = (e.clientX - r.left - r.width / 2) * 0.18;
+      const dy = (e.clientY - r.top - r.height / 2) * 0.18;
+      btn.style.transform = `translate(${dx}px, ${dy}px)`;
+    });
+    btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+  });
+
+  /* Desktop Kinetic Text Scramble on Hover */
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  document.querySelectorAll('.scramble-word').forEach((el) => {
+    el.addEventListener('mouseenter', () => {
+      const orig = el.dataset.orig || el.textContent;
+      el.dataset.orig = orig;
+      let iter = 0;
+      clearInterval(el._iv);
+      el._iv = setInterval(() => {
+        el.textContent = orig.split('').map((ch, idx) => {
+          if (ch === '.' || ch === ' ') return ch;
+          if (idx < iter) return orig[idx];
+          return chars[Math.floor(Math.random() * chars.length)];
+        }).join('');
+        iter += 0.5;
+        if (iter >= orig.length) { el.textContent = orig; clearInterval(el._iv); }
+      }, 28);
+    });
+  });
+
+  /* Mobile Pull-to-Refresh Custom Animation */
+  let touchStartY = 0;
+  window.addEventListener('touchstart', (e) => {
+    if (window.scrollY === 0) touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+  window.addEventListener('touchmove', (e) => {
+    if (touchStartY && window.scrollY === 0 && e.touches[0].clientY - touchStartY > 95) {
+      document.getElementById('ptrPill')?.classList.add('show');
+    }
+  }, { passive: true });
+  window.addEventListener('touchend', () => {
+    const pill = document.getElementById('ptrPill');
+    if (pill?.classList.contains('show')) {
+      haptic(20);
+      setTimeout(() => { pill.classList.remove('show'); loadOverview(); }, 650);
+    }
+    touchStartY = 0;
+  });
+
   /* Multi-Theme Particle Canvas */
   const fxCanvas = document.getElementById('fxCanvas');
   if (fxCanvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -881,6 +1008,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
     window.addEventListener('resize', resize, { passive: true });
     const animateFx = () => {
       const curTheme = document.documentElement.getAttribute('data-theme') || 'sakura-crimson';
+      const acc = getAccentHex();
       ctx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
       for (const p of particles) {
         if (curTheme === 'sakura-crimson') {
@@ -896,12 +1024,12 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
         } else if (curTheme === 'cyber-flow') {
           p.y -= p.vy * 1.15;
           if (p.y < -12) { p.y = fxCanvas.height + 12; p.x = Math.random() * fxCanvas.width; }
-          ctx.fillStyle = p.alt ? '#00F5D4' : '#A855F7'; ctx.globalAlpha = 0.45;
+          ctx.fillStyle = p.alt ? acc : '#A855F7'; ctx.globalAlpha = 0.45;
           ctx.fillRect(p.x, p.y, 2.2, p.size * 3.2);
         } else {
           p.y -= p.vy * 0.45; p.x += Math.sin(p.y * 0.02) * 0.25;
           if (p.y < -12) { p.y = fxCanvas.height + 12; p.x = Math.random() * fxCanvas.width; }
-          ctx.fillStyle = p.alt ? '#D97706' : '#0D9488'; ctx.globalAlpha = 0.35;
+          ctx.fillStyle = acc; ctx.globalAlpha = 0.35;
           ctx.beginPath(); ctx.arc(p.x, p.y, p.size * 0.65, 0, Math.PI * 2); ctx.fill();
         }
       }
@@ -911,9 +1039,11 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
     requestAnimationFrame(animateFx);
   }
 
+  /* =========================================================
+     INDEPENDENT THEME & COLOR PALETTE CONTROLLERS
+     ========================================================= */
   const themeProfiles = {
     'sakura-crimson': {
-      meta: '#060811',
       eyebrow: 'CREATOR BRAND · KERALA, INDIA',
       lines: ['CREATE.', 'CONNECT.', 'GROW.'],
       tagline: 'Create Connect Grow',
@@ -926,7 +1056,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
       quote: 'We’re not just dreaming — we’re building something real step by step. Stay focused on your own pace, turn quiet consistency into strength, and get ready for the next wave ahead.'
     },
     'cyber-flow': {
-      meta: '#030712',
       eyebrow: 'NEXT-GEN DIGITAL STUDIO · LIVE MATRIX',
       lines: ['STREAM.', 'BUILD.', 'DOMINATE.'],
       tagline: 'Next-Gen Creator & Tech Ecosystem',
@@ -939,7 +1068,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
       quote: 'Every frame is engineered with precision. Push creative boundaries, connect with ambitious builders, and scale every release.'
     },
     'solar-minimal': {
-      meta: '#FAF7F2',
       eyebrow: 'CURATED CREATIVE ARCHIVE · KERALA',
       lines: ['CRAFT.', 'INSPIRE.', 'ELEVATE.'],
       tagline: 'Art in Every Frame & Story',
@@ -953,18 +1081,22 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
     }
   };
 
-  window.applyThemeVisual = (name) => {
-    const tName = themeProfiles[name] ? name : 'sakura-crimson';
+  const paletteMeta = {
+    'electric-lime': '#060811',
+    'cyber-cyan': '#030712',
+    'solar-gold': '#FAF7F2'
+  };
+
+  window.setSiteThemeOnly = (themeName) => {
+    const tName = themeProfiles[themeName] ? themeName : 'sakura-crimson';
     document.documentElement.setAttribute('data-theme', tName);
     localStorage.setItem('akc_theme', tName);
     const prof = themeProfiles[tName];
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', prof.meta);
 
     $('#heroEyebrow').innerHTML = `<span class="live-pulse"></span> ${esc(state.settings.hero_eyebrow || prof.eyebrow)}`;
-    $('#heroLine1').textContent = prof.lines[0];
-    $('#heroLine2').textContent = prof.lines[1];
-    $('#heroLine3').textContent = prof.lines[2];
+    $('#heroLine1').textContent = prof.lines[0]; $('#heroLine1').dataset.orig = prof.lines[0];
+    $('#heroLine2').textContent = prof.lines[1]; $('#heroLine2').dataset.orig = prof.lines[1];
+    $('#heroLine3').textContent = prof.lines[2]; $('#heroLine3').dataset.orig = prof.lines[2];
     $('#heroTagline').textContent = state.settings.tagline || prof.tagline;
     $('#heroSubcopy').textContent = state.settings.hero_subcopy || prof.subcopy;
     $('#cardBadgeLeft').textContent = prof.cardLeft;
@@ -974,10 +1106,19 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
     $('#chapterBadge').textContent = state.settings.teaser_badge || prof.badge;
     $('#chapterHeadline').innerHTML = state.settings.teaser_headline ? esc(state.settings.teaser_headline) : prof.headline;
     $('#chapterQuote').textContent = state.settings.teaser_quote || prof.quote;
+    haptic(14);
+  };
 
+  window.setSiteColorOnly = (paletteName) => {
+    const pName = paletteMeta[paletteName] ? paletteName : 'electric-lime';
+    document.documentElement.setAttribute('data-palette', pName);
+    localStorage.setItem('akc_palette', pName);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', paletteMeta[pName]);
     renderContent();
     renderGallery();
     renderHubMediaSlots();
+    haptic(14);
   };
 
   function makeArtDataUrl(title, sub, accentHex) {
@@ -1001,6 +1142,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
     staffToken: sessionStorage.getItem('akc_staff_token') || '',
     adminDash: null,
     activeTab: 'overview',
+    inPortal: false,
     pollBoostMap: JSON.parse(localStorage.getItem('akc_poll_boosts') || '{}'),
     localOverrides: JSON.parse(localStorage.getItem('akc_local_overrides') || '{}'),
   };
@@ -1019,12 +1161,22 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
     toast._t = setTimeout(() => el.classList.remove('show'), 3400);
   }
 
-  window.copyMediaKit = () => {
-    const txt = `AKSHAY CREATION (@akshaycreation_offl)\n158K+ Milestone · Kerala, India\nYouTube: ${state.settings.youtube_url || 'https://youtube.com/@akshaycreationshorts'}\nInstagram: ${state.settings.instagram_url || 'https://www.instagram.com/akshaycreation_offl'}\nCollab Email: collab.akshaycreation@gmail.com`;
-    navigator.clipboard?.writeText(txt).catch(() => {});
-    toast('Creator Media Kit copied!');
+  /* Studio Gear Hotspots */
+  const gearItems = [
+    { title: 'Primary 4K Dual-Format Rig', desc: 'Shoots crisp 16:9 horizontal YouTube episodes and 9:16 vertical Shorts/Reels with stabilized framing.' },
+    { title: 'Key Softbox & Rim Lighting', desc: 'Balanced 5600K key softbox paired with color-accented rim bulbs for clean studio contrast.' },
+    { title: 'Wall-Mounted Chroma Green Stage', desc: 'Dedicated bedroom green-screen backdrop for fast compositing, tech explainers, and dynamic overlays.' },
+    { title: 'Edge Cloud & D1 Studio Pipeline', desc: 'Deployed on Cloudflare Workers with instant D1 database sync, UTR verification, and live polls.' }
+  ];
+  window.selectGear = (idx, btn) => {
+    document.querySelectorAll('#gearHotspots .hotspot-pin').forEach((p) => p.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    const g = gearItems[idx] || gearItems[0];
+    $('#gearDetailBox').innerHTML = `<strong>${esc(g.title)}</strong><p class="small-note muted" style="margin:4px 0 0">${esc(g.desc)}</p>`;
+    haptic(10);
   };
 
+  /* Desktop 3D Pointer Tilt + Mobile Gyroscope Device Tilt */
   const sCard = $('#studio3dCard');
   if (sCard && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     sCard.addEventListener('mousemove', (e) => {
@@ -1034,7 +1186,71 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
       sCard.style.transform = `rotateY(${ry}deg) rotateX(${rx}deg)`;
     });
     sCard.addEventListener('mouseleave', () => { sCard.style.transform = ''; });
+    window.addEventListener('deviceorientation', (e) => {
+      if (e.gamma == null || e.beta == null) return;
+      const ry = Math.max(-12, Math.min(12, e.gamma * 0.35));
+      const rx = Math.max(-10, Math.min(10, (e.beta - 45) * 0.25));
+      sCard.style.transform = `rotateY(${ry}deg) rotateX(${rx}deg)`;
+    }, { passive: true });
   }
+
+  /* Adaptive Bottom Navigation Dock (Public Thumb Dock vs Studio Portal Dock) */
+  function renderBottomDock() {
+    const bar = $('#bottomDockBar');
+    if (!bar) return;
+    if (state.inPortal) {
+      bar.innerHTML = `
+        <button class="dock-btn ${state.activeTab === 'overview' ? 'active' : ''}" onclick="switchStaffTab('overview')"><span>◉</span><span>Insights</span></button>
+        <button class="dock-btn ${state.activeTab === 'featured_cms' ? 'active' : ''}" onclick="switchStaffTab('featured_cms')"><span>▶</span><span>Reel</span></button>
+        <button class="dock-fab" onclick="switchStaffTab('content')" title="Smart Media Upload">+</button>
+        <button class="dock-btn ${state.activeTab === 'themes' ? 'active' : ''}" onclick="switchStaffTab('themes')"><span>◈</span><span>Theme/Color</span></button>
+        <button class="dock-btn ${state.activeTab === 'store' ? 'active' : ''}" onclick="switchStaffTab('store')"><span>◆</span><span>Revenue</span></button>`;
+    } else {
+      bar.innerHTML = `
+        <a class="dock-btn" href="#home" onclick="showPublicSite()"><span>⌂</span><span>Home</span></a>
+        <a class="dock-btn" href="#showcase" onclick="showPublicSite()"><span>▶</span><span>Reel</span></a>
+        <a class="dock-fab" href="#connect" onclick="showPublicSite()" title="Collaborate">+</a>
+        <a class="dock-btn" href="#store" onclick="showPublicSite()"><span>◆</span><span>Store</span></a>
+        <button class="dock-btn" type="button" onclick="openPortalModal()"><span>⚙</span><span>Portal</span></button>`;
+    }
+  }
+
+  /* Command Palette (Cmd+K / Ctrl+K) */
+  window.openCommandPalette = () => {
+    openModal('Quick Search & Commands (Ctrl+K)', `
+      <input id="cmdSearchInput" placeholder="Type section, theme, or action..." oninput="filterCmdList(this.value)" autofocus>
+      <div id="cmdList" style="display:grid;gap:8px;margin-top:12px">
+        <button class="btn sm" style="justify-content:flex-start" onclick="closeModal();location.hash='#showcase'">▶ Jump to Featured Reel</button>
+        <button class="btn sm" style="justify-content:flex-start" onclick="closeModal();location.hash='#store'">◆ Open Digital Store</button>
+        <button class="btn sm" style="justify-content:flex-start" onclick="closeModal();location.hash='#help'">◈ Vote in Community Polls</button>
+        <button class="btn sm" style="justify-content:flex-start" onclick="closeModal();copyMediaKit()">📋 Copy Creator Media Kit</button>
+        <button class="btn sm primary" style="justify-content:flex-start" onclick="closeModal();openPortalModal()">⚙ Open Owner / Moderator Portal</button>
+      </div>`);
+  };
+  window.filterCmdList = (q) => {
+    const term = q.toLowerCase();
+    document.querySelectorAll('#cmdList button').forEach((b) => {
+      b.style.display = b.textContent.toLowerCase().includes(term) ? 'flex' : 'none';
+    });
+  };
+  window.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openCommandPalette();
+    }
+  });
+
+  window.copyMediaKit = () => {
+    const txt = `AKSHAY CREATION (@akshaycreation_offl)\n158K+ Milestone · Kerala, India\nYouTube: ${state.settings.youtube_url || 'https://youtube.com/@akshaycreationshorts'}\nInstagram: ${state.settings.instagram_url || 'https://www.instagram.com/akshaycreation_offl'}\nCollab Email: collab.akshaycreation@gmail.com`;
+    navigator.clipboard?.writeText(txt).catch(() => {});
+    haptic(16);
+    toast('Creator Media Kit copied!');
+  };
+  window.copyCollabEmail = () => {
+    navigator.clipboard?.writeText('collab.akshaycreation@gmail.com').catch(() => {});
+    haptic(14);
+    toast('Copied collab.akshaycreation@gmail.com');
+  };
 
   function buildUpiLink(amount, noteText) {
     return `upi://pay?pa=${encodeURIComponent('akshaycreation7@naviaxis')}&pn=${encodeURIComponent('AKSHAY CREATION')}&am=${encodeURIComponent(amount)}&cu=INR&tn=${encodeURIComponent(noteText)}`;
@@ -1047,9 +1263,11 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
       link.href = buildUpiLink(amt, `AKSHAY CREATION - Creator Fuel ₹${amt} | 200K Milestone`);
       link.textContent = `Open UPI App (₹${amt}) ↗`;
     }
+    haptic(12);
   };
   window.copyUpiId = () => {
     navigator.clipboard?.writeText('akshaycreation7@naviaxis').catch(() => {});
+    haptic(14);
     toast('Copied UPI ID: akshaycreation7@naviaxis');
   };
 
@@ -1071,7 +1289,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
     toast('AI auto-generated title & description.');
   };
 
-  /* Media Uploader Supporting Video, YouTube/Instagram Hub Media & Images */
   window.uploadMediaFile = async (inputEl, targetInputId, blobKey = 'featured_video_blob', autoAi = false) => {
     const file = inputEl?.files?.[0];
     if (!file) return;
@@ -1135,14 +1352,25 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
     return data;
   }
 
-  window.showPublicSite = () => { $('#portalShell').classList.remove('open'); $('#publicMain').style.display = ''; };
-  function showPortalShell() { $('#publicMain').style.display = 'none'; $('#portalShell').classList.add('open'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  window.showPublicSite = () => {
+    state.inPortal = false;
+    $('#portalShell').classList.remove('open');
+    $('#publicMain').style.display = '';
+    renderBottomDock();
+  };
+  function showPortalShell() {
+    state.inPortal = true;
+    $('#publicMain').style.display = 'none';
+    $('#portalShell').classList.add('open');
+    renderBottomDock();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
   function effectiveSetting(key, fallback = '') {
     return state.localOverrides[key] || state.settings[key] || fallback;
   }
 
-  /* Locked Featured Reel Setup: Scroll Autoplay (2 Plays + Replay on Refresh), No Pause/Skip, Double-Tap Mute Only */
+  /* Locked Featured Reel: Autoplay 2x on Scroll + Replay on Refresh, No Pause/Skip, Double-Tap Mute Only */
   let lockedVidEl = null;
   let playCountSession = 0;
   let maxPlaysPerLoad = 2;
@@ -1155,6 +1383,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
     lockedVidEl.muted = !lockedVidEl.muted;
     const badge = document.getElementById('reelMuteBadge');
     if (badge) badge.textContent = lockedVidEl.muted ? 'MUTED (2x TAP)' : 'SOUND ON (2x TAP)';
+    haptic(15);
     toast(lockedVidEl.muted ? 'Muted' : 'Sound On');
   };
 
@@ -1209,12 +1438,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
     lockedVidEl = document.getElementById('lockedReelVideo');
     if (!lockedVidEl) return;
     lockedVidEl.controls = false;
-
-    /* Prevent pausing or seeking while plays remain */
     lockedVidEl.addEventListener('pause', () => {
-      if (inViewNow && playCountSession < maxPlaysPerLoad) {
-        lockedVidEl.play().catch(() => {});
-      }
+      if (inViewNow && playCountSession < maxPlaysPerLoad) lockedVidEl.play().catch(() => {});
     });
     lockedVidEl.addEventListener('ended', () => {
       playCountSession += 1;
@@ -1227,10 +1452,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
         if (b) b.textContent = 'PLAYED 2/2 (REFRESH TO REPLAY)';
       }
     });
-
-    if (inViewNow && playCountSession < maxPlaysPerLoad) {
-      lockedVidEl.play().catch(() => {});
-    }
+    if (inViewNow && playCountSession < maxPlaysPerLoad) lockedVidEl.play().catch(() => {});
   }
 
   const reelObserver = new IntersectionObserver((entries) => {
@@ -1238,22 +1460,17 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
       inViewNow = en.isIntersecting;
       const v = document.getElementById('lockedReelVideo');
       if (!v) return;
-      if (inViewNow && playCountSession < maxPlaysPerLoad) {
-        v.play().catch(() => {});
-      } else if (!inViewNow) {
-        v.pause();
-      }
+      if (inViewNow && playCountSession < maxPlaysPerLoad) v.play().catch(() => {});
+      else if (!inViewNow) v.pause();
     });
   }, { threshold: 0.45 });
   const stageEl = document.getElementById('showcase');
   if (stageEl) reelObserver.observe(stageEl);
 
-  /* Render Dedicated YouTube & Instagram Hub Media Slots */
   async function renderHubMediaSlots() {
     const acc = getAccentHex();
     const ytBox = $('#ytHubMediaBox');
     const igBox = $('#igHubMediaBox');
-
     const ytMedia = effectiveSetting('youtube_media_url', '');
     const igMedia = effectiveSetting('instagram_media_url', '');
 
@@ -1290,13 +1507,15 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
     if (s.subscriber_milestone_note) $('#milestoneDisclaimer').textContent = `* ${s.subscriber_milestone_note}`;
 
     const curTheme = localStorage.getItem('akc_theme') || 'sakura-crimson';
-    window.applyThemeVisual(curTheme);
+    const curPalette = localStorage.getItem('akc_palette') || 'electric-lime';
+    window.setSiteThemeOnly(curTheme);
+    window.setSiteColorOnly(curPalette);
     await renderFeaturedVideoBox();
     await renderHubMediaSlots();
 
     if (s.youtube_url) { $('#heroYtBtn').href = s.youtube_url; $('#ytHubLink').href = s.youtube_url; $('#linkYt').href = s.youtube_url; if (!state.live) $('#liveWatchBtn').href = s.youtube_url; }
-    if (s.instagram_url) { $('#heroIgBtn').href = s.instagram_url; $('#igHubLink').href = s.instagram_url; $('#linkIg').href = s.instagram_url; $('#bizIgLink').href = s.instagram_url; $('#bizIgLink').textContent = s.instagram_url; }
-    if (s.linktree_url) { $('#linkTree').href = s.linktree_url; $('#bizLtLink').href = s.linktree_url; $('#bizLtLink').textContent = s.linktree_url; }
+    if (s.instagram_url) { $('#heroIgBtn').href = s.instagram_url; $('#igHubLink').href = s.instagram_url; $('#linkIg').href = s.instagram_url; $('#bizIgLink').href = s.instagram_url; }
+    if (s.linktree_url) { $('#linkTree').href = s.linktree_url; $('#bizLtLink').href = s.linktree_url; }
     if (s.business_email) { $('#bizEmailLink').href = `mailto:${s.business_email}?subject=Collaboration%20Enquiry%20-%20AKSHAY%20CREATION`; $('#bizEmailLink').textContent = s.business_email; }
     const ann = $('#announcementBar');
     if (s.banner_announcement) { ann.textContent = s.banner_announcement; ann.classList.add('show'); } else ann.classList.remove('show');
@@ -1355,11 +1574,12 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
     grid.innerHTML = items.map((item) => {
       const ratioClass = item.aspect_ratio === '9:16' ? 'ratio-9-16' : item.aspect_ratio === '1:1' ? 'ratio-1-1' : 'ratio-16-9';
       const emb = ytEmbedUrl(item.media_url, false);
+      const isMp4 = /\.mp4(\?|$)/i.test(item.media_url || '');
       const fallbackImg = makeArtDataUrl(esc((item.title || 'CONTENT').slice(0, 14)), esc(item.category || 'AKSHAY CREATION'), acc);
       const thumb = item.thumbnail_url || fallbackImg;
       const mediaHtml = emb
         ? `<div class="media-thumb ${ratioClass}" id="video-slot-${item.id}"><img src="${esc(thumb)}" alt="${esc(item.title)}" loading="lazy" onerror="this.src='${fallbackImg}'"><button class="btn sm primary" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)" onclick="playEmbeddedVideo(${item.id},'${esc(emb)}')">▶ Play</button></div>`
-        : `<div class="media-thumb ${ratioClass}"><img src="${esc(thumb)}" alt="${esc(item.title)}" loading="lazy" onerror="this.src='${fallbackImg}'"></div>`;
+        : `<div class="media-thumb ${ratioClass}" onmouseenter="const v=this.querySelector('video');if(v)v.play().catch(()=>{})" onmouseleave="const v=this.querySelector('video');if(v){v.pause();v.currentTime=0}"><img src="${esc(thumb)}" alt="${esc(item.title)}" loading="lazy" onerror="this.src='${fallbackImg}'">${isMp4 ? `<video class="hover-vid" src="${esc(item.media_url)}" muted loop playsinline preload="none"></video>` : ''}</div>`;
       return `<article class="card"><div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:10px"><span class="tag accent">${esc(item.category || item.format_type || 'Content')}</span><span class="tag">${esc(item.aspect_ratio || '16:9')}</span></div>${mediaHtml}<h3 style="margin:4px 0 6px;font:600 18px/1.25 'Space Grotesk',sans-serif">${esc(item.title)}</h3><p class="muted" style="font-size:13px;margin:0 0 14px">${esc(item.summary || '')}</p>${item.media_url ? `<a class="btn sm" href="${esc(item.media_url)}" target="_blank" rel="noopener">Open ↗</a>` : ''}</article>`;
     }).join('');
   }
@@ -1368,13 +1588,13 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
     const gal = $('#horizontalGallery');
     const acc = getAccentHex();
     const source = state.content.length ? state.content : [
-      { title: 'Creative Storytelling', category: 'YouTube', thumbnail_url: makeArtDataUrl('STORYTELLING', 'Creative Edits · Kerala', acc), summary: 'Visual edits and narrative pacing from Kerala.' },
+      { title: 'Creative Storytelling', category: 'YouTube Story', thumbnail_url: makeArtDataUrl('STORYTELLING', 'Creative Edits · Kerala', acc), summary: 'Visual edits and narrative pacing from Kerala.' },
       { title: 'Short-Form & Reels', category: 'Shorts / Reels', thumbnail_url: makeArtDataUrl('SHORTS & REELS', 'Fast-Paced Formats', acc), summary: 'Vertical formats and trend experiments.' },
       { title: 'Tech & Ideas Hub', category: 'Technology', thumbnail_url: makeArtDataUrl('TECH & TRENDS', 'Digital & Creator Tools', acc), summary: 'Digital tools, workflows, and creator insights.' },
     ];
     gal.innerHTML = source.slice(0, 8).map((it) => {
       const fb = makeArtDataUrl(esc((it.title || 'FRAME').slice(0, 14)), esc(it.category || 'AKSHAY CREATION'), acc);
-      return `<div class="h-slide"><div class="media-thumb ratio-16-9"><img src="${esc(it.thumbnail_url || fb)}" alt="${esc(it.title)}" loading="lazy" onerror="this.src='${fb}'"></div><span class="tag accent">${esc(it.category || 'Showcase')}</span><h4 style="margin:10px 0 4px;font:600 17px 'Space Grotesk',sans-serif">${esc(it.title)}</h4><p class="small-note muted" style="margin:0">${esc(it.summary || '')}</p></div>`;
+      return `<div class="h-slide"><div class="media-thumb ratio-16-9"><img src="${esc(it.thumbnail_url || fb)}" alt="${esc(it.title)}" loading="lazy" onerror="this.src='${fb}'"></div><span class="tag accent">${esc(it.category || 'Story')}</span><h4 style="margin:10px 0 4px;font:600 17px 'Space Grotesk',sans-serif">${esc(it.title)}</h4><p class="small-note muted" style="margin:0">${esc(it.summary || '')}</p></div>`;
     }).join('');
   }
 
@@ -1415,7 +1635,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
     }).join('');
   }
   window.castVote = async (pollId, optionIndex) => {
-    try { await api('/api/polls/vote', { method: 'POST', body: { poll_id: pollId, option_index: optionIndex }, auth: false }); toast('Vote recorded.'); await loadOverview(); }
+    try { await api('/api/polls/vote', { method: 'POST', body: { poll_id: pollId, option_index: optionIndex }, auth: false }); haptic(15); toast('Vote recorded.'); await loadOverview(); }
     catch (e) { toast(e.message, 'err'); }
   };
   window.setPollMomentum = (pollId, targetIdx, goalVotes) => {
@@ -1516,11 +1736,10 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
       $('#portalRoleBadge').textContent = isOwner ? 'OWNER STUDIO APP' : 'MODERATOR STUDIO APP';
       $('#portalHeading').textContent = d.username;
       const tabs = isOwner
-        ? [['overview','Insights & Revenue'],['featured_cms','Featured Reel & Media'],['themes','3 Live Themes'],['content','Content & AI'],['creators','Creators'],['store','Store & Revenue'],['polls','Polls & Boost'],['campaigns','Campaigns & Care'],['bookings','Bookings'],['staff','Staff & Audit']]
+        ? [['overview','Insights & Revenue'],['featured_cms','Featured Reel & Media'],['themes','Themes & Colors'],['content','Content & AI'],['creators','Creators'],['store','Store & Revenue'],['polls','Polls & Boost'],['campaigns','Campaigns & Care'],['bookings','Bookings'],['staff','Staff & Audit']]
         : [['overview','Overview'],...(d.permissions.includes('creators')?[['creators','Creators']]:[]),...(d.permissions.includes('content')?[['content','Content & AI']]:[]),...(d.permissions.includes('bookings')?[['bookings','Bookings']]:[]),...(d.permissions.includes('campaigns')?[['campaigns','Campaigns']]:[]),...(d.permissions.includes('polls')?[['polls','Polls']]:[])];
       if (!tabs.some((t) => t[0] === state.activeTab)) state.activeTab = tabs[0][0];
       $('#portalTabs').innerHTML = tabs.map(([id, label]) => `<button class="tab-btn ${state.activeTab === id ? 'active' : ''}" onclick="switchStaffTab('${id}')">${esc(label)}</button>`).join('');
-      document.querySelectorAll('.dock-btn').forEach((b) => b.classList.toggle('active', b.dataset.dock === state.activeTab));
       renderStaffBody(); showPortalShell();
     } catch (err) { state.staffToken = ''; sessionStorage.removeItem('akc_staff_token'); toast(err.message, 'err'); openAuthTab('owner'); }
   }
@@ -1641,24 +1860,46 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
       return;
     }
 
+    /* SEPARATE THEME & COLOR SELECTOR CARDS */
     if (state.activeTab === 'themes' && isOwner) {
       const currentTheme = localStorage.getItem('akc_theme') || 'sakura-crimson';
+      const currentPalette = localStorage.getItem('akc_palette') || 'electric-lime';
       const themes = [
-        ['sakura-crimson','Theme 1: Crimson Sakura (Anime Leaves + Create · Connect · Grow)','#FF5E7E'],
-        ['cyber-flow','Theme 2: Cyber-Flow Matrix (Neon Cyan/Violet + Stream · Build · Dominate)','#00F5D4'],
-        ['solar-minimal','Theme 3: Golden Solar Minimal (Warm Light + Craft · Inspire · Elevate)','#D97706'],
+        ['sakura-crimson','Theme 1: Crimson Sakura (Anime Tree & Falling Petals)'],
+        ['cyber-flow','Theme 2: Cyber-Flow Matrix (Neon Grid & Stream · Build · Dominate)'],
+        ['solar-minimal','Theme 3: Golden Solar Editorial (Orbital Rings & Craft · Inspire · Elevate)'],
       ];
-      body.innerHTML = `<div class="stack-col"><div class="app-tile highlight">
-        <span class="tag accent">FULL SITE THEME & COPY SWITCHER</span>
-        <h3>Switch Complete Website Theme</h3>
-        <div style="display:grid;gap:12px;margin-top:10px">
-          ${themes.map(([key, label, hex]) => `
-            <button class="btn ${currentTheme === key ? 'primary' : ''}" type="button" onclick="applyThemeVisual('${key}');switchStaffTab('themes');toast('Applied ${label.split(':')[0]}')" style="justify-content:flex-start;text-align:left;padding:14px 18px;border-radius:16px">
-              <span style="width:14px;height:14px;border-radius:50%;background:${hex};display:inline-block;flex-shrink:0"></span>
-              <span>${label}</span>
-            </button>`).join('')}
+      const palettes = [
+        ['electric-lime','Color 1: Electric Lime & Obsidian','#D4FF24'],
+        ['cyber-cyan','Color 2: Cyber Cyan & Neon Violet','#00F5D4'],
+        ['solar-gold','Color 3: Warm Solar Amber & Cream','#D97706'],
+      ];
+      body.innerHTML = `<div class="stack-col">
+        <div class="app-tile highlight">
+          <span class="tag accent">STEP A · SELECT SITE THEME (INDEPENDENT)</span>
+          <h3>1. Visual Environment & Copy Theme</h3>
+          <p class="small-note muted" style="margin:0">Select any theme independently — it works with whichever color palette you pick below.</p>
+          <div style="display:grid;gap:10px;margin-top:8px">
+            ${themes.map(([key, label]) => `
+              <button class="btn ${currentTheme === key ? 'primary' : ''}" type="button" onclick="setSiteThemeOnly('${key}');switchStaffTab('themes');toast('Theme updated!')" style="justify-content:flex-start;text-align:left;padding:13px 16px;border-radius:16px">
+                <span>${currentTheme === key ? '●' : '○'} ${label}</span>
+              </button>`).join('')}
+          </div>
         </div>
-      </div></div>`;
+
+        <div class="app-tile">
+          <span class="tag sakura">STEP B · SELECT COLOR PALETTE (INDEPENDENT)</span>
+          <h3>2. Color Palette</h3>
+          <p class="small-note muted" style="margin:0">Mix and match any of the 3 color palettes with any theme above.</p>
+          <div style="display:grid;gap:10px;margin-top:8px">
+            ${palettes.map(([key, label, hex]) => `
+              <button class="btn ${currentPalette === key ? 'primary' : ''}" type="button" onclick="setSiteColorOnly('${key}');switchStaffTab('themes');toast('Color palette updated!')" style="justify-content:flex-start;text-align:left;padding:13px 16px;border-radius:16px">
+                <span style="width:14px;height:14px;border-radius:50%;background:${hex};display:inline-block;flex-shrink:0"></span>
+                <span>${label}</span>
+              </button>`).join('')}
+          </div>
+        </div>
+      </div>`;
       return;
     }
 
@@ -1734,7 +1975,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
     }
   }
 
-  /* Save Featured Video with Graceful Local Fallback if Backend Throws Server Error */
   window.saveFeaturedVideoOnly = async (e) => {
     e.preventDefault();
     const val = String(new FormData(e.target).get('teaser_video_url') || '').trim();
@@ -1745,7 +1985,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
       await api('/api/admin/settings', { method: 'POST', body: { action: 'update', data: { ...state.settings, teaser_video_url: safePayload } } });
       toast('Featured video saved!');
     } catch {
-      toast('Saved locally & active on site (bypassed server error).');
+      toast('Saved locally & active on site.');
     }
     await renderFeaturedVideoBox();
     await enterStaffPortal();
@@ -1833,6 +2073,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
 
   if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {})); }
 
+  renderBottomDock();
   applySettings({});
   renderGallery();
   loadOverview();
