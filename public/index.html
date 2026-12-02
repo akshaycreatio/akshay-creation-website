@@ -15,17 +15,17 @@
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <style>
 :root,[data-theme="midnight-neon"]{
-  --bg:#0B0F19;
-  --surface:#111827;
-  --surface-2:#172136;
+  --bg:#090D16;
+  --surface:#101726;
+  --surface-2:#162034;
   --text:#FFFFFF;
-  --silver:#B6C2D4;
-  --muted:#8795AC;
-  --accent:#38BDF8;
-  --accent-2:#A855F7;
-  --accent-ink:#051018;
-  --line:rgba(255,255,255,.12);
-  --line-accent:rgba(56,189,248,.42);
+  --silver:#B8C4D8;
+  --muted:#8493AB;
+  --accent:#A3E635;
+  --accent-2:#38BDF8;
+  --accent-ink:#071005;
+  --line:rgba(255,255,255,.11);
+  --line-accent:rgba(163,230,53,.42);
   --ok:#34D399;
   --err:#F87171;
   --max:1220px;
@@ -33,8 +33,8 @@
 }
 [data-theme="cinematic-obsidian"]{
   --bg:#0A0A0A;
-  --surface:#161616;
-  --surface-2:#1F1F1F;
+  --surface:#151515;
+  --surface-2:#1E1E1E;
   --text:#F5F5F5;
   --silver:#B8B8BE;
   --muted:#85858D;
@@ -97,19 +97,18 @@ body{
   transition:background-color .35s ease,color .35s ease;
   -webkit-font-smoothing:antialiased;
 }
-.ambient-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2;opacity:.5}
+.ambient-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2;opacity:.45}
 .ambient-glow{
   position:fixed;inset:0;pointer-events:none;z-index:-1;
   background:
-    radial-gradient(880px 520px at 14% 8%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 64%),
-    radial-gradient(780px 500px at 88% 22%, color-mix(in srgb, var(--accent-2) 13%, transparent), transparent 62%);
+    radial-gradient(880px 520px at 14% 8%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 64%),
+    radial-gradient(780px 500px at 88% 22%, color-mix(in srgb, var(--accent-2) 12%, transparent), transparent 62%);
 }
 a{color:inherit;text-decoration:none}
 img,video,iframe,canvas{max-width:100%;display:block}
 button,input,select,textarea{font:inherit;color:var(--text)}
 .wrap{width:min(var(--max),calc(100% - 40px));margin:0 auto}
 
-/* Custom Magnetic Cursor + Follower with PLAY / VIEW / OPEN states */
 .cursor-follower{
   position:fixed;top:0;left:0;pointer-events:none;z-index:260;
   width:36px;height:36px;border-radius:999px;
@@ -135,7 +134,6 @@ body.cursor-badge .cursor-label{opacity:1}
 body.cursor-badge .cursor-dot{opacity:0}
 @media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.cursor-follower,.cursor-dot{display:none!important}}
 
-/* Page Transition Wipe */
 .wipe-curtain{
   position:fixed;inset:0;z-index:250;background:var(--bg);
   display:grid;place-items:center;padding:24px;
@@ -175,9 +173,8 @@ body.cursor-badge .cursor-dot{opacity:0}
 .btn.danger{border-color:rgba(248,113,113,.4);color:var(--err)}
 .mag-icon{width:38px;height:38px;padding:0;font-size:13px}
 
-/* Glassmorphism Sticky Navbar */
-.nav{position:sticky;top:0;z-index:120;background:color-mix(in srgb, var(--bg) 78%, transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:backdrop-filter .25s ease,background .25s ease}
-.nav.scrolled{background:color-mix(in srgb, var(--bg) 66%, transparent);backdrop-filter:blur(22px)}
+.nav{position:sticky;top:0;z-index:120;background:color-mix(in srgb, var(--bg) 80%, transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:backdrop-filter .25s ease,background .25s ease}
+.nav.scrolled{background:color-mix(in srgb, var(--bg) 68%, transparent);backdrop-filter:blur(22px)}
 .nav-in{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .brand{display:flex;align-items:center;gap:10px;font:700 15px/1 'Space Grotesk',sans-serif;letter-spacing:.09em;white-space:nowrap}
 .brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb, var(--accent) 16%, var(--surface));border:1px solid var(--line-accent);color:var(--accent);font-weight:700;font-size:13px}
@@ -188,7 +185,6 @@ body.cursor-badge .cursor-dot{opacity:0}
 .drawer{display:none;padding:16px 20px 22px;background:var(--surface);border-bottom:1px solid var(--line)}
 .drawer.open{display:grid;gap:11px}
 
-/* Hero & 3D Tilt Profile Card */
 .hero{padding:52px 0 64px}
 .hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:46px;align-items:center}
 .hero h1{font:700 clamp(44px,6.8vw,84px)/.95 'Space Grotesk',sans-serif;letter-spacing:-.045em;margin:14px 0 14px}
@@ -204,7 +200,7 @@ body.cursor-badge .cursor-dot{opacity:0}
 .tilt-shell{perspective:1100px;max-width:450px;width:100%;margin:0 auto}
 .tilt-card{
   position:relative;border-radius:28px;padding:12px;
-  background:linear-gradient(155deg,color-mix(in srgb, var(--accent) 32%, transparent),color-mix(in srgb, var(--accent-2) 18%, var(--surface)));
+  background:linear-gradient(155deg,color-mix(in srgb, var(--accent) 28%, transparent),color-mix(in srgb, var(--accent-2) 16%, var(--surface)));
   border:1px solid var(--line-accent);
   box-shadow:0 28px 72px rgba(0,0,0,.45);
   transform-style:preserve-3d;
@@ -216,22 +212,20 @@ body.cursor-badge .cursor-dot{opacity:0}
 .tilt-caption{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;color:#fff;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .tilt-caption h2{margin:4px 0 0;font:700 22px/1.1 'Space Grotesk',sans-serif}
 
-/* Creative 2027 Chapter & Motivation Text Stage */
-.chapter-stage{
-  border-radius:26px;padding:28px;
+/* Intro Video & 2027 Chapter Stage */
+.intro-stage{
+  border-radius:26px;padding:24px;
   background:
-    radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--accent-2) 20%, transparent), transparent 55%),
-    radial-gradient(circle at 15% 85%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 55%),
+    radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 55%),
+    radial-gradient(circle at 15% 85%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 55%),
     var(--surface);
-  border:1px solid var(--line-accent);
+  border:1px solid var(--line);
 }
-.pulse-line{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px;
-}
-.pulse-tile{
-  padding:16px;border-radius:16px;background:var(--bg);border:1px solid var(--line);
-  transition:transform .25s ease,border-color .25s ease;
-}
+.intro-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center}
+.intro-video-box{border-radius:18px;overflow:hidden;border:1px solid var(--line-accent);background:#05070e;aspect-ratio:16/9;position:relative}
+.intro-video-box video{width:100%;height:100%;object-fit:cover}
+.pulse-line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.pulse-tile{padding:14px;border-radius:16px;background:var(--bg);border:1px solid var(--line);transition:transform .25s ease,border-color .25s ease}
 .pulse-tile:hover{transform:translateY(-3px);border-color:var(--line-accent)}
 
 .marquee-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface);overflow:hidden;padding:13px 0}
@@ -274,22 +268,25 @@ body.cursor-badge .cursor-dot{opacity:0}
 .bar-track{height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-top:6px}
 .bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px}
 
-/* Portal Analytics Charts & Multi-View Cards (inspired by 1000230237.png) */
+/* Reference-Inspired Portal Dashboard Modules */
 .chart-bars{display:flex;align-items:flex-end;gap:10px;height:148px;padding:14px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
 .c-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
 .c-bar{width:100%;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--accent),var(--accent-2));min-height:8px;transition:height .4s ease}
 .c-bar-lbl{font-size:10px;color:var(--muted)}
 .ring-progress{
-  width:84px;height:84px;border-radius:50%;display:grid;place-items:center;
-  background:conic-gradient(var(--accent) var(--pct, 68%), var(--surface-2) 0);
+  width:86px;height:86px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--accent) var(--pct, 72%), var(--surface-2) 0);
   position:relative;
 }
-.ring-progress::before{
-  content:"";position:absolute;inset:8px;border-radius:50%;background:var(--surface);
-}
+.ring-progress::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--surface)}
 .ring-progress span{position:relative;z-index:1;font:700 15px 'Space Grotesk',sans-serif}
 
-/* Spinning Portal Theme Dial */
+.mini-pill-list{display:grid;gap:10px;margin-top:12px}
+.mini-item{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line);
+}
+
 .theme-dial{
   width:118px;height:118px;border-radius:50%;
   border:2px dashed var(--line-accent);
@@ -321,9 +318,13 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}
 th,td{padding:11px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
 
-.modal-backdrop{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px}
+.modal-backdrop{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.74);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:18px}
 .modal-backdrop.open{display:flex}
-.modal-box{width:min(640px,100%);max-height:90vh;overflow-y:auto;background:var(--surface);border:1px solid var(--line-accent);border-radius:24px;padding:24px}
+.modal-box{
+  width:min(540px,100%);max-height:90vh;overflow-y:auto;
+  background:linear-gradient(165deg,color-mix(in srgb, var(--accent) 10%, var(--surface)),var(--surface));
+  border:1px solid var(--line-accent);border-radius:26px;padding:24px;
+}
 .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .modal-head h3{margin:0;font:600 20px/1.2 'Space Grotesk',sans-serif}
 
@@ -334,8 +335,8 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
 .foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
 
 @media(max-width:960px){
-  .hero-grid,.grid-3,.grid-4{grid-template-columns:1fr 1fr}
-  .hero-grid{grid-template-columns:1fr}
+  .hero-grid,.intro-grid,.grid-3,.grid-4{grid-template-columns:1fr 1fr}
+  .hero-grid,.intro-grid{grid-template-columns:1fr}
   .bento-span-7,.bento-span-5,.bento-span-4{grid-column:span 12}
 }
 @media(max-width:780px){
@@ -378,7 +379,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
     </a>
 
     <nav class="nav-links" aria-label="Primary navigation">
-      <a href="#chapter" onclick="showPublicSite()">2027 Chapter</a>
+      <a href="#intro" onclick="showPublicSite()">Intro</a>
       <a href="#about" onclick="showPublicSite()">About</a>
       <a href="#content" onclick="showPublicSite()">Content</a>
       <a href="#gallery" onclick="showPublicSite()">Gallery</a>
@@ -396,7 +397,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
   </div>
 
   <div class="drawer" id="mobileDrawer">
-    <a href="#chapter" onclick="closeDrawer();showPublicSite()">2027 Chapter</a>
+    <a href="#intro" onclick="closeDrawer();showPublicSite()">Intro</a>
     <a href="#about" onclick="closeDrawer();showPublicSite()">About</a>
     <a href="#content" onclick="closeDrawer();showPublicSite()">Content</a>
     <a href="#gallery" onclick="closeDrawer();showPublicSite()">Gallery</a>
@@ -442,7 +443,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
 
         <div class="hero-cta">
           <a class="btn primary magnetic" data-cursor="VIEW" id="heroYtBtn" href="https://youtube.com/@akshaycreationshorts" target="_blank" rel="noopener">Explore Portfolio ↗</a>
-          <a class="btn magnetic" href="#chapter">2027 Signal</a>
+          <a class="btn magnetic" href="#intro">Intro Video</a>
           <a class="btn magnetic" href="#connect">Work With Me</a>
         </div>
 
@@ -487,39 +488,45 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
     </div>
   </section>
 
-  <!-- 2027 CHAPTER & POSITIVE ENERGY TEXT STAGE -->
-  <section class="sec" id="chapter">
+  <!-- INTRO VIDEO UPLOAD / SHOWCASE + 2027 SIGNAL -->
+  <section class="sec" id="intro">
     <div class="wrap">
-      <div class="chapter-stage stagger-item">
-        <div class="eyebrow" id="chapterBadge">2027 CHAPTER LOADING · SIGNAL</div>
-        <h2 style="font:600 clamp(28px,4.2vw,46px)/1.08 'Space Grotesk',sans-serif;margin:12px 0 10px" id="chapterHeadline">
-          A new journey begins — <span class="serif-italic">2027 is loading.</span>
-        </h2>
-        <p class="muted" style="max-width:720px;margin:0" id="chapterQuote">
-          We’re not just dreaming — we’re building something real step by step. Stay focused on your own pace, turn quiet consistency into strength, and get ready for the next wave ahead.
-        </p>
+      <div class="intro-stage stagger-item">
+        <div class="intro-grid">
+          <div>
+            <div class="intro-video-box" id="introVideoBox" data-cursor="PLAY"></div>
+            <div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+              <strong style="font:700 13px 'Space Grotesk',sans-serif;letter-spacing:.1em;color:var(--accent)">AKSHAY CREATION · INTRO STAGE</strong>
+              <span class="small-note">Upload or link your intro video anytime in Portal → Intro & CMS</span>
+            </div>
+          </div>
 
-        <div class="pulse-line">
-          <div class="pulse-tile">
-            <span class="tag accent">01 / MINDSET</span>
-            <h3 style="margin:10px 0 6px;font:600 18px 'Space Grotesk',sans-serif">Quiet Momentum</h3>
-            <p class="muted small-note" style="margin:0">Every day you show up adds real weight to what comes next.</p>
+          <div>
+            <div class="eyebrow" id="chapterBadge">2027 CHAPTER LOADING · SIGNAL</div>
+            <h2 style="font:600 clamp(26px,3.6vw,40px)/1.12 'Space Grotesk',sans-serif;margin:12px 0 10px" id="chapterHeadline">
+              A new journey begins — <span class="serif-italic">2027 is loading.</span>
+            </h2>
+            <p class="muted" style="margin:0" id="chapterQuote">
+              We’re not just dreaming — we’re building something real step by step. Stay focused on your own pace, turn quiet consistency into strength, and get ready for the next wave ahead.
+            </p>
+            <div class="pulse-line">
+              <div class="pulse-tile">
+                <span class="tag accent">01 / MINDSET</span>
+                <h3 style="margin:8px 0 4px;font:600 16px 'Space Grotesk',sans-serif">Quiet Momentum</h3>
+                <p class="muted small-note" style="margin:0">Show up consistently and let progress compound.</p>
+              </div>
+              <div class="pulse-tile">
+                <span class="tag">02 / 2027 SIGNAL</span>
+                <h3 style="margin:8px 0 4px;font:600 16px 'Space Grotesk',sans-serif">The Story Starts Soon</h3>
+                <p class="muted small-note" style="margin:0">Fresh stories, sharper edits, and bigger milestones.</p>
+              </div>
+              <div class="pulse-tile">
+                <span class="tag">03 / ENERGY</span>
+                <h3 style="margin:8px 0 4px;font:600 16px 'Space Grotesk',sans-serif">Keep Moving</h3>
+                <p class="muted small-note" style="margin:0">Stay sharp, stay original, and build forward.</p>
+              </div>
+            </div>
           </div>
-          <div class="pulse-tile">
-            <span class="tag">02 / 2027 SIGNAL</span>
-            <h3 style="margin:10px 0 6px;font:600 18px 'Space Grotesk',sans-serif">The Story Starts Soon</h3>
-            <p class="muted small-note" style="margin:0">New ideas, sharper craft, and bigger chapters unlocking ahead.</p>
-          </div>
-          <div class="pulse-tile">
-            <span class="tag">03 / ENERGY</span>
-            <h3 style="margin:10px 0 6px;font:600 18px 'Space Grotesk',sans-serif">Keep Moving Forward</h3>
-            <p class="muted small-note" style="margin:0">Protect your focus, learn fast, and build things that last.</p>
-          </div>
-        </div>
-
-        <div style="margin-top:20px;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
-          <strong style="font:700 13px 'Space Grotesk',sans-serif;letter-spacing:.12em;color:var(--accent)">AKSHAY CREATION · CREATE CONNECT GROW</strong>
-          <span class="small-note">Subtle signal toward 2027 · Editable anytime in Website CMS</span>
         </div>
       </div>
     </div>
@@ -747,7 +754,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
       <div class="small-note" style="margin-top:4px">Kerala, India · All rights reserved.</div>
     </div>
     <div style="display:flex;gap:14px;flex-wrap:wrap">
-      <a href="#chapter" onclick="showPublicSite()">2027 Chapter</a>
+      <a href="#intro" onclick="showPublicSite()">Intro</a>
       <a href="#store" onclick="showPublicSite()">Digital Store</a>
       <a href="#help" onclick="showPublicSite()">Community Help</a>
       <button class="btn sm" onclick="openPortalModal()">Portal Login</button>
@@ -772,12 +779,12 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
   'use strict';
 
   function makeArtDataUrl(title, sub, accentHex) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d1528"/><stop offset="55%" stop-color="#070b14"/><stop offset="100%" stop-color="#141f38"/></linearGradient></defs><rect width="800" height="1000" fill="url(#g)"/><circle cx="640" cy="190" r="210" fill="${accentHex}" fill-opacity="0.14"/><circle cx="170" cy="790" r="240" fill="${accentHex}" fill-opacity="0.09"/><rect x="52" y="52" width="696" height="896" rx="36" fill="none" stroke="${accentHex}" stroke-opacity="0.32" stroke-width="2"/><text x="90" y="140" fill="${accentHex}" font-family="sans-serif" font-size="22" font-weight="700" letter-spacing="6">AKSHAY CREATION</text><text x="90" y="790" fill="#ffffff" font-family="sans-serif" font-size="54" font-weight="700">${title}</text><text x="90" y="845" fill="#b6c2d4" font-family="sans-serif" font-size="26">${sub}</text></svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#101829"/><stop offset="55%" stop-color="#080c16"/><stop offset="100%" stop-color="#162138"/></linearGradient></defs><rect width="800" height="1000" fill="url(#g)"/><circle cx="640" cy="190" r="210" fill="${accentHex}" fill-opacity="0.14"/><circle cx="170" cy="790" r="240" fill="${accentHex}" fill-opacity="0.09"/><rect x="52" y="52" width="696" height="896" rx="36" fill="none" stroke="${accentHex}" stroke-opacity="0.32" stroke-width="2"/><text x="90" y="140" fill="${accentHex}" font-family="sans-serif" font-size="22" font-weight="700" letter-spacing="6">AKSHAY CREATION</text><text x="90" y="790" fill="#ffffff" font-family="sans-serif" font-size="54" font-weight="700">${title}</text><text x="90" y="845" fill="#b8c4d8" font-family="sans-serif" font-size="26">${sub}</text></svg>`;
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
 
   function getAccentHex() {
-    return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#38BDF8';
+    return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#A3E635';
   }
 
   const state = {
@@ -837,10 +844,9 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
     reader.readAsDataURL(file);
   };
 
-  // Theme Presets (controlled inside Portal -> Theme & Style with spinning dial)
   const metaColors = {
     'cinematic-obsidian': '#0A0A0A',
-    'midnight-neon': '#0B0F19',
+    'midnight-neon': '#090D16',
     'minimalist-editorial': '#FAF9F6',
     'studio-monochrome': '#000000',
     'clean-saas': '#FFFFFF',
@@ -1036,13 +1042,25 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
     if (s.teaser_headline) $('#chapterHeadline').innerHTML = esc(s.teaser_headline);
     if (s.teaser_quote) $('#chapterQuote').textContent = s.teaser_quote;
 
+    // Intro video slot (supports uploaded/linked MP4 or YouTube embed)
+    const introBox = $('#introVideoBox');
+    const vidUrl = s.teaser_video_url || '';
+    const ytEmb = ytEmbedUrl(vidUrl);
+    if (ytEmb) {
+      introBox.innerHTML = `<iframe src="${esc(ytEmb)}" allow="encrypted-media; picture-in-picture" allowfullscreen title="Intro video" style="width:100%;height:100%;border:0"></iframe>`;
+    } else if (vidUrl) {
+      introBox.innerHTML = `<video src="${esc(vidUrl)}" playsinline controls preload="metadata" style="width:100%;height:100%;object-fit:cover"></video>`;
+    } else {
+      introBox.innerHTML = `<div style="height:100%;display:grid;place-items:center;padding:24px;text-align:center;background:radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--accent) 14%, transparent), #060913)"><div><span class="tag accent">INTRO VIDEO SLOT</span><p class="muted small-note" style="margin:10px 0 0">Upload or paste your intro video in <strong>Portal → Intro & CMS</strong>.</p></div></div>`;
+    }
+
     if (s.youtube_url) { $('#heroYtBtn').href = s.youtube_url; $('#linkYt').href = s.youtube_url; if (!state.live) $('#liveWatchBtn').href = s.youtube_url; }
     if (s.instagram_url) { $('#linkIg').href = s.instagram_url; $('#bizIgLink').href = s.instagram_url; $('#bizIgLink').textContent = s.instagram_url; }
     if (s.linktree_url) { $('#linkTree').href = s.linktree_url; $('#bizLtLink').href = s.linktree_url; $('#bizLtLink').textContent = s.linktree_url; }
     if (s.business_email) { $('#bizEmailLink').href = `mailto:${s.business_email}`; $('#bizEmailLink').textContent = s.business_email; }
     const ann = $('#announcementBar');
     if (s.banner_announcement) { ann.textContent = s.banner_announcement; ann.classList.add('show'); } else ann.classList.remove('show');
-    const secMap = { teaser: '#chapter', about: '#about', content: '#content', live: '#live', community: '#community', store: '#store', help: '#help', contact: '#connect' };
+    const secMap = { teaser: '#intro', about: '#about', content: '#content', live: '#live', community: '#community', store: '#store', help: '#help', contact: '#connect' };
     const secFlags = s.sections || {};
     for (const [k, sel] of Object.entries(secMap)) { const el = $(sel); if (el) el.style.display = secFlags[k] === false ? 'none' : ''; }
   }
@@ -1195,9 +1213,9 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
       </div>
       <form onsubmit="doStaffLogin(event)">
         <label>Username</label>
-        <input name="username" required autocomplete="username" placeholder="${isOwner ? 'Enter Owner username' : 'Enter Moderator username'}">
+        <input name="username" required autocomplete="off" placeholder="${isOwner ? 'Owner username' : 'Moderator username'}">
         <label>Password</label>
-        <input name="password" type="password" required autocomplete="current-password" placeholder="Enter password">
+        <input name="password" type="password" required autocomplete="new-password" placeholder="Enter password">
         <button class="btn primary" type="submit" style="margin-top:14px">${isOwner ? 'Sign In as Owner' : 'Sign In as Moderator'}</button>
       </form>`);
   };
@@ -1212,10 +1230,10 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
     try {
       const d = await api('/api/admin/dashboard');
       state.adminDash = d; const isOwner = d.role === 'admin';
-      $('#portalRoleBadge').textContent = isOwner ? 'OWNER PORTAL · FULL CONTROL' : 'MODERATOR PORTAL · SCOPED ACCESS';
+      $('#portalRoleBadge').textContent = isOwner ? 'OWNER PORTAL · CREATOR STUDIO' : 'MODERATOR PORTAL · SCOPED ACCESS';
       $('#portalHeading').textContent = d.username;
       const tabs = isOwner
-        ? [['overview','Analytics & Insights'],['website','Website CMS'],['theme','Theme & Style'],['content','Content & Live'],['creators','Creators'],['store','Store & UTR'],['polls','Polls'],['campaigns','Campaigns & Care'],['bookings','Bookings'],['staff','Staff & Audit']]
+        ? [['overview','Analytics & Cards'],['intro_cms','Intro & CMS'],['theme','Theme & Dial'],['content','Content & Live'],['creators','Creators'],['store','Store & UTR'],['polls','Polls'],['campaigns','Campaigns & Care'],['bookings','Bookings'],['staff','Staff & Audit']]
         : [['overview','Assigned Overview'],...(d.permissions.includes('creators')?[['creators','Creators']]:[]),...(d.permissions.includes('content')?[['content','Content & Live']]:[]),...(d.permissions.includes('bookings')?[['bookings','Bookings']]:[]),...(d.permissions.includes('campaigns')?[['campaigns','Campaigns']]:[]),...(d.permissions.includes('polls')?[['polls','Polls']]:[])];
       if (!tabs.some((t) => t[0] === state.activeTab)) state.activeTab = tabs[0][0];
       $('#portalTabs').innerHTML = tabs.map(([id, label]) => `<button class="tab-btn ${state.activeTab === id ? 'active' : ''}" onclick="switchStaffTab('${id}')">${esc(label)}</button>`).join('');
@@ -1238,11 +1256,11 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
           <div class="card"><span class="small-note">Live Active (5m · Verified)</span><h3 style="margin:6px 0 0;font:700 28px 'Space Grotesk',sans-serif;color:var(--ok)">${esc(an.active_visitors_5m ?? 0)}</h3></div>
           <div class="card"><span class="small-note">Page Views (30d · Verified)</span><h3 style="margin:6px 0 0;font:700 28px 'Space Grotesk',sans-serif">${esc(an.views_30d ?? 0)}</h3></div>
           <div class="card"><span class="small-note">Unique Visitors (30d · Est.)</span><h3 style="margin:6px 0 0;font:700 28px 'Space Grotesk',sans-serif;color:var(--accent)">${esc(an.visitors_30d ?? 0)}</h3></div>
-          <div class="card"><span class="small-note">YouTube Milestone (Manual)</span><h3 style="margin:6px 0 0;font:700 28px 'Space Grotesk',sans-serif;color:var(--accent-2)">${esc(d.settings?.subscriber_milestone_label || '150K+')}</h3></div>
+          <div class="card"><span class="small-note">Milestone Overview (Visual)</span><h3 style="margin:6px 0 0;font:700 28px 'Space Grotesk',sans-serif;color:var(--accent-2)">${esc(d.settings?.subscriber_milestone_label || '150K+')}</h3></div>
         </div>
         <div class="grid-3" style="margin-bottom:20px">
           <div class="card" style="grid-column:span 2">
-            <h4>7-Day Views Bar Graph</h4>
+            <h4>7-Day Activity Graph</h4>
             <div class="chart-bars">
               ${days.length ? days.map((r) => {
                 const h = Math.max(10, Math.round(((+r.views || 0) / maxViews) * 105));
@@ -1252,20 +1270,30 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
           </div>
           <div class="card" style="display:grid;place-items:center;text-align:center">
             <div class="ring-progress" style="--pct:${approvalPct}%"><span>${approvalPct}%</span></div>
-            <div style="margin-top:10px"><strong>Creator Approval Rate</strong><div class="small-note">${approvedCreators} / ${(d.creators || []).length} approved</div></div>
+            <div style="margin-top:10px"><strong>Creator Approval Ring</strong><div class="small-note">${approvedCreators} / ${(d.creators || []).length} approved</div></div>
           </div>
         </div>
         <div class="grid-2">
-          <div class="card"><h4>Device Breakdown</h4><div class="table-wrap"><table><thead><tr><th>Device</th><th>Events</th></tr></thead><tbody>${(an.devices || []).map((r) => `<tr><td>${esc(r.device)}</td><td>${esc(r.events)}</td></tr>`).join('') || '<tr><td colspan="2">No device data.</td></tr>'}</tbody></table></div></div>
-          <div class="card"><h4>Top Pages</h4><div class="table-wrap"><table><thead><tr><th>Page</th><th>Views</th></tr></thead><tbody>${(an.pages || []).map((r) => `<tr><td>${esc(r.page)}</td><td>${esc(r.views)}</td></tr>`).join('') || '<tr><td colspan="2">No page data.</td></tr>'}</tbody></table></div></div>
+          <div class="card">
+            <h4>Quick Module Cards</h4>
+            <div class="mini-pill-list">
+              <div class="mini-item"><span><strong>Intro Video & 2027 Signal</strong><div class="small-note">Video upload & text</div></span><button class="btn sm" onclick="switchStaffTab('intro_cms')">Open</button></div>
+              <div class="mini-item"><span><strong>Theme & Spinning Dial</strong><div class="small-note">5 curated palettes</div></span><button class="btn sm" onclick="switchStaffTab('theme')">Open</button></div>
+              <div class="mini-item"><span><strong>Store & UTR Orders</strong><div class="small-note">${(d.orders || []).length} orders</div></span><button class="btn sm" onclick="switchStaffTab('store')">Open</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <h4>Devices & Top Pages</h4>
+            <div class="table-wrap"><table><thead><tr><th>Device</th><th>Events</th></tr></thead><tbody>${(an.devices || []).map((r) => `<tr><td>${esc(r.device)}</td><td>${esc(r.events)}</td></tr>`).join('') || '<tr><td colspan="2">No device data.</td></tr>'}</tbody></table></div>
+          </div>
         </div>` : `<div class="grid-3"><div class="card"><h4>Creator Apps</h4><strong>${(d.creators || []).filter((c) => c.status === 'pending').length} pending</strong></div><div class="card"><h4>Bookings</h4><strong>${(d.bookings || []).length} total</strong></div><div class="card"><h4>Active Polls</h4><strong>${(d.polls || []).filter((p) => p.active).length} active</strong></div></div>`;
       return;
     }
     if (state.activeTab === 'theme' && isOwner) {
       const currentTheme = localStorage.getItem('akc_theme') || 'midnight-neon';
       const themes = [
-        ['cinematic-obsidian','1. Cinematic Obsidian','#FF4D00'],
-        ['midnight-neon','2. Midnight Neon','#38BDF8'],
+        ['midnight-neon','1. Creator Lime & Navy','#A3E635'],
+        ['cinematic-obsidian','2. Cinematic Obsidian','#FF4D00'],
         ['minimalist-editorial','3. Minimalist Editorial','#D97706'],
         ['studio-monochrome','4. Studio Monochrome','#CCFF00'],
         ['clean-saas','5. Clean Tech SaaS','#6366F1'],
@@ -1273,8 +1301,8 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
       body.innerHTML = `
         <div class="card" style="max-width:640px;text-align:center">
           <div class="theme-dial" id="portalThemeDial"><div class="theme-dial-core">SPIN<br>PALETTE</div></div>
-          <h3>Portal Theme & Color Control</h3>
-          <p class="small-note muted">Hidden from the public top bar so visitors see your clean site; spin and pick the active look for this browser.</p>
+          <h3>Portal Theme & Spinning Dial</h3>
+          <p class="small-note muted">Kept out of the public top bar so visitors see your clean site; spin and pick the active look here.</p>
           <div class="grid-2" style="text-align:left;margin-top:16px">
             ${themes.map(([key, label, hex]) => `
               <button class="btn ${currentTheme === key ? 'primary' : ''}" type="button" onclick="applyThemeVisual('${key}',true);switchStaffTab('theme')" style="justify-content:flex-start">
@@ -1285,14 +1313,14 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
         </div>`;
       return;
     }
-    if (state.activeTab === 'website' && isOwner) {
+    if (state.activeTab === 'intro_cms' && isOwner) {
       const s = d.settings || {}, sec = s.sections || {};
-      body.innerHTML = `<form class="card" onsubmit="saveSiteSettings(event)"><h3>Homepage, 2027 Chapter & Brand CMS</h3><div class="grid-2"><div><label>Brand Name</label><input name="brand_name" value="${esc(s.brand_name || '')}"></div><div><label>Tagline</label><input name="tagline" value="${esc(s.tagline || '')}"></div><div><label>Hero Eyebrow</label><input name="hero_eyebrow" value="${esc(s.hero_eyebrow || '')}"></div><div><label>Creator Portrait URL or File</label><input id="cmsPortraitUrl" name="portrait_url" value="${esc(s.portrait_url || '')}" placeholder="https://... or upload below"><input type="file" accept="image/*" style="margin-top:6px" onchange="uploadMediaFile(this,'cmsPortraitUrl')"></div><div><label>2027 Chapter Badge</label><input name="teaser_badge" value="${esc(s.teaser_badge || '')}"></div><div><label>Manual Subscriber Milestone</label><input name="subscriber_milestone_label" value="${esc(s.subscriber_milestone_label || '150K+')}"></div><div><label>Announcement Banner</label><input name="banner_announcement" value="${esc(s.banner_announcement || '')}"></div></div><label>2027 Chapter Headline</label><input name="teaser_headline" value="${esc(s.teaser_headline || '')}"><label>Positive Energy / Inspiring Note</label><textarea name="teaser_quote">${esc(s.teaser_quote || '')}</textarea><label>Hero Subcopy</label><textarea name="hero_subcopy">${esc(s.hero_subcopy || '')}</textarea><h4 style="margin-top:16px">Section Visibility</h4><div style="display:flex;flex-wrap:wrap;gap:14px">${['teaser','about','content','live','community','store','help','contact'].map((k) => `<label class="check-row" style="margin:0"><input type="checkbox" name="sec_${k}" ${sec[k] !== false ? 'checked' : ''}><span>${k}</span></label>`).join('')}</div><button class="btn primary" type="submit" style="margin-top:16px">Save Settings</button></form>`;
+      body.innerHTML = `<form class="card" onsubmit="saveSiteSettings(event)"><h3>Intro Video, Hero Image & Website CMS</h3><div class="grid-2"><div><label>Intro Video URL or File (Video Upload)</label><input id="cmsTeaserUrl" name="teaser_video_url" value="${esc(s.teaser_video_url || '')}" placeholder="https://...mp4 or YouTube URL"><input type="file" accept="video/mp4,video/*" style="margin-top:6px" onchange="uploadMediaFile(this,'cmsTeaserUrl')"></div><div><label>Hero Portrait URL or File (Image Upload)</label><input id="cmsPortraitUrl" name="portrait_url" value="${esc(s.portrait_url || '')}" placeholder="https://... or upload image"><input type="file" accept="image/*" style="margin-top:6px" onchange="uploadMediaFile(this,'cmsPortraitUrl')"></div><div><label>Brand Name</label><input name="brand_name" value="${esc(s.brand_name || '')}"></div><div><label>Tagline</label><input name="tagline" value="${esc(s.tagline || '')}"></div><div><label>Hero Eyebrow</label><input name="hero_eyebrow" value="${esc(s.hero_eyebrow || '')}"></div><div><label>2027 Chapter Badge</label><input name="teaser_badge" value="${esc(s.teaser_badge || '')}"></div><div><label>Manual Subscriber Milestone</label><input name="subscriber_milestone_label" value="${esc(s.subscriber_milestone_label || '150K+')}"></div><div><label>Announcement Banner</label><input name="banner_announcement" value="${esc(s.banner_announcement || '')}"></div></div><label>2027 Chapter Headline</label><input name="teaser_headline" value="${esc(s.teaser_headline || '')}"><label>Positive Energy / Inspiring Note</label><textarea name="teaser_quote">${esc(s.teaser_quote || '')}</textarea><label>Hero Subcopy</label><textarea name="hero_subcopy">${esc(s.hero_subcopy || '')}</textarea><h4 style="margin-top:16px">Section Visibility</h4><div style="display:flex;flex-wrap:wrap;gap:14px">${['teaser','about','content','live','community','store','help','contact'].map((k) => `<label class="check-row" style="margin:0"><input type="checkbox" name="sec_${k}" ${sec[k] !== false ? 'checked' : ''}><span>${k}</span></label>`).join('')}</div><button class="btn primary" type="submit" style="margin-top:16px">Save Settings</button></form>`;
       return;
     }
     if (state.activeTab === 'content') {
       const live = state.live || {};
-      body.innerHTML = `<div class="grid-2"><form class="card" onsubmit="saveLiveStream(event)"><h3>Live Stream Control</h3><label>Stream Title</label><input name="title" value="${esc(live.title || '')}"><label>YouTube Live URL</label><input name="youtube_url" value="${esc(live.youtube_url || '')}"><label class="check-row"><input type="checkbox" name="active" ${live.active ? 'checked' : ''}><span>Stream Active</span></label><button class="btn primary" type="submit" style="margin-top:12px">Update Live Status</button></form><form class="card" onsubmit="addContentItem(event)"><h3>Add Content Item</h3><label>Title *</label><input name="title" required><label>Format</label><select name="format_type"><option value="video">Video</option><option value="short">YouTube Short</option><option value="reel">Instagram Reel</option><option value="tech">Tech & Trends</option><option value="project">Creative Project</option></select><label>Aspect Ratio</label><select name="aspect_ratio"><option value="16:9">16:9 Landscape</option><option value="9:16">9:16 Portrait</option><option value="1:1">1:1 Square</option></select><label>Category</label><input name="category"><label>Media / YouTube URL *</label><input name="media_url" required><label>Thumbnail URL or File</label><input id="cntThumbUrl" name="thumbnail_url"><input type="file" accept="image/*" style="margin-top:6px" onchange="uploadMediaFile(this,'cntThumbUrl')"><label>Summary</label><textarea name="summary"></textarea><button class="btn primary" type="submit" style="margin-top:12px">Publish Item</button></form></div><div class="card" style="margin-top:18px"><h4>Content Items (${(d.content_items || []).length})</h4><div class="table-wrap"><table><thead><tr><th>Title</th><th>Format</th><th>Ratio</th><th>Action</th></tr></thead><tbody>${(d.content_items || []).map((it) => `<tr><td>${esc(it.title)}</td><td>${esc(it.format_type)}</td><td>${esc(it.aspect_ratio)}</td><td><button class="btn sm danger" onclick="delRes('content',${it.id})">Delete</button></td></tr>`).join('') || '<tr><td colspan="4">None.</td></tr>'}</tbody></table></div></div>`;
+      body.innerHTML = `<div class="grid-2"><form class="card" onsubmit="saveLiveStream(event)"><h3>Live Stream Control</h3><label>Stream Title</label><input name="title" value="${esc(live.title || '')}"><label>YouTube Live URL</label><input name="youtube_url" value="${esc(live.youtube_url || '')}"><label class="check-row"><input type="checkbox" name="active" ${live.active ? 'checked' : ''}><span>Stream Active</span></label><button class="btn primary" type="submit" style="margin-top:12px">Update Live Status</button></form><form class="card" onsubmit="addContentItem(event)"><h3>Add Content Item</h3><label>Title *</label><input name="title" required><label>Format</label><select name="format_type"><option value="video">Video</option><option value="short">YouTube Short</option><option value="reel">Instagram Reel</option><option value="tech">Tech & Trends</option><option value="project">Creative Project</option></select><label>Aspect Ratio</label><select name="aspect_ratio"><option value="16:9">16:9 Landscape</option><option value="9:16">9:16 Portrait</option><option value="1:1">1:1 Square</option></select><label>Category</label><input name="category"><label>Media / YouTube URL or Video File *</label><input id="cntMediaUrl" name="media_url" required><input type="file" accept="video/mp4,image/*" style="margin-top:6px" onchange="uploadMediaFile(this,'cntMediaUrl')"><label>Thumbnail URL or Image File</label><input id="cntThumbUrl" name="thumbnail_url"><input type="file" accept="image/*" style="margin-top:6px" onchange="uploadMediaFile(this,'cntThumbUrl')"><label>Summary</label><textarea name="summary"></textarea><button class="btn primary" type="submit" style="margin-top:12px">Publish Item</button></form></div><div class="card" style="margin-top:18px"><h4>Content Items (${(d.content_items || []).length})</h4><div class="table-wrap"><table><thead><tr><th>Title</th><th>Format</th><th>Ratio</th><th>Action</th></tr></thead><tbody>${(d.content_items || []).map((it) => `<tr><td>${esc(it.title)}</td><td>${esc(it.format_type)}</td><td>${esc(it.aspect_ratio)}</td><td><button class="btn sm danger" onclick="delRes('content',${it.id})">Delete</button></td></tr>`).join('') || '<tr><td colspan="4">None.</td></tr>'}</tbody></table></div></div>`;
       return;
     }
     if (state.activeTab === 'creators') { body.innerHTML = `<div class="card"><h3>Creator Applications & Profiles</h3><div class="table-wrap"><table><thead><tr><th>Name</th><th>Platform & Handle</th><th>Status</th><th>Actions</th></tr></thead><tbody>${(d.creators || []).map((c) => `<tr><td><strong>${esc(c.name)}</strong><div class="small-note">${esc(c.bio || '')}</div></td><td>${esc(c.platform)} · ${esc(c.handle)}</td><td><span class="tag accent">${esc(c.status)}</span></td><td style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm primary" onclick="setStatus('creators',${c.id},'approved')">Approve</button><button class="btn sm" onclick="setStatus('creators',${c.id},'rejected')">Reject</button><button class="btn sm danger" onclick="delRes('creators',${c.id})">Delete</button></td></tr>`).join('') || '<tr><td colspan="4">None.</td></tr>'}</tbody></table></div></div>`; return; }
@@ -1316,6 +1344,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
           tagline: fd.get('tagline'),
           hero_eyebrow: fd.get('hero_eyebrow'),
           portrait_url: fd.get('portrait_url'),
+          teaser_video_url: fd.get('teaser_video_url'),
           teaser_badge: fd.get('teaser_badge'),
           teaser_headline: fd.get('teaser_headline'),
           teaser_quote: fd.get('teaser_quote'),
