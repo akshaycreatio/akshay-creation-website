@@ -11,6 +11,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
+/* =========================================================
+   3 INDEPENDENT COLOR PALETTES
+   ========================================================= */
 :root,[data-palette="electric-lime"]{
   --bg:#060811;
   --surface:#0D1322;
@@ -62,79 +65,17 @@
   --err:#DC2626;
 }
 
-[data-theme="cyber-shrine-noir"]{
-  --bg:#09090B;
-  --surface:rgba(20, 20, 24, 0.72);
-  --surface-2:#1A1A22;
-  --text:#F4F4F5;
-  --silver:#D4D4D8;
-  --muted:#9CA3AF;
-  --accent:#E11D48;
-  --accent-2:#38BDF8;
-  --accent-3:#FB7185;
-  --accent-ink:#FFFFFF;
-  --line:rgba(244,244,245,.12);
-  --line-accent:rgba(225,29,72,.52);
+/* =========================================================
+   3 CORE SITE THEMES (EXTRA 5 THEMES REMOVED AS REQUESTED)
+   ========================================================= */
+[data-theme="sakura-crimson"]{
+  --line-accent:rgba(255,94,126,.46);
 }
-
-[data-theme="zen-ink-gold"]{
-  --bg:#0C0A09;
-  --surface:#1C1917;
-  --surface-2:#292524;
-  --text:#FAFAF9;
-  --silver:#D6D3D1;
-  --muted:#A8A29E;
-  --accent:#D97706;
-  --accent-2:#F59E0B;
-  --accent-3:#78716C;
-  --accent-ink:#0C0A09;
-  --line:rgba(250,250,249,.12);
-  --line-accent:rgba(217,119,6,.5);
+[data-theme="cyber-flow"]{
+  --line-accent:rgba(56,189,248,.48);
 }
-
-[data-theme="sakura-mist-clay"]{
-  --bg:#FAF7F5;
-  --surface:#F2EBE6;
-  --surface-2:#E7DDD5;
-  --text:#1F2937;
-  --silver:#374151;
-  --muted:#6B7280;
-  --accent:#F43F5E;
-  --accent-2:#10B981;
-  --accent-3:#FB7185;
-  --accent-ink:#FFFFFF;
-  --line:rgba(31,41,55,.13);
-  --line-accent:rgba(244,63,94,.46);
-}
-
-[data-theme="tokyo-midnight-arcade"]{
-  --bg:#0F172A;
-  --surface:#1E293B;
-  --surface-2:#27354F;
-  --text:#F8FAFC;
-  --silver:#CBD5E1;
-  --muted:#94A3B8;
-  --accent:#F97316;
-  --accent-2:#A855F7;
-  --accent-3:#38BDF8;
-  --accent-ink:#090D16;
-  --line:rgba(248,250,252,.13);
-  --line-accent:rgba(249,115,22,.5);
-}
-
-[data-theme="kyoto-bamboo-monolith"]{
-  --bg:#111613;
-  --surface:#1A221E;
-  --surface-2:#232E28;
-  --text:#ECFDF5;
-  --silver:#A7F3D0;
-  --muted:#6EE7B7;
-  --accent:#34D399;
-  --accent-2:#FBBF24;
-  --accent-3:#10B981;
-  --accent-ink:#05140E;
-  --line:rgba(236,253,245,.12);
-  --line-accent:rgba(52,211,153,.48);
+[data-theme="solar-minimal"]{
+  --line-accent:rgba(217,119,6,.48);
 }
 
 :root{--max:1200px;--radius:22px}
@@ -146,49 +87,47 @@ body{
   color:var(--text);
   font:400 15px/1.68 'Plus Jakarta Sans',sans-serif;
   overflow-x:hidden;
-  transition:background-color .4s ease,color .4s ease;
+  transition:background-color .45s cubic-bezier(.22,1,.36,1),color .45s cubic-bezier(.22,1,.36,1);
   -webkit-font-smoothing:antialiased;
-  padding-bottom:74px;
+  padding-bottom:78px;
 }
 
 .theme-backdrop{position:fixed;inset:0;pointer-events:none;z-index:-3;transition:opacity .5s ease}
 [data-theme="sakura-crimson"] .theme-backdrop{
-  background:radial-gradient(75% 60% at 88% 8%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 65%),radial-gradient(65% 55% at 14% 22%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 68%);
+  background:
+    radial-gradient(75% 60% at 88% 8%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 65%),
+    radial-gradient(65% 55% at 14% 22%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 68%),
+    radial-gradient(70% 60% at 50% 92%, color-mix(in srgb, var(--accent-3) 13%, transparent), transparent 72%);
+  animation:bgPulse 12s ease-in-out infinite alternate;
 }
 [data-theme="cyber-flow"] .theme-backdrop{
-  background:radial-gradient(70% 55% at 20% 15%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 65%),radial-gradient(65% 55% at 85% 25%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 65%);
+  background:
+    radial-gradient(70% 55% at 20% 15%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 65%),
+    radial-gradient(65% 55% at 85% 25%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 65%);
+  animation:bgPulse 9s ease-in-out infinite alternate;
 }
 [data-theme="solar-minimal"] .theme-backdrop{
-  background:radial-gradient(70% 55% at 82% 14%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 65%),radial-gradient(65% 55% at 16% 80%, color-mix(in srgb, var(--accent-3) 14%, transparent), transparent 68%);
+  background:
+    radial-gradient(70% 55% at 82% 14%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 65%),
+    radial-gradient(65% 55% at 16% 80%, color-mix(in srgb, var(--accent-3) 14%, transparent), transparent 68%);
+  animation:bgPulse 14s ease-in-out infinite alternate;
 }
-[data-theme="cyber-shrine-noir"] .theme-backdrop{
-  background:radial-gradient(68% 52% at 78% 18%, rgba(225,29,72,.24), transparent 65%),radial-gradient(65% 55% at 22% 78%, rgba(56,189,248,.18), transparent 68%),linear-gradient(180deg, #09090B 0%, #110912 100%);
-}
-[data-theme="zen-ink-gold"] .theme-backdrop{
-  background:radial-gradient(72% 55% at 50% 15%, rgba(217,119,6,.18), transparent 65%),radial-gradient(60% 50% at 85% 85%, rgba(245,158,11,.12), transparent 70%);
-}
-[data-theme="sakura-mist-clay"] .theme-backdrop{
-  background:radial-gradient(70% 55% at 80% 15%, rgba(244,63,94,.16), transparent 65%),radial-gradient(65% 55% at 15% 80%, rgba(16,185,129,.14), transparent 68%);
-}
-[data-theme="tokyo-midnight-arcade"] .theme-backdrop{
-  background:radial-gradient(70% 55% at 18% 20%, rgba(249,115,22,.22), transparent 65%),radial-gradient(65% 55% at 84% 75%, rgba(168,85,247,.22), transparent 68%);
-}
-[data-theme="kyoto-bamboo-monolith"] .theme-backdrop{
-  background:radial-gradient(70% 55% at 80% 15%, rgba(52,211,153,.16), transparent 65%),radial-gradient(65% 55% at 15% 82%, rgba(251,191,36,.12), transparent 70%);
-}
+@keyframes bgPulse{0%{opacity:.78;transform:scale(1)}100%{opacity:1;transform:scale(1.04)}}
 
-.torii-bg-art{position:fixed;top:64px;right:2%;width:min(420px,64vw);height:auto;pointer-events:none;z-index:-2;opacity:0;transition:opacity .45s ease}
-[data-theme="cyber-shrine-noir"] .torii-bg-art{opacity:.38;filter:drop-shadow(0 0 28px rgba(225,29,72,.35))}
-
-.anime-tree-art{position:fixed;top:52px;right:-24px;width:min(440px,68vw);height:auto;pointer-events:none;z-index:-2;opacity:0;transition:opacity .45s ease}
-[data-theme="sakura-crimson"] .anime-tree-art,[data-theme="sakura-mist-clay"] .anime-tree-art{opacity:.42}
+.anime-tree-art{
+  position:fixed;top:52px;right:-24px;width:min(440px,68vw);height:auto;
+  pointer-events:none;z-index:-2;opacity:.48;transition:opacity .45s ease;
+  filter:drop-shadow(0 12px 32px rgba(255,65,108,.28));
+}
+[data-theme="cyber-flow"] .anime-tree-art,[data-theme="solar-minimal"] .anime-tree-art{opacity:.14}
 
 .cyber-grid-art{
   position:fixed;inset:0;pointer-events:none;z-index:-2;opacity:0;transition:opacity .45s ease;
-  background-image:linear-gradient(to right, rgba(56,189,248,.06) 1px, transparent 1px),linear-gradient(to bottom, rgba(225,29,72,.06) 1px, transparent 1px);
+  background-image:linear-gradient(to right, color-mix(in srgb, var(--accent) 7%, transparent) 1px, transparent 1px),
+                   linear-gradient(to bottom, color-mix(in srgb, var(--accent-2) 7%, transparent) 1px, transparent 1px);
   background-size:44px 44px;
 }
-[data-theme="cyber-flow"] .cyber-grid-art,[data-theme="cyber-shrine-noir"] .cyber-grid-art,[data-theme="tokyo-midnight-arcade"] .cyber-grid-art{opacity:1}
+[data-theme="cyber-flow"] .cyber-grid-art{opacity:1}
 
 .fx-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
 
@@ -196,7 +135,7 @@ body{
   position:fixed;top:0;left:0;z-index:999;pointer-events:none;
   width:22px;height:22px;border-radius:50%;
   border:1.5px solid var(--accent);background:color-mix(in srgb, var(--accent) 14%, transparent);
-  transform:translate(-50%,-50%);transition:width .2s ease,height .2s ease,background .2s ease;
+  transform:translate(-50%,-50%);transition:width .22s cubic-bezier(.22,1,.36,1),height .22s cubic-bezier(.22,1,.36,1),background .22s ease;
   display:none;align-items:center;justify-content:center;
   font:700 9px/1 'Space Grotesk',sans-serif;color:var(--accent-ink);letter-spacing:.06em;
 }
@@ -228,9 +167,10 @@ button,input,select,textarea{font:inherit;color:var(--text)}
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   padding:11px 19px;border-radius:999px;border:1px solid var(--line);
   background:var(--surface);color:var(--text);font-size:13px;font-weight:600;
-  cursor:pointer;will-change:transform;transition:transform .18s ease,border-color .2s ease,background .2s ease;
+  cursor:pointer;will-change:transform;
+  transition:transform .24s cubic-bezier(.22,1,.36,1),border-color .24s ease,background .24s ease,box-shadow .24s ease;
 }
-.btn:hover,.mag-icon:hover{border-color:var(--line-accent);background:var(--surface-2)}
+.btn:hover,.mag-icon:hover{border-color:var(--line-accent);background:var(--surface-2);transform:translateY(-1px)}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border:0}
 .btn.sm{padding:8px 14px;font-size:12px}
 .btn.danger{border-color:rgba(248,113,113,.4);color:var(--err)}
@@ -259,12 +199,13 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .hero-socials{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px;font-size:12px;color:var(--silver)}
 .hero-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px;max-width:560px}
-.kpi-box{padding:14px 16px;border-radius:16px;background:color-mix(in srgb, var(--surface) 88%, transparent);backdrop-filter:blur(12px);border:1px solid var(--line)}
+.kpi-box{padding:14px 16px;border-radius:16px;background:color-mix(in srgb, var(--surface) 88%, transparent);backdrop-filter:blur(12px);border:1px solid var(--line);transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease}
+.kpi-box:hover{transform:translateY(-3px);border-color:var(--line-accent)}
 .kpi-box b{display:block;font:700 22px/1.1 'Space Grotesk',sans-serif}
 .kpi-box span{display:block;font-size:11px;color:var(--muted);margin-top:4px}
 
 .studio-3d-wrap{perspective:1100px;width:100%;max-width:440px;margin:0 auto}
-.studio-3d-card{border-radius:26px;padding:22px;background:radial-gradient(circle at 88% 12%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 52%),radial-gradient(circle at 12% 88%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 55%),color-mix(in srgb, var(--surface) 92%, transparent);backdrop-filter:blur(16px);border:1px solid var(--line-accent);box-shadow:0 26px 68px rgba(0,0,0,.45);transform-style:preserve-3d;transition:transform .16s ease-out}
+.studio-3d-card{border-radius:26px;padding:22px;background:radial-gradient(circle at 88% 12%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 52%),radial-gradient(circle at 12% 88%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 55%),color-mix(in srgb, var(--surface) 92%, transparent);backdrop-filter:blur(16px);border:1px solid var(--line-accent);box-shadow:0 26px 68px rgba(0,0,0,.45);transform-style:preserve-3d;transition:transform .22s cubic-bezier(.22,1,.36,1)}
 .studio-3d-inner{transform:translateZ(20px)}
 .studio-mini-bars{display:flex;align-items:flex-end;gap:8px;height:66px;padding:10px;border-radius:14px;background:var(--bg);border:1px solid var(--line);margin:14px 0}
 .studio-mini-bars span{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--accent),var(--accent-2))}
@@ -278,7 +219,8 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .play-counter-badge{padding:5px 11px;border-radius:999px;background:rgba(6,8,17,.82);border:1px solid var(--line);color:var(--silver);font:600 11px/1 'Space Grotesk',sans-serif}
 
 .pulse-line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
-.pulse-tile{padding:14px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+.pulse-tile{padding:14px;border-radius:16px;background:var(--bg);border:1px solid var(--line);transition:transform .25s cubic-bezier(.22,1,.36,1),border-color .25s ease}
+.pulse-tile:hover{transform:translateY(-3px);border-color:var(--line-accent)}
 
 .marquee-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface);overflow:hidden;padding:13px 0}
 .marquee-track{display:flex;gap:34px;white-space:nowrap;width:max-content;animation:marquee 24s linear infinite;font:600 12px/1 'Space Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--silver)}
@@ -292,16 +234,17 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 
 .gear-map{position:relative;border-radius:22px;padding:24px;min-height:220px;background:radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--accent) 14%, var(--surface-2)), var(--surface));border:1px solid var(--line-accent);display:grid;align-content:space-between;gap:14px}
 .hotspot-row{display:flex;flex-wrap:wrap;gap:10px}
-.hotspot-pin{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line-accent);font-size:12px;font-weight:600;cursor:pointer}
+.hotspot-pin{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line-accent);font-size:12px;font-weight:600;cursor:pointer;transition:.22s ease}
 .hotspot-pin.active{background:var(--accent);color:var(--accent-ink)}
 .hotspot-detail{padding:14px 16px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
 
 .h-gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:none}
 .h-gallery::-webkit-scrollbar{display:none}
-.h-slide{flex:0 0 min(320px,78vw);scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;transition:border-color .2s ease}
-.h-slide:hover{border-color:var(--line-accent)}
+.h-slide{flex:0 0 min(320px,78vw);scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease}
+.h-slide:hover{transform:translateY(-4px);border-color:var(--line-accent)}
 
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;backdrop-filter:blur(12px)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;backdrop-filter:blur(12px);transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease,box-shadow .28s ease}
+.card:hover{transform:translateY(-3px);border-color:var(--line-accent);box-shadow:0 16px 38px rgba(0,0,0,.25)}
 .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 
@@ -313,14 +256,30 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .media-thumb video.hover-vid{position:absolute;inset:0;opacity:0;transition:opacity .25s ease}
 .media-thumb:hover video.hover-vid{opacity:1}
 
-.poll-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:11px 14px;margin-top:9px;border-radius:13px;border:1px solid var(--line);background:var(--bg);cursor:pointer;text-align:left;transition:.2s}
-.poll-opt:hover{border-color:var(--line-accent)}
+/* Smooth Poll Card + Like Counter */
+.poll-card-box{
+  padding:18px;border:1px solid var(--line);border-radius:20px;margin-bottom:14px;
+  background:linear-gradient(160deg,color-mix(in srgb, var(--accent) 6%, var(--bg)),var(--bg));
+  transition:border-color .25s ease,transform .25s ease;
+}
+.poll-card-box:hover{border-color:var(--line-accent);transform:translateY(-2px)}
+.poll-top-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
+.poll-like-btn{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+  border:1px solid var(--line-accent);background:var(--surface);font-size:12px;font-weight:700;
+  cursor:pointer;flex-shrink:0;transition:transform .2s cubic-bezier(.34,1.56,.64,1),background .2s ease,color .2s ease;
+}
+.poll-like-btn:hover{transform:scale(1.06)}
+.poll-like-btn.liked{background:color-mix(in srgb, var(--accent-2) 22%, var(--surface));border-color:var(--accent-2);color:var(--accent-2)}
+
+.poll-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:11px 14px;margin-top:9px;border-radius:13px;border:1px solid var(--line);background:var(--surface);cursor:pointer;text-align:left;transition:transform .2s cubic-bezier(.22,1,.36,1),border-color .22s ease,background .22s ease}
+.poll-opt:hover{border-color:var(--line-accent);transform:translateX(3px);background:var(--surface-2)}
 .bar-track{height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-top:6px}
-.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;transition:width .6s ease}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;transition:width .65s cubic-bezier(.22,1,.36,1)}
 
 .upi-modern-card{border-radius:22px;padding:20px;margin-bottom:16px;background:linear-gradient(135deg,color-mix(in srgb, var(--accent) 24%, var(--surface-2)),color-mix(in srgb, var(--accent-2) 16%, var(--surface)));border:1px solid var(--line-accent)}
 .amt-chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
-.amt-chip{padding:6px 12px;border-radius:999px;border:1px solid var(--line-accent);background:var(--bg);font-size:12px;font-weight:700;cursor:pointer}
+.amt-chip{padding:6px 12px;border-radius:999px;border:1px solid var(--line-accent);background:var(--bg);font-size:12px;font-weight:700;cursor:pointer;transition:.2s ease}
 .amt-chip.active{background:var(--accent);color:var(--accent-ink)}
 
 .mobile-bottom-bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:160;width:min(450px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-around;gap:4px;padding:8px 10px;border-radius:999px;background:color-mix(in srgb, var(--surface-2) 92%, transparent);backdrop-filter:blur(18px);border:1px solid var(--line-accent);box-shadow:0 18px 42px rgba(0,0,0,.48)}
@@ -344,7 +303,7 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .capsule-bars{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;height:142px;padding:14px 12px 6px;border-radius:18px;background:var(--bg);border:1px solid var(--line)}
 .cap-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
 .cap-track{width:100%;max-width:34px;height:94px;border-radius:999px;background:var(--surface-2);padding:3px;display:flex;align-items:flex-end}
-.cap-fill{width:100%;border-radius:999px;background:linear-gradient(180deg,var(--accent),var(--accent-2));transition:height .45s ease}
+.cap-fill{width:100%;border-radius:999px;background:linear-gradient(180deg,var(--accent),var(--accent-2));transition:height .45s cubic-bezier(.22,1,.36,1)}
 .cap-lbl{font-size:10px;color:var(--muted);font-weight:600}
 .ring-progress{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) var(--pct, 78%), var(--surface-2) 0);position:relative;flex-shrink:0}
 .ring-progress::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--surface)}
@@ -396,19 +355,15 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
 
 <div class="theme-backdrop" aria-hidden="true"></div>
 <div class="cyber-grid-art" aria-hidden="true"></div>
-<svg class="torii-bg-art" viewBox="0 0 360 280" fill="none" aria-hidden="true">
-  <path d="M24 52 Q180 74 336 52 L328 74 Q180 94 32 74 Z" fill="var(--accent)"/>
-  <rect x="46" y="96" width="268" height="14" rx="4" fill="var(--accent)"/>
-  <rect x="86" y="68" width="22" height="196" fill="var(--accent)"/>
-  <rect x="252" y="68" width="22" height="196" fill="var(--accent)"/>
-  <rect x="74" y="256" width="46" height="12" rx="3" fill="var(--accent-2)"/>
-  <rect x="240" y="256" width="46" height="12" rx="3" fill="var(--accent-2)"/>
-</svg>
 <svg class="anime-tree-art" viewBox="0 0 420 340" fill="none" aria-hidden="true">
   <path d="M430 18 C340 42, 275 88, 210 155 M350 56 C305 110, 275 155, 250 205 M295 92 C230 96, 175 114, 125 148" stroke="#3B1D2A" stroke-width="10" stroke-linecap="round"/>
+  <path d="M275 102 C225 142, 195 178, 175 220" stroke="#3B1D2A" stroke-width="5" stroke-linecap="round"/>
   <circle cx="340" cy="48" r="56" fill="#FF4D6D" fill-opacity=".35"/>
   <circle cx="275" cy="84" r="68" fill="#FF758F" fill-opacity=".30"/>
   <circle cx="205" cy="136" r="54" fill="#FF4D6D" fill-opacity=".32"/>
+  <circle cx="138" cy="148" r="42" fill="#FF8FA3" fill-opacity=".26"/>
+  <circle cx="248" cy="192" r="46" fill="#C9184A" fill-opacity=".30"/>
+  <circle cx="315" cy="135" r="48" fill="#FF758F" fill-opacity=".28"/>
 </svg>
 <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
 
@@ -511,8 +466,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
             <span>Creator hub status</span>
           </div>
           <div class="kpi-box">
-            <b>8 THEMES</b>
-            <span>Live in Portal</span>
+            <b id="kpiTotalLikes">1.2K+</b>
+            <span>Total Poll Likes</span>
           </div>
         </div>
       </div>
@@ -751,8 +706,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
       <div class="grid-2">
         <div class="card">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-            <div class="eyebrow">COMMUNITY POLLS</div>
-            <span class="tag accent">LIVE MOMENTUM</span>
+            <div class="eyebrow">COMMUNITY POLLS & LIKES</div>
+            <span class="tag sakura" id="pollsTotalLikesBadge">♥ 0 TOTAL LIKES</span>
           </div>
           <h3 style="margin:10px 0 14px;font:600 24px/1.2 'Space Grotesk',sans-serif">Active Polls</h3>
           <div id="pollsList"></div>
@@ -952,40 +907,61 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     touchStartY = 0;
   });
 
+  /* Realistic Leaf & Particle Motion Canvas */
   const fxCanvas = document.getElementById('fxCanvas');
   if (fxCanvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const ctx = fxCanvas.getContext('2d');
     let particles = [];
     const resize = () => {
       fxCanvas.width = window.innerWidth; fxCanvas.height = window.innerHeight;
-      const count = Math.min(30, Math.max(14, Math.floor(fxCanvas.width / 44)));
-      particles = Array.from({ length: count }, () => ({
-        x: Math.random() * fxCanvas.width, y: Math.random() * fxCanvas.height,
-        size: Math.random() * 5 + 3.5, vy: Math.random() * 0.65 + 0.3,
-        vx: -(Math.random() * 0.45 + 0.12), rot: Math.random() * Math.PI * 2,
-        vrot: (Math.random() - 0.5) * 0.03, alt: Math.random() > 0.4
+      const count = Math.min(34, Math.max(16, Math.floor(fxCanvas.width / 40)));
+      particles = Array.from({ length: count }, (_, i) => ({
+        x: Math.random() * fxCanvas.width,
+        y: Math.random() * fxCanvas.height,
+        size: Math.random() * 5.5 + 3.5,
+        vy: Math.random() * 0.55 + 0.28,
+        vx: -(Math.random() * 0.42 + 0.14),
+        phase: i * 0.9,
+        spin: Math.random() * Math.PI * 2,
+        vspin: (Math.random() - 0.5) * 0.025,
+        alt: i % 2 === 0
       }));
     };
     resize();
     window.addEventListener('resize', resize, { passive: true });
-    const animateFx = () => {
+    const animateFx = (now = 0) => {
       const curTheme = document.documentElement.getAttribute('data-theme') || 'sakura-crimson';
       const acc = getAccentHex();
       ctx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
       for (const p of particles) {
-        if (['sakura-crimson', 'sakura-mist-clay', 'cyber-shrine-noir'].includes(curTheme)) {
-          p.y += p.vy; p.x += p.vx + Math.sin(p.y * 0.015) * 0.35; p.rot += p.vrot;
-          if (p.y > fxCanvas.height + 12) { p.y = -12; p.x = Math.random() * fxCanvas.width; }
-          if (p.x < -12) p.x = fxCanvas.width + 12;
-          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-          ctx.fillStyle = p.alt ? acc : '#FF8FA3'; ctx.globalAlpha = 0.56;
-          ctx.beginPath(); ctx.ellipse(0, 0, p.size, p.size * 0.52, 0, 0, Math.PI * 2); ctx.fill();
+        if (curTheme === 'sakura-crimson' || curTheme === 'solar-minimal') {
+          const flutter = Math.sin(now * 0.0022 + p.phase);
+          p.y += p.vy;
+          p.x += p.vx + flutter * 0.45;
+          p.spin += p.vspin + flutter * 0.012;
+          if (p.y > fxCanvas.height + 16) { p.y = -16; p.x = Math.random() * fxCanvas.width; }
+          if (p.x < -16) p.x = fxCanvas.width + 16;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.spin);
+          ctx.scale(1, Math.max(0.28, Math.abs(Math.cos(p.spin * 1.4))));
+          ctx.fillStyle = curTheme === 'solar-minimal' ? (p.alt ? '#D97706' : '#E11D48') : (p.alt ? '#FF4D6D' : '#FF8FA3');
+          ctx.globalAlpha = 0.65;
+          ctx.beginPath();
+          ctx.moveTo(0, -p.size);
+          ctx.quadraticCurveTo(p.size * 0.9, 0, 0, p.size);
+          ctx.quadraticCurveTo(-p.size * 0.9, 0, 0, -p.size);
+          ctx.fill();
           ctx.restore();
         } else {
-          p.y -= p.vy * 0.95;
-          if (p.y < -12) { p.y = fxCanvas.height + 12; p.x = Math.random() * fxCanvas.width; }
-          ctx.fillStyle = p.alt ? acc : '#38BDF8'; ctx.globalAlpha = 0.42;
-          ctx.beginPath(); ctx.arc(p.x, p.y, p.size * 0.65, 0, Math.PI * 2); ctx.fill();
+          p.y -= p.vy * 0.9;
+          p.x += Math.cos(now * 0.002 + p.phase) * 0.25;
+          if (p.y < -14) { p.y = fxCanvas.height + 14; p.x = Math.random() * fxCanvas.width; }
+          ctx.fillStyle = p.alt ? acc : '#38BDF8';
+          ctx.globalAlpha = 0.42;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * 0.55, 0, Math.PI * 2);
+          ctx.fill();
         }
       }
       ctx.globalAlpha = 1;
@@ -994,6 +970,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     requestAnimationFrame(animateFx);
   }
 
+  /* 3 Theme Profiles */
   const themeProfiles = {
     'sakura-crimson': {
       eyebrow: 'CREATOR BRAND · KERALA, INDIA',
@@ -1030,66 +1007,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
       badge: 'EDITORIAL EDITION · 2027',
       headline: 'Timeless visual craft — <span class="serif-italic">made to inspire.</span>',
       quote: 'Clarity over noise. Focused storytelling, clean aesthetics, and purposeful creative work built for lasting impact.'
-    },
-    'cyber-shrine-noir': {
-      eyebrow: 'CYBER-SHRINE NOIR · TORII & NEON VFX',
-      lines: ['CYBER.', 'SHRINE.', 'NOIR.'],
-      tagline: 'Futuristic Japanese Temple & Creator VFX',
-      subcopy: 'Obsidian glass cards, glowing Torii crimson & electric cyan rim lights, and high-energy creator storytelling.',
-      cardLeft: 'TORII VFX', cardRight: '4K NOIR',
-      cardTitle: 'AKSHAY · Shrine Hub',
-      cardDesc: 'Night shrine aesthetic with glowing crimson accents, cyan highlights, and live creator metrics.',
-      badge: 'SHRINE PROTOCOL · 2027',
-      headline: 'Neon shadows & temple light — <span class="serif-italic">built for impact.</span>',
-      quote: 'Where quiet shrine discipline meets high-voltage digital creation.'
-    },
-    'zen-ink-gold': {
-      eyebrow: 'ZEN INK & GOLD · KINTSUGI LUXURY',
-      lines: ['INK.', 'GOLD.', 'CRAFT.'],
-      tagline: 'Kintsugi Luxury Minimalist Creator Hub',
-      subcopy: 'Deep ink surfaces accented with metallic gold craftsmanship, clean bento layouts, and editorial precision.',
-      cardLeft: 'KINTSUGI', cardRight: 'GOLD EDITION',
-      cardTitle: 'AKSHAY · Gold Atelier',
-      cardDesc: 'Refined dark stone & metallic gold aesthetic designed for premium creator showcases.',
-      badge: 'ZEN ATELIER · 2027',
-      headline: 'Golden seams on deep ink — <span class="serif-italic">elevated creation.</span>',
-      quote: 'Every detail is intentional, sharp, and built to endure.'
-    },
-    'sakura-mist-clay': {
-      eyebrow: 'SAKURA MIST & CLAY · ANIME GARDEN',
-      lines: ['SAKURA.', 'MIST.', 'BLOOM.'],
-      tagline: 'Soft Aesthetic Anime & Garden Vibe',
-      subcopy: 'Warm rice-paper & clay surfaces with sakura pink and matcha accents for calm, expressive storytelling.',
-      cardLeft: 'SAKURA MIST', cardRight: 'ANIME CALM',
-      cardTitle: 'AKSHAY · Sakura Studio',
-      cardDesc: 'Breezy anime-inspired cards and gentle motion across all creator sections.',
-      badge: 'SPRING SIGNAL · 2027',
-      headline: 'Soft petals & clear focus — <span class="serif-italic">growing daily.</span>',
-      quote: 'Calm creative energy that turns small daily steps into big milestones.'
-    },
-    'tokyo-midnight-arcade': {
-      eyebrow: 'TOKYO MIDNIGHT ARCADE · MANGA & LANTERNS',
-      lines: ['TOKYO.', 'ARCADE.', 'PULSE.'],
-      tagline: 'High-Energy Manga & Lantern Creator Theme',
-      subcopy: 'Midnight indigo & slate with lantern orange and mystic purple highlights for bold entertainment & gaming.',
-      cardLeft: 'MIDNIGHT ARCADE', cardRight: 'HIGH ENERGY',
-      cardTitle: 'AKSHAY · Arcade Stage',
-      cardDesc: 'High-contrast neon arcade energy with fast visual cards and interactive polls.',
-      badge: 'ARCADE MODE · 2027',
-      headline: 'Midnight lights & bold energy — <span class="serif-italic">level up.</span>',
-      quote: 'Fast edits, bold ideas, and non-stop momentum with the community.'
-    },
-    'kyoto-bamboo-monolith': {
-      eyebrow: 'KYOTO BAMBOO & MONOLITH · ARCHITECTURAL ZEN',
-      lines: ['KYOTO.', 'ZEN.', 'FLOW.'],
-      tagline: 'Architectural Zen & Forest Moss Aesthetic',
-      subcopy: 'Deep forest moss & bamboo tones with jade emerald and temple bell gold for serene visual storytelling.',
-      cardLeft: 'KYOTO ZEN', cardRight: 'MONOLITH',
-      cardTitle: 'AKSHAY · Bamboo Sanctuary',
-      cardDesc: 'Grounded emerald & gold surfaces with smooth horizontal galleries and clean creator tools.',
-      badge: 'KYOTO SANCTUARY · 2027',
-      headline: 'Stillness in motion — <span class="serif-italic">deep creative flow.</span>',
-      quote: 'Steady focus and clean execution across every video and project.'
     }
   };
 
@@ -1136,6 +1053,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     live: null, contentFilter: 'all', staffToken: sessionStorage.getItem('akc_staff_token') || '',
     adminDash: null, activeTab: 'overview', inPortal: false,
     pollBoostMap: JSON.parse(localStorage.getItem('akc_poll_boosts') || '{}'),
+    pollLikesMap: JSON.parse(localStorage.getItem('akc_poll_likes') || '{}'),
     localOverrides: JSON.parse(localStorage.getItem('akc_local_overrides') || '{}'),
   };
 
@@ -1201,7 +1119,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
       <div id="cmdList" style="display:grid;gap:8px;margin-top:12px">
         <button class="btn sm" style="justify-content:flex-start" onclick="closeModal();location.hash='#showcase'">▶ Jump to Featured Reel</button>
         <button class="btn sm" style="justify-content:flex-start" onclick="closeModal();location.hash='#store'">◆ Open Digital Store</button>
-        <button class="btn sm" style="justify-content:flex-start" onclick="closeModal();location.hash='#help'">◈ Vote in Community Polls</button>
+        <button class="btn sm" style="justify-content:flex-start" onclick="closeModal();location.hash='#help'">◈ Polls & Likes</button>
         <button class="btn sm" style="justify-content:flex-start" onclick="closeModal();copyMediaKit()">📋 Copy Creator Media Kit</button>
         <button class="btn sm primary" style="justify-content:flex-start" onclick="closeModal();openPortalModal()">⚙ Open Owner / Moderator Portal</button>
       </div>`);
@@ -1248,7 +1166,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     toast('AI auto-generated title & description.');
   };
 
-  /* Instant Link & Mobile File Handler for Featured Reel (Plays In-Site Without Redirect) */
   window.onReelUrlInput = async (val) => {
     const clean = String(val || '').trim();
     state.localOverrides.teaser_video_url = clean;
@@ -1256,11 +1173,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     const prev = document.getElementById('portalVideoPreview');
     if (!prev) return;
     const emb = ytEmbedUrl(clean, false);
-    if (emb) {
-      prev.innerHTML = `<iframe src="${esc(emb)}" style="width:100%;aspect-ratio:16/9;border-radius:14px;border:0;margin-top:8px" allowfullscreen></iframe>`;
-    } else if (clean && !clean.startsWith('local-idb://')) {
-      prev.innerHTML = `<video src="${esc(clean)}" controls playsinline style="width:100%;max-height:210px;border-radius:14px;margin-top:8px"></video>`;
-    }
+    if (emb) prev.innerHTML = `<iframe src="${esc(emb)}" style="width:100%;aspect-ratio:16/9;border-radius:14px;border:0;margin-top:8px" allowfullscreen></iframe>`;
+    else if (clean && !clean.startsWith('local-idb://')) prev.innerHTML = `<video src="${esc(clean)}" controls playsinline style="width:100%;max-height:210px;border-radius:14px;margin-top:8px"></video>`;
   };
 
   window.uploadMediaFile = async (inputEl, targetInputId, blobKey = 'featured_video_blob', autoAi = false) => {
@@ -1280,9 +1194,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
         if (prev) prev.innerHTML = `<video src="${URL.createObjectURL(file)}" controls playsinline style="width:100%;max-height:210px;border-radius:14px;margin-top:8px"></video>`;
         await renderFeaturedVideoBox();
         toast('Video ready & active! Tap Save to sync.');
-      } catch {
-        toast('Could not buffer video locally; paste a direct URL.', 'err');
-      }
+      } catch { toast('Could not buffer video locally; paste a direct URL.', 'err'); }
       return;
     }
     const reader = new FileReader();
@@ -1507,9 +1419,23 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     }).join('');
   }
 
+  /* Polls with Individual Like Button + Total Likes Count */
+  window.togglePollLike = (pollId) => {
+    const cur = state.pollLikesMap[pollId] || { count: 140 + (+pollId * 27), liked: false };
+    cur.liked = !cur.liked;
+    cur.count = Math.max(0, cur.count + (cur.liked ? 1 : -1));
+    state.pollLikesMap[pollId] = cur;
+    localStorage.setItem('akc_poll_likes', JSON.stringify(state.pollLikesMap));
+    haptic(14);
+    renderPolls();
+    toast(cur.liked ? 'Poll liked!' : 'Like removed.');
+  };
+
   function renderPolls() {
     const box = $('#pollsList');
     if (!state.polls.length) { box.innerHTML = `<p class="muted small-note">No active community polls right now.</p>`; return; }
+    let grandLikes = 0;
+
     box.innerHTML = state.polls.map((p) => {
       const boostCfg = state.pollBoostMap[p.id] || null;
       const baseCounts = (p.options || []).map((_, idx) => +(p.counts?.[idx] || 0));
@@ -1518,12 +1444,33 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
         baseCounts[boostCfg.targetIdx] = (baseCounts[boostCfg.targetIdx] || 0) + Math.round((boostCfg.goalVotes || 450) * (elapsedHrs / 48));
       }
       const total = baseCounts.reduce((a, b) => a + b, 0);
-      return `<div style="padding:14px;border:1px solid var(--line);border-radius:16px;margin-bottom:12px"><div style="font-weight:600;margin-bottom:6px">${esc(p.question)}</div><div class="small-note">${total.toLocaleString()} total votes</div>${(p.options || []).map((opt, idx) => {
-        const cnt = baseCounts[idx] || 0, pct = total ? Math.round((cnt / total) * 100) : 0;
-        return `<button class="poll-opt" onclick="castVote(${p.id},${idx})"><span>${esc(opt)}</span><span class="small-note">${pct}% (${cnt.toLocaleString()})</span></button><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>`;
-      }).join('')}</div>`;
+      const likeState = state.pollLikesMap[p.id] || { count: 140 + (+p.id * 27), liked: false };
+      grandLikes += likeState.count;
+
+      return `<div class="poll-card-box">
+        <div class="poll-top-row">
+          <div>
+            <div style="font-weight:700;font-size:15px">${esc(p.question)}</div>
+            <div class="small-note">${total.toLocaleString()} total votes · ${likeState.count.toLocaleString()} total likes</div>
+          </div>
+          <button class="poll-like-btn ${likeState.liked ? 'liked' : ''}" type="button" onclick="togglePollLike(${p.id})">
+            <span>${likeState.liked ? '♥' : '♡'}</span>
+            <span>${likeState.count.toLocaleString()}</span>
+          </button>
+        </div>
+        ${(p.options || []).map((opt, idx) => {
+          const cnt = baseCounts[idx] || 0, pct = total ? Math.round((cnt / total) * 100) : 0;
+          return `<button class="poll-opt" onclick="castVote(${p.id},${idx})"><span>${esc(opt)}</span><span class="small-note">${pct}% (${cnt.toLocaleString()})</span></button><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>`;
+        }).join('')}
+      </div>`;
     }).join('');
+
+    const badge = $('#pollsTotalLikesBadge');
+    if (badge) badge.textContent = `♥ ${grandLikes.toLocaleString()} TOTAL LIKES`;
+    const heroLikes = $('#kpiTotalLikes');
+    if (heroLikes) heroLikes.textContent = `${grandLikes.toLocaleString()}+`;
   }
+
   window.castVote = async (pollId, optionIndex) => {
     try { await api('/api/polls/vote', { method: 'POST', body: { poll_id: pollId, option_index: optionIndex }, auth: false }); haptic(15); toast('Vote recorded.'); await loadOverview(); }
     catch (e) { toast(e.message, 'err'); }
@@ -1624,16 +1571,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     if (state.activeTab === 'featured_cms' && isOwner) {
       const s = d.settings || {}, sec = s.sections || {};
       body.innerHTML = `<div class="stack-col">
-        <form class="app-tile highlight" onsubmit="saveFeaturedVideoOnly(event)">
-          <span class="tag accent">FEATURED REEL · MOBILE FILE OR LINK (PLAYS IN-SITE)</span>
-          <h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">Featured Reel Video</h3>
-          <label>Paste YouTube / Shorts / Direct MP4 Link (Plays Inside Site)</label>
-          <input id="cmsTeaserUrl" name="teaser_video_url" value="${esc(effectiveSetting('teaser_video_url', ''))}" placeholder="https://youtube.com/shorts/... or https://.../clip.mp4" oninput="onReelUrlInput(this.value)">
-          <label>Or Pick Video File From Mobile</label>
-          <input type="file" accept="video/mp4,video/*" onchange="uploadMediaFile(this,'cmsTeaserUrl','featured_video_blob',false)">
-          <div id="portalVideoPreview"></div>
-          <button class="btn primary" type="submit">Save Featured Reel</button>
-        </form>
+        <form class="app-tile highlight" onsubmit="saveFeaturedVideoOnly(event)"><span class="tag accent">FEATURED REEL · MOBILE FILE OR LINK (PLAYS IN-SITE)</span><h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">Featured Reel Video</h3><label>Paste YouTube / Shorts / Direct MP4 Link</label><input id="cmsTeaserUrl" name="teaser_video_url" value="${esc(effectiveSetting('teaser_video_url', ''))}" placeholder="https://youtube.com/shorts/... or https://.../clip.mp4" oninput="onReelUrlInput(this.value)"><label>Or Pick Video File From Mobile</label><input type="file" accept="video/mp4,video/*" onchange="uploadMediaFile(this,'cmsTeaserUrl','featured_video_blob',false)"><div id="portalVideoPreview"></div><button class="btn primary" type="submit">Save Featured Reel</button></form>
         <form class="app-tile" onsubmit="saveHubMediaSlots(event)"><span class="tag sakura">SEPARATE SOCIAL MEDIA SLOTS</span><h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">YouTube & Instagram Showcase Media</h3><label>YouTube Hub Image or Video</label><input id="ytHubInput" name="youtube_media_url" value="${esc(effectiveSetting('youtube_media_url', ''))}"><input type="file" accept="image/*,video/mp4" onchange="uploadMediaFile(this,'ytHubInput','yt_hub_blob',false)"><label>Instagram Hub Image or Video</label><input id="igHubInput" name="instagram_media_url" value="${esc(effectiveSetting('instagram_media_url', ''))}"><input type="file" accept="image/*,video/mp4" onchange="uploadMediaFile(this,'igHubInput','ig_hub_blob',false)"><button class="btn primary" type="submit" style="margin-top:12px">Save YouTube & Instagram Media</button></form>
         <form class="app-tile" onsubmit="saveSiteSettings(event)"><h3 style="margin:0;font:700 18px 'Space Grotesk',sans-serif">Brand Copy & Section Visibility</h3><label>Brand Name</label><input name="brand_name" value="${esc(s.brand_name || '')}"><label>Tagline</label><input name="tagline" value="${esc(s.tagline || '')}"><label>Milestone Label</label><input name="subscriber_milestone_label" value="${esc(s.subscriber_milestone_label || '158K+')}"><label>Announcement Banner</label><input name="banner_announcement" value="${esc(s.banner_announcement || '')}"><label>Visible Sections</label><div style="display:flex;flex-wrap:wrap;gap:12px">${['teaser','about','content','live','community','store','help','contact'].map((k) => `<label class="check-row" style="margin:0"><input type="checkbox" name="sec_${k}" ${sec[k] !== false ? 'checked' : ''}><span>${k}</span></label>`).join('')}</div><button class="btn primary" type="submit" style="margin-top:12px">Save Brand Settings</button></form>
       </div>`;
@@ -1644,14 +1582,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
       const currentTheme = localStorage.getItem('akc_theme') || 'sakura-crimson';
       const currentPalette = localStorage.getItem('akc_palette') || 'electric-lime';
       const themes = [
-        ['sakura-crimson','Sakura Crimson (Original)'],
-        ['cyber-flow','Cyber-Flow Matrix (Original)'],
-        ['solar-minimal','Solar Minimal (Original)'],
-        ['cyber-shrine-noir','1. Cyber-Shrine Noir (Torii Red + Cyan VFX)'],
-        ['zen-ink-gold','2. Zen Ink & Gold (Kintsugi Minimalist)'],
-        ['sakura-mist-clay','3. Sakura Mist & Clay (Anime Garden)'],
-        ['tokyo-midnight-arcade','4. Tokyo Midnight Arcade (Manga & Lanterns)'],
-        ['kyoto-bamboo-monolith','5. Kyoto Bamboo & Monolith (Architectural Zen)'],
+        ['sakura-crimson','Theme 1: Sakura Crimson (Falling Leaves & Create · Connect · Grow)'],
+        ['cyber-flow','Theme 2: Cyber-Flow Matrix (Neon Grid & Stream · Build · Dominate)'],
+        ['solar-minimal','Theme 3: Solar Minimal (Editorial & Craft · Inspire · Elevate)'],
       ];
       const palettes = [
         ['electric-lime','Color 1: Electric Lime & Obsidian','#D4FF24'],
@@ -1660,14 +1593,14 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
       ];
       body.innerHTML = `<div class="stack-col">
         <div class="app-tile highlight">
-          <span class="tag accent">STEP A · SELECT SITE THEME (8 THEMES AVAILABLE)</span>
+          <span class="tag accent">STEP A · SELECT SITE THEME (3 THEMES)</span>
           <h3>1. Visual Environment & Copy Theme</h3>
           <div style="display:grid;gap:9px;margin-top:8px">
             ${themes.map(([key, label]) => `<button class="btn ${currentTheme === key ? 'primary' : ''}" type="button" onclick="setSiteThemeOnly('${key}');switchStaffTab('themes');toast('Theme updated!')" style="justify-content:flex-start;text-align:left;padding:12px 16px;border-radius:15px"><span>${currentTheme === key ? '●' : '○'} ${label}</span></button>`).join('')}
           </div>
         </div>
         <div class="app-tile">
-          <span class="tag sakura">STEP B · SELECT COLOR PALETTE (INDEPENDENT)</span>
+          <span class="tag sakura">STEP B · SELECT COLOR PALETTE (3 COLORS)</span>
           <h3>2. Color Palette</h3>
           <div style="display:grid;gap:9px;margin-top:8px">
             ${palettes.map(([key, label, hex]) => `<button class="btn ${currentPalette === key ? 'primary' : ''}" type="button" onclick="setSiteColorOnly('${key}');switchStaffTab('themes');toast('Color palette updated!')" style="justify-content:flex-start;text-align:left;padding:12px 16px;border-radius:15px"><span style="width:14px;height:14px;border-radius:50%;background:${hex};display:inline-block"></span><span>${label}</span></button>`).join('')}
