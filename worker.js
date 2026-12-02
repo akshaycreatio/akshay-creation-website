@@ -1,628 +1,70 @@
-const youtubeLink = (u) => {
-  try {
-    const x = new URL(String(u || ""));
-    if (x.protocol !== "https:") return "";
-    const host = x.hostname.toLowerCase().replace(/^www\./, "");
-    let id = "";
-
-    if (host === "youtu.be") {
-      id = x.pathname.slice(1).split("/")[0];
-    } else if (host === "youtube.com" || host === "m.youtube.com") {
-      id = (x.pathname.match(/^\/(?:live|embed|shorts)\/([^/?]+)/) || [])[1] || x.searchParams.get("v") || "";
-    }
-
-    return /^[\w-]{11}$/.test(id) ? x.toString().slice(0, 1000) : "";
-  } catch {
-    return "";
-  }
-};
-
-const CORS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, Authorization",
-};
-
-const json = (data, status = 200, extraHeaders = {}) =>
-  new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "no-store",
-      ...CORS,
-      ...extraHeaders,
-    },
-  });
-
-const safeArr = (val, fallback = []) => {
-  if (Array.isArray(val)) return val;
-  if (typeof val === "string" && val.trim()) {
-    try {
-      const p = JSON.parse(val);
-      if (Array.isArray(p)) return p;
-    } catch {}
-    return val.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
-  }
-  return fallback;
-};
-
-const getDb = (env) => {
-  if (env.DB) return env.DB;
-  if (env.akshay_creation_db) return env.akshay_creation_db;
-  if (env.AKSHAY_CREATION_DB) return env.AKSHAY_CREATION_DB;
-  for (const k of Object.keys(env || {})) {
-    if (env[k] && typeof env[k].prepare === "function") return env[k];
-  }
-  return null;
-};
-
-async function sha256Hex(text) {
-  const buf = new TextEncoder().encode(String(text));
-  const hash = await crypto.subtle.digest("SHA-256", buf);
-  return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, "0")).join("");
+const CORS_METHODS = "GET, POST, OPTIONS";
+const CORS_HEADERS = "Content-Type, Authorization";
+const encoder = new TextEncoder();
+const nowISO = () => new Date().toISOString();
+const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(data), {status, headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store",...headers}});
+const safeArr = (v, fallback=[]) => { if(Array.isArray(v)) return v; if(typeof v === 'string'){try{const a=JSON.parse(v);if(Array.isArray(a))return a;}catch{} return v.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);} return fallback; };
+const getDb = env => env.DB || env.AKSHAY_CREATION_DB || env.akshay_creation_db || null;
+const clean = (v,max=500) => String(v??'').trim().slice(0,max);
+const validEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v||''));
+function corsHeaders(request,env){const origin=request.headers.get('Origin');const requestOrigin=new URL(request.url).origin;const allowed=(env.ALLOWED_ORIGINS||'').split(',').map(x=>x.trim()).filter(Boolean);const permitted=!origin||origin===requestOrigin||allowed.includes(origin);const h={"Vary":"Origin","Access-Control-Allow-Methods":CORS_METHODS,"Access-Control-Allow-Headers":CORS_HEADERS,"Access-Control-Max-Age":"86400"};if(origin&&permitted)h["Access-Control-Allow-Origin"]=origin;return {headers:h,permitted};}
+function b64url(bytes){let s='';for(const b of new Uint8Array(bytes))s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function fromB64url(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0));}
+async function hmac(payload,secret){const key=await crypto.subtle.importKey('raw',encoder.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign','verify']);return b64url(await crypto.subtle.sign('HMAC',key,encoder.encode(payload)));}
+async function makeToken(user,secret){const payload=b64url(encoder.encode(JSON.stringify({...user,iat:Date.now(),exp:Date.now()+12*60*60*1000})));return payload+'.'+await hmac(payload,secret);}
+async function verifyToken(request,env){const secret=env.JWT_SECRET;if(!secret||secret.length<32)return null;const a=request.headers.get('Authorization')||'';if(!a.startsWith('Bearer '))return null;const [p,s]=a.slice(7).trim().split('.');if(!p||!s)return null;const expected=await hmac(p,secret);if(expected.length!==s.length)return null;let same=0;for(let i=0;i<s.length;i++)same|=s.charCodeAt(i)^expected.charCodeAt(i);if(same)return null;try{const d=JSON.parse(new TextDecoder().decode(fromB64url(p)));return d.exp>Date.now()?d:null;}catch{return null;}}
+async function pbkdf2(password,salt,iterations=210000){const key=await crypto.subtle.importKey('raw',encoder.encode(password),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations,hash:'SHA-256'},key,256);return b64url(bits);}
+async function hashPassword(password){const salt=crypto.getRandomValues(new Uint8Array(16));const hash=await pbkdf2(password,salt);return `pbkdf2$210000$${b64url(salt)}$${hash}`;}
+async function checkPassword(password,stored){if(String(stored).startsWith('pbkdf2$')){const p=stored.split('$');if(p.length!==4)return false;const n=Math.min(600000,Math.max(100000,+p[1]||210000));const got=await pbkdf2(password,fromB64url(p[2]),n);return got===p[3];}const legacy=await crypto.subtle.digest('SHA-256',encoder.encode(password));const hex=[...new Uint8Array(legacy)].map(x=>x.toString(16).padStart(2,'0')).join('');return stored===hex||stored===password;}
+async function ensureSchema(db){const sql=[
+`CREATE TABLE IF NOT EXISTS creators(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT,platform TEXT,handle TEXT,profile_url TEXT,avatar_url TEXT,bio TEXT,status TEXT DEFAULT 'pending',created_at TEXT)`,
+`CREATE TABLE IF NOT EXISTS ads(id INTEGER PRIMARY KEY AUTOINCREMENT,title TEXT,badge TEXT,media_url TEXT,target_url TEXT,sort INTEGER DEFAULT 0,active INTEGER DEFAULT 1,created_at TEXT)`,
+`CREATE TABLE IF NOT EXISTS charity_campaigns(id INTEGER PRIMARY KEY AUTOINCREMENT,title TEXT,banner_url TEXT,target_amount REAL DEFAULT 0,raised_amount REAL DEFAULT 0,upi_id TEXT,upi_name TEXT,donate_link TEXT,description TEXT,active INTEGER DEFAULT 1,created_at TEXT)`,
+`CREATE TABLE IF NOT EXISTS products(id INTEGER PRIMARY KEY AUTOINCREMENT,title TEXT,category TEXT,description TEXT,price_inr REAL DEFAULT 0,image_url TEXT,download_url TEXT,active INTEGER DEFAULT 1,created_at TEXT)`,
+`CREATE TABLE IF NOT EXISTS orders(id INTEGER PRIMARY KEY AUTOINCREMENT,order_id TEXT UNIQUE,product_id INTEGER,product_title TEXT,amount_inr REAL,customer_name TEXT,customer_email TEXT,utr TEXT,status TEXT DEFAULT 'PENDING',created_at TEXT)`,
+`CREATE TABLE IF NOT EXISTS bookings(id INTEGER PRIMARY KEY AUTOINCREMENT,service_type TEXT,client_name TEXT,client_email TEXT,client_contact TEXT,details TEXT,status TEXT DEFAULT 'new',created_at TEXT)`,
+`CREATE TABLE IF NOT EXISTS care(id INTEGER PRIMARY KEY AUTOINCREMENT,applicant_name TEXT,contact_info TEXT,case_title TEXT,private_details TEXT,consent_granted INTEGER DEFAULT 1,status TEXT DEFAULT 'new',created_at TEXT)`,
+`CREATE TABLE IF NOT EXISTS polls(id INTEGER PRIMARY KEY AUTOINCREMENT,question TEXT,options_json TEXT,counts_json TEXT,priority_index INTEGER DEFAULT 0,duration_hours REAL DEFAULT 48,active INTEGER DEFAULT 1,created_at TEXT)`,
+`CREATE TABLE IF NOT EXISTS staff_users(id INTEGER PRIMARY KEY AUTOINCREMENT,username TEXT UNIQUE,password_hash TEXT,role TEXT DEFAULT 'moderator',created_at TEXT)`,
+`CREATE TABLE IF NOT EXISTS live_stream(id INTEGER PRIMARY KEY CHECK(id=1),title TEXT,youtube_url TEXT,active INTEGER DEFAULT 0,updated_at TEXT)`,
+`CREATE TABLE IF NOT EXISTS poll_votes(id INTEGER PRIMARY KEY AUTOINCREMENT,poll_id INTEGER NOT NULL,voter_hash TEXT NOT NULL,option_index INTEGER NOT NULL,created_at TEXT,UNIQUE(poll_id,voter_hash))`,
+`CREATE TABLE IF NOT EXISTS analytics_events(id INTEGER PRIMARY KEY AUTOINCREMENT,visitor_hash TEXT NOT NULL,event_name TEXT NOT NULL,page TEXT,referrer TEXT,device TEXT,created_at TEXT)`,
+`CREATE INDEX IF NOT EXISTS idx_analytics_created ON analytics_events(created_at)`,
+`CREATE INDEX IF NOT EXISTS idx_orders_created ON orders(created_at)`];
+for(const q of sql)await db.prepare(q).run();
+for(const q of ["ALTER TABLE polls ADD COLUMN options_json TEXT","ALTER TABLE polls ADD COLUMN counts_json TEXT","ALTER TABLE polls ADD COLUMN priority_index INTEGER DEFAULT 0","ALTER TABLE polls ADD COLUMN duration_hours REAL DEFAULT 48","ALTER TABLE polls ADD COLUMN created_at TEXT"])await db.prepare(q).run().catch(()=>{});
 }
-
-async function signPayload(payloadObj, secret) {
-  const payload = btoa(unescape(encodeURIComponent(JSON.stringify(payloadObj))));
-  const sig = (await sha256Hex(`${payload}.${secret || "akc_default_secret"}`)).slice(0, 32);
-  return `${payload}.${sig}`;
-}
-
-async function verifyToken(authHeader, secret) {
-  if (!authHeader || !authHeader.startsWith("Bearer ")) return null;
-  const raw = authHeader.slice(7).trim();
-  const [payload, sig] = raw.split(".");
-  if (!payload || !sig) return null;
-  const expected = (await sha256Hex(`${payload}.${secret || "akc_default_secret"}`)).slice(0, 32);
-  if (sig !== expected) return null;
-  try {
-    const data = JSON.parse(decodeURIComponent(escape(atob(payload))));
-    if (data.exp && Date.now() > data.exp) return null;
-    return data;
-  } catch {
-    return null;
-  }
-}
-
-let schemaReady = false;
-async function ensureSchema(db) {
-  if (schemaReady || !db) return;
-  const stmts = [
-    `CREATE TABLE IF NOT EXISTS creators (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      name TEXT, platform TEXT, handle TEXT, profile_url TEXT, avatar_url TEXT, bio TEXT,
-      status TEXT DEFAULT 'pending', created_at TEXT
-    )`,
-    `CREATE TABLE IF NOT EXISTS ads (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      title TEXT, badge TEXT, media_url TEXT, target_url TEXT, sort INTEGER DEFAULT 0,
-      active INTEGER DEFAULT 1, created_at TEXT
-    )`,
-    `CREATE TABLE IF NOT EXISTS charity_campaigns (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      title TEXT, banner_url TEXT, target_amount REAL DEFAULT 0, raised_amount REAL DEFAULT 0,
-      upi_id TEXT, upi_name TEXT, donate_link TEXT, description TEXT,
-      active INTEGER DEFAULT 1, created_at TEXT
-    )`,
-    `CREATE TABLE IF NOT EXISTS products (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      title TEXT, category TEXT, description TEXT, price_inr REAL DEFAULT 0,
-      image_url TEXT, download_url TEXT, active INTEGER DEFAULT 1, created_at TEXT
-    )`,
-    `CREATE TABLE IF NOT EXISTS orders (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      order_id TEXT UNIQUE, product_id INTEGER, product_title TEXT, amount_inr REAL,
-      customer_name TEXT, customer_email TEXT, utr TEXT, status TEXT DEFAULT 'PENDING', created_at TEXT
-    )`,
-    `CREATE TABLE IF NOT EXISTS bookings (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      service_type TEXT, client_name TEXT, client_email TEXT, client_contact TEXT, details TEXT,
-      status TEXT DEFAULT 'new', created_at TEXT
-    )`,
-    `CREATE TABLE IF NOT EXISTS care (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      applicant_name TEXT, contact_info TEXT, case_title TEXT, private_details TEXT,
-      consent_granted INTEGER DEFAULT 1, status TEXT DEFAULT 'new', created_at TEXT
-    )`,
-    `CREATE TABLE IF NOT EXISTS polls (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      question TEXT, options_json TEXT, counts_json TEXT,
-      priority_index INTEGER DEFAULT 0, duration_hours REAL DEFAULT 48,
-      active INTEGER DEFAULT 1, created_at TEXT
-    )`,
-    `CREATE TABLE IF NOT EXISTS staff_users (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      username TEXT UNIQUE, password_hash TEXT, role TEXT DEFAULT 'moderator', created_at TEXT
-    )`,
-    `CREATE TABLE IF NOT EXISTS live_stream (
-      id INTEGER PRIMARY KEY CHECK (id = 1),
-      title TEXT, youtube_url TEXT, active INTEGER DEFAULT 0, updated_at TEXT
-    )`,
-  ];
-
-  for (const sql of stmts) {
-    await db.prepare(sql).run().catch(() => {});
-  }
-  await db.prepare("ALTER TABLE polls ADD COLUMN options_json TEXT").run().catch(() => {});
-  await db.prepare("ALTER TABLE polls ADD COLUMN counts_json TEXT").run().catch(() => {});
-  await db.prepare("ALTER TABLE polls ADD COLUMN priority_index INTEGER DEFAULT 0").run().catch(() => {});
-  await db.prepare("ALTER TABLE polls ADD COLUMN duration_hours REAL DEFAULT 48").run().catch(() => {});
-  await db.prepare("ALTER TABLE polls ADD COLUMN created_at TEXT").run().catch(() => {});
-  schemaReady = true;
-}
-
-function normalizePollRow(row) {
-  const options = safeArr(row.options_json ?? row.options ?? row.choices, []);
-  const rawCounts = safeArr(row.counts_json ?? row.counts, []);
-  const counts = options.map((_, i) => (+rawCounts[i] || 0));
-  const total_votes = counts.reduce((s, n) => s + n, 0);
-  return {
-    id: row.id,
-    question: row.question || "Community Poll",
-    options,
-    counts,
-    total_votes,
-    priority_index: Number.isFinite(+row.priority_index) ? Math.max(0, Math.floor(+row.priority_index)) : 0,
-    duration_hours: Number.isFinite(+row.duration_hours) && +row.duration_hours > 0 ? +row.duration_hours : 48,
-    created_at: row.created_at || new Date().toISOString(),
-    active: row.active == null ? 1 : +row.active,
-    user_voted: null,
-  };
-}
-
-async function handleLogin(request, env) {
-  const db = getDb(env);
-  await ensureSchema(db);
-  const body = await request.json().catch(() => null);
-  const username = String(body?.username || "").trim();
-  const password = String(body?.password || "");
-
-  if (!username || !password) {
-    return json({ error: "Username and password required" }, 400);
-  }
-
-  const ownerKey = env.OWNER_SETUP_KEY || env.ADMIN_PASSWORD || env.SETUP_KEY || "";
-  const ownerUser = env.ADMIN_USERNAME || "OWNER_SETUP_KEY";
-
-  if (ownerKey && (username === "OWNER_SETUP_KEY" || username === ownerUser) && password === ownerKey) {
-    const token = await signPayload(
-      { username: "Akshay (Owner)", role: "admin", exp: Date.now() + 7 * 86400 * 1000 },
-      env.JWT_SECRET || ownerKey
-    );
-    return json({ token, username: "Akshay (Owner)", role: "admin" });
-  }
-
-  if (db) {
-    const passHash = await sha256Hex(password);
-    const staff = await db
-      .prepare("SELECT id, username, role, password_hash FROM staff_users WHERE username = ?")
-      .bind(username)
-      .first()
-      .catch(() => null);
-
-    if (staff && (staff.password_hash === passHash || staff.password_hash === password)) {
-      const token = await signPayload(
-        { username: staff.username, role: staff.role || "moderator", exp: Date.now() + 7 * 86400 * 1000 },
-        env.JWT_SECRET || ownerKey
-      );
-      return json({ token, username: staff.username, role: staff.role || "moderator" });
-    }
-  }
-
-  if (!ownerKey && db) {
-    const cnt = await db.prepare("SELECT COUNT(*) as c FROM staff_users").first().catch(() => ({ c: 0 }));
-    if ((!cnt || !+cnt.c) && username === "OWNER_SETUP_KEY" && password.length >= 6) {
-      const hash = await sha256Hex(password);
-      await db
-        .prepare("INSERT INTO staff_users (username, password_hash, role, created_at) VALUES (?, ?, 'admin', ?)")
-        .bind("OWNER_SETUP_KEY", hash, new Date().toISOString())
-        .run()
-        .catch(() => {});
-      const token = await signPayload(
-        { username: "Akshay (Owner)", role: "admin", exp: Date.now() + 7 * 86400 * 1000 },
-        env.JWT_SECRET || "akc_default_secret"
-      );
-      return json({ token, username: "Akshay (Owner)", role: "admin" });
-    }
-  }
-
-  return json({ error: "Invalid username or password" }, 401);
-}
-
-async function requireAuth(request, env) {
-  const ownerKey = env.OWNER_SETUP_KEY || env.ADMIN_PASSWORD || env.SETUP_KEY || "";
-  return verifyToken(request.headers.get("Authorization"), env.JWT_SECRET || ownerKey);
-}
-
-async function handleDashboard(request, env) {
-  const user = await requireAuth(request, env);
-  if (!user) return json({ error: "Unauthorized" }, 401);
-
-  const db = getDb(env);
-  if (!db) return json({ error: "D1 database binding not found" }, 500);
-  await ensureSchema(db);
-
-  const all = async (sql) => {
-    try {
-      const r = await db.prepare(sql).all();
-      return r?.results || [];
-    } catch {
-      return [];
-    }
-  };
-
-  const [creators, ads, charity_campaigns, products, orders, bookings, care, pollsRows, staff_users] =
-    await Promise.all([
-      all("SELECT * FROM creators ORDER BY id DESC"),
-      all("SELECT * FROM ads ORDER BY sort ASC, id DESC"),
-      all("SELECT * FROM charity_campaigns ORDER BY id DESC"),
-      all("SELECT * FROM products ORDER BY id DESC"),
-      all("SELECT * FROM orders ORDER BY id DESC"),
-      all("SELECT * FROM bookings ORDER BY id DESC"),
-      all("SELECT * FROM care ORDER BY id DESC"),
-      all("SELECT * FROM polls ORDER BY id DESC"),
-      all("SELECT id, username, role, created_at FROM staff_users ORDER BY id DESC"),
-    ]);
-
-  const polls = pollsRows.map((row) => {
-    const p = normalizePollRow(row);
-    return {
-      ...row,
-      options: p.options,
-      counts: p.counts,
-      real_votes_breakdown: p.options.map((opt, idx) => `${opt}: ${p.counts[idx] || 0}`).join(" | "),
-      real_total_votes: p.total_votes,
-      priority_index: p.priority_index,
-      duration_hours: p.duration_hours,
-    };
-  });
-
-  return json({
-    username: user.username,
-    role: user.role,
-    creators,
-    ads,
-    charity_campaigns,
-    products,
-    orders,
-    bookings,
-    care,
-    polls,
-    staff_users,
-  });
-}
-
-async function handlePublicOverview(env) {
-  const db = getDb(env);
-  if (!db) return json({ error: "D1 database binding not found" }, 500);
-  await ensureSchema(db);
-
-  const all = async (sql) => {
-    try {
-      const r = await db.prepare(sql).all();
-      return r?.results || [];
-    } catch {
-      return [];
-    }
-  };
-
-  const [creators, ads, charities, products, pollsRows] = await Promise.all([
-    all("SELECT * FROM creators WHERE status = 'approved' ORDER BY id DESC"),
-    all("SELECT * FROM ads WHERE active = 1 ORDER BY sort ASC, id DESC"),
-    all("SELECT * FROM charity_campaigns WHERE active = 1 ORDER BY id DESC"),
-    all("SELECT id, title, category, description, price_inr, image_url FROM products WHERE active = 1 ORDER BY id DESC"),
-    all("SELECT * FROM polls WHERE active = 1 ORDER BY id DESC"),
-  ]);
-
-  const polls = pollsRows.map(normalizePollRow);
-  return json({ creators, ads, charities, products, polls });
-}
-
-async function handlePollVote(request, env) {
-  const db = getDb(env);
-  if (!db) return json({ ok: true });
-  await ensureSchema(db);
-
-  const body = await request.json().catch(() => null);
-  const pollId = +body?.poll_id;
-  const optIdx = +body?.option_index;
-  if (!Number.isFinite(pollId) || !Number.isFinite(optIdx) || optIdx < 0) {
-    return json({ error: "Invalid vote" }, 400);
-  }
-
-  const row = await db.prepare("SELECT * FROM polls WHERE id = ?").bind(pollId).first().catch(() => null);
-  if (row) {
-    const p = normalizePollRow(row);
-    if (optIdx < p.counts.length) {
-      p.counts[optIdx] = (+p.counts[optIdx] || 0) + 1;
-      const cStr = JSON.stringify(p.counts);
-      await db.prepare("UPDATE polls SET counts_json = ? WHERE id = ?").bind(cStr, pollId).run().catch(() => {});
-      await db.prepare("UPDATE polls SET counts = ? WHERE id = ?").bind(cStr, pollId).run().catch(() => {});
-    }
-  }
-  return json({ ok: true });
-}
-
-const TABLE_MAP = {
-  creators: { table: "creators", cols: ["name", "platform", "handle", "profile_url", "avatar_url", "bio", "status"] },
-  ads: { table: "ads", cols: ["title", "badge", "media_url", "target_url", "sort", "active"] },
-  charity: { table: "charity_campaigns", cols: ["title", "banner_url", "target_amount", "raised_amount", "upi_id", "upi_name", "donate_link", "description", "active"] },
-  products: { table: "products", cols: ["title", "category", "description", "price_inr", "image_url", "download_url", "active"] },
-  orders: { table: "orders", cols: ["status"] },
-  bookings: { table: "bookings", cols: ["status"] },
-  care: { table: "care", cols: ["status"] },
-};
-
-async function handleAdminResource(resName, request, env) {
-  const user = await requireAuth(request, env);
-  if (!user) return json({ error: "Unauthorized" }, 401);
-
-  const db = getDb(env);
-  if (!db) return json({ error: "D1 database binding not found" }, 500);
-  await ensureSchema(db);
-
-  const body = await request.json().catch(() => null);
-  if (!body || !body.action) return json({ error: "Invalid request" }, 400);
-
-  if (resName === "staff") {
-    if (body.action === "create") {
-      const u = String(body.data?.username || "").trim();
-      const p = String(body.data?.password || "");
-      const role = body.data?.role === "admin" ? "admin" : "moderator";
-      if (!u || p.length < 8) return json({ error: "Username and 8+ char password required" }, 400);
-      const hash = await sha256Hex(p);
-      await db
-        .prepare("INSERT INTO staff_users (username, password_hash, role, created_at) VALUES (?, ?, ?, ?)")
-        .bind(u, hash, role, new Date().toISOString())
-        .run();
-      return json({ ok: true });
-    }
-    if (body.action === "delete") {
-      await db.prepare("DELETE FROM staff_users WHERE id = ?").bind(+body.id).run();
-      return json({ ok: true });
-    }
-    return json({ error: "Unsupported staff action" }, 400);
-  }
-
-  if (resName === "polls") {
-    if (body.action === "create") {
-      const question = String(body.data?.question || "").trim();
-      const options = safeArr(body.data?.options, []);
-      const priorityIndex = Math.max(0, Number.isFinite(+body.data?.priority_index) ? Math.floor(+body.data.priority_index) : 0);
-      const durationHours = Math.max(1, Number.isFinite(+body.data?.duration_hours) ? +body.data.duration_hours : 48);
-      if (!question || options.length < 2) return json({ error: "Question and at least 2 options required" }, 400);
-      const counts = options.map(() => 0);
-      const oStr = JSON.stringify(options);
-      const cStr = JSON.stringify(counts);
-      const now = new Date().toISOString();
-      try {
-        await db
-          .prepare(
-            `INSERT INTO polls (question, options_json, counts_json, priority_index, duration_hours, active, created_at)
-             VALUES (?, ?, ?, ?, ?, 1, ?)`
-          )
-          .bind(question, oStr, cStr, priorityIndex, durationHours, now)
-          .run();
-      } catch {
-        await db
-          .prepare(
-            `INSERT INTO polls (question, options, counts, priority_index, duration_hours, active, created_at)
-             VALUES (?, ?, ?, ?, ?, 1, ?)`
-          )
-          .bind(question, oStr, cStr, priorityIndex, durationHours, now)
-          .run();
-      }
-      return json({ ok: true });
-    }
-    if (body.action === "update") {
-      const id = +body.id;
-      const d = body.data || {};
-      const updates = [];
-      const binds = [];
-      if (d.question !== undefined) { updates.push("question = ?"); binds.push(String(d.question).trim()); }
-      if (d.options !== undefined) {
-        const opts = safeArr(d.options, []);
-        if (opts.length >= 2) {
-          updates.push("options_json = ?");
-          binds.push(JSON.stringify(opts));
-        }
-      }
-      if (d.priority_index !== undefined && d.priority_index !== "") { updates.push("priority_index = ?"); binds.push(Math.max(0, Math.floor(+d.priority_index))); }
-      if (d.duration_hours !== undefined && d.duration_hours !== "") { updates.push("duration_hours = ?"); binds.push(Math.max(1, +d.duration_hours)); }
-      if (d.active !== undefined) { updates.push("active = ?"); binds.push(+d.active ? 1 : 0); }
-      if (!updates.length) return json({ ok: true });
-      binds.push(id);
-      await db.prepare(`UPDATE polls SET ${updates.join(", ")} WHERE id = ?`).bind(...binds).run();
-      return json({ ok: true });
-    }
-    if (body.action === "delete") {
-      await db.prepare("DELETE FROM polls WHERE id = ?").bind(+body.id).run();
-      return json({ ok: true });
-    }
-  }
-
-  const meta = TABLE_MAP[resName];
-  if (!meta) return json({ error: "Unknown resource" }, 404);
-
-  if (body.action === "delete") {
-    await db.prepare(`DELETE FROM ${meta.table} WHERE id = ?`).bind(+body.id).run();
-    return json({ ok: true });
-  }
-
-  if (body.action === "status") {
-    await db.prepare(`UPDATE ${meta.table} SET status = ? WHERE id = ?`).bind(String(body.status || ""), +body.id).run();
-    return json({ ok: true });
-  }
-
-  if (body.action === "create") {
-    const d = body.data || {};
-    if (resName === "creators" && !d.status) d.status = "approved";
-    const cols = meta.cols.filter((c) => d[c] !== undefined && d[c] !== "");
-    const vals = cols.map((c) => d[c]);
-    cols.push("created_at");
-    vals.push(new Date().toISOString());
-    await db
-      .prepare(`INSERT INTO ${meta.table} (${cols.join(", ")}) VALUES (${cols.map(() => "?").join(", ")})`)
-      .bind(...vals)
-      .run();
-    return json({ ok: true });
-  }
-
-  if (body.action === "update") {
-    const d = body.data || {};
-    const cols = meta.cols.filter((c) => d[c] !== undefined);
-    if (!cols.length) return json({ ok: true });
-    const vals = cols.map((c) => d[c]);
-    vals.push(+body.id);
-    await db
-      .prepare(`UPDATE ${meta.table} SET ${cols.map((c) => `${c} = ?`).join(", ")} WHERE id = ?`)
-      .bind(...vals)
-      .run();
-    return json({ ok: true });
-  }
-
-  return json({ error: "Unsupported action" }, 400);
-}
-
-async function handleLiveGet(env) {
-  const db = getDb(env);
-  if (!db) return json({ live: null });
-  await ensureSchema(db);
-  const row = await db.prepare("SELECT title, youtube_url, active FROM live_stream WHERE id = 1").first().catch(() => null);
-  if (!row || !+row.active) return json({ live: null });
-  return json({ live: row });
-}
-
-async function handleLiveAdmin(request, env) {
-  const user = await requireAuth(request, env);
-  if (!user) return json({ error: "Unauthorized" }, 401);
-  const db = getDb(env);
-  if (!db) return json({ error: "D1 database binding not found" }, 500);
-  await ensureSchema(db);
-
-  if (request.method === "GET") {
-    const row = await db.prepare("SELECT title, youtube_url, active FROM live_stream WHERE id = 1").first().catch(() => null);
-    return json({ live: row || { title: "", youtube_url: "", active: 0 } });
-  }
-
-  const body = await request.json().catch(() => ({}));
-  const active = body.active ? 1 : 0;
-  const title = String(body.title || "").trim();
-  const cleanUrl = youtubeLink(body.youtube_url);
-  if (active && !cleanUrl) return json({ error: "Valid YouTube link required" }, 400);
-
-  await db
-    .prepare(
-      `INSERT INTO live_stream (id, title, youtube_url, active, updated_at)
-       VALUES (1, ?, ?, ?, ?)
-       ON CONFLICT(id) DO UPDATE SET title = excluded.title, youtube_url = excluded.youtube_url, active = excluded.active, updated_at = excluded.updated_at`
-    )
-    .bind(title, cleanUrl || String(body.youtube_url || "").trim(), active, new Date().toISOString())
-    .run();
-
-  return json({ ok: true });
-}
-
-export default {
-  async fetch(request, env) {
-    const url = new URL(request.url);
-    const { pathname } = url;
-
-    if (request.method === "OPTIONS") {
-      return new Response(null, { status: 204, headers: CORS });
-    }
-
-    if (pathname.startsWith("/api/")) {
-      try {
-        if (pathname === "/api/auth/login" && request.method === "POST") return handleLogin(request, env);
-        if (pathname === "/api/admin/dashboard" && request.method === "GET") return handleDashboard(request, env);
-        if (pathname === "/api/admin/live-set") return handleLiveAdmin(request, env);
-        if (pathname === "/api/admin/upload" && request.method === "POST") {
-          const user = await requireAuth(request, env);
-          if (!user) return json({ error: "Unauthorized" }, 401);
-          const body = await request.json().catch(() => ({}));
-          if (!body.data) return json({ error: "No image data" }, 400);
-          return json({ url: String(body.data) });
-        }
-        if (pathname.startsWith("/api/admin/") && request.method === "POST") {
-          const resName = pathname.slice("/api/admin/".length);
-          return handleAdminResource(resName, request, env);
-        }
-
-        if (pathname === "/api/public/overview" && request.method === "GET") return handlePublicOverview(env);
-        if (pathname === "/api/public/presence" && request.method === "POST") return json({ ok: true });
-        if (pathname === "/api/public/live" && request.method === "GET") return handleLiveGet(env);
-        if (pathname === "/api/polls/vote" && request.method === "POST") return handlePollVote(request, env);
-
-        if (pathname === "/api/creators/apply" && request.method === "POST") {
-          const db = getDb(env);
-          await ensureSchema(db);
-          const d = await request.json().catch(() => ({}));
-          await db
-            .prepare("INSERT INTO creators (name, platform, handle, profile_url, avatar_url, bio, status, created_at) VALUES (?, ?, ?, ?, ?, ?, 'pending', ?)")
-            .bind(d.name || "", d.platform || "", d.handle || "", d.profile_url || "", d.avatar_url || "", d.bio || "", new Date().toISOString())
-            .run();
-          return json({ ok: true });
-        }
-
-        if (pathname === "/api/services/book" && request.method === "POST") {
-          const db = getDb(env);
-          await ensureSchema(db);
-          const d = await request.json().catch(() => ({}));
-          await db
-            .prepare("INSERT INTO bookings (service_type, client_name, client_email, client_contact, details, status, created_at) VALUES (?, ?, ?, ?, ?, 'new', ?)")
-            .bind(d.service_type || "", d.client_name || "", d.client_email || "", d.client_contact || "", d.details || "", new Date().toISOString())
-            .run();
-          return json({ ok: true });
-        }
-
-        if (pathname === "/api/care/submit" && request.method === "POST") {
-          const db = getDb(env);
-          await ensureSchema(db);
-          const d = await request.json().catch(() => ({}));
-          await db
-            .prepare("INSERT INTO care (applicant_name, contact_info, case_title, private_details, consent_granted, status, created_at) VALUES (?, ?, ?, ?, 1, 'new', ?)")
-            .bind(d.applicant_name || "", d.contact_info || "", d.case_title || "", d.private_details || "", new Date().toISOString())
-            .run();
-          return json({ ok: true });
-        }
-
-        if (pathname === "/api/checkout/upi-submit" && request.method === "POST") {
-          const db = getDb(env);
-          await ensureSchema(db);
-          const d = await request.json().catch(() => ({}));
-          const prod = await db.prepare("SELECT title, price_inr FROM products WHERE id = ?").bind(+d.product_id).first().catch(() => null);
-          const orderId = "AKC_" + Date.now().toString(36).toUpperCase();
-          await db
-            .prepare("INSERT INTO orders (order_id, product_id, product_title, amount_inr, customer_name, customer_email, utr, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, 'PENDING', ?)")
-            .bind(orderId, +d.product_id || 0, prod?.title || "", prod?.price_inr || 0, d.customer_name || "", d.customer_email || "", d.utr || "", new Date().toISOString())
-            .run();
-          return json({ ok: true, order_id: orderId });
-        }
-
-        if (pathname === "/api/checkout/verify" && request.method === "GET") {
-          const db = getDb(env);
-          await ensureSchema(db);
-          const q = String(url.searchParams.get("order_id") || "").trim();
-          const ord = await db
-            .prepare("SELECT o.status, p.download_url FROM orders o LEFT JOIN products p ON o.product_id = p.id WHERE o.order_id = ? OR o.utr = ? ORDER BY o.id DESC LIMIT 1")
-            .bind(q, q)
-            .first()
-            .catch(() => null);
-          if (!ord) return json({ status: "PENDING" });
-          return json({ status: ord.status || "PENDING", download_url: ord.status === "PAID" ? ord.download_url || "#" : "" });
-        }
-
-        return json({ error: "API route not found" }, 404);
-      } catch (err) {
-        return json({ error: err?.message || "Server error" }, 500);
-      }
-    }
-
-    if (env.ASSETS && typeof env.ASSETS.fetch === "function") {
-      return env.ASSETS.fetch(request);
-    }
-
-    return new Response("Not found", { status: 404 });
-  },
-};
+function normalizePoll(row){const options=safeArr(row.options_json??row.options??row.choices,[]);const countsRaw=safeArr(row.counts_json??row.counts,[]);const counts=options.map((_,i)=>Math.max(0,+countsRaw[i]||0));return{id:row.id,question:row.question||'Community poll',options,counts,total_votes:counts.reduce((a,b)=>a+b,0),priority_index:+row.priority_index||0,duration_hours:+row.duration_hours||48,created_at:row.created_at||nowISO()};}
+function youtubeLink(v){try{const u=new URL(String(v||''));if(u.protocol!=='https:')return'';const h=u.hostname.toLowerCase().replace(/^www\./,'');let id='';if(h==='youtu.be')id=u.pathname.slice(1).split('/')[0];else if(['youtube.com','m.youtube.com'].includes(h))id=(u.pathname.match(/^\/(?:live|embed|shorts)\/([^/?]+)/)||[])[1]||u.searchParams.get('v')||'';return/^[\w-]{11}$/.test(id)?u.toString().slice(0,1000):'';}catch{return'';}}
+async function login(request,env,db){if(!env.JWT_SECRET||env.JWT_SECRET.length<32)return json({error:'JWT_SECRET must be configured (minimum 32 characters)'},503);const d=await request.json().catch(()=>null);const username=clean(d?.username,80);const password=String(d?.password||'');if(!username||!password)return json({error:'Username and password required'},400);const ownerKey=env.OWNER_SETUP_KEY||env.ADMIN_PASSWORD||'';const ownerUser=env.ADMIN_USERNAME||'OWNER_SETUP_KEY';if(ownerKey&&password===ownerKey&&(username==='OWNER_SETUP_KEY'||username===ownerUser)){const token=await makeToken({username:'Akshay (Owner)',role:'admin'},env.JWT_SECRET);return json({token,username:'Akshay (Owner)',role:'admin'});}
+if(db){const staff=await db.prepare('SELECT id,username,role,password_hash FROM staff_users WHERE username=?').bind(username).first();if(staff&&await checkPassword(password,staff.password_hash||'')){if(!String(staff.password_hash).startsWith('pbkdf2$'))await db.prepare('UPDATE staff_users SET password_hash=? WHERE id=?').bind(await hashPassword(password),staff.id).run();const role=staff.role==='admin'?'admin':'moderator';const token=await makeToken({username:staff.username,role,staff_id:staff.id},env.JWT_SECRET);return json({token,username:staff.username,role});}}
+return json({error:'Invalid username or password'},401);}
+async function auth(request,env){return verifyToken(request,env);}
+async function dashboard(request,env,db){const u=await auth(request,env);if(!u)return json({error:'Unauthorized'},401);const all=async(q)=>{const r=await db.prepare(q).all();return r.results||[];};const [creators,ads,charity_campaigns,products,orders,bookings,pollsRows,staff_users]=await Promise.all([all('SELECT * FROM creators ORDER BY id DESC'),all('SELECT * FROM ads ORDER BY sort,id DESC'),all('SELECT * FROM charity_campaigns ORDER BY id DESC'),all('SELECT * FROM products ORDER BY id DESC'),all('SELECT * FROM orders ORDER BY id DESC'),all('SELECT * FROM bookings ORDER BY id DESC'),all('SELECT * FROM polls ORDER BY id DESC'),all('SELECT id,username,role,created_at FROM staff_users ORDER BY id DESC')]);let care=[];if(u.role==='admin')care=await all('SELECT * FROM care ORDER BY id DESC');const polls=pollsRows.map(r=>({...r,...normalizePoll(r)}));const analytics=await db.prepare("SELECT COUNT(*) views,COUNT(DISTINCT visitor_hash) visitors FROM analytics_events WHERE created_at >= datetime('now','-30 day')").first().catch(()=>({views:0,visitors:0}));return json({username:u.username,role:u.role,creators,ads,charity_campaigns,products,orders,bookings,care,polls,staff_users,analytics});}
+const MAP={creators:{table:'creators',cols:['name','platform','handle','profile_url','avatar_url','bio','status']},ads:{table:'ads',cols:['title','badge','media_url','target_url','sort','active']},charity:{table:'charity_campaigns',cols:['title','banner_url','target_amount','raised_amount','upi_id','upi_name','donate_link','description','active']},products:{table:'products',cols:['title','category','description','price_inr','image_url','download_url','active']},orders:{table:'orders',cols:['status']},bookings:{table:'bookings',cols:['status']},care:{table:'care',cols:['status']}};
+async function adminResource(name,request,env,db){const u=await auth(request,env);if(!u)return json({error:'Unauthorized'},401);const body=await request.json().catch(()=>null);if(!body?.action)return json({error:'Invalid request'},400);if(name==='care'&&u.role!=='admin')return json({error:'Owner access required'},403);if(name==='staff'&&u.role!=='admin')return json({error:'Owner access required'},403);
+if(name==='staff'){if(body.action==='create'){const username=clean(body.data?.username,80),password=String(body.data?.password||'');if(!username||password.length<10)return json({error:'Username and password (10+ characters) required'},400);const role=body.data?.role==='admin'?'admin':'moderator';await db.prepare('INSERT INTO staff_users(username,password_hash,role,created_at) VALUES(?,?,?,?)').bind(username,await hashPassword(password),role,nowISO()).run();return json({ok:true});}if(body.action==='delete'){await db.prepare('DELETE FROM staff_users WHERE id=?').bind(+body.id).run();return json({ok:true});}return json({error:'Unsupported staff action'},400);}
+if(name==='polls'){if(body.action==='create'){const q=clean(body.data?.question,300),opts=safeArr(body.data?.options,[]).map(x=>clean(x,120)).filter(Boolean);if(!q||opts.length<2||opts.length>8)return json({error:'Question and 2–8 options required'},400);await db.prepare('INSERT INTO polls(question,options_json,counts_json,priority_index,duration_hours,active,created_at) VALUES(?,?,?,?,?,1,?)').bind(q,JSON.stringify(opts),JSON.stringify(opts.map(()=>0)),Math.max(0,+body.data?.priority_index||0),Math.min(720,Math.max(1,+body.data?.duration_hours||48)),nowISO()).run();return json({ok:true});}if(body.action==='update'){const id=+body.id,d=body.data||{},sets=[],vals=[];if(d.question!==undefined){sets.push('question=?');vals.push(clean(d.question,300));}if(d.options!==undefined){const o=safeArr(d.options,[]).map(x=>clean(x,120)).filter(Boolean);if(o.length<2||o.length>8)return json({error:'2–8 options required'},400);sets.push('options_json=?');vals.push(JSON.stringify(o));sets.push('counts_json=?');vals.push(JSON.stringify(o.map(()=>0)));}for(const k of ['priority_index','duration_hours','active'])if(d[k]!==undefined){sets.push(`${k}=?`);vals.push(k==='active'?(+d[k]?1:0):Math.max(1,+d[k]||1));}if(sets.length){vals.push(id);await db.prepare(`UPDATE polls SET ${sets.join(',')} WHERE id=?`).bind(...vals).run();}return json({ok:true});}if(body.action==='delete'){await db.prepare('DELETE FROM polls WHERE id=?').bind(+body.id).run();return json({ok:true});}}
+const m=MAP[name];if(!m)return json({error:'Unknown resource'},404);if(body.action==='delete'){await db.prepare(`DELETE FROM ${m.table} WHERE id=?`).bind(+body.id).run();return json({ok:true});}if(body.action==='status'){const allowed=name==='orders'?['PENDING','PAID','REJECTED']:['new','reviewing','approved','rejected','completed'];const status=clean(body.status,20);if(!allowed.includes(status))return json({error:'Invalid status'},400);await db.prepare(`UPDATE ${m.table} SET status=? WHERE id=?`).bind(status,+body.id).run();return json({ok:true});}if(body.action==='create'){const d=body.data||{};if(name==='creators'&&!d.status)d.status='approved';const cols=m.cols.filter(c=>d[c]!==undefined&&d[c]!=='');const vals=cols.map(c=>d[c]);cols.push('created_at');vals.push(nowISO());await db.prepare(`INSERT INTO ${m.table}(${cols.join(',')}) VALUES(${cols.map(()=>'?').join(',')})`).bind(...vals).run();return json({ok:true});}if(body.action==='update'){const d=body.data||{},cols=m.cols.filter(c=>d[c]!==undefined);if(!cols.length)return json({ok:true});await db.prepare(`UPDATE ${m.table} SET ${cols.map(c=>c+'=?').join(',')} WHERE id=?`).bind(...cols.map(c=>d[c]),+body.id).run();return json({ok:true});}return json({error:'Unsupported action'},400);}
+async function overview(db){const [creators,ads,charities,products,pollsRows]=await Promise.all([db.prepare("SELECT id,name,platform,handle,profile_url,avatar_url,bio FROM creators WHERE status='approved' ORDER BY id DESC LIMIT 12").all(),db.prepare('SELECT id,title,badge,media_url,target_url,sort FROM ads WHERE active=1 ORDER BY sort,id DESC').all(),db.prepare('SELECT id,title,banner_url,target_amount,raised_amount,description,donate_link FROM charity_campaigns WHERE active=1 ORDER BY id DESC').all(),db.prepare('SELECT id,title,category,description,price_inr,image_url FROM products WHERE active=1 ORDER BY id DESC').all(),db.prepare('SELECT * FROM polls WHERE active=1 ORDER BY priority_index,id DESC').all()]);return json({creators:creators.results||[],ads:ads.results||[],charities:charities.results||[],products:products.results||[],polls:(pollsRows.results||[]).map(normalizePoll)});}
+async function vote(request,env,db){const d=await request.json().catch(()=>null),id=+d?.poll_id,idx=+d?.option_index;if(!Number.isInteger(id)||!Number.isInteger(idx)||idx<0)return json({error:'Invalid vote'},400);const ip=request.headers.get('CF-Connecting-IP')||'unknown';const salt=env.ANALYTICS_SALT||env.JWT_SECRET||'';if(!salt)return json({error:'Voting temporarily unavailable'},503);const voterHash=await hmac(b64url(encoder.encode(ip+'|'+(request.headers.get('User-Agent')||'').slice(0,120))),salt);const row=await db.prepare('SELECT * FROM polls WHERE id=? AND active=1').bind(id).first();if(!row)return json({error:'Poll not found'},404);const p=normalizePoll(row);if(idx>=p.options.length)return json({error:'Invalid option'},400);try{await db.prepare('INSERT INTO poll_votes(poll_id,voter_hash,option_index,created_at) VALUES(?,?,?,?)').bind(id,voterHash,idx,nowISO()).run();p.counts[idx]++;await db.prepare('UPDATE polls SET counts_json=? WHERE id=?').bind(JSON.stringify(p.counts),id).run();return json({ok:true});}catch{return json({error:'A vote from this connection has already been recorded'},409);}}
+async function analytics(request,env,db){const d=await request.json().catch(()=>null);const visitor=clean(d?.visitor_id,100);const event=clean(d?.event_name||'page_view',40);const page=clean(d?.page||'/',300);if(!/^[a-zA-Z0-9_-]{12,100}$/.test(visitor)||!/^[a-z0-9_-]{2,40}$/i.test(event))return json({error:'Invalid analytics event'},400);const salt=env.ANALYTICS_SALT||env.JWT_SECRET;if(!salt)return json({ok:false},503);const visitorHash=await hmac(visitor,salt);const device=clean(d?.device||'unknown',20);const referrer=clean(d?.referrer||'',300);await db.prepare('INSERT INTO analytics_events(visitor_hash,event_name,page,referrer,device,created_at) VALUES(?,?,?,?,?,?)').bind(visitorHash,event,page,referrer,device,nowISO()).run();return json({ok:true});}
+async function liveAdmin(request,env,db){const u=await auth(request,env);if(!u)return json({error:'Unauthorized'},401);if(request.method==='GET'){const row=await db.prepare('SELECT title,youtube_url,active FROM live_stream WHERE id=1').first();return json({live:row||{title:'',youtube_url:'',active:0}});}const d=await request.json().catch(()=>({})),active=d.active?1:0,url=youtubeLink(d.youtube_url);if(active&&!url)return json({error:'Valid YouTube URL required'},400);await db.prepare('INSERT INTO live_stream(id,title,youtube_url,active,updated_at) VALUES(1,?,?,?,?) ON CONFLICT(id) DO UPDATE SET title=excluded.title,youtube_url=excluded.youtube_url,active=excluded.active,updated_at=excluded.updated_at').bind(clean(d.title,180),url,active,nowISO()).run();return json({ok:true});}
+async function handle(request,env){const originInfo=corsHeaders(request,env);if(!originInfo.permitted)return json({error:'Origin not allowed'},403,originInfo.headers);if(request.method==='OPTIONS')return new Response(null,{status:204,headers:originInfo.headers});const url=new URL(request.url),path=url.pathname,db=getDb(env);const reply=async r=>{const h=new Headers(r.headers);for(const [k,v]of Object.entries(originInfo.headers))h.set(k,v);return new Response(r.body,{status:r.status,headers:h});};if(!path.startsWith('/api/')){if(env.ASSETS?.fetch)return env.ASSETS.fetch(request);return new Response('Not found',{status:404});}if(!db)return reply(json({error:'D1 database binding not found'},500));try{await ensureSchema(db);let r;
+if(path==='/api/auth/login'&&request.method==='POST')r=await login(request,env,db);
+else if(path==='/api/admin/dashboard'&&request.method==='GET')r=await dashboard(request,env,db);
+else if(path==='/api/admin/live-set')r=await liveAdmin(request,env,db);
+else if(path==='/api/admin/upload'&&request.method==='POST'){const u=await auth(request,env);if(!u)return reply(json({error:'Unauthorized'},401));if(!env.MEDIA_BUCKET)return reply(json({error:'R2 bucket binding MEDIA_BUCKET is not configured'},503));const d=await request.json().catch(()=>null);const data=String(d?.data||'');const m=data.match(/^data:(image\/(?:png|jpeg|webp|gif)|video\/mp4);base64,([A-Za-z0-9+/=]+)$/);if(!m)return reply(json({error:'Only PNG, JPEG, WEBP, GIF and MP4 data URLs are accepted'},400));const bytes=Uint8Array.from(atob(m[2]),c=>c.charCodeAt(0));const max=m[1].startsWith('video/')?50*1024*1024:8*1024*1024;if(bytes.byteLength>max)return reply(json({error:'File too large'},413));const ext=m[1].split('/')[1].replace('jpeg','jpg');const key=`uploads/${new Date().toISOString().slice(0,10)}/${crypto.randomUUID()}.${ext}`;await env.MEDIA_BUCKET.put(key,bytes,{httpMetadata:{contentType:m[1]}});const base=(env.MEDIA_PUBLIC_URL||'').replace(/\/$/,'');r=json({ok:true,key,url:base?`${base}/${key}`:''});}
+else if(path.startsWith('/api/admin/')&&request.method==='POST')r=await adminResource(path.slice('/api/admin/'.length),request,env,db);
+else if(path==='/api/public/overview'&&request.method==='GET')r=await overview(db);
+else if(path==='/api/public/live'&&request.method==='GET'){const live=await db.prepare('SELECT title,youtube_url,active FROM live_stream WHERE id=1').first();r=json({live:live&&+live.active?live:null});}
+else if(path==='/api/public/presence'&&request.method==='POST')r=await analytics(request,env,db);
+else if(path==='/api/polls/vote'&&request.method==='POST')r=await vote(request,env,db);
+else if(path==='/api/creators/apply'&&request.method==='POST'){const d=await request.json().catch(()=>null);if(!d||!clean(d.name,100)||!clean(d.handle,100))r=json({error:'Name and handle required'},400);else{await db.prepare("INSERT INTO creators(name,platform,handle,profile_url,avatar_url,bio,status,created_at) VALUES(?,?,?,?,?,?,'pending',?)").bind(clean(d.name,100),clean(d.platform,40),clean(d.handle,100),clean(d.profile_url,500),clean(d.avatar_url,500),clean(d.bio,1000),nowISO()).run();r=json({ok:true});}}
+else if(path==='/api/services/book'&&request.method==='POST'){const d=await request.json().catch(()=>null);if(!d||!clean(d.client_name,100)||!validEmail(d.client_email)||!clean(d.details,3000))r=json({error:'Please provide name, valid email and details'},400);else{await db.prepare("INSERT INTO bookings(service_type,client_name,client_email,client_contact,details,status,created_at) VALUES(?,?,?,?,?,'new',?)").bind(clean(d.service_type,80),clean(d.client_name,100),clean(d.client_email,160),clean(d.client_contact,80),clean(d.details,3000),nowISO()).run();r=json({ok:true});}}
+else if(path==='/api/care/submit'&&request.method==='POST'){const d=await request.json().catch(()=>null);if(!d||!d.consent||!clean(d.applicant_name,100)||!clean(d.private_details,5000))r=json({error:'Consent, name and details are required'},400);else{await db.prepare("INSERT INTO care(applicant_name,contact_info,case_title,private_details,consent_granted,status,created_at) VALUES(?,?,?,?,1,'new',?)").bind(clean(d.applicant_name,100),clean(d.contact_info,200),clean(d.case_title,180),clean(d.private_details,5000),nowISO()).run();r=json({ok:true});}}
+else if(path==='/api/checkout/upi-submit'&&request.method==='POST'){const d=await request.json().catch(()=>null),product=await db.prepare('SELECT id,title,price_inr FROM products WHERE id=? AND active=1').bind(+d?.product_id).first();if(!product||!clean(d?.customer_name,100)||!validEmail(d?.customer_email)||!/^\w{8,30}$/.test(clean(d?.utr,30)))r=json({error:'Valid product, customer details and UTR are required'},400);else{const orderId='AKC_'+crypto.randomUUID().replace(/-/g,'').toUpperCase();await db.prepare("INSERT INTO orders(order_id,product_id,product_title,amount_inr,customer_name,customer_email,utr,status,created_at) VALUES(?,?,?,?,?,?,?,'PENDING',?)").bind(orderId,product.id,product.title,product.price_inr,clean(d.customer_name,100),clean(d.customer_email,160),clean(d.utr,30),nowISO()).run();r=json({ok:true,order_id:orderId,status:'PENDING'});}}
+else if(path==='/api/checkout/verify'&&request.method==='GET'){const id=clean(url.searchParams.get('order_id'),80);const o=await db.prepare('SELECT o.status,p.download_url FROM orders o LEFT JOIN products p ON p.id=o.product_id WHERE o.order_id=?').bind(id).first();r=o?json({status:o.status,download_url:o.status==='PAID'?(o.download_url||''):''}):json({status:'NOT_FOUND'},404);}
+else r=json({error:'API route not found'},404);return reply(r);
+}catch(e){return reply(json({error:'Server error',detail:env.ENVIRONMENT==='development'?String(e?.message||e):undefined},500));}}
+export default {fetch:handle};
