@@ -1,10 +1,10 @@
 {
   "name": "AKSHAY CREATION",
-  "short_name": "AKSHAY",
-  "description": "Create Connect Grow",
+  "short_name": "AKSHAY CREATION",
+  "description": "Create Connect Grow — AKSHAY CREATION",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#07100d",
-  "theme_color": "#07100d",
+  "background_color": "#060913",
+  "theme_color": "#060913",
   "orientation": "any"
 }
