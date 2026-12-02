@@ -97,7 +97,8 @@ async function makeToken(payloadObj, secret, ttlMs = 12 * 60 * 60 * 1000) {
 }
 
 async function verifyToken(request, env) {
-  const secret = env.JWT_SECRET || "akshay-creation-fallback-signing-key-2026-v3";
+  const secret =
+    env.JWT_SECRET || "akshay-creation-fallback-signing-key-2026-v3";
   const a = request.headers.get("Authorization") || "";
   if (!a.startsWith("Bearer ")) return null;
   const [p, s] = a.slice(7).trim().split(".");
@@ -314,10 +315,11 @@ function youtubeLink(v) {
 }
 
 function safeMediaUrl(v) {
-  const s = clean(v, 2000);
+  const s = clean(v, 3000000);
   if (!s) return "";
   if (s.startsWith("/")) return s;
-  if (/^data:image\/(?:png|jpeg|webp|gif);base64,/i.test(s)) return s;
+  if (/^data:(?:image\/(?:png|jpeg|webp|gif)|video\/mp4);base64,/i.test(s))
+    return s;
   try {
     const u = new URL(s);
     return u.protocol === "https:" || u.protocol === "http:" ? u.toString() : "";
@@ -327,7 +329,8 @@ function safeMediaUrl(v) {
 }
 
 async function login(request, env, db) {
-  const secret = env.JWT_SECRET || "akshay-creation-fallback-signing-key-2026-v3";
+  const secret =
+    env.JWT_SECRET || "akshay-creation-fallback-signing-key-2026-v3";
   const d = await request.json().catch(() => null);
   const username = clean(d?.username, 80);
   const password = String(d?.password || "");
@@ -475,7 +478,11 @@ async function dashboard(request, env, db) {
   const isOwner = u.role === "admin";
   const all = async (q, binds = []) => {
     if (!db) return [];
-    const r = await db.prepare(q).bind(...binds).all().catch(() => ({ results: [] }));
+    const r = await db
+      .prepare(q)
+      .bind(...binds)
+      .all()
+      .catch(() => ({ results: [] }));
     return r.results || [];
   };
 
@@ -629,7 +636,10 @@ async function adminResource(name, request, env, db) {
   const body = await request.json().catch(() => null);
   if (!body?.action) return json({ error: "Invalid request" }, 400);
 
-  if (["care", "staff", "products", "orders", "settings"].includes(name) && u.role !== "admin") {
+  if (
+    ["care", "staff", "products", "orders", "settings"].includes(name) &&
+    u.role !== "admin"
+  ) {
     return json({ error: "Owner access required" }, 403);
   }
 
@@ -865,7 +875,9 @@ async function vote(request, env, db) {
   const salt = env.ANALYTICS_SALT || env.JWT_SECRET || "akc-vote-salt-2026";
   const voterHash = await hmac(
     b64url(
-      encoder.encode(ip + "|" + (request.headers.get("User-Agent") || "").slice(0, 120))
+      encoder.encode(
+        ip + "|" + (request.headers.get("User-Agent") || "").slice(0, 120)
+      )
     ),
     salt
   );
@@ -908,7 +920,8 @@ async function analytics(request, env, db) {
     !/^[a-z0-9_-]{2,40}$/i.test(event)
   )
     return json({ error: "Invalid analytics event" }, 400);
-  const salt = env.ANALYTICS_SALT || env.JWT_SECRET || "akc-analytics-salt-2026";
+  const salt =
+    env.ANALYTICS_SALT || env.JWT_SECRET || "akc-analytics-salt-2026";
   const visitorHash = await hmac(visitor, salt);
   const device = clean(d?.device || "unknown", 20);
   const referrer = clean(d?.referrer || "", 300);
@@ -1026,7 +1039,8 @@ async function handle(request, env) {
         r = json({ ok: true, key, url: data });
       }
     } else if (path.startsWith("/api/admin/") && request.method === "POST") {
-      if (!db) return reply(json({ error: "D1 database binding not found" }, 500));
+      if (!db)
+        return reply(json({ error: "D1 database binding not found" }, 500));
       r = await adminResource(
         path.slice("/api/admin/".length),
         request,
@@ -1123,7 +1137,9 @@ async function handle(request, env) {
     } else if (path === "/api/checkout/upi-submit" && request.method === "POST") {
       const d = await request.json().catch(() => null),
         product = await db
-          .prepare("SELECT id,title,price_inr FROM products WHERE id=? AND active=1")
+          .prepare(
+            "SELECT id,title,price_inr FROM products WHERE id=? AND active=1"
+          )
           .bind(+d?.product_id)
           .first();
       if (
