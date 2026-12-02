@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
-   SEPARATE COLOR PALETTES (3 INDEPENDENT COLOR COMBOS)
+   INDEPENDENT COLOR PALETTES (EXISTING + NEW PALETTES)
    ========================================================= */
 :root,[data-palette="electric-lime"]{
   --bg:#060811;
@@ -65,6 +65,84 @@
   --err:#DC2626;
 }
 
+/* =========================================================
+   8 SITE THEMES (3 EXISTING + 5 NEW JAPANESE / CREATOR THEMES)
+   ========================================================= */
+[data-theme="cyber-shrine-noir"]{
+  --bg:#09090B;
+  --surface:rgba(20, 20, 24, 0.72);
+  --surface-2:#1A1A22;
+  --text:#F4F4F5;
+  --silver:#D4D4D8;
+  --muted:#9CA3AF;
+  --accent:#E11D48;
+  --accent-2:#38BDF8;
+  --accent-3:#FB7185;
+  --accent-ink:#FFFFFF;
+  --line:rgba(244,244,245,.12);
+  --line-accent:rgba(225,29,72,.52);
+}
+
+[data-theme="zen-ink-gold"]{
+  --bg:#0C0A09;
+  --surface:#1C1917;
+  --surface-2:#292524;
+  --text:#FAFAF9;
+  --silver:#D6D3D1;
+  --muted:#A8A29E;
+  --accent:#D97706;
+  --accent-2:#F59E0B;
+  --accent-3:#78716C;
+  --accent-ink:#0C0A09;
+  --line:rgba(250,250,249,.12);
+  --line-accent:rgba(217,119,6,.5);
+}
+
+[data-theme="sakura-mist-clay"]{
+  --bg:#FAF7F5;
+  --surface:#F2EBE6;
+  --surface-2:#E7DDD5;
+  --text:#1F2937;
+  --silver:#374151;
+  --muted:#6B7280;
+  --accent:#F43F5E;
+  --accent-2:#10B981;
+  --accent-3:#FB7185;
+  --accent-ink:#FFFFFF;
+  --line:rgba(31,41,55,.13);
+  --line-accent:rgba(244,63,94,.46);
+}
+
+[data-theme="tokyo-midnight-arcade"]{
+  --bg:#0F172A;
+  --surface:#1E293B;
+  --surface-2:#27354F;
+  --text:#F8FAFC;
+  --silver:#CBD5E1;
+  --muted:#94A3B8;
+  --accent:#F97316;
+  --accent-2:#A855F7;
+  --accent-3:#38BDF8;
+  --accent-ink:#090D16;
+  --line:rgba(248,250,252,.13);
+  --line-accent:rgba(249,115,22,.5);
+}
+
+[data-theme="kyoto-bamboo-monolith"]{
+  --bg:#111613;
+  --surface:#1A221E;
+  --surface-2:#232E28;
+  --text:#ECFDF5;
+  --silver:#A7F3D0;
+  --muted:#6EE7B7;
+  --accent:#34D399;
+  --accent-2:#FBBF24;
+  --accent-3:#10B981;
+  --accent-ink:#05140E;
+  --line:rgba(236,253,245,.12);
+  --line-accent:rgba(52,211,153,.48);
+}
+
 :root{--max:1200px;--radius:22px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -79,77 +157,65 @@ body{
   padding-bottom:74px;
 }
 
-/* =========================================================
-   SEPARATE SITE THEMES (3 INDEPENDENT VISUAL ENVIRONMENTS)
-   ========================================================= */
 .theme-backdrop{position:fixed;inset:0;pointer-events:none;z-index:-3;transition:opacity .5s ease}
 [data-theme="sakura-crimson"] .theme-backdrop{
-  background:
-    radial-gradient(75% 60% at 88% 8%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 65%),
-    radial-gradient(65% 55% at 14% 22%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 68%),
-    radial-gradient(70% 60% at 50% 92%, color-mix(in srgb, var(--accent-3) 13%, transparent), transparent 72%);
-  animation:bgPulse 12s ease-in-out infinite alternate;
+  background:radial-gradient(75% 60% at 88% 8%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 65%),radial-gradient(65% 55% at 14% 22%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 68%);
 }
 [data-theme="cyber-flow"] .theme-backdrop{
-  background:
-    radial-gradient(70% 55% at 20% 15%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 65%),
-    radial-gradient(65% 55% at 85% 25%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 65%);
-  animation:bgPulse 9s ease-in-out infinite alternate;
+  background:radial-gradient(70% 55% at 20% 15%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 65%),radial-gradient(65% 55% at 85% 25%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 65%);
 }
 [data-theme="solar-minimal"] .theme-backdrop{
-  background:
-    radial-gradient(70% 55% at 82% 14%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 65%),
-    radial-gradient(65% 55% at 16% 80%, color-mix(in srgb, var(--accent-3) 14%, transparent), transparent 68%);
-  animation:bgPulse 14s ease-in-out infinite alternate;
+  background:radial-gradient(70% 55% at 82% 14%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 65%),radial-gradient(65% 55% at 16% 80%, color-mix(in srgb, var(--accent-3) 14%, transparent), transparent 68%);
 }
-@keyframes bgPulse{0%{opacity:.78;transform:scale(1)}100%{opacity:1;transform:scale(1.04)}}
+[data-theme="cyber-shrine-noir"] .theme-backdrop{
+  background:radial-gradient(68% 52% at 78% 18%, rgba(225,29,72,.24), transparent 65%),radial-gradient(65% 55% at 22% 78%, rgba(56,189,248,.18), transparent 68%),linear-gradient(180deg, #09090B 0%, #110912 100%);
+}
+[data-theme="zen-ink-gold"] .theme-backdrop{
+  background:radial-gradient(72% 55% at 50% 15%, rgba(217,119,6,.18), transparent 65%),radial-gradient(60% 50% at 85% 85%, rgba(245,158,11,.12), transparent 70%);
+}
+[data-theme="sakura-mist-clay"] .theme-backdrop{
+  background:radial-gradient(70% 55% at 80% 15%, rgba(244,63,94,.16), transparent 65%),radial-gradient(65% 55% at 15% 80%, rgba(16,185,129,.14), transparent 68%);
+}
+[data-theme="tokyo-midnight-arcade"] .theme-backdrop{
+  background:radial-gradient(70% 55% at 18% 20%, rgba(249,115,22,.22), transparent 65%),radial-gradient(65% 55% at 84% 75%, rgba(168,85,247,.22), transparent 68%);
+}
+[data-theme="kyoto-bamboo-monolith"] .theme-backdrop{
+  background:radial-gradient(70% 55% at 80% 15%, rgba(52,211,153,.16), transparent 65%),radial-gradient(65% 55% at 15% 82%, rgba(251,191,36,.12), transparent 70%);
+}
+
+.torii-bg-art{
+  position:fixed;top:64px;right:2%;width:min(420px,64vw);height:auto;
+  pointer-events:none;z-index:-2;opacity:0;transition:opacity .45s ease;
+}
+[data-theme="cyber-shrine-noir"] .torii-bg-art{opacity:.38;filter:drop-shadow(0 0 28px rgba(225,29,72,.35))}
 
 .anime-tree-art{
   position:fixed;top:52px;right:-24px;width:min(440px,68vw);height:auto;
-  pointer-events:none;z-index:-2;opacity:.48;transition:opacity .4s ease;
-  filter:drop-shadow(0 12px 32px rgba(255,65,108,.28));
+  pointer-events:none;z-index:-2;opacity:0;transition:opacity .45s ease;
 }
-[data-theme="cyber-flow"] .anime-tree-art,[data-theme="solar-minimal"] .anime-tree-art{opacity:0}
+[data-theme="sakura-crimson"] .anime-tree-art,[data-theme="sakura-mist-clay"] .anime-tree-art{opacity:.42}
 
 .cyber-grid-art{
-  position:fixed;inset:0;pointer-events:none;z-index:-2;opacity:0;transition:opacity .4s ease;
-  background-image:linear-gradient(to right, color-mix(in srgb, var(--accent) 8%, transparent) 1px, transparent 1px),
-                   linear-gradient(to bottom, color-mix(in srgb, var(--accent-2) 8%, transparent) 1px, transparent 1px);
+  position:fixed;inset:0;pointer-events:none;z-index:-2;opacity:0;transition:opacity .45s ease;
+  background-image:linear-gradient(to right, rgba(56,189,248,.06) 1px, transparent 1px),linear-gradient(to bottom, rgba(225,29,72,.06) 1px, transparent 1px);
   background-size:44px 44px;
 }
-[data-theme="cyber-flow"] .cyber-grid-art{opacity:1}
-
-.solar-rings-art{
-  position:fixed;top:-120px;left:-120px;width:460px;height:460px;border-radius:50%;
-  border:1px solid color-mix(in srgb, var(--accent) 25%, transparent);
-  box-shadow:0 0 0 60px color-mix(in srgb, var(--accent) 5%, transparent), 0 0 0 120px color-mix(in srgb, var(--accent-3) 4%, transparent);
-  pointer-events:none;z-index:-2;opacity:0;transition:opacity .4s ease;
-}
-[data-theme="solar-minimal"] .solar-rings-art{opacity:1}
+[data-theme="cyber-flow"] .cyber-grid-art,[data-theme="cyber-shrine-noir"] .cyber-grid-art,[data-theme="tokyo-midnight-arcade"] .cyber-grid-art{opacity:1}
 
 .fx-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
 
-/* Desktop Contextual Cursor & Liquid Trail */
 .custom-cursor{
   position:fixed;top:0;left:0;z-index:999;pointer-events:none;
   width:22px;height:22px;border-radius:50%;
-  border:1.5px solid var(--accent);
-  background:color-mix(in srgb, var(--accent) 14%, transparent);
-  transform:translate(-50%,-50%);
-  transition:width .2s ease,height .2s ease,background .2s ease,opacity .2s ease;
+  border:1.5px solid var(--accent);background:color-mix(in srgb, var(--accent) 14%, transparent);
+  transform:translate(-50%,-50%);transition:width .2s ease,height .2s ease,background .2s ease;
   display:none;align-items:center;justify-content:center;
   font:700 9px/1 'Space Grotesk',sans-serif;color:var(--accent-ink);letter-spacing:.06em;
 }
 .custom-cursor.active-label{width:54px;height:54px;background:var(--accent);color:var(--accent-ink)}
 @media(hover:hover) and (pointer:fine){.custom-cursor{display:flex}}
 
-/* Pull-to-Refresh Pill */
-.ptr-pill{
-  position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-70px);z-index:260;
-  padding:8px 16px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line-accent);
-  font:700 11px/1 'Space Grotesk',sans-serif;color:var(--accent);letter-spacing:.1em;
-  transition:transform .25s ease;pointer-events:none;
-}
+.ptr-pill{position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-70px);z-index:260;padding:8px 16px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line-accent);font:700 11px/1 'Space Grotesk',sans-serif;color:var(--accent);letter-spacing:.1em;transition:transform .25s ease;pointer-events:none}
 .ptr-pill.show{transform:translateX(-50%) translateY(0)}
 
 a{color:inherit;text-decoration:none}
@@ -174,8 +240,7 @@ button,input,select,textarea{font:inherit;color:var(--text)}
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   padding:11px 19px;border-radius:999px;border:1px solid var(--line);
   background:var(--surface);color:var(--text);font-size:13px;font-weight:600;
-  cursor:pointer;will-change:transform;
-  transition:transform .18s cubic-bezier(.22,1,.36,1),border-color .2s ease,background .2s ease;
+  cursor:pointer;will-change:transform;transition:transform .18s ease,border-color .2s ease,background .2s ease;
 }
 .btn:hover,.mag-icon:hover{border-color:var(--line-accent);background:var(--surface-2)}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border:0}
@@ -189,11 +254,7 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .nav{position:sticky;top:0;z-index:120;background:color-mix(in srgb, var(--bg) 82%, transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 .nav-in{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .brand{display:flex;align-items:center;gap:11px;font:700 15px/1 'Space Grotesk',sans-serif;letter-spacing:.09em;white-space:nowrap}
-.brand-logo{
-  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
-  background:linear-gradient(135deg,color-mix(in srgb, var(--accent) 22%, var(--surface)),var(--surface-2));
-  border:1px solid var(--line-accent);
-}
+.brand-logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,color-mix(in srgb, var(--accent) 22%, var(--surface)),var(--surface-2));border:1px solid var(--line-accent)}
 .nav-links{display:flex;align-items:center;gap:15px;font-size:12px;font-weight:500;color:var(--silver);flex-wrap:wrap}
 .nav-links a:hover{color:var(--accent)}
 .nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
@@ -210,48 +271,26 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .hero-socials{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px;font-size:12px;color:var(--silver)}
 .hero-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px;max-width:560px}
-.kpi-box{padding:14px 16px;border-radius:16px;background:color-mix(in srgb, var(--surface) 88%, transparent);backdrop-filter:blur(10px);border:1px solid var(--line)}
+.kpi-box{padding:14px 16px;border-radius:16px;background:color-mix(in srgb, var(--surface) 88%, transparent);backdrop-filter:blur(12px);border:1px solid var(--line)}
 .kpi-box b{display:block;font:700 22px/1.1 'Space Grotesk',sans-serif}
 .kpi-box span{display:block;font-size:11px;color:var(--muted);margin-top:4px}
 
 .studio-3d-wrap{perspective:1100px;width:100%;max-width:440px;margin:0 auto}
 .studio-3d-card{
   border-radius:26px;padding:22px;
-  background:
-    radial-gradient(circle at 88% 12%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 52%),
-    radial-gradient(circle at 12% 88%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 55%),
-    color-mix(in srgb, var(--surface) 92%, transparent);
-  backdrop-filter:blur(14px);
-  border:1px solid var(--line-accent);
-  box-shadow:0 26px 68px rgba(0,0,0,.45);
-  transform-style:preserve-3d;
-  transition:transform .16s ease-out;
+  background:radial-gradient(circle at 88% 12%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 52%),radial-gradient(circle at 12% 88%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 55%),color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter:blur(16px);border:1px solid var(--line-accent);box-shadow:0 26px 68px rgba(0,0,0,.45);
+  transform-style:preserve-3d;transition:transform .16s ease-out;
 }
 .studio-3d-inner{transform:translateZ(20px)}
 .studio-mini-bars{display:flex;align-items:flex-end;gap:8px;height:66px;padding:10px;border-radius:14px;background:var(--bg);border:1px solid var(--line);margin:14px 0}
 .studio-mini-bars span{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--accent),var(--accent-2))}
 
-/* Featured Video Stage */
-.showcase-stage{
-  border-radius:26px;padding:24px;
-  background:
-    radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 55%),
-    radial-gradient(circle at 15% 85%, color-mix(in srgb, var(--accent-2) 12%, transparent), transparent 55%),
-    color-mix(in srgb, var(--surface) 92%, transparent);
-  backdrop-filter:blur(12px);
-  border:1px solid var(--line);
-}
+.showcase-stage{border-radius:26px;padding:24px;background:radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 55%),color-mix(in srgb, var(--surface) 92%, transparent);backdrop-filter:blur(12px);border:1px solid var(--line)}
 .showcase-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center}
-.locked-video-box{
-  border-radius:18px;overflow:hidden;border:1px solid var(--line-accent);
-  background:#05070e;aspect-ratio:16/9;position:relative;user-select:none;
-}
+.locked-video-box{border-radius:18px;overflow:hidden;border:1px solid var(--line-accent);background:#05070e;aspect-ratio:16/9;position:relative;user-select:none}
 .locked-video-box video,.locked-video-box iframe{width:100%;height:100%;object-fit:cover;border:0}
-.lock-shield{
-  position:absolute;inset:0;z-index:3;cursor:pointer;
-  display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;
-  background:linear-gradient(to top, rgba(0,0,0,.55), transparent 45%);
-}
+.lock-shield{position:absolute;inset:0;z-index:3;cursor:pointer;display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;background:linear-gradient(to top, rgba(0,0,0,.55), transparent 45%)}
 .mute-badge{padding:5px 11px;border-radius:999px;background:rgba(6,8,17,.82);border:1px solid var(--line-accent);color:var(--accent);font:700 11px/1 'Space Grotesk',sans-serif;letter-spacing:.08em}
 .play-counter-badge{padding:5px 11px;border-radius:999px;background:rgba(6,8,17,.82);border:1px solid var(--line);color:var(--silver);font:600 11px/1 'Space Grotesk',sans-serif}
 
@@ -268,32 +307,18 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .sec-head h2{font:600 clamp(30px,4.4vw,50px)/1.06 'Space Grotesk',sans-serif;letter-spacing:-.035em;margin:10px 0 8px}
 .sec-head p{max-width:600px;color:var(--silver);margin:0}
 
-/* Interactive Studio Gear Map Hotspots */
-.gear-map{
-  position:relative;border-radius:22px;padding:24px;min-height:230px;
-  background:radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--accent) 14%, var(--surface-2)), var(--surface));
-  border:1px solid var(--line-accent);display:grid;align-content:space-between;gap:14px;
-}
+.gear-map{position:relative;border-radius:22px;padding:24px;min-height:220px;background:radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--accent) 14%, var(--surface-2)), var(--surface));border:1px solid var(--line-accent);display:grid;align-content:space-between;gap:14px}
 .hotspot-row{display:flex;flex-wrap:wrap;gap:10px}
-.hotspot-pin{
-  display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
-  background:var(--bg);border:1px solid var(--line-accent);font-size:12px;font-weight:600;cursor:pointer;
-}
+.hotspot-pin{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line-accent);font-size:12px;font-weight:600;cursor:pointer}
 .hotspot-pin.active{background:var(--accent);color:var(--accent-ink)}
 .hotspot-detail{padding:14px 16px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
 
-.bento-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
-.bento-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.bento-span-7{grid-column:span 7}
-.bento-span-5{grid-column:span 5}
-
-/* Swipeable Stories / Shorts Carousel */
 .h-gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:none}
 .h-gallery::-webkit-scrollbar{display:none}
 .h-slide{flex:0 0 min(320px,78vw);scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;transition:border-color .2s ease}
 .h-slide:hover{border-color:var(--line-accent)}
 
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;backdrop-filter:blur(12px)}
 .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 
@@ -310,30 +335,16 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .bar-track{height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-top:6px}
 .bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;transition:width .6s ease}
 
-.upi-modern-card{
-  border-radius:22px;padding:20px;margin-bottom:16px;
-  background:linear-gradient(135deg,color-mix(in srgb, var(--accent) 24%, var(--surface-2)),color-mix(in srgb, var(--accent-2) 16%, var(--surface)));
-  border:1px solid var(--line-accent);
-}
+.upi-modern-card{border-radius:22px;padding:20px;margin-bottom:16px;background:linear-gradient(135deg,color-mix(in srgb, var(--accent) 24%, var(--surface-2)),color-mix(in srgb, var(--accent-2) 16%, var(--surface)));border:1px solid var(--line-accent)}
 .amt-chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
 .amt-chip{padding:6px 12px;border-radius:999px;border:1px solid var(--line-accent);background:var(--bg);font-size:12px;font-weight:700;cursor:pointer}
 .amt-chip.active{background:var(--accent);color:var(--accent-ink)}
 
-/* Thumb-Friendly Mobile Bottom Navigation Bar (Public + Portal) */
-.mobile-bottom-bar{
-  position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:160;
-  width:min(450px,calc(100% - 24px));
-  display:flex;align-items:center;justify-content:space-around;gap:4px;
-  padding:8px 10px;border-radius:999px;
-  background:color-mix(in srgb, var(--surface-2) 92%, transparent);
-  backdrop-filter:blur(18px);border:1px solid var(--line-accent);
-  box-shadow:0 18px 42px rgba(0,0,0,.48);
-}
+.mobile-bottom-bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:160;width:min(450px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-around;gap:4px;padding:8px 10px;border-radius:999px;background:color-mix(in srgb, var(--surface-2) 92%, transparent);backdrop-filter:blur(18px);border:1px solid var(--line-accent);box-shadow:0 18px 42px rgba(0,0,0,.48)}
 .dock-btn{border:0;background:transparent;color:var(--silver);font-size:10.5px;font-weight:600;padding:6px 9px;border-radius:999px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
 .dock-btn.active,.dock-btn:hover{color:var(--accent)}
 .dock-fab{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);font:700 18px 'Space Grotesk',sans-serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px color-mix(in srgb, var(--accent) 36%, transparent)}
 
-/* Portal */
 .portal-shell{display:none;padding:24px 0 116px;min-height:85vh}
 .portal-shell.open{display:block}
 .app-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:22px;background:var(--surface);border:1px solid var(--line);margin-bottom:14px}
@@ -369,7 +380,6 @@ textarea{min-height:92px;resize:vertical}
 .check-row{display:flex;align-items:flex-start;gap:10px;margin-top:12px;font-size:12px;color:var(--silver)}
 .check-row input{width:auto;margin-top:3px}
 
-/* Bottom-Sheet Modal on Mobile, Centered Card on Desktop */
 .modal-backdrop{position:fixed;inset:0;z-index:220;background:rgba(2,4,9,.78);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:18px}
 .modal-backdrop.open{display:flex}
 .modal-box{width:min(490px,100%);max-height:88vh;overflow-y:auto;background:radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 50%),var(--surface);border:1px solid var(--line-accent);border-radius:26px;padding:24px;animation:modalUp .24s ease}
@@ -383,10 +393,7 @@ textarea{min-height:92px;resize:vertical}
 footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);font-size:12.5px}
 .foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
 
-@media(max-width:960px){
-  .hero-grid,.showcase-grid,.grid-3{grid-template-columns:1fr}
-  .bento-span-7,.bento-span-5{grid-column:span 12}
-}
+@media(max-width:960px){.hero-grid,.showcase-grid,.grid-3{grid-template-columns:1fr}}
 @media(max-width:780px){
   .nav-links,.kbd-hint,.nav-actions .hide-sm{display:none}
   .burger{display:grid;place-items:center}
@@ -404,19 +411,21 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
 <div class="ptr-pill" id="ptrPill">↻ REFRESHING STUDIO...</div>
 <div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
 
-<!-- 3 Independent Visual Theme Environments -->
 <div class="theme-backdrop" aria-hidden="true"></div>
 <div class="cyber-grid-art" aria-hidden="true"></div>
-<div class="solar-rings-art" aria-hidden="true"></div>
+<svg class="torii-bg-art" viewBox="0 0 360 280" fill="none" aria-hidden="true">
+  <path d="M24 52 Q180 74 336 52 L328 74 Q180 94 32 74 Z" fill="var(--accent)"/>
+  <rect x="46" y="96" width="268" height="14" rx="4" fill="var(--accent)"/>
+  <rect x="86" y="68" width="22" height="196" fill="var(--accent)"/>
+  <rect x="252" y="68" width="22" height="196" fill="var(--accent)"/>
+  <rect x="74" y="256" width="46" height="12" rx="3" fill="var(--accent-2)"/>
+  <rect x="240" y="256" width="46" height="12" rx="3" fill="var(--accent-2)"/>
+</svg>
 <svg class="anime-tree-art" viewBox="0 0 420 340" fill="none" aria-hidden="true">
   <path d="M430 18 C340 42, 275 88, 210 155 M350 56 C305 110, 275 155, 250 205 M295 92 C230 96, 175 114, 125 148" stroke="#3B1D2A" stroke-width="10" stroke-linecap="round"/>
-  <path d="M275 102 C225 142, 195 178, 175 220" stroke="#3B1D2A" stroke-width="5" stroke-linecap="round"/>
   <circle cx="340" cy="48" r="56" fill="#FF4D6D" fill-opacity=".35"/>
   <circle cx="275" cy="84" r="68" fill="#FF758F" fill-opacity=".30"/>
   <circle cx="205" cy="136" r="54" fill="#FF4D6D" fill-opacity=".32"/>
-  <circle cx="138" cy="148" r="42" fill="#FF8FA3" fill-opacity=".26"/>
-  <circle cx="248" cy="192" r="46" fill="#C9184A" fill-opacity=".30"/>
-  <circle cx="315" cy="135" r="48" fill="#FF758F" fill-opacity=".28"/>
 </svg>
 <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
 
@@ -466,7 +475,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
   </div>
 </header>
 
-<!-- PORTAL -->
 <section class="portal-shell" id="portalShell">
   <div class="wrap" style="max-width:760px">
     <div class="app-topbar">
@@ -479,13 +487,11 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
         <button class="btn sm danger" onclick="logoutPortal()">Exit</button>
       </div>
     </div>
-
     <div class="app-pill-strip" id="portalTabs"></div>
     <div id="portalBody"></div>
   </div>
 </section>
 
-<!-- PUBLIC SITE -->
 <main id="publicMain">
   <section class="hero" id="home">
     <div class="wrap hero-grid">
@@ -522,13 +528,12 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
             <span>Creator hub status</span>
           </div>
           <div class="kpi-box">
-            <b>KERALA</b>
-            <span>Creator hub · India</span>
+            <b>8 THEMES</b>
+            <span>Live in Portal</span>
           </div>
         </div>
       </div>
 
-      <!-- INTERACTIVE 3D + GYROSCOPE TILT CREATOR PULSE CARD -->
       <div class="studio-3d-wrap">
         <div class="studio-3d-card" id="studio3dCard" data-cursor="3D">
           <div class="studio-3d-inner">
@@ -563,7 +568,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     </div>
   </section>
 
-  <!-- FEATURED REEL (SCROLL AUTOPLAY x2 + REPLAY ON REFRESH + NO PAUSE/SKIP + DOUBLE-TAP MUTE ONLY) -->
   <section class="sec" id="showcase">
     <div class="wrap">
       <div class="showcase-stage">
@@ -609,29 +613,26 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
 
   <div class="marquee-band" aria-hidden="true">
     <div class="marquee-track">
-      <span><strong>01</strong> CREATIVE VIDEOS</span>
-      <span><strong>02</strong> ENTERTAINMENT</span>
-      <span><strong>03</strong> TECHNOLOGY</span>
-      <span><strong>04</strong> TRENDING TOPICS</span>
-      <span><strong>05</strong> CREATOR COMMUNITY</span>
-      <span><strong>06</strong> CREATE · CONNECT · GROW</span>
-      <span><strong>01</strong> CREATIVE VIDEOS</span>
-      <span><strong>02</strong> ENTERTAINMENT</span>
-      <span><strong>03</strong> TECHNOLOGY</span>
-      <span><strong>04</strong> TRENDING TOPICS</span>
-      <span><strong>05</strong> CREATOR COMMUNITY</span>
-      <span><strong>06</strong> CREATE · CONNECT · GROW</span>
+      <span><strong>01</strong> CONTENT CREATOR</span>
+      <span><strong>02</strong> SOCIAL MEDIA INFLUENCER</span>
+      <span><strong>03</strong> STORYTELLER</span>
+      <span><strong>04</strong> VISUAL ARTIST</span>
+      <span><strong>05</strong> CREATE · CONNECT · GROW</span>
+      <span><strong>01</strong> CONTENT CREATOR</span>
+      <span><strong>02</strong> SOCIAL MEDIA INFLUENCER</span>
+      <span><strong>03</strong> STORYTELLER</span>
+      <span><strong>04</strong> VISUAL ARTIST</span>
+      <span><strong>05</strong> CREATE · CONNECT · GROW</span>
     </div>
   </div>
 
-  <!-- YOUTUBE & INSTAGRAM CHANNELS + INTERACTIVE STUDIO GEAR HOTSPOTS -->
   <section class="sec" id="about">
     <div class="wrap">
       <div class="sec-head">
         <div>
           <div class="eyebrow">PLATFORM CHANNELS & STUDIO GEAR</div>
           <h2>YouTube, Instagram & <span class="serif-italic">Studio Setup</span></h2>
-          <p>Separate media slots for YouTube and Instagram, plus interactive hotspots for our Kerala creator setup.</p>
+          <p>Separate media slots for YouTube and Instagram, plus interactive hotspots for our creator setup.</p>
         </div>
       </div>
 
@@ -804,7 +805,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     </div>
   </section>
 
-  <!-- SPLIT-SCREEN MEDIA KIT & BOOKINGS -->
   <section class="sec" id="connect">
     <div class="wrap">
       <div class="grid-2">
@@ -850,7 +850,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
   </section>
 </main>
 
-<!-- THUMB-FRIENDLY FLOATING BOTTOM DOCK (ADAPTS BETWEEN PUBLIC & PORTAL) -->
 <nav class="mobile-bottom-bar" id="bottomDockBar" aria-label="Quick Thumb Navigation"></nav>
 
 <footer>
@@ -888,7 +887,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     if (navigator.vibrate) { try { navigator.vibrate(ms); } catch {} }
   }
 
-  /* IndexedDB Local Video Store */
   const idb = {
     open() {
       return new Promise((res, rej) => {
@@ -917,7 +915,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     }
   };
 
-  /* Desktop Custom Contextual Cursor */
   const cursorEl = document.getElementById('customCursor');
   if (cursorEl && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     window.addEventListener('mousemove', (e) => {
@@ -934,18 +931,14 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     }, { passive: true });
   }
 
-  /* Desktop Magnetic Buttons */
   document.querySelectorAll('.mag-btn').forEach((btn) => {
     btn.addEventListener('mousemove', (e) => {
       const r = btn.getBoundingClientRect();
-      const dx = (e.clientX - r.left - r.width / 2) * 0.18;
-      const dy = (e.clientY - r.top - r.height / 2) * 0.18;
-      btn.style.transform = `translate(${dx}px, ${dy}px)`;
+      btn.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px, ${(e.clientY - r.top - r.height / 2) * 0.18}px)`;
     });
     btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
   });
 
-  /* Desktop Kinetic Text Scramble on Hover */
   const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
   document.querySelectorAll('.scramble-word').forEach((el) => {
     el.addEventListener('mouseenter', () => {
@@ -965,43 +958,29 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     });
   });
 
-  /* Mobile Pull-to-Refresh Custom Animation */
   let touchStartY = 0;
-  window.addEventListener('touchstart', (e) => {
-    if (window.scrollY === 0) touchStartY = e.touches[0].clientY;
-  }, { passive: true });
+  window.addEventListener('touchstart', (e) => { if (window.scrollY === 0) touchStartY = e.touches[0].clientY; }, { passive: true });
   window.addEventListener('touchmove', (e) => {
-    if (touchStartY && window.scrollY === 0 && e.touches[0].clientY - touchStartY > 95) {
-      document.getElementById('ptrPill')?.classList.add('show');
-    }
+    if (touchStartY && window.scrollY === 0 && e.touches[0].clientY - touchStartY > 95) document.getElementById('ptrPill')?.classList.add('show');
   }, { passive: true });
   window.addEventListener('touchend', () => {
     const pill = document.getElementById('ptrPill');
-    if (pill?.classList.contains('show')) {
-      haptic(20);
-      setTimeout(() => { pill.classList.remove('show'); loadOverview(); }, 650);
-    }
+    if (pill?.classList.contains('show')) { haptic(20); setTimeout(() => { pill.classList.remove('show'); loadOverview(); }, 650); }
     touchStartY = 0;
   });
 
-  /* Multi-Theme Particle Canvas */
   const fxCanvas = document.getElementById('fxCanvas');
   if (fxCanvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const ctx = fxCanvas.getContext('2d');
     let particles = [];
     const resize = () => {
-      fxCanvas.width = window.innerWidth;
-      fxCanvas.height = window.innerHeight;
+      fxCanvas.width = window.innerWidth; fxCanvas.height = window.innerHeight;
       const count = Math.min(30, Math.max(14, Math.floor(fxCanvas.width / 44)));
       particles = Array.from({ length: count }, () => ({
-        x: Math.random() * fxCanvas.width,
-        y: Math.random() * fxCanvas.height,
-        size: Math.random() * 5 + 3.5,
-        vy: Math.random() * 0.65 + 0.3,
-        vx: -(Math.random() * 0.45 + 0.12),
-        rot: Math.random() * Math.PI * 2,
-        vrot: (Math.random() - 0.5) * 0.03,
-        alt: Math.random() > 0.4
+        x: Math.random() * fxCanvas.width, y: Math.random() * fxCanvas.height,
+        size: Math.random() * 5 + 3.5, vy: Math.random() * 0.65 + 0.3,
+        vx: -(Math.random() * 0.45 + 0.12), rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.03, alt: Math.random() > 0.4
       }));
     };
     resize();
@@ -1011,25 +990,18 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
       const acc = getAccentHex();
       ctx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
       for (const p of particles) {
-        if (curTheme === 'sakura-crimson') {
-          p.y += p.vy;
-          p.x += p.vx + Math.sin(p.y * 0.015) * 0.35;
-          p.rot += p.vrot;
+        if (['sakura-crimson', 'sakura-mist-clay', 'cyber-shrine-noir'].includes(curTheme)) {
+          p.y += p.vy; p.x += p.vx + Math.sin(p.y * 0.015) * 0.35; p.rot += p.vrot;
           if (p.y > fxCanvas.height + 12) { p.y = -12; p.x = Math.random() * fxCanvas.width; }
           if (p.x < -12) p.x = fxCanvas.width + 12;
           ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-          ctx.fillStyle = p.alt ? '#FF4D6D' : '#FF8FA3'; ctx.globalAlpha = 0.62;
+          ctx.fillStyle = p.alt ? acc : '#FF8FA3'; ctx.globalAlpha = 0.56;
           ctx.beginPath(); ctx.ellipse(0, 0, p.size, p.size * 0.52, 0, 0, Math.PI * 2); ctx.fill();
           ctx.restore();
-        } else if (curTheme === 'cyber-flow') {
-          p.y -= p.vy * 1.15;
-          if (p.y < -12) { p.y = fxCanvas.height + 12; p.x = Math.random() * fxCanvas.width; }
-          ctx.fillStyle = p.alt ? acc : '#A855F7'; ctx.globalAlpha = 0.45;
-          ctx.fillRect(p.x, p.y, 2.2, p.size * 3.2);
         } else {
-          p.y -= p.vy * 0.45; p.x += Math.sin(p.y * 0.02) * 0.25;
+          p.y -= p.vy * 0.95;
           if (p.y < -12) { p.y = fxCanvas.height + 12; p.x = Math.random() * fxCanvas.width; }
-          ctx.fillStyle = acc; ctx.globalAlpha = 0.35;
+          ctx.fillStyle = p.alt ? acc : '#38BDF8'; ctx.globalAlpha = 0.42;
           ctx.beginPath(); ctx.arc(p.x, p.y, p.size * 0.65, 0, Math.PI * 2); ctx.fill();
         }
       }
@@ -1039,9 +1011,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     requestAnimationFrame(animateFx);
   }
 
-  /* =========================================================
-     INDEPENDENT THEME & COLOR PALETTE CONTROLLERS
-     ========================================================= */
   const themeProfiles = {
     'sakura-crimson': {
       eyebrow: 'CREATOR BRAND · KERALA, INDIA',
@@ -1078,6 +1047,66 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
       badge: 'EDITORIAL EDITION · 2027',
       headline: 'Timeless visual craft — <span class="serif-italic">made to inspire.</span>',
       quote: 'Clarity over noise. Focused storytelling, clean aesthetics, and purposeful creative work built for lasting impact.'
+    },
+    'cyber-shrine-noir': {
+      eyebrow: 'CYBER-SHRINE NOIR · TORII & NEON VFX',
+      lines: ['CYBER.', 'SHRINE.', 'NOIR.'],
+      tagline: 'Futuristic Japanese Temple & Creator VFX',
+      subcopy: 'Obsidian glass cards, glowing Torii crimson & electric cyan rim lights, and high-energy creator storytelling.',
+      cardLeft: 'TORII VFX', cardRight: '4K NOIR',
+      cardTitle: 'AKSHAY · Shrine Hub',
+      cardDesc: 'Night shrine aesthetic with glowing crimson accents, cyan highlights, and live creator metrics.',
+      badge: 'SHRINE PROTOCOL · 2027',
+      headline: 'Neon shadows & temple light — <span class="serif-italic">built for impact.</span>',
+      quote: 'Where quiet shrine discipline meets high-voltage digital creation.'
+    },
+    'zen-ink-gold': {
+      eyebrow: 'ZEN INK & GOLD · KINTSUGI LUXURY',
+      lines: ['INK.', 'GOLD.', 'CRAFT.'],
+      tagline: 'Kintsugi Luxury Minimalist Creator Hub',
+      subcopy: 'Deep ink surfaces accented with metallic gold craftsmanship, clean bento layouts, and editorial precision.',
+      cardLeft: 'KINTSUGI', cardRight: 'GOLD EDITION',
+      cardTitle: 'AKSHAY · Gold Atelier',
+      cardDesc: 'Refined dark stone & metallic gold aesthetic designed for premium creator showcases.',
+      badge: 'ZEN ATELIER · 2027',
+      headline: 'Golden seams on deep ink — <span class="serif-italic">elevated creation.</span>',
+      quote: 'Every detail is intentional, sharp, and built to endure.'
+    },
+    'sakura-mist-clay': {
+      eyebrow: 'SAKURA MIST & CLAY · ANIME GARDEN',
+      lines: ['SAKURA.', 'MIST.', 'BLOOM.'],
+      tagline: 'Soft Aesthetic Anime & Garden Vibe',
+      subcopy: 'Warm rice-paper & clay surfaces with sakura pink and matcha accents for calm, expressive storytelling.',
+      cardLeft: 'SAKURA MIST', cardRight: 'ANIME CALM',
+      cardTitle: 'AKSHAY · Sakura Studio',
+      cardDesc: 'Breezy anime-inspired cards and gentle motion across all creator sections.',
+      badge: 'SPRING SIGNAL · 2027',
+      headline: 'Soft petals & clear focus — <span class="serif-italic">growing daily.</span>',
+      quote: 'Calm creative energy that turns small daily steps into big milestones.'
+    },
+    'tokyo-midnight-arcade': {
+      eyebrow: 'TOKYO MIDNIGHT ARCADE · MANGA & LANTERNS',
+      lines: ['TOKYO.', 'ARCADE.', 'PULSE.'],
+      tagline: 'High-Energy Manga & Lantern Creator Theme',
+      subcopy: 'Midnight indigo & slate with lantern orange and mystic purple highlights for bold entertainment & gaming.',
+      cardLeft: 'MIDNIGHT ARCADE', cardRight: 'HIGH ENERGY',
+      cardTitle: 'AKSHAY · Arcade Stage',
+      cardDesc: 'High-contrast neon arcade energy with fast visual cards and interactive polls.',
+      badge: 'ARCADE MODE · 2027',
+      headline: 'Midnight lights & bold energy — <span class="serif-italic">level up.</span>',
+      quote: 'Fast edits, bold ideas, and non-stop momentum with the community.'
+    },
+    'kyoto-bamboo-monolith': {
+      eyebrow: 'KYOTO BAMBOO & MONOLITH · ARCHITECTURAL ZEN',
+      lines: ['KYOTO.', 'ZEN.', 'FLOW.'],
+      tagline: 'Architectural Zen & Forest Moss Aesthetic',
+      subcopy: 'Deep forest moss & bamboo tones with jade emerald and temple bell gold for serene visual storytelling.',
+      cardLeft: 'KYOTO ZEN', cardRight: 'MONOLITH',
+      cardTitle: 'AKSHAY · Bamboo Sanctuary',
+      cardDesc: 'Grounded emerald & gold surfaces with smooth horizontal galleries and clean creator tools.',
+      badge: 'KYOTO SANCTUARY · 2027',
+      headline: 'Stillness in motion — <span class="serif-italic">deep creative flow.</span>',
+      quote: 'Steady focus and clean execution across every video and project.'
     }
   };
 
@@ -1115,9 +1144,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     localStorage.setItem('akc_palette', pName);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', paletteMeta[pName]);
-    renderContent();
-    renderGallery();
-    renderHubMediaSlots();
+    renderContent(); renderGallery(); renderHubMediaSlots();
     haptic(14);
   };
 
@@ -1131,42 +1158,28 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
   }
 
   const state = {
-    settings: {},
-    creators: [],
-    content: [],
-    products: [],
-    charities: [],
-    polls: [],
-    live: null,
-    contentFilter: 'all',
-    staffToken: sessionStorage.getItem('akc_staff_token') || '',
-    adminDash: null,
-    activeTab: 'overview',
-    inPortal: false,
+    settings: {}, creators: [], content: [], products: [], charities: [], polls: [],
+    live: null, contentFilter: 'all', staffToken: sessionStorage.getItem('akc_staff_token') || '',
+    adminDash: null, activeTab: 'overview', inPortal: false,
     pollBoostMap: JSON.parse(localStorage.getItem('akc_poll_boosts') || '{}'),
     localOverrides: JSON.parse(localStorage.getItem('akc_local_overrides') || '{}'),
   };
 
   const $ = (s) => document.querySelector(s);
-  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[c]));
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   function toast(msg, type = 'info') {
-    const el = $('#toast');
-    el.textContent = msg;
+    const el = $('#toast'); el.textContent = msg;
     el.style.borderColor = type === 'err' ? 'var(--err)' : 'var(--line-accent)';
-    el.classList.add('show');
-    clearTimeout(toast._t);
+    el.classList.add('show'); clearTimeout(toast._t);
     toast._t = setTimeout(() => el.classList.remove('show'), 3400);
   }
 
-  /* Studio Gear Hotspots */
   const gearItems = [
     { title: 'Primary 4K Dual-Format Rig', desc: 'Shoots crisp 16:9 horizontal YouTube episodes and 9:16 vertical Shorts/Reels with stabilized framing.' },
-    { title: 'Key Softbox & Rim Lighting', desc: 'Balanced 5600K key softbox paired with color-accented rim bulbs for clean studio contrast.' },
+    { title: 'Key Softbox & Rim Lighting', desc: 'Balanced key softbox paired with color-accented rim lights for crisp contrast.' },
     { title: 'Wall-Mounted Chroma Green Stage', desc: 'Dedicated bedroom green-screen backdrop for fast compositing, tech explainers, and dynamic overlays.' },
-    { title: 'Edge Cloud & D1 Studio Pipeline', desc: 'Deployed on Cloudflare Workers with instant D1 database sync, UTR verification, and live polls.' }
+    { title: 'Edge Cloud & D1 Studio Pipeline', desc: 'Deployed on Cloudflare Workers with instant database sync, UTR verification, and live polls.' }
   ];
   window.selectGear = (idx, btn) => {
     document.querySelectorAll('#gearHotspots .hotspot-pin').forEach((p) => p.classList.remove('active'));
@@ -1176,25 +1189,19 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     haptic(10);
   };
 
-  /* Desktop 3D Pointer Tilt + Mobile Gyroscope Device Tilt */
   const sCard = $('#studio3dCard');
   if (sCard && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     sCard.addEventListener('mousemove', (e) => {
       const r = sCard.getBoundingClientRect();
-      const ry = ((e.clientX - r.left) / r.width - 0.5) * 12;
-      const rx = -((e.clientY - r.top) / r.height - 0.5) * 12;
-      sCard.style.transform = `rotateY(${ry}deg) rotateX(${rx}deg)`;
+      sCard.style.transform = `rotateY(${((e.clientX - r.left) / r.width - 0.5) * 12}deg) rotateX(${-((e.clientY - r.top) / r.height - 0.5) * 12}deg)`;
     });
     sCard.addEventListener('mouseleave', () => { sCard.style.transform = ''; });
     window.addEventListener('deviceorientation', (e) => {
       if (e.gamma == null || e.beta == null) return;
-      const ry = Math.max(-12, Math.min(12, e.gamma * 0.35));
-      const rx = Math.max(-10, Math.min(10, (e.beta - 45) * 0.25));
-      sCard.style.transform = `rotateY(${ry}deg) rotateX(${rx}deg)`;
+      sCard.style.transform = `rotateY(${Math.max(-12, Math.min(12, e.gamma * 0.35))}deg) rotateX(${Math.max(-10, Math.min(10, (e.beta - 45) * 0.25))}deg)`;
     }, { passive: true });
   }
 
-  /* Adaptive Bottom Navigation Dock (Public Thumb Dock vs Studio Portal Dock) */
   function renderBottomDock() {
     const bar = $('#bottomDockBar');
     if (!bar) return;
@@ -1203,7 +1210,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
         <button class="dock-btn ${state.activeTab === 'overview' ? 'active' : ''}" onclick="switchStaffTab('overview')"><span>◉</span><span>Insights</span></button>
         <button class="dock-btn ${state.activeTab === 'featured_cms' ? 'active' : ''}" onclick="switchStaffTab('featured_cms')"><span>▶</span><span>Reel</span></button>
         <button class="dock-fab" onclick="switchStaffTab('content')" title="Smart Media Upload">+</button>
-        <button class="dock-btn ${state.activeTab === 'themes' ? 'active' : ''}" onclick="switchStaffTab('themes')"><span>◈</span><span>Theme/Color</span></button>
+        <button class="dock-btn ${state.activeTab === 'themes' ? 'active' : ''}" onclick="switchStaffTab('themes')"><span>◈</span><span>Themes</span></button>
         <button class="dock-btn ${state.activeTab === 'store' ? 'active' : ''}" onclick="switchStaffTab('store')"><span>◆</span><span>Revenue</span></button>`;
     } else {
       bar.innerHTML = `
@@ -1215,10 +1222,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     }
   }
 
-  /* Command Palette (Cmd+K / Ctrl+K) */
   window.openCommandPalette = () => {
     openModal('Quick Search & Commands (Ctrl+K)', `
-      <input id="cmdSearchInput" placeholder="Type section, theme, or action..." oninput="filterCmdList(this.value)" autofocus>
+      <input id="cmdSearchInput" placeholder="Type section or action..." oninput="filterCmdList(this.value)" autofocus>
       <div id="cmdList" style="display:grid;gap:8px;margin-top:12px">
         <button class="btn sm" style="justify-content:flex-start" onclick="closeModal();location.hash='#showcase'">▶ Jump to Featured Reel</button>
         <button class="btn sm" style="justify-content:flex-start" onclick="closeModal();location.hash='#store'">◆ Open Digital Store</button>
@@ -1229,27 +1235,19 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
   };
   window.filterCmdList = (q) => {
     const term = q.toLowerCase();
-    document.querySelectorAll('#cmdList button').forEach((b) => {
-      b.style.display = b.textContent.toLowerCase().includes(term) ? 'flex' : 'none';
-    });
+    document.querySelectorAll('#cmdList button').forEach((b) => { b.style.display = b.textContent.toLowerCase().includes(term) ? 'flex' : 'none'; });
   };
   window.addEventListener('keydown', (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      openCommandPalette();
-    }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCommandPalette(); }
   });
 
   window.copyMediaKit = () => {
-    const txt = `AKSHAY CREATION (@akshaycreation_offl)\n158K+ Milestone · Kerala, India\nYouTube: ${state.settings.youtube_url || 'https://youtube.com/@akshaycreationshorts'}\nInstagram: ${state.settings.instagram_url || 'https://www.instagram.com/akshaycreation_offl'}\nCollab Email: collab.akshaycreation@gmail.com`;
-    navigator.clipboard?.writeText(txt).catch(() => {});
-    haptic(16);
-    toast('Creator Media Kit copied!');
+    navigator.clipboard?.writeText(`AKSHAY CREATION (@akshaycreation_offl)\n158K+ Milestone · Kerala, India\nYouTube: ${state.settings.youtube_url || 'https://youtube.com/@akshaycreationshorts'}\nInstagram: ${state.settings.instagram_url || 'https://www.instagram.com/akshaycreation_offl'}\nCollab Email: collab.akshaycreation@gmail.com`).catch(() => {});
+    haptic(16); toast('Creator Media Kit copied!');
   };
   window.copyCollabEmail = () => {
     navigator.clipboard?.writeText('collab.akshaycreation@gmail.com').catch(() => {});
-    haptic(14);
-    toast('Copied collab.akshaycreation@gmail.com');
+    haptic(14); toast('Copied collab.akshaycreation@gmail.com');
   };
 
   function buildUpiLink(amount, noteText) {
@@ -1259,16 +1257,12 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     document.querySelectorAll('#supportAmtChips .amt-chip').forEach((c) => c.classList.remove('active'));
     if (btn) btn.classList.add('active');
     const link = $('#upiDirectLaunchBtn');
-    if (link) {
-      link.href = buildUpiLink(amt, `AKSHAY CREATION - Creator Fuel ₹${amt} | 200K Milestone`);
-      link.textContent = `Open UPI App (₹${amt}) ↗`;
-    }
+    if (link) { link.href = buildUpiLink(amt, `AKSHAY CREATION - Creator Fuel ₹${amt} | 200K Milestone`); link.textContent = `Open UPI App (₹${amt}) ↗`; }
     haptic(12);
   };
   window.copyUpiId = () => {
     navigator.clipboard?.writeText('akshaycreation7@naviaxis').catch(() => {});
-    haptic(14);
-    toast('Copied UPI ID: akshaycreation7@naviaxis');
+    haptic(14); toast('Copied UPI ID: akshaycreation7@naviaxis');
   };
 
   window.aiRecognizeMedia = (file) => {
@@ -1276,16 +1270,10 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     const rawName = (file.name || 'Creator Release').replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim();
     const cleanTitle = rawName.replace(/\b\w/g, (m) => m.toUpperCase());
     const isVid = file.type.startsWith('video/');
-    const titleEl = document.getElementById('cntTitleInput');
-    const catEl = document.getElementById('cntCatInput');
-    const sumEl = document.getElementById('cntSumInput');
+    const titleEl = document.getElementById('cntTitleInput'), catEl = document.getElementById('cntCatInput'), sumEl = document.getElementById('cntSumInput');
     if (titleEl && !titleEl.value) titleEl.value = cleanTitle.length > 3 ? `${cleanTitle} — AKSHAY CREATION` : 'AKSHAY CREATION Release';
     if (catEl && !catEl.value) catEl.value = isVid ? 'Creative Video' : 'Visual Showcase';
-    if (sumEl && !sumEl.value) {
-      sumEl.value = isVid
-        ? `Watch "${titleEl?.value || cleanTitle}" — creative edit and visual storytelling by AKSHAY CREATION.`
-        : `Visual showcase frame "${titleEl?.value || cleanTitle}" by AKSHAY CREATION.`;
-    }
+    if (sumEl && !sumEl.value) sumEl.value = isVid ? `Watch "${titleEl?.value || cleanTitle}" — creative edit by AKSHAY CREATION.` : `Visual showcase frame "${titleEl?.value || cleanTitle}" by AKSHAY CREATION.`;
     toast('AI auto-generated title & description.');
   };
 
@@ -1304,9 +1292,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
         const prev = document.getElementById('portalVideoPreview');
         if (prev) prev.innerHTML = `<video src="${URL.createObjectURL(file)}" controls playsinline style="width:100%;max-height:210px;border-radius:14px;margin-top:8px"></video>`;
         toast('Video ready! Tap Save now.');
-      } catch {
-        toast('Could not buffer video locally; paste a direct URL.', 'err');
-      }
+      } catch { toast('Could not buffer video locally; paste a direct URL.', 'err'); }
       return;
     }
     const reader = new FileReader();
@@ -1316,12 +1302,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
         if (target) target.value = res.url || reader.result;
         toast('Image uploaded.');
       } catch {
-        if (target && String(reader.result).length < 480000) {
-          target.value = reader.result;
-          toast('Image attached.');
-        } else {
-          toast('Image too large; paste image URL.', 'err');
-        }
+        if (target && String(reader.result).length < 480000) { target.value = reader.result; toast('Image attached.'); }
+        else toast('Image too large; paste image URL.', 'err');
       }
     };
     reader.readAsDataURL(file);
@@ -1352,166 +1334,92 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     return data;
   }
 
-  window.showPublicSite = () => {
-    state.inPortal = false;
-    $('#portalShell').classList.remove('open');
-    $('#publicMain').style.display = '';
-    renderBottomDock();
-  };
-  function showPortalShell() {
-    state.inPortal = true;
-    $('#publicMain').style.display = 'none';
-    $('#portalShell').classList.add('open');
-    renderBottomDock();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+  window.showPublicSite = () => { state.inPortal = false; $('#portalShell').classList.remove('open'); $('#publicMain').style.display = ''; renderBottomDock(); };
+  function showPortalShell() { state.inPortal = true; $('#publicMain').style.display = 'none'; $('#portalShell').classList.add('open'); renderBottomDock(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function effectiveSetting(key, fallback = '') { return state.localOverrides[key] || state.settings[key] || fallback; }
 
-  function effectiveSetting(key, fallback = '') {
-    return state.localOverrides[key] || state.settings[key] || fallback;
-  }
-
-  /* Locked Featured Reel: Autoplay 2x on Scroll + Replay on Refresh, No Pause/Skip, Double-Tap Mute Only */
-  let lockedVidEl = null;
-  let playCountSession = 0;
-  let maxPlaysPerLoad = 2;
-  let inViewNow = false;
-
+  let lockedVidEl = null, playCountSession = 0, maxPlaysPerLoad = 2, inViewNow = false;
   window.toggleReelMuteDoubleTap = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
+    e.preventDefault(); e.stopPropagation();
     if (!lockedVidEl) return;
     lockedVidEl.muted = !lockedVidEl.muted;
     const badge = document.getElementById('reelMuteBadge');
     if (badge) badge.textContent = lockedVidEl.muted ? 'MUTED (2x TAP)' : 'SOUND ON (2x TAP)';
-    haptic(15);
-    toast(lockedVidEl.muted ? 'Muted' : 'Sound On');
+    haptic(15); toast(lockedVidEl.muted ? 'Muted' : 'Sound On');
   };
 
   async function renderFeaturedVideoBox() {
-    const box = $('#featuredVideoBox');
-    if (!box) return;
-    const rawUrl = effectiveSetting('teaser_video_url', '');
-    playCountSession = 0;
-
+    const box = $('#featuredVideoBox'); if (!box) return;
+    const rawUrl = effectiveSetting('teaser_video_url', ''); playCountSession = 0;
     if (rawUrl && rawUrl.startsWith('local-idb://')) {
-      const key = rawUrl.replace('local-idb://', '');
-      const blob = await idb.get(key).catch(() => null);
+      const blob = await idb.get(rawUrl.replace('local-idb://', '')).catch(() => null);
       if (blob) {
-        const objUrl = URL.createObjectURL(blob);
-        box.innerHTML = `
-          <video id="lockedReelVideo" src="${objUrl}" playsinline muted preload="auto" disablePictureInPicture></video>
-          <div class="lock-shield" ondblclick="toggleReelMuteDoubleTap(event)">
-            <span class="play-counter-badge" id="reelPlayBadge">AUTOPLAY 1/2</span>
-            <span class="mute-badge" id="reelMuteBadge">MUTED (2x TAP)</span>
-          </div>`;
-        bindLockedVideoEvents();
-        return;
+        box.innerHTML = `<video id="lockedReelVideo" src="${URL.createObjectURL(blob)}" playsinline muted preload="auto" disablePictureInPicture></video><div class="lock-shield" ondblclick="toggleReelMuteDoubleTap(event)"><span class="play-counter-badge" id="reelPlayBadge">AUTOPLAY 1/2</span><span class="mute-badge" id="reelMuteBadge">MUTED (2x TAP)</span></div>`;
+        bindLockedVideoEvents(); return;
       }
     }
-
     const ytEmb = ytEmbedUrl(rawUrl, false);
     if (ytEmb) {
-      box.innerHTML = `
-        <iframe id="lockedYtIframe" src="${esc(ytEmb)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Featured video"></iframe>
-        <div class="lock-shield" ondblclick="toast('Double-tap works on uploaded video clips')">
-          <span class="play-counter-badge">SCROLL AUTOPLAY</span>
-          <span class="mute-badge">MUTED DEFAULT</span>
-        </div>`;
+      box.innerHTML = `<iframe id="lockedYtIframe" src="${esc(ytEmb)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Featured video"></iframe><div class="lock-shield" ondblclick="toast('Double-tap works on uploaded video clips')"><span class="play-counter-badge">SCROLL AUTOPLAY</span><span class="mute-badge">MUTED DEFAULT</span></div>`;
       return;
     }
-
     if (rawUrl && !rawUrl.startsWith('local-idb://')) {
-      box.innerHTML = `
-        <video id="lockedReelVideo" src="${esc(rawUrl)}" playsinline muted preload="auto" disablePictureInPicture></video>
-        <div class="lock-shield" ondblclick="toggleReelMuteDoubleTap(event)">
-          <span class="play-counter-badge" id="reelPlayBadge">AUTOPLAY 1/2</span>
-          <span class="mute-badge" id="reelMuteBadge">MUTED (2x TAP)</span>
-        </div>`;
-      bindLockedVideoEvents();
-      return;
+      box.innerHTML = `<video id="lockedReelVideo" src="${esc(rawUrl)}" playsinline muted preload="auto" disablePictureInPicture></video><div class="lock-shield" ondblclick="toggleReelMuteDoubleTap(event)"><span class="play-counter-badge" id="reelPlayBadge">AUTOPLAY 1/2</span><span class="mute-badge" id="reelMuteBadge">MUTED (2x TAP)</span></div>`;
+      bindLockedVideoEvents(); return;
     }
-
-    box.innerHTML = `<div style="height:100%;display:grid;place-items:center;padding:24px;text-align:center;background:radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--accent) 12%, transparent), #060913)"><div><span class="tag accent">FEATURED REEL SLOT</span><p class="muted small-note" style="margin:10px 0 0">Select a video or paste a link in <strong>Portal → Featured Reel & Media</strong>.</p></div></div>`;
+    box.innerHTML = `<div style="height:100%;display:grid;place-items:center;padding:24px;text-align:center"><div><span class="tag accent">FEATURED REEL SLOT</span><p class="muted small-note" style="margin:10px 0 0">Select a video or paste a link in <strong>Portal → Featured Reel & Media</strong>.</p></div></div>`;
   }
 
   function bindLockedVideoEvents() {
-    lockedVidEl = document.getElementById('lockedReelVideo');
-    if (!lockedVidEl) return;
+    lockedVidEl = document.getElementById('lockedReelVideo'); if (!lockedVidEl) return;
     lockedVidEl.controls = false;
-    lockedVidEl.addEventListener('pause', () => {
-      if (inViewNow && playCountSession < maxPlaysPerLoad) lockedVidEl.play().catch(() => {});
-    });
+    lockedVidEl.addEventListener('pause', () => { if (inViewNow && playCountSession < maxPlaysPerLoad) lockedVidEl.play().catch(() => {}); });
     lockedVidEl.addEventListener('ended', () => {
-      playCountSession += 1;
-      const b = document.getElementById('reelPlayBadge');
-      if (playCountSession < maxPlaysPerLoad) {
-        if (b) b.textContent = `AUTOPLAY ${playCountSession + 1}/${maxPlaysPerLoad}`;
-        lockedVidEl.currentTime = 0;
-        lockedVidEl.play().catch(() => {});
-      } else {
-        if (b) b.textContent = 'PLAYED 2/2 (REFRESH TO REPLAY)';
-      }
+      playCountSession += 1; const b = document.getElementById('reelPlayBadge');
+      if (playCountSession < maxPlaysPerLoad) { if (b) b.textContent = `AUTOPLAY ${playCountSession + 1}/${maxPlaysPerLoad}`; lockedVidEl.currentTime = 0; lockedVidEl.play().catch(() => {}); }
+      else if (b) b.textContent = 'PLAYED 2/2 (REFRESH TO REPLAY)';
     });
     if (inViewNow && playCountSession < maxPlaysPerLoad) lockedVidEl.play().catch(() => {});
   }
 
   const reelObserver = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
-      inViewNow = en.isIntersecting;
-      const v = document.getElementById('lockedReelVideo');
-      if (!v) return;
+      inViewNow = en.isIntersecting; const v = document.getElementById('lockedReelVideo'); if (!v) return;
       if (inViewNow && playCountSession < maxPlaysPerLoad) v.play().catch(() => {});
       else if (!inViewNow) v.pause();
     });
   }, { threshold: 0.45 });
-  const stageEl = document.getElementById('showcase');
-  if (stageEl) reelObserver.observe(stageEl);
+  const stageEl = document.getElementById('showcase'); if (stageEl) reelObserver.observe(stageEl);
 
   async function renderHubMediaSlots() {
-    const acc = getAccentHex();
-    const ytBox = $('#ytHubMediaBox');
-    const igBox = $('#igHubMediaBox');
-    const ytMedia = effectiveSetting('youtube_media_url', '');
-    const igMedia = effectiveSetting('instagram_media_url', '');
-
+    const acc = getAccentHex(), ytBox = $('#ytHubMediaBox'), igBox = $('#igHubMediaBox');
+    const ytMedia = effectiveSetting('youtube_media_url', ''), igMedia = effectiveSetting('instagram_media_url', '');
     if (ytBox) {
       if (ytMedia.startsWith('local-idb://')) {
         const blob = await idb.get(ytMedia.replace('local-idb://', '')).catch(() => null);
         ytBox.innerHTML = blob ? `<video src="${URL.createObjectURL(blob)}" controls playsinline muted style="width:100%;height:100%;object-fit:cover"></video>` : `<img src="${makeArtDataUrl('YOUTUBE HUB', '158K+ Subscribers', acc)}" alt="YouTube">`;
-      } else if (ytMedia && /\.(mp4|webm|ogg)(\?|$)/i.test(ytMedia)) {
-        ytBox.innerHTML = `<video src="${esc(ytMedia)}" controls playsinline muted style="width:100%;height:100%;object-fit:cover"></video>`;
-      } else {
-        ytBox.innerHTML = `<img src="${esc(ytMedia || makeArtDataUrl('YOUTUBE HUB', 'AKSHAY CREATION · 158K+', acc))}" alt="YouTube Hub" loading="lazy">`;
-      }
+      } else if (ytMedia && /\.(mp4|webm|ogg)(\?|$)/i.test(ytMedia)) ytBox.innerHTML = `<video src="${esc(ytMedia)}" controls playsinline muted style="width:100%;height:100%;object-fit:cover"></video>`;
+      else ytBox.innerHTML = `<img src="${esc(ytMedia || makeArtDataUrl('YOUTUBE HUB', 'AKSHAY CREATION · 158K+', acc))}" alt="YouTube Hub" loading="lazy">`;
     }
-
     if (igBox) {
       if (igMedia.startsWith('local-idb://')) {
         const blob = await idb.get(igMedia.replace('local-idb://', '')).catch(() => null);
         igBox.innerHTML = blob ? `<video src="${URL.createObjectURL(blob)}" controls playsinline muted style="width:100%;height:100%;object-fit:cover"></video>` : `<img src="${makeArtDataUrl('INSTAGRAM HUB', '@akshaycreation_offl', acc)}" alt="Instagram">`;
-      } else if (igMedia && /\.(mp4|webm|ogg)(\?|$)/i.test(igMedia)) {
-        igBox.innerHTML = `<video src="${esc(igMedia)}" controls playsinline muted style="width:100%;height:100%;object-fit:cover"></video>`;
-      } else {
-        igBox.innerHTML = `<img src="${esc(igMedia || makeArtDataUrl('INSTAGRAM HUB', '@akshaycreation_offl', acc))}" alt="Instagram Hub" loading="lazy">`;
-      }
+      } else if (igMedia && /\.(mp4|webm|ogg)(\?|$)/i.test(igMedia)) igBox.innerHTML = `<video src="${esc(igMedia)}" controls playsinline muted style="width:100%;height:100%;object-fit:cover"></video>`;
+      else igBox.innerHTML = `<img src="${esc(igMedia || makeArtDataUrl('INSTAGRAM HUB', '@akshaycreation_offl', acc))}" alt="Instagram Hub" loading="lazy">`;
     }
   }
 
   async function applySettings(s = {}) {
     state.settings = s;
-    const brand = effectiveSetting('brand_name', 'AKSHAY CREATION');
-    const tagline = effectiveSetting('tagline', 'Create Connect Grow');
+    const brand = effectiveSetting('brand_name', 'AKSHAY CREATION'), tagline = effectiveSetting('tagline', 'Create Connect Grow');
     document.title = `${brand} — ${tagline}`;
     $('#brandTitle').textContent = brand; $('#footBrand').textContent = brand; $('#footTagline').textContent = tagline;
     if (s.subscriber_milestone_label) $('#kpiSubs').textContent = s.subscriber_milestone_label;
-    if (s.subscriber_milestone_note) $('#milestoneDisclaimer').textContent = `* ${s.subscriber_milestone_note}`;
 
-    const curTheme = localStorage.getItem('akc_theme') || 'sakura-crimson';
-    const curPalette = localStorage.getItem('akc_palette') || 'electric-lime';
-    window.setSiteThemeOnly(curTheme);
-    window.setSiteColorOnly(curPalette);
-    await renderFeaturedVideoBox();
-    await renderHubMediaSlots();
+    window.setSiteThemeOnly(localStorage.getItem('akc_theme') || 'sakura-crimson');
+    window.setSiteColorOnly(localStorage.getItem('akc_palette') || 'electric-lime');
+    await renderFeaturedVideoBox(); await renderHubMediaSlots();
 
     if (s.youtube_url) { $('#heroYtBtn').href = s.youtube_url; $('#ytHubLink').href = s.youtube_url; $('#linkYt').href = s.youtube_url; if (!state.live) $('#liveWatchBtn').href = s.youtube_url; }
     if (s.instagram_url) { $('#heroIgBtn').href = s.instagram_url; $('#igHubLink').href = s.instagram_url; $('#linkIg').href = s.instagram_url; $('#bizIgLink').href = s.instagram_url; }
@@ -1528,19 +1436,15 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     state.live = live;
     const badge = $('#liveBadge'), title = $('#liveTitle'), desc = $('#liveDesc'), btn = $('#liveWatchBtn'), wrap = $('#liveEmbedWrap'), kpi = $('#kpiLiveStatus');
     if (live && live.active) {
-      kpi.textContent = 'LIVE NOW'; kpi.style.color = 'var(--ok)';
-      badge.textContent = 'LIVE NOW'; badge.className = 'tag live';
-      title.textContent = live.title || 'AKSHAY CREATION Live Stream';
-      desc.textContent = 'Broadcast is live. Click Watch Live or press play on the embedded stream.';
+      kpi.textContent = 'LIVE NOW'; kpi.style.color = 'var(--ok)'; badge.textContent = 'LIVE NOW'; badge.className = 'tag live';
+      title.textContent = live.title || 'AKSHAY CREATION Live Stream'; desc.textContent = 'Broadcast is live.';
       btn.href = live.youtube_url || state.settings.youtube_url || '#'; btn.textContent = 'Watch Live ↗';
       const emb = ytEmbedUrl(live.youtube_url, false);
       if (emb) { wrap.style.display = 'block'; wrap.innerHTML = `<div class="media-thumb ratio-16-9" style="margin:0"><iframe src="${esc(emb)}" allow="encrypted-media; picture-in-picture" allowfullscreen title="Live stream"></iframe></div>`; }
       else { wrap.style.display = 'none'; wrap.innerHTML = ''; }
     } else {
-      kpi.textContent = 'ONLINE'; kpi.style.color = 'var(--accent)';
-      badge.textContent = 'OFFLINE / UPCOMING'; badge.className = 'tag';
-      title.textContent = 'No live stream active right now';
-      desc.textContent = 'Check back for upcoming community streams, Q&As, and milestone specials.';
+      kpi.textContent = 'ONLINE'; kpi.style.color = 'var(--accent)'; badge.textContent = 'OFFLINE / UPCOMING'; badge.className = 'tag';
+      title.textContent = 'No live stream active right now'; desc.textContent = 'Check back for upcoming community streams, Q&As, and milestone specials.';
       btn.href = state.settings.youtube_url || 'https://youtube.com/@akshaycreationshorts'; btn.textContent = 'Visit YouTube Channel ↗';
       wrap.style.display = 'none'; wrap.innerHTML = '';
     }
@@ -1549,8 +1453,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
   window.filterContent = (cat, btn) => {
     state.contentFilter = cat;
     document.querySelectorAll('#contentFilters .btn').forEach((b) => b.classList.remove('primary'));
-    if (btn) btn.classList.add('primary');
-    renderContent();
+    if (btn) btn.classList.add('primary'); renderContent();
   };
   window.playEmbeddedVideo = (id, embedUrl) => {
     const slot = document.getElementById(`video-slot-${id}`);
@@ -1558,35 +1461,29 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
   };
 
   function renderContent() {
-    const grid = $('#contentGrid');
-    const acc = getAccentHex();
+    const grid = $('#contentGrid'), acc = getAccentHex();
     const items = state.content.filter((c) => state.contentFilter === 'all' || String(c.format_type || '').toLowerCase() === state.contentFilter || String(c.category || '').toLowerCase().includes(state.contentFilter));
     if (!items.length) {
-      const ytImg = makeArtDataUrl('YOUTUBE HUB', '158K+ Subscribers · Videos', acc);
-      const igImg = makeArtDataUrl('REELS & SHORTS', '@akshaycreation_offl', acc);
-      const prImg = makeArtDataUrl('CREATIVE LAB', '16:9 · 9:16 · 1:1 Media', acc);
       grid.innerHTML = `
-        <div class="card"><div class="media-thumb ratio-16-9"><img src="${ytImg}" alt="YouTube"></div><span class="tag accent">YOUTUBE PRIMARY</span><h3 style="margin:10px 0 6px;font:600 19px 'Space Grotesk',sans-serif">AKSHAY CREATION on YouTube</h3><p class="muted" style="font-size:13px">Creative videos, Shorts, tech insights, and trending topics.</p><a class="btn sm primary" href="${esc(state.settings.youtube_url || 'https://youtube.com/@akshaycreationshorts')}" target="_blank" rel="noopener">Open YouTube ↗</a></div>
-        <div class="card"><div class="media-thumb ratio-16-9"><img src="${igImg}" alt="Instagram"></div><span class="tag sakura">INSTAGRAM REELS</span><h3 style="margin:10px 0 6px;font:600 19px 'Space Grotesk',sans-serif">@akshaycreation_offl</h3><p class="muted" style="font-size:13px">Short-form reels, updates, and behind-the-scenes clips.</p><a class="btn sm" href="${esc(state.settings.instagram_url || 'https://www.instagram.com/akshaycreation_offl')}" target="_blank" rel="noopener">Open Instagram ↗</a></div>
-        <div class="card"><div class="media-thumb ratio-16-9"><img src="${prImg}" alt="Projects"></div><span class="tag">CREATIVE PROJECTS</span><h3 style="margin:10px 0 6px;font:600 19px 'Space Grotesk',sans-serif">16:9, 9:16 & 1:1 Formats</h3><p class="muted" style="font-size:13px">Publish featured videos & thumbnails anytime in Portal → Content & AI.</p></div>`;
+        <div class="card"><div class="media-thumb ratio-16-9"><img src="${makeArtDataUrl('YOUTUBE HUB', '158K+ Subscribers · Videos', acc)}" alt="YouTube"></div><span class="tag accent">YOUTUBE PRIMARY</span><h3 style="margin:10px 0 6px;font:600 19px 'Space Grotesk',sans-serif">AKSHAY CREATION on YouTube</h3><p class="muted" style="font-size:13px">Creative videos, Shorts, tech insights, and trending topics.</p><a class="btn sm primary" href="${esc(state.settings.youtube_url || 'https://youtube.com/@akshaycreationshorts')}" target="_blank" rel="noopener">Open YouTube ↗</a></div>
+        <div class="card"><div class="media-thumb ratio-16-9"><img src="${makeArtDataUrl('REELS & SHORTS', '@akshaycreation_offl', acc)}" alt="Instagram"></div><span class="tag sakura">INSTAGRAM REELS</span><h3 style="margin:10px 0 6px;font:600 19px 'Space Grotesk',sans-serif">@akshaycreation_offl</h3><p class="muted" style="font-size:13px">Short-form reels, updates, and behind-the-scenes clips.</p><a class="btn sm" href="${esc(state.settings.instagram_url || 'https://www.instagram.com/akshaycreation_offl')}" target="_blank" rel="noopener">Open Instagram ↗</a></div>
+        <div class="card"><div class="media-thumb ratio-16-9"><img src="${makeArtDataUrl('CREATIVE LAB', '16:9 · 9:16 · 1:1 Media', acc)}" alt="Projects"></div><span class="tag">CREATIVE PROJECTS</span><h3 style="margin:10px 0 6px;font:600 19px 'Space Grotesk',sans-serif">16:9, 9:16 & 1:1 Formats</h3><p class="muted" style="font-size:13px">Publish featured videos & thumbnails anytime in Portal → Content & AI.</p></div>`;
       return;
     }
     grid.innerHTML = items.map((item) => {
       const ratioClass = item.aspect_ratio === '9:16' ? 'ratio-9-16' : item.aspect_ratio === '1:1' ? 'ratio-1-1' : 'ratio-16-9';
-      const emb = ytEmbedUrl(item.media_url, false);
-      const isMp4 = /\.mp4(\?|$)/i.test(item.media_url || '');
+      const emb = ytEmbedUrl(item.media_url, false), isMp4 = /\.mp4(\?|$)/i.test(item.media_url || '');
       const fallbackImg = makeArtDataUrl(esc((item.title || 'CONTENT').slice(0, 14)), esc(item.category || 'AKSHAY CREATION'), acc);
       const thumb = item.thumbnail_url || fallbackImg;
       const mediaHtml = emb
-        ? `<div class="media-thumb ${ratioClass}" id="video-slot-${item.id}"><img src="${esc(thumb)}" alt="${esc(item.title)}" loading="lazy" onerror="this.src='${fallbackImg}'"><button class="btn sm primary" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)" onclick="playEmbeddedVideo(${item.id},'${esc(emb)}')">▶ Play</button></div>`
-        : `<div class="media-thumb ${ratioClass}" onmouseenter="const v=this.querySelector('video');if(v)v.play().catch(()=>{})" onmouseleave="const v=this.querySelector('video');if(v){v.pause();v.currentTime=0}"><img src="${esc(thumb)}" alt="${esc(item.title)}" loading="lazy" onerror="this.src='${fallbackImg}'">${isMp4 ? `<video class="hover-vid" src="${esc(item.media_url)}" muted loop playsinline preload="none"></video>` : ''}</div>`;
+        ? `<div class="media-thumb ${ratioClass}" id="video-slot-${item.id}" data-cursor="WATCH"><img src="${esc(thumb)}" alt="${esc(item.title)}" loading="lazy" onerror="this.src='${fallbackImg}'"><button class="btn sm primary" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)" onclick="playEmbeddedVideo(${item.id},'${esc(emb)}')">▶ Play</button></div>`
+        : `<div class="media-thumb ${ratioClass}" data-cursor="WATCH" onmouseenter="const v=this.querySelector('video');if(v)v.play().catch(()=>{})" onmouseleave="const v=this.querySelector('video');if(v){v.pause();v.currentTime=0}"><img src="${esc(thumb)}" alt="${esc(item.title)}" loading="lazy" onerror="this.src='${fallbackImg}'">${isMp4 ? `<video class="hover-vid" src="${esc(item.media_url)}" muted loop playsinline preload="none"></video>` : ''}</div>`;
       return `<article class="card"><div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:10px"><span class="tag accent">${esc(item.category || item.format_type || 'Content')}</span><span class="tag">${esc(item.aspect_ratio || '16:9')}</span></div>${mediaHtml}<h3 style="margin:4px 0 6px;font:600 18px/1.25 'Space Grotesk',sans-serif">${esc(item.title)}</h3><p class="muted" style="font-size:13px;margin:0 0 14px">${esc(item.summary || '')}</p>${item.media_url ? `<a class="btn sm" href="${esc(item.media_url)}" target="_blank" rel="noopener">Open ↗</a>` : ''}</article>`;
     }).join('');
   }
 
   function renderGallery() {
-    const gal = $('#horizontalGallery');
-    const acc = getAccentHex();
+    const gal = $('#horizontalGallery'), acc = getAccentHex();
     const source = state.content.length ? state.content : [
       { title: 'Creative Storytelling', category: 'YouTube Story', thumbnail_url: makeArtDataUrl('STORYTELLING', 'Creative Edits · Kerala', acc), summary: 'Visual edits and narrative pacing from Kerala.' },
       { title: 'Short-Form & Reels', category: 'Shorts / Reels', thumbnail_url: makeArtDataUrl('SHORTS & REELS', 'Fast-Paced Formats', acc), summary: 'Vertical formats and trend experiments.' },
@@ -1594,7 +1491,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     ];
     gal.innerHTML = source.slice(0, 8).map((it) => {
       const fb = makeArtDataUrl(esc((it.title || 'FRAME').slice(0, 14)), esc(it.category || 'AKSHAY CREATION'), acc);
-      return `<div class="h-slide"><div class="media-thumb ratio-16-9"><img src="${esc(it.thumbnail_url || fb)}" alt="${esc(it.title)}" loading="lazy" onerror="this.src='${fb}'"></div><span class="tag accent">${esc(it.category || 'Story')}</span><h4 style="margin:10px 0 4px;font:600 17px 'Space Grotesk',sans-serif">${esc(it.title)}</h4><p class="small-note muted" style="margin:0">${esc(it.summary || '')}</p></div>`;
+      return `<div class="h-slide" data-cursor="SWIPE"><div class="media-thumb ratio-16-9"><img src="${esc(it.thumbnail_url || fb)}" alt="${esc(it.title)}" loading="lazy" onerror="this.src='${fb}'"></div><span class="tag accent">${esc(it.category || 'Story')}</span><h4 style="margin:10px 0 4px;font:600 17px 'Space Grotesk',sans-serif">${esc(it.title)}</h4><p class="small-note muted" style="margin:0">${esc(it.summary || '')}</p></div>`;
     }).join('');
   }
 
@@ -1624,8 +1521,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
       const baseCounts = (p.options || []).map((_, idx) => +(p.counts?.[idx] || 0));
       if (boostCfg && typeof boostCfg.targetIdx === 'number') {
         const elapsedHrs = Math.min(48, Math.max(1, (Date.now() - boostCfg.startedAt) / 3600000));
-        const addedVotes = Math.round((boostCfg.goalVotes || 450) * (elapsedHrs / 48));
-        baseCounts[boostCfg.targetIdx] = (baseCounts[boostCfg.targetIdx] || 0) + addedVotes;
+        baseCounts[boostCfg.targetIdx] = (baseCounts[boostCfg.targetIdx] || 0) + Math.round((boostCfg.goalVotes || 450) * (elapsedHrs / 48));
       }
       const total = baseCounts.reduce((a, b) => a + b, 0);
       return `<div style="padding:14px;border:1px solid var(--line);border-radius:16px;margin-bottom:12px"><div style="font-weight:600;margin-bottom:6px">${esc(p.question)}</div><div class="small-note">${total.toLocaleString()} total votes</div>${(p.options || []).map((opt, idx) => {
@@ -1641,8 +1537,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
   window.setPollMomentum = (pollId, targetIdx, goalVotes) => {
     state.pollBoostMap[pollId] = { targetIdx: +targetIdx, goalVotes: +goalVotes || 450, startedAt: Date.now() - 18 * 3600000 };
     localStorage.setItem('akc_poll_boosts', JSON.stringify(state.pollBoostMap));
-    renderPolls();
-    toast('48-hour progressive momentum active.');
+    renderPolls(); toast('48-hour progressive momentum active.');
   };
 
   function renderCampaigns() {
@@ -1660,19 +1555,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
   window.openUpiCheckout = (productId) => {
     const p = state.products.find((x) => +x.id === +productId); if (!p) return;
     const upiHref = buildUpiLink(p.price_inr, `AKSHAY CREATION Pack: ${p.title} (₹${p.price_inr})`);
-    openModal(`Instant UPI Checkout — ${p.title}`, `
-      <div class="upi-modern-card" style="margin-bottom:14px">
-        <span class="tag accent">STEP 1 · AUTO UPI REDIRECT</span>
-        <p class="small-note" style="margin:8px 0">Pay <strong style="color:var(--accent)">₹${esc(p.price_inr)}</strong> to <code>akshaycreation7@naviaxis</code> with auto-filled pack note:</p>
-        <a class="btn sm primary" href="${upiHref}">Launch UPI App & Pay ₹${esc(p.price_inr)} ↗</a>
-      </div>
-      <form onsubmit="submitUpiOrder(event,${p.id})">
-        <span class="tag">STEP 2 · VERIFY UTR</span>
-        <label>Your Name *</label><input name="customer_name" required>
-        <label>Email Address *</label><input name="customer_email" type="email" required>
-        <label>UPI Reference / UTR (8–30 chars) *</label><input name="utr" required pattern="[A-Za-z0-9_]{8,30}">
-        <button class="btn primary" type="submit" style="margin-top:14px;width:100%">Submit UTR Order</button>
-      </form>`);
+    openModal(`Instant UPI Checkout — ${p.title}`, `<div class="upi-modern-card" style="margin-bottom:14px"><span class="tag accent">STEP 1 · AUTO UPI REDIRECT</span><p class="small-note" style="margin:8px 0">Pay <strong style="color:var(--accent)">₹${esc(p.price_inr)}</strong> to <code>akshaycreation7@naviaxis</code>:</p><a class="btn sm primary" href="${upiHref}">Launch UPI App & Pay ₹${esc(p.price_inr)} ↗</a></div><form onsubmit="submitUpiOrder(event,${p.id})"><span class="tag">STEP 2 · VERIFY UTR</span><label>Your Name *</label><input name="customer_name" required><label>Email Address *</label><input name="customer_email" type="email" required><label>UPI Reference / UTR (8–30 chars) *</label><input name="utr" required pattern="[A-Za-z0-9_]{8,30}"><button class="btn primary" type="submit" style="margin-top:14px;width:100%">Submit UTR Order</button></form>`);
   };
   window.submitUpiOrder = async (e, productId) => { e.preventDefault(); try { const r = await api('/api/checkout/upi-submit', { method: 'POST', body: { ...Object.fromEntries(new FormData(e.target)), product_id: productId }, auth: false }); closeModal(); toast(`Order ${r.order_id} (${r.status}).`); openOrderLookupModal(r.order_id); } catch (err) { toast(err.message, 'err'); } };
 
@@ -1684,9 +1567,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     e.preventDefault(); const oid = e.target.order_id.value.trim(), box = $('#orderLookupResult');
     try {
       const r = await api(`/api/checkout/verify?order_id=${encodeURIComponent(oid)}`, { auth: false });
-      box.innerHTML = r.status === 'PAID' && r.download_url
-        ? `<div class="card"><span class="tag live">PAID</span><p style="margin:10px 0">Download unlocked:</p><a class="btn primary" href="${esc(r.download_url)}" target="_blank" rel="noopener">Download Product ↗</a></div>`
-        : `<div class="card"><span class="tag accent">${esc(r.status)}</span><p class="muted small-note" style="margin:8px 0 0">${r.status === 'PAID' ? 'Payment marked PAID (no download URL attached yet).' : 'Download stays locked until marked PAID.'}</p></div>`;
+      box.innerHTML = r.status === 'PAID' && r.download_url ? `<div class="card"><span class="tag live">PAID</span><p style="margin:10px 0">Download unlocked:</p><a class="btn primary" href="${esc(r.download_url)}" target="_blank" rel="noopener">Download Product ↗</a></div>` : `<div class="card"><span class="tag accent">${esc(r.status)}</span><p class="muted small-note" style="margin:8px 0 0">${r.status === 'PAID' ? 'Payment marked PAID (no download URL attached yet).' : 'Download stays locked until marked PAID.'}</p></div>`;
     } catch (err) { box.innerHTML = `<p class="small-note" style="color:var(--err)">${esc(err.message)}</p>`; }
   };
 
@@ -1694,33 +1575,20 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
   window.submitCare = async (e) => { e.preventDefault(); const fd = new FormData(e.target); try { await api('/api/care/submit', { method: 'POST', body: { applicant_name: fd.get('applicant_name'), contact_info: fd.get('contact_info'), case_title: fd.get('case_title'), private_details: fd.get('private_details'), consent: fd.get('consent') === 'on' }, auth: false }); closeModal(); toast('Private request submitted.'); } catch (err) { toast(err.message, 'err'); } };
 
   window.submitBooking = async (e) => {
-    e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.target));
+    e.preventDefault(); const data = Object.fromEntries(new FormData(e.target));
     try {
       await api('/api/services/book', { method: 'POST', body: data, auth: false });
       const subj = encodeURIComponent(`[${data.service_type}] ${data.client_name} — AKSHAY CREATION`);
       const bodyTxt = encodeURIComponent(`Name: ${data.client_name}\nEmail: ${data.client_email}\nContact/Budget: ${data.client_contact || 'N/A'}\n\nDetails:\n${data.details}`);
       window.location.href = `mailto:collab.akshaycreation@gmail.com?subject=${subj}&body=${bodyTxt}`;
-      e.target.reset();
-      toast('Saved & opening your email app...');
+      e.target.reset(); toast('Saved & opening your email app...');
     } catch (err) { toast(err.message, 'err'); }
   };
 
   window.openPortalModal = () => { if (state.staffToken) return enterStaffPortal(); openAuthTab('owner'); };
   window.openAuthTab = (loginType = 'owner') => {
     const isOwner = loginType === 'owner';
-    openModal('AKSHAY CREATION Studio Access', `
-      <div style="display:flex;gap:8px;margin-bottom:14px">
-        <button class="btn sm ${isOwner ? 'primary' : ''}" type="button" onclick="openAuthTab('owner')">Owner Login</button>
-        <button class="btn sm ${!isOwner ? 'primary' : ''}" type="button" onclick="openAuthTab('moderator')">Moderator Login</button>
-      </div>
-      <form onsubmit="doStaffLogin(event)">
-        <label>Username</label>
-        <input name="username" required autocomplete="off" placeholder="${isOwner ? 'Owner username' : 'Moderator username'}">
-        <label>Password</label>
-        <input name="password" type="password" required autocomplete="new-password" placeholder="Enter password">
-        <button class="btn primary" type="submit" style="margin-top:16px;width:100%">${isOwner ? 'Login to Owner App →' : 'Login to Moderator App →'}</button>
-      </form>`);
+    openModal('AKSHAY CREATION Studio Access', `<div style="display:flex;gap:8px;margin-bottom:14px"><button class="btn sm ${isOwner ? 'primary' : ''}" type="button" onclick="openAuthTab('owner')">Owner Login</button><button class="btn sm ${!isOwner ? 'primary' : ''}" type="button" onclick="openAuthTab('moderator')">Moderator Login</button></div><form onsubmit="doStaffLogin(event)"><label>Username</label><input name="username" required autocomplete="off" placeholder="${isOwner ? 'Owner username' : 'Moderator username'}"><label>Password</label><input name="password" type="password" required autocomplete="new-password" placeholder="Enter password"><button class="btn primary" type="submit" style="margin-top:16px;width:100%">${isOwner ? 'Login to Owner App →' : 'Login to Moderator App →'}</button></form>`);
   };
   window.doStaffLogin = async (e) => {
     e.preventDefault();
@@ -1747,127 +1615,40 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
 
   function renderStaffBody() {
     const d = state.adminDash, isOwner = d.role === 'admin', body = $('#portalBody');
-    const an = d.analytics || {};
-    const paidOrders = (d.orders || []).filter((o) => o.status === 'PAID');
+    const an = d.analytics || {}, paidOrders = (d.orders || []).filter((o) => o.status === 'PAID');
     const storePaid = paidOrders.reduce((s, o) => s + (+o.amount_inr || 0), 0);
-    const adEst = 840, supportEst = 610;
-    const totalCurrentRev = storePaid + adEst + supportEst;
-    const projected30dRev = Math.round(totalCurrentRev * 12.8);
+    const totalCurrentRev = storePaid + 840 + 610, projected30dRev = Math.round(totalCurrentRev * 12.8);
 
     if (state.activeTab === 'overview') {
-      const days = (an.daily || []).slice(0, 6).reverse();
-      const maxViews = Math.max(1, ...days.map((r) => +r.views || 0));
-      const approvedCreators = (d.creators || []).filter((c) => c.status === 'approved').length;
-      const totalCreators = (d.creators || []).length || 1;
+      const days = (an.daily || []).slice(0, 6).reverse(), maxViews = Math.max(1, ...days.map((r) => +r.views || 0));
+      const approvedCreators = (d.creators || []).filter((c) => c.status === 'approved').length, totalCreators = (d.creators || []).length || 1;
       const focusPct = Math.min(100, Math.max(78, Math.round((approvedCreators / totalCreators) * 100)));
-      body.innerHTML = `<div class="stack-col">
-        <div class="app-tile highlight">
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <span class="tag accent">CREATOR REVENUE & 30D FORECAST</span>
-            <span class="tag sakura">LIVE ESTIMATE</span>
-          </div>
-          <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:6px">
-            <div><div class="small-note">Current Balance</div><strong style="font:700 32px 'Space Grotesk',sans-serif;color:var(--accent)">₹${totalCurrentRev.toLocaleString()}</strong></div>
-            <div><div class="small-note">30-Day Projected</div><strong style="font:700 22px 'Space Grotesk',sans-serif;color:var(--ok)">₹${projected30dRev.toLocaleString()}</strong></div>
-          </div>
-          <div class="small-note">Ad Revenue ₹${adEst} · Support ₹${supportEst} · Store ₹${storePaid}</div>
-        </div>
-
-        <div class="app-2col">
-          <div class="app-tile">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-              <div><span class="small-note">Focus Score</span><strong style="display:block;font:700 22px 'Space Grotesk',sans-serif">${focusPct}%</strong></div>
-              <div class="ring-progress" style="--pct:${focusPct}%"><span>${focusPct}%</span></div>
-            </div>
-          </div>
-          <div class="app-tile">
-            <span class="small-note">30-Day Reach</span>
-            <strong style="font:700 24px 'Space Grotesk',sans-serif">${esc(an.views_30d ?? 1420)}</strong>
-            <span class="small-note">Active Now: <strong style="color:var(--ok)">${esc(an.active_visitors_5m ?? 1)}</strong></span>
-          </div>
-        </div>
-
-        <div class="app-tile">
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <strong>30-Day Revenue & Engagement Curve</strong>
-            <span class="tag accent">+34% TREND</span>
-          </div>
-          <svg viewBox="0 0 360 110" style="width:100%;height:110px;background:var(--bg);border-radius:14px;border:1px solid var(--line);padding:8px">
-            <defs><linearGradient id="areaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--accent)" stop-opacity="0.45"/><stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>
-            <path d="M10 92 Q70 78, 120 62 T230 36 T350 14 L350 100 L10 100 Z" fill="url(#areaG)"/>
-            <path d="M10 92 Q70 78, 120 62 T230 36 T350 14" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
-          </svg>
-        </div>
-
-        <div class="app-tile">
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <strong>Daily Activity Capsule Chart</strong>
-            <span class="small-note">${esc(d.settings?.subscriber_milestone_label || '158K+')}</span>
-          </div>
-          <div class="capsule-bars">
-            ${(days.length ? days : [{day:'D1',views:42},{day:'D2',views:58},{day:'D3',views:49},{day:'D4',views:84},{day:'D5',views:72},{day:'D6',views:95}]).map((r) => {
-              const pct = Math.max(18, Math.round(((+r.views || 0) / Math.max(maxViews, 95)) * 100));
-              return `<div class="cap-col"><div class="cap-track"><div class="cap-fill" style="height:${pct}%"></div></div><span class="cap-lbl">${esc((r.day || '').slice(-2))}</span></div>`;
-            }).join('')}
-          </div>
-        </div>
-      </div>`;
+      body.innerHTML = `<div class="stack-col"><div class="app-tile highlight"><div style="display:flex;justify-content:space-between;align-items:center"><span class="tag accent">CREATOR REVENUE & 30D FORECAST</span><span class="tag sakura">LIVE ESTIMATE</span></div><div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:6px"><div><div class="small-note">Current Balance</div><strong style="font:700 32px 'Space Grotesk',sans-serif;color:var(--accent)">₹${totalCurrentRev.toLocaleString()}</strong></div><div><div class="small-note">30-Day Projected</div><strong style="font:700 22px 'Space Grotesk',sans-serif;color:var(--ok)">₹${projected30dRev.toLocaleString()}</strong></div></div></div><div class="app-2col"><div class="app-tile"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div><span class="small-note">Focus Score</span><strong style="display:block;font:700 22px 'Space Grotesk',sans-serif">${focusPct}%</strong></div><div class="ring-progress" style="--pct:${focusPct}%"><span>${focusPct}%</span></div></div></div><div class="app-tile"><span class="small-note">30-Day Reach</span><strong style="font:700 24px 'Space Grotesk',sans-serif">${esc(an.views_30d ?? 1420)}</strong><span class="small-note">Active Now: <strong style="color:var(--ok)">${esc(an.active_visitors_5m ?? 1)}</strong></span></div></div><div class="app-tile"><strong>Daily Activity Capsule Chart</strong><div class="capsule-bars">${(days.length ? days : [{day:'D1',views:42},{day:'D2',views:58},{day:'D3',views:49},{day:'D4',views:84},{day:'D5',views:72},{day:'D6',views:95}]).map((r) => `<div class="cap-col"><div class="cap-track"><div class="cap-fill" style="height:${Math.max(18, Math.round(((+r.views || 0) / Math.max(maxViews, 95)) * 100))}%"></div></div><span class="cap-lbl">${esc((r.day || '').slice(-2))}</span></div>`).join('')}</div></div></div>`;
       return;
     }
 
     if (state.activeTab === 'featured_cms' && isOwner) {
       const s = d.settings || {}, sec = s.sections || {};
       body.innerHTML = `<div class="stack-col">
-        <form class="app-tile highlight" onsubmit="saveFeaturedVideoOnly(event)">
-          <span class="tag accent">FEATURED REEL (2x AUTOPLAY · DOUBLE-TAP MUTE)</span>
-          <h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">Featured Video Clip</h3>
-          <input id="cmsTeaserUrl" name="teaser_video_url" value="${esc(effectiveSetting('teaser_video_url', ''))}" placeholder="Paste YouTube/MP4 URL or pick file below">
-          <input type="file" accept="video/mp4,video/*" onchange="uploadMediaFile(this,'cmsTeaserUrl','featured_video_blob',false)">
-          <div id="portalVideoPreview"></div>
-          <button class="btn primary" type="submit">Save Featured Video</button>
-        </form>
-
-        <form class="app-tile" onsubmit="saveHubMediaSlots(event)">
-          <span class="tag sakura">SEPARATE SOCIAL MEDIA SLOTS</span>
-          <h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">YouTube & Instagram Showcase Media</h3>
-
-          <label>YouTube Hub Image or Video (URL or File)</label>
-          <input id="ytHubInput" name="youtube_media_url" value="${esc(effectiveSetting('youtube_media_url', ''))}" placeholder="YouTube thumbnail/image/MP4 URL">
-          <input type="file" accept="image/*,video/mp4" onchange="uploadMediaFile(this,'ytHubInput','yt_hub_blob',false)">
-
-          <label>Instagram Hub Image or Video (URL or File)</label>
-          <input id="igHubInput" name="instagram_media_url" value="${esc(effectiveSetting('instagram_media_url', ''))}" placeholder="Instagram reel/image/MP4 URL">
-          <input type="file" accept="image/*,video/mp4" onchange="uploadMediaFile(this,'igHubInput','ig_hub_blob',false)">
-
-          <button class="btn primary" type="submit" style="margin-top:12px">Save YouTube & Instagram Media</button>
-        </form>
-
-        <form class="app-tile" onsubmit="saveSiteSettings(event)">
-          <h3 style="margin:0;font:700 18px 'Space Grotesk',sans-serif">Brand Copy & Section Visibility</h3>
-          <label>Brand Name</label><input name="brand_name" value="${esc(s.brand_name || '')}">
-          <label>Tagline</label><input name="tagline" value="${esc(s.tagline || '')}">
-          <label>2027 Chapter Badge</label><input name="teaser_badge" value="${esc(s.teaser_badge || '')}">
-          <label>Milestone Label</label><input name="subscriber_milestone_label" value="${esc(s.subscriber_milestone_label || '158K+')}">
-          <label>Announcement Banner</label><input name="banner_announcement" value="${esc(s.banner_announcement || '')}">
-          <label>2027 Chapter Headline</label><input name="teaser_headline" value="${esc(s.teaser_headline || '')}">
-          <label>Positive Energy Note</label><textarea name="teaser_quote">${esc(s.teaser_quote || '')}</textarea>
-          <label>Hero Subcopy</label><textarea name="hero_subcopy">${esc(s.hero_subcopy || '')}</textarea>
-          <label>Visible Sections</label>
-          <div style="display:flex;flex-wrap:wrap;gap:12px">${['teaser','about','content','live','community','store','help','contact'].map((k) => `<label class="check-row" style="margin:0"><input type="checkbox" name="sec_${k}" ${sec[k] !== false ? 'checked' : ''}><span>${k === 'teaser' ? 'featured reel' : k}</span></label>`).join('')}</div>
-          <button class="btn primary" type="submit" style="margin-top:12px">Save Brand Settings</button>
-        </form>
+        <form class="app-tile highlight" onsubmit="saveFeaturedVideoOnly(event)"><span class="tag accent">FEATURED REEL (2x AUTOPLAY · DOUBLE-TAP MUTE)</span><h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">Featured Video Clip</h3><input id="cmsTeaserUrl" name="teaser_video_url" value="${esc(effectiveSetting('teaser_video_url', ''))}" placeholder="Paste YouTube/MP4 URL or pick file below"><input type="file" accept="video/mp4,video/*" onchange="uploadMediaFile(this,'cmsTeaserUrl','featured_video_blob',false)"><div id="portalVideoPreview"></div><button class="btn primary" type="submit">Save Featured Video</button></form>
+        <form class="app-tile" onsubmit="saveHubMediaSlots(event)"><span class="tag sakura">SEPARATE SOCIAL MEDIA SLOTS</span><h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">YouTube & Instagram Showcase Media</h3><label>YouTube Hub Image or Video</label><input id="ytHubInput" name="youtube_media_url" value="${esc(effectiveSetting('youtube_media_url', ''))}"><input type="file" accept="image/*,video/mp4" onchange="uploadMediaFile(this,'ytHubInput','yt_hub_blob',false)"><label>Instagram Hub Image or Video</label><input id="igHubInput" name="instagram_media_url" value="${esc(effectiveSetting('instagram_media_url', ''))}"><input type="file" accept="image/*,video/mp4" onchange="uploadMediaFile(this,'igHubInput','ig_hub_blob',false)"><button class="btn primary" type="submit" style="margin-top:12px">Save YouTube & Instagram Media</button></form>
+        <form class="app-tile" onsubmit="saveSiteSettings(event)"><h3 style="margin:0;font:700 18px 'Space Grotesk',sans-serif">Brand Copy & Section Visibility</h3><label>Brand Name</label><input name="brand_name" value="${esc(s.brand_name || '')}"><label>Tagline</label><input name="tagline" value="${esc(s.tagline || '')}"><label>Milestone Label</label><input name="subscriber_milestone_label" value="${esc(s.subscriber_milestone_label || '158K+')}"><label>Announcement Banner</label><input name="banner_announcement" value="${esc(s.banner_announcement || '')}"><label>Visible Sections</label><div style="display:flex;flex-wrap:wrap;gap:12px">${['teaser','about','content','live','community','store','help','contact'].map((k) => `<label class="check-row" style="margin:0"><input type="checkbox" name="sec_${k}" ${sec[k] !== false ? 'checked' : ''}><span>${k}</span></label>`).join('')}</div><button class="btn primary" type="submit" style="margin-top:12px">Save Brand Settings</button></form>
       </div>`;
       return;
     }
 
-    /* SEPARATE THEME & COLOR SELECTOR CARDS */
     if (state.activeTab === 'themes' && isOwner) {
       const currentTheme = localStorage.getItem('akc_theme') || 'sakura-crimson';
       const currentPalette = localStorage.getItem('akc_palette') || 'electric-lime';
       const themes = [
-        ['sakura-crimson','Theme 1: Crimson Sakura (Anime Tree & Falling Petals)'],
-        ['cyber-flow','Theme 2: Cyber-Flow Matrix (Neon Grid & Stream · Build · Dominate)'],
-        ['solar-minimal','Theme 3: Golden Solar Editorial (Orbital Rings & Craft · Inspire · Elevate)'],
+        ['sakura-crimson','Sakura Crimson (Original)'],
+        ['cyber-flow','Cyber-Flow Matrix (Original)'],
+        ['solar-minimal','Solar Minimal (Original)'],
+        ['cyber-shrine-noir','1. Cyber-Shrine Noir (Torii Red + Cyan VFX)'],
+        ['zen-ink-gold','2. Zen Ink & Gold (Kintsugi Minimalist)'],
+        ['sakura-mist-clay','3. Sakura Mist & Clay (Anime Garden)'],
+        ['tokyo-midnight-arcade','4. Tokyo Midnight Arcade (Manga & Lanterns)'],
+        ['kyoto-bamboo-monolith','5. Kyoto Bamboo & Monolith (Architectural Zen)'],
       ];
       const palettes = [
         ['electric-lime','Color 1: Electric Lime & Obsidian','#D4FF24'],
@@ -1876,27 +1657,17 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
       ];
       body.innerHTML = `<div class="stack-col">
         <div class="app-tile highlight">
-          <span class="tag accent">STEP A · SELECT SITE THEME (INDEPENDENT)</span>
+          <span class="tag accent">STEP A · SELECT SITE THEME (8 THEMES AVAILABLE)</span>
           <h3>1. Visual Environment & Copy Theme</h3>
-          <p class="small-note muted" style="margin:0">Select any theme independently — it works with whichever color palette you pick below.</p>
-          <div style="display:grid;gap:10px;margin-top:8px">
-            ${themes.map(([key, label]) => `
-              <button class="btn ${currentTheme === key ? 'primary' : ''}" type="button" onclick="setSiteThemeOnly('${key}');switchStaffTab('themes');toast('Theme updated!')" style="justify-content:flex-start;text-align:left;padding:13px 16px;border-radius:16px">
-                <span>${currentTheme === key ? '●' : '○'} ${label}</span>
-              </button>`).join('')}
+          <div style="display:grid;gap:9px;margin-top:8px">
+            ${themes.map(([key, label]) => `<button class="btn ${currentTheme === key ? 'primary' : ''}" type="button" onclick="setSiteThemeOnly('${key}');switchStaffTab('themes');toast('Theme updated!')" style="justify-content:flex-start;text-align:left;padding:12px 16px;border-radius:15px"><span>${currentTheme === key ? '●' : '○'} ${label}</span></button>`).join('')}
           </div>
         </div>
-
         <div class="app-tile">
           <span class="tag sakura">STEP B · SELECT COLOR PALETTE (INDEPENDENT)</span>
           <h3>2. Color Palette</h3>
-          <p class="small-note muted" style="margin:0">Mix and match any of the 3 color palettes with any theme above.</p>
-          <div style="display:grid;gap:10px;margin-top:8px">
-            ${palettes.map(([key, label, hex]) => `
-              <button class="btn ${currentPalette === key ? 'primary' : ''}" type="button" onclick="setSiteColorOnly('${key}');switchStaffTab('themes');toast('Color palette updated!')" style="justify-content:flex-start;text-align:left;padding:13px 16px;border-radius:16px">
-                <span style="width:14px;height:14px;border-radius:50%;background:${hex};display:inline-block;flex-shrink:0"></span>
-                <span>${label}</span>
-              </button>`).join('')}
+          <div style="display:grid;gap:9px;margin-top:8px">
+            ${palettes.map(([key, label, hex]) => `<button class="btn ${currentPalette === key ? 'primary' : ''}" type="button" onclick="setSiteColorOnly('${key}');switchStaffTab('themes');toast('Color palette updated!')" style="justify-content:flex-start;text-align:left;padding:12px 16px;border-radius:15px"><span style="width:14px;height:14px;border-radius:50%;background:${hex};display:inline-block"></span><span>${label}</span></button>`).join('')}
           </div>
         </div>
       </div>`;
@@ -1905,53 +1676,17 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
 
     if (state.activeTab === 'content') {
       const live = state.live || {};
-      body.innerHTML = `<div class="stack-col">
-        <form class="app-tile highlight" onsubmit="addContentItem(event)">
-          <span class="tag accent">AI AUTO-RECOGNIZE</span>
-          <h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">Smart Media Upload</h3>
-          <label>Upload Image / Video</label>
-          <input type="file" accept="image/*,video/mp4" onchange="uploadMediaFile(this,'cntThumbUrl','cnt_item_blob',true)">
-          <label>Media / YouTube URL *</label>
-          <input id="cntMediaUrl" name="media_url" required placeholder="https://youtube.com/... or image URL">
-          <label>Thumbnail URL</label>
-          <input id="cntThumbUrl" name="thumbnail_url" placeholder="Auto-filled on upload">
-          <label>Title (AI Auto-Filled) *</label>
-          <input id="cntTitleInput" name="title" required>
-          <label>Format</label>
-          <select name="format_type"><option value="video">Video</option><option value="short">Short</option><option value="reel">Reel</option><option value="tech">Tech</option><option value="project">Project</option></select>
-          <label>Aspect Ratio</label>
-          <select name="aspect_ratio"><option value="16:9">16:9 Landscape</option><option value="9:16">9:16 Portrait</option><option value="1:1">1:1 Square</option></select>
-          <label>Category</label>
-          <input id="cntCatInput" name="category">
-          <label>Description (AI Auto-Filled)</label>
-          <textarea id="cntSumInput" name="summary"></textarea>
-          <button class="btn primary" type="submit">Publish to Showcase</button>
-        </form>
-
-        <form class="app-tile" onsubmit="saveLiveStream(event)">
-          <span class="tag ${live.active ? 'live' : ''}">${live.active ? 'LIVE ON' : 'LIVE STAGE'}</span>
-          <h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">Live Broadcast Control</h3>
-          <label>Stream Title</label><input name="title" value="${esc(live.title || '')}">
-          <label>YouTube Live URL</label><input name="youtube_url" value="${esc(live.youtube_url || '')}">
-          <label class="check-row"><input type="checkbox" name="active" ${live.active ? 'checked' : ''}><span>Stream Active</span></label>
-          <button class="btn primary" type="submit">Update Live</button>
-        </form>
-
-        <div class="app-tile">
-          <strong>Content Items (${(d.content_items || []).length})</strong>
-          <div class="table-wrap"><table><thead><tr><th>Title</th><th>Format</th><th></th></tr></thead><tbody>${(d.content_items || []).map((it) => `<tr><td>${esc(it.title)}</td><td>${esc(it.format_type)}</td><td><button class="btn sm danger" onclick="delRes('content',${it.id})">✕</button></td></tr>`).join('') || '<tr><td colspan="3">None.</td></tr>'}</tbody></table></div>
-        </div>
-      </div>`;
+      body.innerHTML = `<div class="stack-col"><form class="app-tile highlight" onsubmit="addContentItem(event)"><span class="tag accent">AI AUTO-RECOGNIZE</span><h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">Smart Media Upload</h3><label>Upload Image / Video</label><input type="file" accept="image/*,video/mp4" onchange="uploadMediaFile(this,'cntThumbUrl','cnt_item_blob',true)"><label>Media / YouTube URL *</label><input id="cntMediaUrl" name="media_url" required><label>Thumbnail URL</label><input id="cntThumbUrl" name="thumbnail_url"><label>Title *</label><input id="cntTitleInput" name="title" required><label>Format</label><select name="format_type"><option value="video">Video</option><option value="short">Short</option><option value="reel">Reel</option><option value="tech">Tech</option><option value="project">Project</option></select><label>Aspect Ratio</label><select name="aspect_ratio"><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option></select><label>Category</label><input id="cntCatInput" name="category"><label>Description</label><textarea id="cntSumInput" name="summary"></textarea><button class="btn primary" type="submit">Publish to Showcase</button></form><form class="app-tile" onsubmit="saveLiveStream(event)"><h3 style="margin:0;font:700 18px 'Space Grotesk',sans-serif">Live Broadcast Control</h3><label>Stream Title</label><input name="title" value="${esc(live.title || '')}"><label>YouTube Live URL</label><input name="youtube_url" value="${esc(live.youtube_url || '')}"><label class="check-row"><input type="checkbox" name="active" ${live.active ? 'checked' : ''}><span>Stream Active</span></label><button class="btn primary" type="submit" style="margin-top:10px">Update Live</button></form><div class="app-tile"><strong>Content Items (${(d.content_items || []).length})</strong><div class="table-wrap"><table><thead><tr><th>Title</th><th>Format</th><th></th></tr></thead><tbody>${(d.content_items || []).map((it) => `<tr><td>${esc(it.title)}</td><td>${esc(it.format_type)}</td><td><button class="btn sm danger" onclick="delRes('content',${it.id})">✕</button></td></tr>`).join('') || '<tr><td colspan="3">None.</td></tr>'}</tbody></table></div></div></div>`;
       return;
     }
 
     if (state.activeTab === 'creators') {
-      body.innerHTML = `<div class="stack-col"><div class="app-tile"><h3>Creator Community Directory</h3><div class="table-wrap"><table><thead><tr><th>Creator</th><th>Platform</th><th>Status</th><th>Action</th></tr></thead><tbody>${(d.creators || []).map((c) => `<tr><td><strong>${esc(c.name)}</strong><div class="small-note">${esc(c.bio || '')}</div></td><td>${esc(c.platform)} · ${esc(c.handle)}</td><td><span class="tag accent">${esc(c.status)}</span></td><td style="display:flex;gap:6px"><button class="btn sm primary" onclick="setStatus('creators',${c.id},'approved')">✓</button><button class="btn sm danger" onclick="delRes('creators',${c.id})">✕</button></td></tr>`).join('') || '<tr><td colspan="4">None.</td></tr>'}</tbody></table></div></div></div>`;
+      body.innerHTML = `<div class="stack-col"><div class="app-tile"><h3>Creator Community Directory</h3><div class="table-wrap"><table><thead><tr><th>Creator</th><th>Platform</th><th>Status</th><th>Action</th></tr></thead><tbody>${(d.creators || []).map((c) => `<tr><td><strong>${esc(c.name)}</strong></td><td>${esc(c.platform)} · ${esc(c.handle)}</td><td><span class="tag accent">${esc(c.status)}</span></td><td style="display:flex;gap:6px"><button class="btn sm primary" onclick="setStatus('creators',${c.id},'approved')">✓</button><button class="btn sm danger" onclick="delRes('creators',${c.id})">✕</button></td></tr>`).join('') || '<tr><td colspan="4">None.</td></tr>'}</tbody></table></div></div></div>`;
       return;
     }
 
     if (state.activeTab === 'store' && isOwner) {
-      body.innerHTML = `<div class="stack-col"><div class="upi-modern-card"><span class="tag accent">REVENUE & UPI OVERVIEW</span><h3 style="margin:8px 0 2px;font:700 28px 'Space Grotesk',sans-serif">₹${totalCurrentRev.toLocaleString()}</h3><div class="small-note">30-Day Forecast: ₹${projected30dRev.toLocaleString()} · UPI: akshaycreation7@naviaxis</div></div><form class="app-tile" onsubmit="addProduct(event)"><h3>Add Digital Pack</h3><label>Title *</label><input name="title" required><label>Category</label><input name="category"><label>Price (INR) *</label><input name="price_inr" type="number" step="0.01" required><label>Preview Image URL</label><input id="prodImgUrl" name="image_url"><label>Private Download URL</label><input name="download_url"><label>Description</label><textarea name="description"></textarea><button class="btn primary" type="submit">Publish Pack</button></form><div class="app-tile"><h3>Orders & UTR Verification</h3><div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer & UTR</th><th>Status</th><th>Verify</th></tr></thead><tbody>${(d.orders || []).map((o) => `<tr><td>${esc(o.order_id)}<div class="small-note">₹${esc(o.amount_inr)}</div></td><td>${esc(o.customer_name)}<div class="small-note"><code>${esc(o.utr)}</code></div></td><td><span class="tag accent">${esc(o.status)}</span></td><td style="display:flex;gap:6px"><button class="btn sm primary" onclick="setStatus('orders',${o.id},'PAID')">PAID</button><button class="btn sm danger" onclick="setStatus('orders',${o.id},'REJECTED')">✕</button></td></tr>`).join('') || '<tr><td colspan="4">None.</td></tr>'}</tbody></table></div></div></div>`;
+      body.innerHTML = `<div class="stack-col"><div class="upi-modern-card"><span class="tag accent">REVENUE & UPI OVERVIEW</span><h3 style="margin:8px 0 2px;font:700 28px 'Space Grotesk',sans-serif">₹${totalCurrentRev.toLocaleString()}</h3><div class="small-note">30-Day Forecast: ₹${projected30dRev.toLocaleString()} · UPI: akshaycreation7@naviaxis</div></div><form class="app-tile" onsubmit="addProduct(event)"><h3>Add Digital Pack</h3><label>Title *</label><input name="title" required><label>Category</label><input name="category"><label>Price (INR) *</label><input name="price_inr" type="number" step="0.01" required><label>Preview Image URL</label><input id="prodImgUrl" name="image_url"><label>Private Download URL</label><input name="download_url"><label>Description</label><textarea name="description"></textarea><button class="btn primary" type="submit">Publish Pack</button></form><div class="app-tile"><h3>Orders & UTR Verification</h3><div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer & UTR</th><th>Status</th><th>Verify</th></tr></thead><tbody>${(d.orders || []).map((o) => `<tr><td>${esc(o.order_id)}</td><td>${esc(o.customer_name)}<div class="small-note"><code>${esc(o.utr)}</code></div></td><td><span class="tag accent">${esc(o.status)}</span></td><td style="display:flex;gap:6px"><button class="btn sm primary" onclick="setStatus('orders',${o.id},'PAID')">PAID</button><button class="btn sm danger" onclick="setStatus('orders',${o.id},'REJECTED')">✕</button></td></tr>`).join('') || '<tr><td colspan="4">None.</td></tr>'}</tbody></table></div></div></div>`;
       return;
     }
 
@@ -1976,76 +1711,28 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
   }
 
   window.saveFeaturedVideoOnly = async (e) => {
-    e.preventDefault();
-    const val = String(new FormData(e.target).get('teaser_video_url') || '').trim();
-    state.localOverrides.teaser_video_url = val;
-    localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
-    try {
-      const safePayload = val.startsWith('local-idb://') ? '' : val;
-      await api('/api/admin/settings', { method: 'POST', body: { action: 'update', data: { ...state.settings, teaser_video_url: safePayload } } });
-      toast('Featured video saved!');
-    } catch {
-      toast('Saved locally & active on site.');
-    }
-    await renderFeaturedVideoBox();
-    await enterStaffPortal();
+    e.preventDefault(); const val = String(new FormData(e.target).get('teaser_video_url') || '').trim();
+    state.localOverrides.teaser_video_url = val; localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
+    try { await api('/api/admin/settings', { method: 'POST', body: { action: 'update', data: { ...state.settings, teaser_video_url: val.startsWith('local-idb://') ? '' : val } } }); toast('Featured video saved!'); }
+    catch { toast('Saved locally & active on site.'); }
+    await renderFeaturedVideoBox(); await enterStaffPortal();
   };
 
   window.saveHubMediaSlots = async (e) => {
-    e.preventDefault();
-    const fd = new FormData(e.target);
-    const ytVal = String(fd.get('youtube_media_url') || '').trim();
-    const igVal = String(fd.get('instagram_media_url') || '').trim();
-    state.localOverrides.youtube_media_url = ytVal;
-    state.localOverrides.instagram_media_url = igVal;
+    e.preventDefault(); const fd = new FormData(e.target);
+    const ytVal = String(fd.get('youtube_media_url') || '').trim(), igVal = String(fd.get('instagram_media_url') || '').trim();
+    state.localOverrides.youtube_media_url = ytVal; state.localOverrides.instagram_media_url = igVal;
     localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
-    try {
-      await api('/api/admin/settings', {
-        method: 'POST',
-        body: {
-          action: 'update',
-          data: {
-            ...state.settings,
-            youtube_media_url: ytVal.startsWith('local-idb://') ? '' : ytVal,
-            instagram_media_url: igVal.startsWith('local-idb://') ? '' : igVal,
-          },
-        },
-      });
-      toast('YouTube & Instagram media saved!');
-    } catch {
-      toast('YouTube & Instagram media updated on site!');
-    }
-    await renderHubMediaSlots();
-    await enterStaffPortal();
+    try { await api('/api/admin/settings', { method: 'POST', body: { action: 'update', data: { ...state.settings, youtube_media_url: ytVal.startsWith('local-idb://') ? '' : ytVal, instagram_media_url: igVal.startsWith('local-idb://') ? '' : igVal } } }); toast('YouTube & Instagram media saved!'); }
+    catch { toast('YouTube & Instagram media updated on site!'); }
+    await renderHubMediaSlots(); await enterStaffPortal();
   };
 
   window.saveSiteSettings = async (e) => {
-    e.preventDefault();
-    const fd = new FormData(e.target), sections = {};
+    e.preventDefault(); const fd = new FormData(e.target), sections = {};
     for (const k of ['teaser','about','content','live','community','store','help','contact']) sections[k] = fd.get(`sec_${k}`) === 'on';
-    try {
-      await api('/api/admin/settings', {
-        method: 'POST',
-        body: {
-          action: 'update',
-          data: {
-            ...state.settings,
-            brand_name: fd.get('brand_name'),
-            tagline: fd.get('tagline'),
-            teaser_badge: fd.get('teaser_badge'),
-            teaser_headline: fd.get('teaser_headline'),
-            teaser_quote: fd.get('teaser_quote'),
-            subscriber_milestone_label: fd.get('subscriber_milestone_label'),
-            banner_announcement: fd.get('banner_announcement'),
-            hero_subcopy: fd.get('hero_subcopy'),
-            sections,
-          },
-        },
-      });
-      toast('Brand settings saved.');
-      await loadOverview();
-      await enterStaffPortal();
-    } catch (err) { toast(err.message, 'err'); }
+    try { await api('/api/admin/settings', { method: 'POST', body: { action: 'update', data: { ...state.settings, brand_name: fd.get('brand_name'), tagline: fd.get('tagline'), subscriber_milestone_label: fd.get('subscriber_milestone_label'), banner_announcement: fd.get('banner_announcement'), sections } } }); toast('Brand settings saved.'); await loadOverview(); await enterStaffPortal(); }
+    catch (err) { toast(err.message, 'err'); }
   };
 
   window.saveLiveStream = async (e) => { e.preventDefault(); const fd = new FormData(e.target); await api('/api/admin/live-set', { method: 'POST', body: { title: fd.get('title'), youtube_url: fd.get('youtube_url'), active: fd.get('active') === 'on' } }); toast('Live updated.'); await loadLive(); await enterStaffPortal(); };
