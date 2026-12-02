@@ -10,12 +10,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <style>
 :root{
   --bg:#060913;
   --bg-elev:#0b101e;
   --surface:#0d1324;
-  --surface-2:#121a30;
+  --surface-2:#121b33;
   --text:#f5f7fc;
   --silver:#a3b1c6;
   --muted:#7e8da4;
@@ -24,7 +27,7 @@
   --blue:#4f8cff;
   --violet:#7c6cff;
   --line:rgba(163,177,198,.14);
-  --line-strong:rgba(229,193,123,.34);
+  --line-strong:rgba(229,193,123,.36);
   --ok:#38d399;
   --err:#ff8585;
   --max:1220px;
@@ -32,6 +35,8 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
 body{
   margin:0;
   background:var(--bg);
@@ -40,41 +45,51 @@ body{
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
 }
-.cinematic-backdrop{
-  position:fixed;inset:0;pointer-events:none;z-index:-2;
-  background:
-    radial-gradient(920px 540px at 14% 8%, rgba(79,140,255,.16), transparent 62%),
-    radial-gradient(800px 520px at 86% 20%, rgba(124,108,255,.14), transparent 60%),
-    radial-gradient(720px 480px at 52% 90%, rgba(229,193,123,.08), transparent 65%),
-    linear-gradient(180deg, #060913 0%, #070b18 55%, #050811 100%);
+.webgl-bg{
+  position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2;
 }
-.particle-canvas{
-  position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:.55;
+.cinematic-overlay{
+  position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+    radial-gradient(940px 540px at 14% 8%, rgba(79,140,255,.15), transparent 62%),
+    radial-gradient(820px 520px at 86% 20%, rgba(124,108,255,.13), transparent 60%),
+    linear-gradient(180deg, rgba(6,9,19,.55) 0%, rgba(7,11,24,.72) 55%, rgba(5,8,17,.92) 100%);
 }
 a{color:inherit;text-decoration:none}
-img,video,iframe{max-width:100%;display:block}
+img,video,iframe,canvas{max-width:100%;display:block}
 button,input,select,textarea{font:inherit;color:var(--text)}
 .wrap{width:min(var(--max),calc(100% - 40px));margin:0 auto}
 
-/* Kinetic Splash Curtain (inspired by video_1, skippable & quick) */
-.splash-curtain{
+/* Custom Magnetic Cursor & Follower (desktop pointer devices) */
+.cursor-dot,.cursor-ring{
+  position:fixed;top:0;left:0;pointer-events:none;z-index:260;
+  border-radius:50%;transform:translate(-50%,-50%);
+  opacity:0;transition:opacity .25s ease,width .22s ease,height .22s ease,border-color .22s ease,background .22s ease;
+}
+.cursor-dot{width:7px;height:7px;background:var(--gold)}
+.cursor-ring{
+  width:34px;height:34px;border:1px solid rgba(229,193,123,.55);
+  background:rgba(229,193,123,.04);
+}
+body.has-cursor .cursor-dot,body.has-cursor .cursor-ring{opacity:1}
+body.cursor-hover .cursor-ring{
+  width:52px;height:52px;border-color:var(--gold);background:rgba(229,193,123,.12);
+}
+@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){
+  .cursor-dot,.cursor-ring{display:none!important}
+}
+
+/* Page Transition Wipe / Splash Curtain */
+.wipe-curtain{
   position:fixed;inset:0;z-index:250;background:#05070f;
   display:grid;place-items:center;padding:24px;
-  transition:opacity .55s ease, visibility .55s ease;
+  clip-path:inset(0 0 0 0);
+  transition:clip-path .75s cubic-bezier(.77,0,.175,1), opacity .45s ease;
 }
-.splash-curtain.done{opacity:0;visibility:hidden;pointer-events:none}
-.splash-stage{text-align:center;max-width:680px}
-.splash-dot{
-  width:12px;height:12px;border-radius:50%;margin:0 auto 18px;
-  background:var(--gold);box-shadow:0 0 28px var(--gold);
-  animation:pulseDot 1.2s ease-in-out infinite;
-}
-.splash-word{
-  font:700 clamp(34px,7vw,76px)/1 'Space Grotesk',sans-serif;
-  letter-spacing:-.04em;margin:0;
-}
-.splash-sub{color:var(--silver);font-size:12px;letter-spacing:.22em;text-transform:uppercase;margin-top:12px}
-@keyframes pulseDot{0%,100%{transform:scale(.9);opacity:.7}50%{transform:scale(1.25);opacity:1}}
+.wipe-curtain.done{clip-path:inset(0 0 100% 0);pointer-events:none}
+.wipe-inner{text-align:center}
+.wipe-word{font:700 clamp(32px,7vw,74px)/1 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:0}
+.wipe-sub{color:var(--gold);font-size:11px;letter-spacing:.26em;text-transform:uppercase;margin-top:12px}
 
 .eyebrow{
   display:inline-flex;align-items:center;gap:8px;
@@ -96,24 +111,40 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 }
 .tag.gold{border-color:var(--line-strong);background:var(--gold-soft);color:var(--gold)}
 .tag.live{border-color:rgba(56,211,153,.4);background:rgba(56,211,153,.12);color:var(--ok)}
-.btn{
+
+/* Text Mask & Blur-to-Sharp Reveals */
+.mask-line{overflow:hidden;display:block}
+.blur-reveal{
+  opacity:0;filter:blur(10px);transform:translateY(16px);
+  transition:opacity .7s cubic-bezier(.22,1,.36,1),filter .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);
+}
+.blur-reveal.in{opacity:1;filter:blur(0);transform:none}
+.stagger-item{
+  opacity:0;transform:translateY(18px);
+  transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1);
+}
+.stagger-item.in{opacity:1;transform:none}
+
+/* Magnetic Buttons */
+.btn,.mag-icon{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
   padding:12px 20px;border-radius:999px;border:1px solid var(--line);
   background:rgba(255,255,255,.04);color:var(--text);font-size:13px;font-weight:600;
-  cursor:pointer;transition:transform .24s ease,border-color .24s ease,background .24s ease,box-shadow .24s ease;
+  cursor:pointer;will-change:transform;
+  transition:transform .2s cubic-bezier(.22,1,.36,1),border-color .24s ease,background .24s ease,box-shadow .24s ease;
 }
-.btn:hover{transform:translateY(-2px);border-color:rgba(229,193,123,.48);background:rgba(255,255,255,.08)}
+.btn:hover,.mag-icon:hover{border-color:rgba(229,193,123,.5);background:rgba(255,255,255,.08)}
 .btn.primary{
   background:linear-gradient(125deg,#e5c17b 0%,#cfa252 55%,#9b7838 100%);
   color:#070a12;border:0;box-shadow:0 10px 28px rgba(229,193,123,.22);
 }
-.btn.primary:hover{box-shadow:0 14px 34px rgba(229,193,123,.34)}
 .btn.accent{
   background:linear-gradient(125deg,rgba(79,140,255,.26),rgba(124,108,255,.26));
   border-color:rgba(124,108,255,.45);
 }
 .btn.sm{padding:8px 14px;font-size:12px}
 .btn.danger{border-color:rgba(255,133,133,.35);color:var(--err)}
+.mag-icon{width:38px;height:38px;padding:0;font-size:13px}
 
 .announcement{
   background:linear-gradient(90deg,rgba(79,140,255,.14),rgba(229,193,123,.16),rgba(124,108,255,.14));
@@ -135,91 +166,81 @@ button,input,select,textarea{font:inherit;color:var(--text)}
   background:linear-gradient(145deg,rgba(229,193,123,.22),rgba(79,140,255,.18));
   border:1px solid var(--line-strong);color:var(--gold);font-weight:700;font-size:13px;
 }
-.nav-links{display:flex;align-items:center;gap:18px;font-size:12px;font-weight:500;color:var(--silver);flex-wrap:wrap}
+.nav-links{display:flex;align-items:center;gap:16px;font-size:12px;font-weight:500;color:var(--silver);flex-wrap:wrap}
 .nav-links a:hover{color:var(--text)}
 .nav-actions{display:flex;align-items:center;gap:9px;flex-shrink:0}
 .burger{
   display:none;width:40px;height:40px;border-radius:11px;
   border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:18px;cursor:pointer;
 }
-.drawer{
-  display:none;padding:16px 20px 22px;background:var(--bg-elev);
-  border-bottom:1px solid var(--line);
-}
+.drawer{display:none;padding:16px 20px 22px;background:var(--bg-elev);border-bottom:1px solid var(--line)}
 .drawer.open{display:grid;gap:11px}
 
-/* Hero + Anime/Cinematic Character Stage */
-.hero{padding:58px 0 68px;position:relative}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center}
+/* Hero + 3D Tilt Profile Card */
+.hero{padding:54px 0 64px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:46px;align-items:center}
 .hero h1{
   font:700 clamp(44px,6.8vw,84px)/.95 'Space Grotesk',sans-serif;
-  letter-spacing:-.045em;margin:16px 0 16px;
+  letter-spacing:-.045em;margin:14px 0 14px;
 }
 .hero-tagline{
   font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(24px,3vw,34px);
-  color:var(--gold);margin:0 0 14px;line-height:1.15;
+  color:var(--gold);margin:0 0 12px;line-height:1.15;
 }
 .hero-sub{max-width:560px;color:var(--silver);font-size:16px;margin:0}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.hero-socials{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px;font-size:12px;color:var(--silver)}
-.hero-socials a:hover{color:var(--gold)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero-socials{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px;font-size:12px;color:var(--silver)}
 .hero-kpis{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
-  margin-top:30px;max-width:560px;
+  margin-top:28px;max-width:560px;
 }
 .kpi-box{padding:14px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
 .kpi-box b{display:block;font:700 22px/1.1 'Space Grotesk',sans-serif}
 .kpi-box span{display:block;font-size:11px;color:var(--muted);margin-top:4px}
 
-/* Character & Real Photo Stage */
-.character-stage{
+.tilt-shell{perspective:1100px;max-width:460px;width:100%;margin:0 auto}
+.tilt-card{
   position:relative;border-radius:28px;padding:14px;
-  background:linear-gradient(155deg,rgba(229,193,123,.28),rgba(79,140,255,.16) 48%,rgba(11,16,30,.96) 100%);
+  background:linear-gradient(155deg,rgba(229,193,123,.3),rgba(79,140,255,.16) 48%,rgba(11,16,30,.96) 100%);
   box-shadow:0 32px 84px rgba(0,0,0,.65);
+  transform-style:preserve-3d;
+  transition:transform .22s cubic-bezier(.22,1,.36,1);
 }
-.character-frame{
+.tilt-frame{
   position:relative;border-radius:20px;overflow:hidden;
-  aspect-ratio:4/5;background:var(--surface-2);
+  aspect-ratio:4/5;background:var(--surface-2);transform:translateZ(18px);
 }
-.character-frame img{
-  width:100%;height:100%;object-fit:cover;object-position:center top;
-  transition:transform .55s cubic-bezier(.22,1,.36,1),filter .45s ease;
+.tilt-frame img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.tilt-frame.anime-aura img{
+  filter:contrast(1.12) saturate(1.14) drop-shadow(0 0 18px rgba(79,140,255,.28));
 }
-.character-frame.anime-aura img{
-  filter:contrast(1.12) saturate(1.14) drop-shadow(0 0 18px rgba(79,140,255,.25));
-}
-.character-stage:hover .character-frame img{transform:scale(1.025)}
-.anime-hud{
+.tilt-glare{
   position:absolute;inset:0;pointer-events:none;
-  background:
-    linear-gradient(180deg, rgba(6,9,19,.06) 0%, rgba(6,9,19,.16) 54%, rgba(6,9,19,.92) 100%),
-    radial-gradient(circle at 82% 16%, rgba(124,108,255,.22), transparent 44%);
+  background:linear-gradient(180deg,rgba(6,9,19,.05) 0%,rgba(6,9,19,.18) 54%,rgba(6,9,19,.92) 100%);
 }
-.hud-ring{
-  position:absolute;top:16px;right:16px;display:flex;gap:8px;align-items:center;pointer-events:auto;
-}
-.hud-badge{
-  position:absolute;top:18px;left:18px;
-  padding:6px 11px;border-radius:999px;
-  background:rgba(6,9,19,.72);border:1px solid var(--line-strong);
+.tilt-badge{
+  position:absolute;top:16px;left:16px;padding:6px 11px;border-radius:999px;
+  background:rgba(6,9,19,.74);border:1px solid var(--line-strong);
   font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);
 }
-.character-caption{
+.tilt-actions{position:absolute;top:14px;right:14px}
+.tilt-caption{
   position:absolute;left:18px;right:18px;bottom:18px;z-index:2;
   display:flex;align-items:flex-end;justify-content:space-between;gap:12px;
 }
-.character-caption h2{margin:4px 0 0;font:700 22px/1.1 'Space Grotesk',sans-serif}
+.tilt-caption h2{margin:4px 0 0;font:700 22px/1.1 'Space Grotesk',sans-serif}
 
-/* Kinetic Strip & Numbered Rows (inspired by video_1 & video_2) */
-.kinetic-strip{
+/* Kinetic Typography & Brand Marquee */
+.marquee-band{
   border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  background:rgba(13,19,36,.72);overflow:hidden;padding:13px 0;
+  background:rgba(13,19,36,.75);overflow:hidden;padding:13px 0;
 }
 .marquee-track{
   display:flex;gap:34px;white-space:nowrap;width:max-content;
   animation:marquee 24s linear infinite;
   font:600 12px/1 'Space Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--silver);
 }
+.marquee-track.slow{animation-duration:34s;color:var(--muted)}
 .marquee-track span strong{color:var(--gold)}
 @keyframes marquee{to{transform:translateX(-50%)}}
 
@@ -228,13 +249,31 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .sec-head h2{font:600 clamp(30px,4.4vw,50px)/1.06 'Space Grotesk',sans-serif;letter-spacing:-.035em;margin:10px 0 8px}
 .sec-head p{max-width:600px;color:var(--silver);margin:0}
 
-.chapter-row{
-  display:grid;grid-template-columns:72px 1fr auto;gap:18px;align-items:center;
-  padding:20px 22px;border-radius:18px;background:var(--surface);border:1px solid var(--line);
-  margin-bottom:12px;transition:transform .24s ease,border-color .24s ease;
+/* Bento Grid with Micro-Animations */
+.bento-grid{
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;
 }
-.chapter-row:hover{transform:translateX(4px);border-color:var(--line-strong)}
-.chapter-num{font:700 22px/1 'Space Grotesk',sans-serif;color:var(--gold)}
+.bento-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;position:relative;overflow:hidden;
+  transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease;
+}
+.bento-card:hover{transform:translateY(-4px);border-color:var(--line-strong)}
+.bento-span-7{grid-column:span 7}
+.bento-span-5{grid-column:span 5}
+.bento-span-4{grid-column:span 4}
+.bento-span-8{grid-column:span 8}
+
+/* Horizontal Scroll Gallery */
+.h-gallery{
+  display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding-bottom:14px;scrollbar-width:thin;
+}
+.h-slide{
+  flex:0 0 min(380px,82vw);scroll-snap-align:start;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;
+}
 
 .card{
   background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
@@ -245,12 +284,7 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 
-.about-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:38px;align-items:start}
-.about-portrait{border-radius:22px;overflow:hidden;aspect-ratio:1/1;border:1px solid var(--line);background:var(--surface-2)}
-.about-portrait img{width:100%;height:100%;object-fit:cover;object-position:center top}
-.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.pill{padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--silver);background:rgba(255,255,255,.02)}
-
+/* Hover Video Preview / Inline Video Reveal */
 .media-thumb{
   border-radius:14px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line);
   margin-bottom:14px;position:relative;
@@ -258,7 +292,9 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .media-thumb.ratio-16-9{aspect-ratio:16/9}
 .media-thumb.ratio-9-16{aspect-ratio:9/16;max-height:360px;margin-inline:auto}
 .media-thumb.ratio-1-1{aspect-ratio:1/1}
-.media-thumb img,.media-thumb iframe{width:100%;height:100%;object-fit:cover;border:0}
+.media-thumb img,.media-thumb video,.media-thumb iframe{width:100%;height:100%;object-fit:cover;border:0}
+.media-thumb video.hover-vid{position:absolute;inset:0;opacity:0;transition:opacity .28s ease}
+.media-thumb:hover video.hover-vid{opacity:1}
 
 .poll-opt{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -315,53 +351,52 @@ th{color:var(--gold);font-size:11px;text-transform:uppercase;letter-spacing:.08e
 }
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
-.reveal.in{opacity:1;transform:none}
-
 footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);font-size:12.5px}
 .foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
 
 @media(max-width:960px){
-  .hero-grid,.about-grid,.grid-3,.grid-4{grid-template-columns:1fr 1fr}
-  .hero-grid,.about-grid{grid-template-columns:1fr}
-  .character-stage{max-width:440px;margin:0 auto}
+  .hero-grid,.grid-3,.grid-4{grid-template-columns:1fr 1fr}
+  .hero-grid{grid-template-columns:1fr}
+  .bento-span-7,.bento-span-5,.bento-span-4,.bento-span-8{grid-column:span 12}
 }
 @media(max-width:780px){
   .nav-links{display:none}
   .nav-actions .hide-sm{display:none}
   .burger{display:grid;place-items:center}
   .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
-  .chapter-row{grid-template-columns:52px 1fr;gap:12px}
-  .chapter-row .btn{grid-column:1/-1;justify-self:start}
   .hero-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .kpi-box{padding:11px}
   .kpi-box b{font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  .splash-curtain{display:none}
-  .reveal{opacity:1;transform:none}
+  .wipe-curtain{display:none}
+  .blur-reveal,.stagger-item{opacity:1;filter:none;transform:none}
 }
 </style>
 </head>
 <body>
-<!-- KINETIC INTRO CURTAIN -->
-<div class="splash-curtain" id="splashCurtain" onclick="dismissSplash()">
-  <div class="splash-stage">
-    <div class="splash-dot"></div>
-    <p class="splash-word gold-grad" id="splashWord">AKSHAY CREATION</p>
-    <div class="splash-sub">CREATE · CONNECT · GROW · TAP TO ENTER</div>
+<!-- CUSTOM MAGNETIC CURSOR & FOLLOWER -->
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+<!-- PAGE TRANSITION WIPE / INTRO CURTAIN -->
+<div class="wipe-curtain" id="wipeCurtain" onclick="dismissWipe()">
+  <div class="wipe-inner">
+    <p class="wipe-word gold-grad" id="wipeWord">AKSHAY CREATION</p>
+    <div class="wipe-sub">CREATE · CONNECT · GROW · ENTER</div>
   </div>
 </div>
 
-<canvas class="particle-canvas" id="particleCanvas" aria-hidden="true"></canvas>
-<div class="cinematic-backdrop" aria-hidden="true"></div>
+<!-- WEBGL / CANVAS ATMOSPHERIC FIELD -->
+<canvas class="webgl-bg" id="webglCanvas" aria-hidden="true"></canvas>
+<div class="cinematic-overlay" aria-hidden="true"></div>
 
 <div class="announcement" id="announcementBar"></div>
 
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#home" onclick="showPublicSite()">
+    <a class="brand magnetic" href="#home" onclick="showPublicSite()">
       <span class="brand-mark" id="brandMark">AC</span>
       <span id="brandTitle">AKSHAY CREATION</span>
     </a>
@@ -369,6 +404,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
     <nav class="nav-links" aria-label="Primary navigation">
       <a href="#about" onclick="showPublicSite()">About</a>
       <a href="#content" onclick="showPublicSite()">Content</a>
+      <a href="#gallery" onclick="showPublicSite()">Gallery</a>
       <a href="#community" onclick="showPublicSite()">Creator Community</a>
       <a href="#store" onclick="showPublicSite()">Digital Store</a>
       <a href="#help" onclick="showPublicSite()">Community Help</a>
@@ -377,8 +413,8 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
     </nav>
 
     <div class="nav-actions">
-      <button class="btn sm accent" id="portalNavBtn" onclick="openPortalModal()">Portal / Sign In</button>
-      <button class="btn sm primary hide-sm" onclick="openAuthTab('member','register')">Join</button>
+      <button class="btn sm accent magnetic" id="portalNavBtn" onclick="openPortalModal()">Portal / Sign In</button>
+      <button class="btn sm primary hide-sm magnetic" onclick="openAuthTab('member','register')">Join</button>
       <button class="burger" id="burgerBtn" aria-label="Toggle menu">☰</button>
     </div>
   </div>
@@ -387,6 +423,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
     <a href="#home" onclick="closeDrawer();showPublicSite()">Home</a>
     <a href="#about" onclick="closeDrawer();showPublicSite()">About</a>
     <a href="#content" onclick="closeDrawer();showPublicSite()">Content</a>
+    <a href="#gallery" onclick="closeDrawer();showPublicSite()">Gallery</a>
     <a href="#community" onclick="closeDrawer();showPublicSite()">Creator Community</a>
     <a href="#store" onclick="closeDrawer();showPublicSite()">Digital Store</a>
     <a href="#help" onclick="closeDrawer();showPublicSite()">Community Help</a>
@@ -415,32 +452,35 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
 
 <!-- PUBLIC SITE -->
 <main id="publicMain">
-  <!-- HERO -->
+  <!-- CINEMATIC HERO + 3D TILT CREATOR CARD -->
   <section class="hero" id="home">
     <div class="wrap hero-grid">
       <div>
-        <div class="eyebrow" id="heroEyebrow">CREATOR BRAND · KERALA, INDIA</div>
-        <h1 id="heroHeadline"><span class="gold-grad">CREATE. CONNECT. GROW.</span></h1>
-        <p class="hero-tagline" id="heroTagline">Create Connect Grow</p>
-        <p class="hero-sub" id="heroSubcopy">Creative videos, entertainment, technology, and trending ideas built in Kerala for a global community.</p>
+        <div class="eyebrow blur-reveal" id="heroEyebrow">CREATOR BRAND · KERALA, INDIA</div>
+        <h1 id="heroHeadline">
+          <span class="mask-line"><span class="gold-grad split-word">CREATE.</span></span>
+          <span class="mask-line"><span class="gold-grad split-word">CONNECT.</span></span>
+          <span class="mask-line"><span class="gold-grad split-word">GROW.</span></span>
+        </h1>
+        <p class="hero-tagline blur-reveal" id="heroTagline">Create Connect Grow</p>
+        <p class="hero-sub blur-reveal" id="heroSubcopy">Creative videos, entertainment, technology, and trending ideas built in Kerala for a global community.</p>
 
         <div class="hero-cta">
-          <a class="btn primary" id="heroYtBtn" href="https://youtube.com/@akshaycreationshorts" target="_blank" rel="noopener">Explore Portfolio ↗</a>
-          <a class="btn" href="#connect">Collaborate</a>
-          <button class="btn accent" onclick="openPortalModal()">Portal / Sign In</button>
+          <a class="btn primary magnetic" id="heroYtBtn" href="https://youtube.com/@akshaycreationshorts" target="_blank" rel="noopener">Explore Portfolio ↗</a>
+          <a class="btn magnetic" href="#connect">Collaborate</a>
+          <button class="btn accent magnetic" onclick="openPortalModal()">Portal / Sign In</button>
         </div>
 
         <div class="hero-socials">
-          <a id="linkYt" href="https://youtube.com/@akshaycreationshorts" target="_blank" rel="noopener">YouTube ↗</a>
-          <span>·</span>
-          <a id="linkIg" href="https://www.instagram.com/akshaycreation_offl" target="_blank" rel="noopener">@akshaycreation_offl ↗</a>
-          <span>·</span>
-          <a id="linkTree" href="https://linktr.ee/collab.akshaycreation" target="_blank" rel="noopener">Linktree ↗</a>
+          <a class="mag-icon" id="linkYt" href="https://youtube.com/@akshaycreationshorts" target="_blank" rel="noopener" aria-label="YouTube">▶</a>
+          <a class="mag-icon" id="linkIg" href="https://www.instagram.com/akshaycreation_offl" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
+          <a class="mag-icon" id="linkTree" href="https://linktr.ee/collab.akshaycreation" target="_blank" rel="noopener" aria-label="Linktree">⌁</a>
+          <span class="small-note">@akshaycreation_offl · Kerala → World</span>
         </div>
 
         <div class="hero-kpis">
           <div class="kpi-box">
-            <b id="kpiSubs">150K+</b>
+            <b class="roll-num" data-target="150" data-suffix="K+" id="kpiSubs">150K+</b>
             <span id="kpiSubsLabel">YouTube milestone</span>
           </div>
           <div class="kpi-box">
@@ -454,35 +494,37 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
         </div>
       </div>
 
-      <!-- REAL CREATOR PORTRAIT WITH ANIME / EDITORIAL STAGE TOGGLE -->
-      <div class="character-stage reveal" id="heroParallax">
-        <div class="character-frame anime-aura" id="heroCharacterFrame">
-          <img id="heroPortrait" src="/akshay-portrait.jpg" alt="Akshay — AKSHAY CREATION" onerror="this.style.display='none';document.getElementById('portraitFallback').style.display='grid'">
-          <div id="portraitFallback" style="display:none;place-items:center;height:100%;padding:28px;text-align:center;background:linear-gradient(155deg,#121b33,#090d19)">
-            <div>
-              <div class="eyebrow" style="justify-content:center">AKSHAY CREATION</div>
-              <p class="muted" style="margin-top:10px">Commit your real photo as <code>/akshay-portrait.jpg</code> or set its URL in Website CMS.</p>
+      <!-- 3D TILT INTERACTIVE CREATOR CARD (Preserves Real Likeness + Anime Aura Toggle) -->
+      <div class="tilt-shell">
+        <div class="tilt-card" id="tiltCard">
+          <div class="tilt-frame anime-aura" id="heroCharacterFrame">
+            <img id="heroPortrait" src="/akshay-portrait.jpg" alt="Akshay — AKSHAY CREATION" onerror="this.style.display='none';document.getElementById('portraitFallback').style.display='grid'">
+            <div id="portraitFallback" style="display:none;place-items:center;height:100%;padding:28px;text-align:center;background:linear-gradient(155deg,#121b33,#090d19)">
+              <div>
+                <div class="eyebrow" style="justify-content:center">AKSHAY CREATION</div>
+                <p class="muted" style="margin-top:10px">Commit your real photo as <code>/akshay-portrait.jpg</code> or set its URL in Website CMS.</p>
+              </div>
             </div>
-          </div>
-          <div class="anime-hud"></div>
-          <div class="hud-badge">AKSHAY · KERALA</div>
-          <div class="hud-ring">
-            <button class="btn sm" type="button" onclick="toggleCharacterAura()" id="auraToggleBtn">Anime Aura: ON</button>
-          </div>
-          <div class="character-caption">
-            <div>
-              <span class="tag gold">CREATOR IDENTITY</span>
-              <h2>AKSHAY CREATION</h2>
+            <div class="tilt-glare"></div>
+            <div class="tilt-badge">AKSHAY · KERALA</div>
+            <div class="tilt-actions">
+              <button class="btn sm" type="button" onclick="toggleCharacterAura()" id="auraToggleBtn">Anime Aura: ON</button>
             </div>
-            <span class="serif-italic" style="font-size:20px">Create Connect Grow</span>
+            <div class="tilt-caption">
+              <div>
+                <span class="tag gold">CREATOR IDENTITY</span>
+                <h2>AKSHAY CREATION</h2>
+              </div>
+              <span class="serif-italic" style="font-size:20px">Create Connect Grow</span>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- KINETIC MARQUEE -->
-  <div class="kinetic-strip" aria-hidden="true">
+  <!-- KINETIC TYPOGRAPHY & INFINITE CATEGORY / BRAND MARQUEE -->
+  <div class="marquee-band" aria-hidden="true">
     <div class="marquee-track">
       <span><strong>01</strong> CREATIVE VIDEOS</span>
       <span><strong>02</strong> ENTERTAINMENT</span>
@@ -497,81 +539,103 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
       <span><strong>05</strong> CREATOR COMMUNITY</span>
       <span><strong>06</strong> CREATE · CONNECT · GROW</span>
     </div>
+    <div class="marquee-track slow" style="margin-top:8px">
+      <span>YOUTUBE · SHORTS · REELS · KERALA CREATOR STUDIO · MEMBER PORTAL · COIN REWARDS · UPI STORE</span>
+      <span>YOUTUBE · SHORTS · REELS · KERALA CREATOR STUDIO · MEMBER PORTAL · COIN REWARDS · UPI STORE</span>
+    </div>
   </div>
 
-  <!-- ABOUT + NUMBERED PILLARS (inspired by video_1 rows & video_2 chapters) -->
+  <!-- BENTO GRID WITH MICRO-ANIMATIONS & ROLLING NUMBERS -->
   <section class="sec" id="about">
-    <div class="wrap about-grid">
-      <div class="about-portrait reveal">
-        <img id="aboutPortrait" src="/akshay-portrait.jpg" alt="Akshay portrait" onerror="this.style.opacity='.2'">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow blur-reveal">CREATOR PROFILE & VISION</div>
+          <h2 class="blur-reveal">Akshay — <span class="serif-italic">Create Connect Grow</span></h2>
+          <p class="blur-reveal">Built in Kerala, India around creative videos, entertainment, technology, and trending ideas—connecting creators and audiences in one platform.</p>
+        </div>
       </div>
-      <div class="reveal">
-        <div class="eyebrow">CREATOR PROFILE & VISION</div>
-        <h2 style="font:600 clamp(30px,4.2vw,48px)/1.08 'Space Grotesk',sans-serif;margin:10px 0 14px">
-          Akshay — <span class="serif-italic">Create Connect Grow</span>
-        </h2>
-        <p class="muted">
-          Based in Kerala, India, AKSHAY CREATION brings together creative videos, entertainment, technology, and trending topics. Built around authentic storytelling and community connection, the platform showcases original work while giving creators and members a real hub to interact.
-        </p>
-        <div class="pill-row">
-          <span class="pill">Creative Videos</span>
-          <span class="pill">Entertainment</span>
-          <span class="pill">Technology</span>
-          <span class="pill">Trending Topics</span>
-          <span class="pill">150K+ YouTube Community</span>
+
+      <div class="bento-grid">
+        <div class="bento-card bento-span-7 stagger-item">
+          <span class="tag gold">WHO AKSHAY IS</span>
+          <h3 style="margin:12px 0 8px;font:600 24px/1.2 'Space Grotesk',sans-serif">From independent edits to a <span class="serif-italic">150K+</span> YouTube community.</h3>
+          <p class="muted" style="margin:0">I’m Akshay from Kerala, India. AKSHAY CREATION is where creative storytelling, entertainment, tech breakdowns, and trending conversations come together—backed by a community hub, interactive polls, digital creator packs, and collaboration tools.</p>
+          <p class="small-note" style="margin-top:12px" id="milestoneDisclaimer">*Manual creator milestone (not a live API count).</p>
         </div>
 
-        <div style="margin-top:22px">
-          <div class="chapter-row">
-            <span class="chapter-num">01</span>
-            <div><strong>Story & Creative Direction</strong><div class="small-note">Visual pacing, expressive edits, and memorable concepts.</div></div>
-            <a class="btn sm" href="#content">Explore ↗</a>
+        <div class="bento-card bento-span-5 stagger-item" style="display:grid;align-content:space-between">
+          <div>
+            <span class="tag">CREATOR PILLARS</span>
+            <h3 style="margin:12px 0 8px;font:600 22px/1.2 'Space Grotesk',sans-serif">Focus Areas</h3>
+            <p class="muted" style="font-size:13px">Creative Videos · Entertainment · Technology · Trending Topics · Creator Community.</p>
           </div>
-          <div class="chapter-row">
-            <span class="chapter-num">02</span>
-            <div><strong>Creator Community & Features</strong><div class="small-note">Searchable featured creators, applications, polls, and coins.</div></div>
-            <a class="btn sm" href="#community">Community ↗</a>
-          </div>
-          <div class="chapter-row">
-            <span class="chapter-num">03</span>
-            <div><strong>Digital Packs & Collaborations</strong><div class="small-note">UPI UTR order verification and direct brand/service bookings.</div></div>
-            <a class="btn sm" href="#store">Store ↗</a>
+          <div style="display:flex;gap:18px;margin-top:16px">
+            <div><strong style="font:700 26px/1 'Space Grotesk',sans-serif;color:var(--gold)" class="roll-num" data-target="150" data-suffix="K+">150K+</strong><div class="small-note">Milestone*</div></div>
+            <div><strong style="font:700 26px/1 'Space Grotesk',sans-serif" class="roll-num" data-target="4" data-suffix="+">4+</strong><div class="small-note">Core Pillars</div></div>
+            <div><strong style="font:700 26px/1 'Space Grotesk',sans-serif" class="roll-num" data-target="3" data-suffix="">3</strong><div class="small-note">Active Portals</div></div>
           </div>
         </div>
 
-        <p class="small-note" style="margin-top:12px" id="milestoneDisclaimer">
-          *Subscriber milestones shown manually reflect creator-reported milestones rather than live third-party API feeds.
-        </p>
+        <div class="bento-card bento-span-4 stagger-item">
+          <span class="tag gold">01 / CREATIVE</span>
+          <h4 style="margin:10px 0 6px;font:600 18px 'Space Grotesk',sans-serif">Cinematic & Short-Form</h4>
+          <p class="muted small-note" style="margin:0">High-energy Shorts, visual cuts, and experimental series built for retention.</p>
+        </div>
+        <div class="bento-card bento-span-4 stagger-item">
+          <span class="tag">02 / COMMUNITY</span>
+          <h4 style="margin:10px 0 6px;font:600 18px 'Space Grotesk',sans-serif">Creators & Polls</h4>
+          <p class="muted small-note" style="margin:0">Featured creators, live community polls, member accounts, and coin rewards.</p>
+        </div>
+        <div class="bento-card bento-span-4 stagger-item">
+          <span class="tag">03 / COLLABORATE</span>
+          <h4 style="margin:10px 0 6px;font:600 18px 'Space Grotesk',sans-serif">Brand & Digital Store</h4>
+          <p class="muted small-note" style="margin:0">Direct collaboration enquiries and UPI UTR-verified digital creator packs.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- CONTENT SHOWCASE -->
+  <!-- CONTENT SHOWCASE (Hover Video Preview / Inline Video Reveal + Aspect Ratios) -->
   <section class="sec" id="content">
     <div class="wrap">
-      <div class="sec-head reveal">
+      <div class="sec-head">
         <div>
-          <div class="eyebrow">CONTENT SHOWCASE</div>
-          <h2>Featured formats & <span class="serif-italic">releases.</span></h2>
-          <p>YouTube is our primary platform for videos, Shorts, creative projects, tech insights, and trending coverage—supporting portrait, landscape, and square formats. Audio plays only when you start playback.</p>
+          <div class="eyebrow blur-reveal">CONTENT SHOWCASE</div>
+          <h2 class="blur-reveal">Featured formats & <span class="serif-italic">releases.</span></h2>
+          <p class="blur-reveal">YouTube is our primary platform for videos, Shorts, creative projects, tech insights, and trending coverage—supporting 16:9, 9:16, and 1:1 formats. Sound plays only when you start playback.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap" id="contentFilters">
-          <button class="btn sm primary" onclick="filterContent('all',this)">All</button>
-          <button class="btn sm" onclick="filterContent('video',this)">Videos</button>
-          <button class="btn sm" onclick="filterContent('short',this)">YouTube Shorts</button>
-          <button class="btn sm" onclick="filterContent('reel',this)">Instagram Reels</button>
-          <button class="btn sm" onclick="filterContent('tech',this)">Tech & Trends</button>
-          <button class="btn sm" onclick="filterContent('project',this)">Projects</button>
+          <button class="btn sm primary magnetic" onclick="filterContent('all',this)">All</button>
+          <button class="btn sm magnetic" onclick="filterContent('video',this)">Videos</button>
+          <button class="btn sm magnetic" onclick="filterContent('short',this)">YouTube Shorts</button>
+          <button class="btn sm magnetic" onclick="filterContent('reel',this)">Instagram Reels</button>
+          <button class="btn sm magnetic" onclick="filterContent('tech',this)">Tech & Trends</button>
+          <button class="btn sm magnetic" onclick="filterContent('project',this)">Projects</button>
         </div>
       </div>
       <div class="grid-3" id="contentGrid"></div>
     </div>
   </section>
 
+  <!-- HORIZONTAL SCROLL GALLERY -->
+  <section class="sec" id="gallery">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow blur-reveal">HORIZONTAL SCROLL GALLERY</div>
+          <h2 class="blur-reveal">Visual frames & <span class="serif-italic">highlights.</span></h2>
+          <p class="blur-reveal">Scroll horizontally across featured visuals, formats, and creator moments.</p>
+        </div>
+      </div>
+      <div class="h-gallery" id="horizontalGallery"></div>
+    </div>
+  </section>
+
   <!-- LIVE STREAM SECTION -->
   <section class="sec" id="live">
     <div class="wrap">
-      <div class="card reveal" id="liveBox">
+      <div class="card" id="liveBox">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
           <div>
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
@@ -581,7 +645,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
             <h3 style="margin:10px 0 6px;font:600 24px/1.2 'Space Grotesk',sans-serif" id="liveTitle">No live stream active right now</h3>
             <p class="muted" style="margin:0" id="liveDesc">When a stream is active, the live indicator, Watch Live button, and embedded player appear here.</p>
           </div>
-          <a class="btn primary" id="liveWatchBtn" href="https://youtube.com/@akshaycreationshorts" target="_blank" rel="noopener">Visit YouTube Channel ↗</a>
+          <a class="btn primary magnetic" id="liveWatchBtn" href="https://youtube.com/@akshaycreationshorts" target="_blank" rel="noopener">Visit YouTube Channel ↗</a>
         </div>
         <div id="liveEmbedWrap" style="margin-top:20px;display:none"></div>
       </div>
@@ -591,15 +655,15 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
   <!-- CREATOR COMMUNITY -->
   <section class="sec" id="community">
     <div class="wrap">
-      <div class="sec-head reveal">
+      <div class="sec-head">
         <div>
-          <div class="eyebrow">CREATOR COMMUNITY</div>
-          <h2>Featured creators & <span class="serif-italic">applications.</span></h2>
-          <p>Browse approved creators or apply to be featured on AKSHAY CREATION.</p>
+          <div class="eyebrow blur-reveal">CREATOR COMMUNITY</div>
+          <h2 class="blur-reveal">Featured creators & <span class="serif-italic">applications.</span></h2>
+          <p class="blur-reveal">Search approved creators or apply to become featured on AKSHAY CREATION.</p>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <input id="creatorSearch" placeholder="Search creator or category..." oninput="renderCreators()" style="width:220px">
-          <button class="btn primary" onclick="openCreatorApplyModal()">+ Apply to Feature</button>
+          <button class="btn primary magnetic" onclick="openCreatorApplyModal()">+ Apply to Feature</button>
         </div>
       </div>
       <div class="grid-3" id="creatorsGrid"></div>
@@ -609,13 +673,13 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
   <!-- DIGITAL STORE -->
   <section class="sec" id="store">
     <div class="wrap">
-      <div class="sec-head reveal">
+      <div class="sec-head">
         <div>
-          <div class="eyebrow">DIGITAL STORE</div>
-          <h2>Creator packs & <span class="serif-italic">resources.</span></h2>
-          <p>Submit a UPI UTR reference to create a <code>PENDING</code> order. Downloads unlock only after Owner verification marks the order <code>PAID</code>.</p>
+          <div class="eyebrow blur-reveal">DIGITAL STORE</div>
+          <h2 class="blur-reveal">Creator packs & <span class="serif-italic">resources.</span></h2>
+          <p class="blur-reveal">Submit a UPI UTR reference to create a <code>PENDING</code> order. Downloads unlock only after Owner verification marks the order <code>PAID</code>.</p>
         </div>
-        <button class="btn" onclick="openOrderLookupModal()">Check Order / Download</button>
+        <button class="btn magnetic" onclick="openOrderLookupModal()">Check Order / Download</button>
       </div>
       <div class="grid-3" id="storeGrid"></div>
     </div>
@@ -625,18 +689,18 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
   <section class="sec" id="help">
     <div class="wrap">
       <div class="grid-2">
-        <div class="card reveal">
+        <div class="card stagger-item">
           <div class="eyebrow">COMMUNITY POLLS</div>
           <h3 style="margin:10px 0 14px;font:600 24px/1.2 'Space Grotesk',sans-serif">Active Polls</h3>
           <div id="pollsList"></div>
         </div>
 
-        <div class="card reveal">
+        <div class="card stagger-item">
           <div class="eyebrow">COMMUNITY HELP & CAMPAIGNS</div>
           <h3 style="margin:10px 0 14px;font:600 24px/1.2 'Space Grotesk',sans-serif">Active Campaigns & Private Requests</h3>
           <div id="campaignsList"></div>
           <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
-            <span class="small-note">Private requests remain confidential and visible only to authorized Owner access.</span>
+            <span class="small-note">Private requests stay confidential and visible only to authorized Owner access.</span>
             <button class="btn sm" onclick="openCareModal()">Submit Private Request</button>
           </div>
         </div>
@@ -648,7 +712,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
   <section class="sec" id="connect">
     <div class="wrap">
       <div class="grid-2">
-        <div class="card reveal">
+        <div class="card stagger-item">
           <div class="eyebrow">BOOKINGS & COLLABORATIONS</div>
           <h3 style="margin:10px 0 8px;font:600 26px/1.15 'Space Grotesk',sans-serif">Work with <span class="serif-italic">AKSHAY CREATION</span></h3>
           <p class="muted">Brand collaborations, business enquiries, creative promotions, and digital service bookings.</p>
@@ -659,7 +723,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
           </div>
         </div>
 
-        <form class="card reveal" id="bookingForm" onsubmit="submitBooking(event)">
+        <form class="card stagger-item" id="bookingForm" onsubmit="submitBooking(event)">
           <div class="eyebrow">DIRECT ENQUIRY / BOOKING</div>
           <label for="bkType">Enquiry / Service Type</label>
           <select id="bkType" name="service_type">
@@ -676,7 +740,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
           <input id="bkContact" name="client_contact" placeholder="@handle, phone, or budget notes">
           <label for="bkDetails">Project Details & Requirements</label>
           <textarea id="bkDetails" name="details" required placeholder="Share timeline, deliverables, or collaboration details..."></textarea>
-          <button class="btn primary" type="submit" style="margin-top:14px">Send Booking Enquiry</button>
+          <button class="btn primary magnetic" type="submit" style="margin-top:14px">Send Booking Enquiry</button>
         </form>
       </div>
     </div>
@@ -735,6 +799,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[c]));
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function toast(msg, type = 'info') {
     const el = $('#toast');
@@ -745,8 +810,9 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
     toast._t = setTimeout(() => el.classList.remove('show'), 3400);
   }
 
-  window.dismissSplash = () => $('#splashCurtain')?.classList.add('done');
-  setTimeout(window.dismissSplash, 1300);
+  // Page Transition Wipe / Curtain
+  window.dismissWipe = () => $('#wipeCurtain')?.classList.add('done');
+  setTimeout(window.dismissWipe, reducedMotion ? 0 : 950);
 
   window.toggleCharacterAura = () => {
     const frame = $('#heroCharacterFrame');
@@ -756,45 +822,128 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
     btn.textContent = frame.classList.contains('anime-aura') ? 'Anime Aura: ON' : 'Anime Aura: NATURAL';
   };
 
-  // Lightweight particle field (lightweight & reduced-motion aware)
-  const canvas = $('#particleCanvas');
-  if (canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // Custom Magnetic Cursor / Follower + Magnetic Buttons
+  const dot = $('#cursorDot'), ring = $('#cursorRing');
+  if (dot && ring && !reducedMotion && window.matchMedia('(pointer:fine)').matches) {
+    let mx = -100, my = -100, rx = -100, ry = -100;
+    document.body.classList.add('has-cursor');
+    window.addEventListener('mousemove', (e) => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+    }, { passive: true });
+    const loopRing = () => {
+      rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(loopRing);
+    };
+    requestAnimationFrame(loopRing);
+
+    document.querySelectorAll('a,button,input,select,textarea').forEach((el) => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+    });
+
+    document.querySelectorAll('.magnetic').forEach((el) => {
+      el.addEventListener('mousemove', (e) => {
+        const rect = el.getBoundingClientRect();
+        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
+        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
+        el.style.transform = `translate(${dx}px,${dy}px)`;
+      });
+      el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+    });
+  }
+
+  // 3D Tilt Interactive Profile Card
+  const tiltCard = $('#tiltCard');
+  if (tiltCard && !reducedMotion && window.matchMedia('(pointer:fine)').matches) {
+    tiltCard.addEventListener('mousemove', (e) => {
+      const r = tiltCard.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      tiltCard.style.transform = `rotateY(${px * 12}deg) rotateX(${-py * 12}deg)`;
+    });
+    tiltCard.addEventListener('mouseleave', () => { tiltCard.style.transform = ''; });
+  }
+
+  // Lightweight Ambient Particle / Shader Canvas (Three.js-compatible canvas fallback)
+  const canvas = $('#webglCanvas');
+  if (canvas && !reducedMotion) {
     const ctx = canvas.getContext('2d');
     let pts = [];
     const resize = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      const count = Math.min(42, Math.floor((canvas.width * canvas.height) / 38000));
-      pts = Array.from({ length: Math.max(14, count) }, () => ({
+      const n = Math.min(38, Math.floor((canvas.width * canvas.height) / 42000));
+      pts = Array.from({ length: Math.max(12, n) }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: Math.random() * 1.6 + 0.5,
-        vy: Math.random() * 0.25 + 0.08,
-        vx: (Math.random() - 0.5) * 0.15,
-        a: Math.random() * 0.45 + 0.15,
+        r: Math.random() * 1.5 + 0.5,
+        vy: Math.random() * 0.22 + 0.06,
+        vx: (Math.random() - 0.5) * 0.14,
+        a: Math.random() * 0.4 + 0.12,
       }));
     };
     resize();
     window.addEventListener('resize', resize, { passive: true });
-    let lastT = 0;
-    const draw = (t) => {
-      if (t - lastT > 32) {
-        lastT = t;
+    let last = 0;
+    const frame = (t) => {
+      if (t - last > 34) {
+        last = t;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         for (const p of pts) {
-          p.y -= p.vy;
-          p.x += p.vx;
-          if (p.y < -10) { p.y = canvas.height + 10; p.x = Math.random() * canvas.width; }
+          p.y -= p.vy; p.x += p.vx;
+          if (p.y < -8) { p.y = canvas.height + 8; p.x = Math.random() * canvas.width; }
           ctx.fillStyle = `rgba(229,193,123,${p.a})`;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
         }
       }
-      requestAnimationFrame(draw);
+      requestAnimationFrame(frame);
     };
-    requestAnimationFrame(draw);
+    requestAnimationFrame(frame);
   }
+
+  // Smooth Inertial Scrolling (Lenis when loaded) + GSAP ScrollTrigger + IntersectionObserver fallback
+  window.addEventListener('load', () => {
+    if (!reducedMotion && window.Lenis) {
+      const lenis = new window.Lenis({ duration: 1.15, smoothWheel: true });
+      if (window.gsap && window.ScrollTrigger) {
+        window.gsap.registerPlugin(window.ScrollTrigger);
+        lenis.on('scroll', window.ScrollTrigger.update);
+        window.gsap.ticker.add((time) => lenis.raf(time * 1000));
+        window.gsap.ticker.lagSmoothing(0);
+        window.gsap.from('.split-word', {
+          yPercent: 105, opacity: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out', clearProps: 'transform'
+        });
+      } else {
+        const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); };
+        requestAnimationFrame(raf);
+      }
+    }
+  });
+
+  const revObs = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) {
+        en.target.classList.add('in');
+        if (en.target.classList.contains('roll-num') && !en.target.dataset.rolled) {
+          en.target.dataset.rolled = '1';
+          const target = +en.target.dataset.target || 0;
+          const suffix = en.target.dataset.suffix || '';
+          const start = performance.now();
+          const step = (now) => {
+            const p = Math.min(1, (now - start) / 900);
+            const val = Math.round(target * (1 - Math.pow(1 - p, 3)));
+            en.target.textContent = val + suffix;
+            if (p < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        }
+        revObs.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.blur-reveal,.stagger-item,.roll-num').forEach((el) => revObs.observe(el));
 
   function openModal(title, html) {
     $('#modalTitle').textContent = title;
@@ -802,7 +951,6 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
     $('#modalBackdrop').classList.add('open');
   }
   window.closeModal = () => $('#modalBackdrop').classList.remove('open');
-
   window.closeDrawer = () => $('#mobileDrawer').classList.remove('open');
   $('#burgerBtn').addEventListener('click', () => $('#mobileDrawer').classList.toggle('open'));
 
@@ -826,25 +974,14 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
     else if (authType === 'member' && state.memberToken) token = state.memberToken;
     else if (authType === 'auto') token = state.staffToken || state.memberToken;
     if (token) headers.Authorization = `Bearer ${token}`;
-    const res = await fetch(path, {
-      method,
-      headers,
-      body: body ? JSON.stringify(body) : undefined,
-    });
+    const res = await fetch(path, { method, headers, body: body ? JSON.stringify(body) : undefined });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
     return data;
   }
 
-  window.showPublicSite = () => {
-    $('#portalShell').classList.remove('open');
-    $('#publicMain').style.display = '';
-  };
-  function showPortalShell() {
-    $('#publicMain').style.display = 'none';
-    $('#portalShell').classList.add('open');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+  window.showPublicSite = () => { $('#portalShell').classList.remove('open'); $('#publicMain').style.display = ''; };
+  function showPortalShell() { $('#publicMain').style.display = 'none'; $('#portalShell').classList.add('open'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
   function applySettings(s = {}) {
     state.settings = s;
@@ -852,97 +989,57 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
     const tagline = s.tagline || 'Create Connect Grow';
     document.title = `${brand} — ${tagline}`;
     $('#brandTitle').textContent = brand;
-    $('#splashWord').textContent = brand;
+    $('#wipeWord').textContent = brand;
     $('#footBrand').textContent = brand;
     $('#footTagline').textContent = tagline;
     $('#heroEyebrow').textContent = s.hero_eyebrow || 'CREATOR BRAND · KERALA, INDIA';
-    $('#heroHeadline').innerHTML = `<span class="gold-grad">${esc(s.hero_headline || 'CREATE. CONNECT. GROW.')}</span>`;
     $('#heroTagline').textContent = tagline;
     $('#heroSubcopy').textContent = s.hero_subcopy || '';
-    $('#kpiSubs').textContent = s.subscriber_milestone_label || '150K+';
+    if (s.subscriber_milestone_label) {
+      $('#kpiSubs').textContent = s.subscriber_milestone_label;
+      const numMatch = String(s.subscriber_milestone_label).match(/(\d+)/);
+      if (numMatch) $('#kpiSubs').dataset.target = numMatch[1];
+    }
     if (s.subscriber_milestone_note) $('#milestoneDisclaimer').textContent = `* ${s.subscriber_milestone_note}`;
 
     const portrait = s.portrait_url || '/akshay-portrait.jpg';
     $('#heroPortrait').src = portrait;
-    $('#aboutPortrait').src = portrait;
 
-    if (s.youtube_url) {
-      $('#heroYtBtn').href = s.youtube_url;
-      $('#linkYt').href = s.youtube_url;
-      if (!state.live) $('#liveWatchBtn').href = s.youtube_url;
-    }
-    if (s.instagram_url) {
-      $('#linkIg').href = s.instagram_url;
-      $('#bizIgLink').href = s.instagram_url;
-      $('#bizIgLink').textContent = s.instagram_url;
-    }
-    if (s.linktree_url) {
-      $('#linkTree').href = s.linktree_url;
-      $('#bizLtLink').href = s.linktree_url;
-      $('#bizLtLink').textContent = s.linktree_url;
-    }
-    if (s.business_email) {
-      $('#bizEmailLink').href = `mailto:${s.business_email}`;
-      $('#bizEmailLink').textContent = s.business_email;
-    }
+    if (s.youtube_url) { $('#heroYtBtn').href = s.youtube_url; $('#linkYt').href = s.youtube_url; if (!state.live) $('#liveWatchBtn').href = s.youtube_url; }
+    if (s.instagram_url) { $('#linkIg').href = s.instagram_url; $('#bizIgLink').href = s.instagram_url; $('#bizIgLink').textContent = s.instagram_url; }
+    if (s.linktree_url) { $('#linkTree').href = s.linktree_url; $('#bizLtLink').href = s.linktree_url; $('#bizLtLink').textContent = s.linktree_url; }
+    if (s.business_email) { $('#bizEmailLink').href = `mailto:${s.business_email}`; $('#bizEmailLink').textContent = s.business_email; }
 
     const ann = $('#announcementBar');
-    if (s.banner_announcement) {
-      ann.textContent = s.banner_announcement;
-      ann.classList.add('show');
-    } else {
-      ann.classList.remove('show');
-    }
+    if (s.banner_announcement) { ann.textContent = s.banner_announcement; ann.classList.add('show'); } else ann.classList.remove('show');
 
-    const secMap = {
-      about: '#about', content: '#content', live: '#live',
-      community: '#community', store: '#store', help: '#help', contact: '#connect'
-    };
+    const secMap = { about: '#about', content: '#content', live: '#live', community: '#community', store: '#store', help: '#help', contact: '#connect' };
     const secFlags = s.sections || {};
     for (const [k, sel] of Object.entries(secMap)) {
       const el = $(sel);
-      if (el && secFlags[k] === false) el.style.display = 'none';
-      else if (el) el.style.display = '';
+      if (el) el.style.display = secFlags[k] === false ? 'none' : '';
     }
   }
 
   function renderLive(live) {
     state.live = live;
-    const badge = $('#liveBadge');
-    const title = $('#liveTitle');
-    const desc = $('#liveDesc');
-    const btn = $('#liveWatchBtn');
-    const wrap = $('#liveEmbedWrap');
-    const kpi = $('#kpiLiveStatus');
-
+    const badge = $('#liveBadge'), title = $('#liveTitle'), desc = $('#liveDesc'), btn = $('#liveWatchBtn'), wrap = $('#liveEmbedWrap'), kpi = $('#kpiLiveStatus');
     if (live && live.active) {
-      kpi.textContent = 'LIVE NOW';
-      kpi.style.color = 'var(--ok)';
-      badge.textContent = 'LIVE NOW';
-      badge.className = 'tag live';
+      kpi.textContent = 'LIVE NOW'; kpi.style.color = 'var(--ok)';
+      badge.textContent = 'LIVE NOW'; badge.className = 'tag live';
       title.textContent = live.title || 'AKSHAY CREATION Live Stream';
       desc.textContent = 'Broadcast is live. Click Watch Live or press play on the embedded stream.';
-      btn.href = live.youtube_url || state.settings.youtube_url || '#';
-      btn.textContent = 'Watch Live ↗';
+      btn.href = live.youtube_url || state.settings.youtube_url || '#'; btn.textContent = 'Watch Live ↗';
       const emb = ytEmbedUrl(live.youtube_url);
-      if (emb) {
-        wrap.style.display = 'block';
-        wrap.innerHTML = `<div class="media-thumb ratio-16-9" style="margin:0"><iframe src="${esc(emb)}" allow="encrypted-media; picture-in-picture" allowfullscreen title="Live stream"></iframe></div>`;
-      } else {
-        wrap.style.display = 'none';
-        wrap.innerHTML = '';
-      }
+      if (emb) { wrap.style.display = 'block'; wrap.innerHTML = `<div class="media-thumb ratio-16-9" style="margin:0"><iframe src="${esc(emb)}" allow="encrypted-media; picture-in-picture" allowfullscreen title="Live stream"></iframe></div>`; }
+      else { wrap.style.display = 'none'; wrap.innerHTML = ''; }
     } else {
-      kpi.textContent = 'OFFLINE';
-      kpi.style.color = 'var(--silver)';
-      badge.textContent = 'OFFLINE / UPCOMING';
-      badge.className = 'tag';
+      kpi.textContent = 'OFFLINE'; kpi.style.color = 'var(--silver)';
+      badge.textContent = 'OFFLINE / UPCOMING'; badge.className = 'tag';
       title.textContent = 'No live stream active right now';
       desc.textContent = 'Check back for upcoming community streams, Q&As, and milestone specials.';
-      btn.href = state.settings.youtube_url || 'https://youtube.com/@akshaycreationshorts';
-      btn.textContent = 'Visit YouTube Channel ↗';
-      wrap.style.display = 'none';
-      wrap.innerHTML = '';
+      btn.href = state.settings.youtube_url || 'https://youtube.com/@akshaycreationshorts'; btn.textContent = 'Visit YouTube Channel ↗';
+      wrap.style.display = 'none'; wrap.innerHTML = '';
     }
   }
 
@@ -952,66 +1049,47 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
     if (btn) btn.classList.add('primary');
     renderContent();
   };
-
   window.playEmbeddedVideo = (id, embedUrl) => {
     const slot = document.getElementById(`video-slot-${id}`);
-    if (!slot || !embedUrl) return;
-    slot.innerHTML = `<iframe src="${esc(embedUrl)}&autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Video player"></iframe>`;
+    if (slot && embedUrl) slot.innerHTML = `<iframe src="${esc(embedUrl)}&autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Video player"></iframe>`;
   };
 
   function renderContent() {
     const grid = $('#contentGrid');
-    const items = state.content.filter((c) => {
-      if (state.contentFilter === 'all') return true;
-      return String(c.format_type || '').toLowerCase() === state.contentFilter || String(c.category || '').toLowerCase().includes(state.contentFilter);
-    });
-
+    const items = state.content.filter((c) => state.contentFilter === 'all' || String(c.format_type || '').toLowerCase() === state.contentFilter || String(c.category || '').toLowerCase().includes(state.contentFilter));
     if (!items.length) {
       grid.innerHTML = `
-        <div class="card">
-          <span class="tag gold">YOUTUBE PRIMARY</span>
-          <h3 style="margin:12px 0 6px;font:600 19px 'Space Grotesk',sans-serif">AKSHAY CREATION on YouTube</h3>
-          <p class="muted" style="font-size:13px">Creative videos, Shorts, tech insights, and trending topics. Publish items anytime from the Owner Portal.</p>
-          <a class="btn sm primary" href="${esc(state.settings.youtube_url || 'https://youtube.com/@akshaycreationshorts')}" target="_blank" rel="noopener">Open YouTube ↗</a>
-        </div>
-        <div class="card">
-          <span class="tag">INSTAGRAM REELS</span>
-          <h3 style="margin:12px 0 6px;font:600 19px 'Space Grotesk',sans-serif">@akshaycreation_offl</h3>
-          <p class="muted" style="font-size:13px">Short-form reels, creator updates, and behind-the-scenes moments.</p>
-          <a class="btn sm" href="${esc(state.settings.instagram_url || 'https://www.instagram.com/akshaycreation_offl')}" target="_blank" rel="noopener">Open Instagram ↗</a>
-        </div>
-        <div class="card">
-          <span class="tag">CREATIVE PROJECTS</span>
-          <h3 style="margin:12px 0 6px;font:600 19px 'Space Grotesk',sans-serif">Featured Projects & Series</h3>
-          <p class="muted" style="font-size:13px">Supports 16:9 landscape, 9:16 portrait, and 1:1 square formats managed directly from the portal.</p>
-        </div>`;
+        <div class="card"><span class="tag gold">YOUTUBE PRIMARY</span><h3 style="margin:12px 0 6px;font:600 19px 'Space Grotesk',sans-serif">AKSHAY CREATION on YouTube</h3><p class="muted" style="font-size:13px">Creative videos, Shorts, tech breakdowns, and trending topics.</p><a class="btn sm primary" href="${esc(state.settings.youtube_url || 'https://youtube.com/@akshaycreationshorts')}" target="_blank" rel="noopener">Open YouTube ↗</a></div>
+        <div class="card"><span class="tag">INSTAGRAM REELS</span><h3 style="margin:12px 0 6px;font:600 19px 'Space Grotesk',sans-serif">@akshaycreation_offl</h3><p class="muted" style="font-size:13px">Short-form reels, creator updates, and behind-the-scenes clips.</p><a class="btn sm" href="${esc(state.settings.instagram_url || 'https://www.instagram.com/akshaycreation_offl')}" target="_blank" rel="noopener">Open Instagram ↗</a></div>
+        <div class="card"><span class="tag">CREATIVE PROJECTS</span><h3 style="margin:12px 0 6px;font:600 19px 'Space Grotesk',sans-serif">Portrait, Landscape & Square</h3><p class="muted" style="font-size:13px">Publish featured items with hover preview and click-to-play audio from the Owner Portal.</p></div>`;
       return;
     }
-
     grid.innerHTML = items.map((item) => {
       const ratioClass = item.aspect_ratio === '9:16' ? 'ratio-9-16' : item.aspect_ratio === '1:1' ? 'ratio-1-1' : 'ratio-16-9';
       const emb = ytEmbedUrl(item.media_url);
+      const isMp4 = /\.mp4(\?|$)/i.test(item.media_url || '');
       const thumb = item.thumbnail_url || item.media_url || '/akshay-portrait.jpg';
       const mediaHtml = emb
-        ? `<div class="media-thumb ${ratioClass}" id="video-slot-${item.id}">
-             <img src="${esc(thumb)}" alt="${esc(item.title)}" loading="lazy">
-             <button class="btn sm primary" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)" onclick="playEmbeddedVideo(${item.id},'${esc(emb)}')">▶ Play</button>
-           </div>`
-        : `<div class="media-thumb ${ratioClass}">
-             <img src="${esc(thumb)}" alt="${esc(item.title)}" loading="lazy">
-           </div>`;
-      return `
-        <article class="card">
-          <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:10px">
-            <span class="tag gold">${esc(item.category || item.format_type || 'Content')}</span>
-            <span class="tag">${esc(item.aspect_ratio || '16:9')}</span>
-          </div>
-          ${mediaHtml}
-          <h3 style="margin:4px 0 6px;font:600 18px/1.25 'Space Grotesk',sans-serif">${esc(item.title)}</h3>
-          <p class="muted" style="font-size:13px;margin:0 0 14px">${esc(item.summary || '')}</p>
-          ${item.media_url ? `<a class="btn sm" href="${esc(item.media_url)}" target="_blank" rel="noopener">Watch / Open ↗</a>` : ''}
-        </article>`;
+        ? `<div class="media-thumb ${ratioClass}" id="video-slot-${item.id}"><img src="${esc(thumb)}" alt="${esc(item.title)}" loading="lazy"><button class="btn sm primary" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)" onclick="playEmbeddedVideo(${item.id},'${esc(emb)}')">▶ Play</button></div>`
+        : `<div class="media-thumb ${ratioClass}" onmouseenter="const v=this.querySelector('video');if(v&&!${reducedMotion})v.play().catch(()=>{})" onmouseleave="const v=this.querySelector('video');if(v){v.pause();v.currentTime=0}"><img src="${esc(thumb)}" alt="${esc(item.title)}" loading="lazy">${isMp4 ? `<video class="hover-vid" src="${esc(item.media_url)}" muted loop playsinline preload="none"></video>` : ''}</div>`;
+      return `<article class="card"><div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:10px"><span class="tag gold">${esc(item.category || item.format_type || 'Content')}</span><span class="tag">${esc(item.aspect_ratio || '16:9')}</span></div>${mediaHtml}<h3 style="margin:4px 0 6px;font:600 18px/1.25 'Space Grotesk',sans-serif">${esc(item.title)}</h3><p class="muted" style="font-size:13px;margin:0 0 14px">${esc(item.summary || '')}</p>${item.media_url ? `<a class="btn sm" href="${esc(item.media_url)}" target="_blank" rel="noopener">Open ↗</a>` : ''}</article>`;
     }).join('');
+  }
+
+  function renderGallery() {
+    const gal = $('#horizontalGallery');
+    const source = state.content.length ? state.content : [
+      { title: 'Creative Storytelling', category: 'YouTube', aspect_ratio: '16:9', thumbnail_url: '/akshay-portrait.jpg', summary: 'Visual edits and narrative pacing from Kerala.' },
+      { title: 'Short-Form & Reels', category: 'Shorts / Reels', aspect_ratio: '9:16', thumbnail_url: '/akshay-portrait.jpg', summary: 'Fast-paced vertical formats and trend experiments.' },
+      { title: 'Tech & Ideas Hub', category: 'Technology', aspect_ratio: '16:9', thumbnail_url: '/akshay-portrait.jpg', summary: 'Tools, digital workflows, and creator insights.' },
+    ];
+    gal.innerHTML = source.slice(0, 8).map((it) => `
+      <div class="h-slide">
+        <div class="media-thumb ratio-16-9"><img src="${esc(it.thumbnail_url || it.media_url || '/akshay-portrait.jpg')}" alt="${esc(it.title)}" loading="lazy"></div>
+        <span class="tag gold">${esc(it.category || 'Showcase')}</span>
+        <h4 style="margin:10px 0 4px;font:600 17px 'Space Grotesk',sans-serif">${esc(it.title)}</h4>
+        <p class="small-note muted" style="margin:0">${esc(it.summary || '')}</p>
+      </div>`).join('');
   }
 
   window.renderCreators = () => {
@@ -1019,297 +1097,94 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
     const list = state.creators.filter((c) => !q || `${c.name} ${c.platform} ${c.handle} ${c.bio}`.toLowerCase().includes(q));
     const grid = $('#creatorsGrid');
     if (!list.length) {
-      grid.innerHTML = `<div class="card"><p class="muted" style="margin:0">No approved creators match this filter yet. Be the first to apply to the AKSHAY CREATION creator community.</p></div>`;
+      grid.innerHTML = `<div class="card"><p class="muted" style="margin:0">No approved creators match this filter yet. Apply to be featured in the AKSHAY CREATION creator community.</p></div>`;
       return;
     }
-    grid.innerHTML = list.map((c) => `
-      <article class="card">
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
-          ${c.avatar_url ? `<img src="${esc(c.avatar_url)}" alt="${esc(c.name)}" loading="lazy" style="width:46px;height:46px;border-radius:14px;object-fit:cover;border:1px solid var(--line)">` : `<div class="brand-mark">${esc((c.name || 'C').slice(0,2).toUpperCase())}</div>`}
-          <div>
-            <strong style="font:600 16px 'Space Grotesk',sans-serif;display:block">${esc(c.name)}</strong>
-            <span class="small-note">${esc(c.platform || 'Creator')} · ${esc(c.handle || '')}</span>
-          </div>
-        </div>
-        <p class="muted" style="font-size:13px;margin:0 0 14px">${esc(c.bio || '')}</p>
-        ${c.profile_url ? `<a class="btn sm" href="${esc(c.profile_url)}" target="_blank" rel="noopener">View Profile ↗</a>` : ''}
-      </article>`).join('');
+    grid.innerHTML = list.map((c) => `<article class="card"><div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">${c.avatar_url ? `<img src="${esc(c.avatar_url)}" alt="${esc(c.name)}" loading="lazy" style="width:46px;height:46px;border-radius:14px;object-fit:cover;border:1px solid var(--line)">` : `<div class="brand-mark">${esc((c.name || 'C').slice(0,2).toUpperCase())}</div>`}<div><strong style="font:600 16px 'Space Grotesk',sans-serif;display:block">${esc(c.name)}</strong><span class="small-note">${esc(c.platform || 'Creator')} · ${esc(c.handle || '')}</span></div></div><p class="muted" style="font-size:13px;margin:0 0 14px">${esc(c.bio || '')}</p>${c.profile_url ? `<a class="btn sm" href="${esc(c.profile_url)}" target="_blank" rel="noopener">View Profile ↗</a>` : ''}</article>`).join('');
   };
 
   function renderStore() {
     const grid = $('#storeGrid');
-    if (!state.products.length) {
-      grid.innerHTML = `<div class="card"><p class="muted" style="margin:0">Digital products will appear here once published from the Owner Portal.</p></div>`;
-      return;
-    }
-    grid.innerHTML = state.products.map((p) => `
-      <article class="card">
-        ${p.image_url ? `<div class="media-thumb ratio-16-9"><img src="${esc(p.image_url)}" alt="${esc(p.title)}" loading="lazy"></div>` : ''}
-        <span class="tag gold">${esc(p.category || 'Digital Product')}</span>
-        <h3 style="margin:10px 0 6px;font:600 19px 'Space Grotesk',sans-serif">${esc(p.title)}</h3>
-        <p class="muted" style="font-size:13px;margin:0 0 12px">${esc(p.description || '')}</p>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto">
-          <strong style="font:700 18px 'Space Grotesk',sans-serif;color:var(--gold)">₹${esc(p.price_inr ?? 0)}</strong>
-          <button class="btn sm primary" onclick="openUpiCheckout(${p.id})">Buy via UPI / UTR</button>
-        </div>
-      </article>`).join('');
+    if (!state.products.length) { grid.innerHTML = `<div class="card"><p class="muted" style="margin:0">Digital products will appear here once published from the Owner Portal.</p></div>`; return; }
+    grid.innerHTML = state.products.map((p) => `<article class="card">${p.image_url ? `<div class="media-thumb ratio-16-9"><img src="${esc(p.image_url)}" alt="${esc(p.title)}" loading="lazy"></div>` : ''}<span class="tag gold">${esc(p.category || 'Digital Product')}</span><h3 style="margin:10px 0 6px;font:600 19px 'Space Grotesk',sans-serif">${esc(p.title)}</h3><p class="muted" style="font-size:13px;margin:0 0 12px">${esc(p.description || '')}</p><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto"><strong style="font:700 18px 'Space Grotesk',sans-serif;color:var(--gold)">₹${esc(p.price_inr ?? 0)}</strong><button class="btn sm primary" onclick="openUpiCheckout(${p.id})">Buy via UPI / UTR</button></div></article>`).join('');
   }
 
   function renderPolls() {
     const box = $('#pollsList');
-    if (!state.polls.length) {
-      box.innerHTML = `<p class="muted small-note">No active community polls right now.</p>`;
-      return;
-    }
+    if (!state.polls.length) { box.innerHTML = `<p class="muted small-note">No active community polls right now.</p>`; return; }
     box.innerHTML = state.polls.map((p) => {
       const total = Math.max(0, +p.total_votes || 0);
-      return `
-        <div style="padding:14px;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;background:rgba(255,255,255,.015)">
-          <div style="font-weight:600;margin-bottom:6px">${esc(p.question)}</div>
-          <div class="small-note">${total} total votes</div>
-          ${(p.options || []).map((opt, idx) => {
-            const cnt = +(p.counts?.[idx] || 0);
-            const pct = total ? Math.round((cnt / total) * 100) : 0;
-            return `
-              <button class="poll-opt" onclick="castVote(${p.id},${idx})">
-                <span>${esc(opt)}</span>
-                <span class="small-note">${pct}% (${cnt})</span>
-              </button>
-              <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>`;
-          }).join('')}
-        </div>`;
+      return `<div style="padding:14px;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;background:rgba(255,255,255,.015)"><div style="font-weight:600;margin-bottom:6px">${esc(p.question)}</div><div class="small-note">${total} total votes</div>${(p.options || []).map((opt, idx) => {
+        const cnt = +(p.counts?.[idx] || 0), pct = total ? Math.round((cnt / total) * 100) : 0;
+        return `<button class="poll-opt" onclick="castVote(${p.id},${idx})"><span>${esc(opt)}</span><span class="small-note">${pct}% (${cnt})</span></button><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>`;
+      }).join('')}</div>`;
     }).join('');
   }
-
   window.castVote = async (pollId, optionIndex) => {
-    try {
-      await api('/api/polls/vote', { method: 'POST', body: { poll_id: pollId, option_index: optionIndex } });
-      toast('Vote recorded.');
-      await loadOverview();
-    } catch (e) { toast(e.message, 'err'); }
+    try { await api('/api/polls/vote', { method: 'POST', body: { poll_id: pollId, option_index: optionIndex } }); toast('Vote recorded.'); await loadOverview(); }
+    catch (e) { toast(e.message, 'err'); }
   };
 
   function renderCampaigns() {
     const box = $('#campaignsList');
-    if (!state.charities.length) {
-      box.innerHTML = `<p class="muted small-note">No public community campaigns active right now.</p>`;
-      return;
-    }
+    if (!state.charities.length) { box.innerHTML = `<p class="muted small-note">No public community campaigns active right now.</p>`; return; }
     box.innerHTML = state.charities.map((c) => {
-      const target = +c.target_amount || 0;
-      const raised = +c.raised_amount || 0;
-      const pct = target > 0 ? Math.min(100, Math.round((raised / target) * 100)) : 0;
-      return `
-        <div style="padding:14px;border:1px solid var(--line);border-radius:16px;margin-bottom:12px">
-          ${c.banner_url ? `<div class="media-thumb ratio-16-9"><img src="${esc(c.banner_url)}" alt="${esc(c.title)}" loading="lazy"></div>` : ''}
-          <strong>${esc(c.title)}</strong>
-          <p class="muted small-note" style="margin:6px 0">${esc(c.description || '')}</p>
-          ${target > 0 ? `<div class="small-note">Recorded progress: ₹${raised} / ₹${target} (${pct}%)</div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>` : ''}
-          ${c.donate_link ? `<a class="btn sm" style="margin-top:10px" href="${esc(c.donate_link)}" target="_blank" rel="noopener">Campaign Details ↗</a>` : ''}
-        </div>`;
+      const target = +c.target_amount || 0, raised = +c.raised_amount || 0, pct = target > 0 ? Math.min(100, Math.round((raised / target) * 100)) : 0;
+      return `<div style="padding:14px;border:1px solid var(--line);border-radius:16px;margin-bottom:12px">${c.banner_url ? `<div class="media-thumb ratio-16-9"><img src="${esc(c.banner_url)}" alt="${esc(c.title)}" loading="lazy"></div>` : ''}<strong>${esc(c.title)}</strong><p class="muted small-note" style="margin:6px 0">${esc(c.description || '')}</p>${target > 0 ? `<div class="small-note">Recorded progress: ₹${raised} / ₹${target} (${pct}%)</div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>` : ''}${c.donate_link ? `<a class="btn sm" style="margin-top:10px" href="${esc(c.donate_link)}" target="_blank" rel="noopener">Campaign Details ↗</a>` : ''}</div>`;
     }).join('');
   }
 
+  // Modals & Submissions
   window.openCreatorApplyModal = () => {
-    openModal('Apply to Feature on AKSHAY CREATION', `
-      <form onsubmit="submitCreatorApp(event)">
-        <label>Creator / Streamer Name *</label><input name="name" required placeholder="Your name">
-        <label>Platform</label><input name="platform" placeholder="YouTube, Instagram, Twitch, etc.">
-        <label>Handle / Username *</label><input name="handle" required placeholder="@yourhandle">
-        <label>Profile / Channel URL</label><input name="profile_url" placeholder="https://...">
-        <label>Profile Picture URL</label><input name="avatar_url" placeholder="https://...">
-        <label>Short Introduction & Category</label><textarea name="bio" placeholder="Tell us about your content category and style..."></textarea>
-        <button class="btn primary" type="submit" style="margin-top:14px">Submit Application</button>
-      </form>`);
+    openModal('Apply to Feature on AKSHAY CREATION', `<form onsubmit="submitCreatorApp(event)"><label>Creator / Streamer Name *</label><input name="name" required><label>Platform</label><input name="platform" placeholder="YouTube, Instagram, etc."><label>Handle / Username *</label><input name="handle" required placeholder="@handle"><label>Profile URL</label><input name="profile_url"><label>Profile Picture URL</label><input name="avatar_url"><label>Short Introduction & Category</label><textarea name="bio"></textarea><button class="btn primary" type="submit" style="margin-top:14px">Submit Application</button></form>`);
   };
-  window.submitCreatorApp = async (e) => {
-    e.preventDefault();
-    try {
-      await api('/api/creators/apply', { method: 'POST', body: Object.fromEntries(new FormData(e.target)) });
-      closeModal();
-      toast('Creator application submitted for review.');
-    } catch (err) { toast(err.message, 'err'); }
-  };
+  window.submitCreatorApp = async (e) => { e.preventDefault(); try { await api('/api/creators/apply', { method: 'POST', body: Object.fromEntries(new FormData(e.target)) }); closeModal(); toast('Application submitted.'); } catch (err) { toast(err.message, 'err'); } };
 
   window.openUpiCheckout = (productId) => {
-    const p = state.products.find((x) => +x.id === +productId);
-    if (!p) return;
-    openModal(`UPI Checkout — ${p.title}`, `
-      <p class="muted small-note">Amount: <strong style="color:var(--gold)">₹${esc(p.price_inr)}</strong>. Submit your payment UTR below; your order starts as <code>PENDING</code> and unlocks download access once the Owner marks it <code>PAID</code>.</p>
-      <form onsubmit="submitUpiOrder(event,${p.id})">
-        <label>Your Name *</label><input name="customer_name" required placeholder="Full name">
-        <label>Email Address *</label><input name="customer_email" type="email" required placeholder="you@example.com">
-        <label>UPI Reference / UTR (8–30 alphanumeric chars) *</label><input name="utr" required pattern="[A-Za-z0-9_]{8,30}" placeholder="e.g. 612345678901">
-        <button class="btn primary" type="submit" style="margin-top:14px">Submit UTR Order</button>
-      </form>`);
+    const p = state.products.find((x) => +x.id === +productId); if (!p) return;
+    openModal(`UPI Checkout — ${p.title}`, `<p class="muted small-note">Amount: <strong style="color:var(--gold)">₹${esc(p.price_inr)}</strong>. Submit your UPI UTR below; order starts as <code>PENDING</code> and unlocks download once marked <code>PAID</code>.</p><form onsubmit="submitUpiOrder(event,${p.id})"><label>Your Name *</label><input name="customer_name" required><label>Email Address *</label><input name="customer_email" type="email" required><label>UPI Reference / UTR (8–30 chars) *</label><input name="utr" required pattern="[A-Za-z0-9_]{8,30}"><button class="btn primary" type="submit" style="margin-top:14px">Submit UTR Order</button></form>`);
   };
-  window.submitUpiOrder = async (e, productId) => {
-    e.preventDefault();
-    try {
-      const r = await api('/api/checkout/upi-submit', { method: 'POST', body: { ...Object.fromEntries(new FormData(e.target)), product_id: productId } });
-      closeModal();
-      toast(`Order ${r.order_id} created (${r.status}).`);
-      openOrderLookupModal(r.order_id);
-    } catch (err) { toast(err.message, 'err'); }
-  };
+  window.submitUpiOrder = async (e, productId) => { e.preventDefault(); try { const r = await api('/api/checkout/upi-submit', { method: 'POST', body: { ...Object.fromEntries(new FormData(e.target)), product_id: productId } }); closeModal(); toast(`Order ${r.order_id} (${r.status}).`); openOrderLookupModal(r.order_id); } catch (err) { toast(err.message, 'err'); } };
 
   window.openOrderLookupModal = (prefill = '') => {
-    openModal('Order Status & Verified Download', `
-      <form onsubmit="lookupOrder(event)">
-        <label>Order ID</label><input name="order_id" required value="${esc(prefill)}" placeholder="AKC_...">
-        <button class="btn primary" type="submit" style="margin-top:12px">Check Status</button>
-      </form>
-      <div id="orderLookupResult" style="margin-top:14px"></div>`);
+    openModal('Order Status & Verified Download', `<form onsubmit="lookupOrder(event)"><label>Order ID</label><input name="order_id" required value="${esc(prefill)}" placeholder="AKC_..."><button class="btn primary" type="submit" style="margin-top:12px">Check Status</button></form><div id="orderLookupResult" style="margin-top:14px"></div>`);
     if (prefill) lookupOrder({ preventDefault: () => {}, target: { order_id: { value: prefill } } });
   };
   window.lookupOrder = async (e) => {
-    e.preventDefault();
-    const oid = e.target.order_id.value.trim();
-    const box = $('#orderLookupResult');
+    e.preventDefault(); const oid = e.target.order_id.value.trim(), box = $('#orderLookupResult');
     try {
       const r = await api(`/api/checkout/verify?order_id=${encodeURIComponent(oid)}`);
-      if (r.status === 'PAID' && r.download_url) {
-        box.innerHTML = `<div class="card"><span class="tag live">PAID</span><p style="margin:10px 0">Payment verified. Your download is ready:</p><a class="btn primary" href="${esc(r.download_url)}" target="_blank" rel="noopener">Download Product ↗</a></div>`;
-      } else {
-        box.innerHTML = `<div class="card"><span class="tag gold">${esc(r.status)}</span><p class="muted small-note" style="margin:8px 0 0">${r.status === 'PAID' ? 'Payment marked PAID (no download URL attached yet).' : 'Download remains locked until the Owner verifies payment and marks the order PAID.'}</p></div>`;
-      }
-    } catch (err) {
-      box.innerHTML = `<p class="small-note" style="color:var(--err)">${esc(err.message)}</p>`;
-    }
+      box.innerHTML = r.status === 'PAID' && r.download_url
+        ? `<div class="card"><span class="tag live">PAID</span><p style="margin:10px 0">Download unlocked:</p><a class="btn primary" href="${esc(r.download_url)}" target="_blank" rel="noopener">Download Product ↗</a></div>`
+        : `<div class="card"><span class="tag gold">${esc(r.status)}</span><p class="muted small-note" style="margin:8px 0 0">${r.status === 'PAID' ? 'Payment marked PAID (no download URL attached yet).' : 'Download stays locked until marked PAID.'}</p></div>`;
+    } catch (err) { box.innerHTML = `<p class="small-note" style="color:var(--err)">${esc(err.message)}</p>`; }
   };
 
-  window.openCareModal = () => {
-    openModal('Private Community Help Request', `
-      <form onsubmit="submitCare(event)">
-        <label>Your Name *</label><input name="applicant_name" required>
-        <label>Contact Info</label><input name="contact_info">
-        <label>Request Title</label><input name="case_title">
-        <label>Private Details *</label><textarea name="private_details" required></textarea>
-        <label class="check-row"><input type="checkbox" name="consent" required><span>I consent to storing this private request securely for review by authorized Owner access only.</span></label>
-        <button class="btn primary" type="submit" style="margin-top:14px">Submit Private Request</button>
-      </form>`);
-  };
-  window.submitCare = async (e) => {
-    e.preventDefault();
-    const fd = new FormData(e.target);
-    try {
-      await api('/api/care/submit', { method: 'POST', body: { applicant_name: fd.get('applicant_name'), contact_info: fd.get('contact_info'), case_title: fd.get('case_title'), private_details: fd.get('private_details'), consent: fd.get('consent') === 'on' } });
-      closeModal();
-      toast('Private request submitted securely.');
-    } catch (err) { toast(err.message, 'err'); }
-  };
+  window.openCareModal = () => { openModal('Private Community Help Request', `<form onsubmit="submitCare(event)"><label>Your Name *</label><input name="applicant_name" required><label>Contact Info</label><input name="contact_info"><label>Request Title</label><input name="case_title"><label>Private Details *</label><textarea name="private_details" required></textarea><label class="check-row"><input type="checkbox" name="consent" required><span>I consent to private storage visible only to authorized Owner access.</span></label><button class="btn primary" type="submit" style="margin-top:14px">Submit Private Request</button></form>`); };
+  window.submitCare = async (e) => { e.preventDefault(); const fd = new FormData(e.target); try { await api('/api/care/submit', { method: 'POST', body: { applicant_name: fd.get('applicant_name'), contact_info: fd.get('contact_info'), case_title: fd.get('case_title'), private_details: fd.get('private_details'), consent: fd.get('consent') === 'on' } }); closeModal(); toast('Private request submitted.'); } catch (err) { toast(err.message, 'err'); } };
+  window.submitBooking = async (e) => { e.preventDefault(); try { await api('/api/services/book', { method: 'POST', body: Object.fromEntries(new FormData(e.target)) }); e.target.reset(); toast('Enquiry sent.'); } catch (err) { toast(err.message, 'err'); } };
 
-  window.submitBooking = async (e) => {
-    e.preventDefault();
-    try {
-      await api('/api/services/book', { method: 'POST', body: Object.fromEntries(new FormData(e.target)) });
-      e.target.reset();
-      toast('Enquiry sent to AKSHAY CREATION.');
-    } catch (err) { toast(err.message, 'err'); }
-  };
-
-  window.openPortalModal = () => {
-    if (state.staffToken) return enterStaffPortal();
-    if (state.memberToken) return enterMemberPortal();
-    openAuthTab('member', 'login');
-  };
-
+  // Portals
+  window.openPortalModal = () => { if (state.staffToken) return enterStaffPortal(); if (state.memberToken) return enterMemberPortal(); openAuthTab('member', 'login'); };
   window.openAuthTab = (portalType = 'member', mode = 'login') => {
     openModal('AKSHAY CREATION Portal Access', `
-      <div style="display:flex;gap:8px;margin-bottom:14px">
-        <button class="btn sm ${portalType==='member'?'primary':''}" onclick="openAuthTab('member','login')">Member Portal</button>
-        <button class="btn sm ${portalType==='staff'?'primary':''}" onclick="openAuthTab('staff','login')">Moderator / Owner</button>
-      </div>
-      ${portalType === 'member' ? `
-        <div style="display:flex;gap:8px;margin-bottom:12px">
-          <button class="btn sm ${mode==='login'?'accent':''}" onclick="openAuthTab('member','login')">Sign In</button>
-          <button class="btn sm ${mode==='register'?'accent':''}" onclick="openAuthTab('member','register')">Create Account</button>
-        </div>
-        ${mode === 'login' ? `
-          <form onsubmit="doMemberLogin(event)">
-            <label>Email or Username</label><input name="identifier" required>
-            <label>Password</label><input name="password" type="password" required>
-            <button class="btn primary" type="submit" style="margin-top:14px">Sign In to Member Portal</button>
-          </form>` : `
-          <form onsubmit="doMemberRegister(event)">
-            <label>Username (3+ chars) *</label><input name="username" required minlength="3">
-            <label>Display Name</label><input name="display_name">
-            <label>Email *</label><input name="email" type="email" required>
-            <label>Password (8+ chars) *</label><input name="password" type="password" required minlength="8">
-            <button class="btn primary" type="submit" style="margin-top:14px">Register Member Account</button>
-          </form>`}
-      ` : `
-        <form onsubmit="doStaffLogin(event)">
-          <label>Staff / Owner Username</label><input name="username" required placeholder="OWNER_SETUP_KEY or moderator username">
-          <label>Password / Access Key</label><input name="password" type="password" required>
-          <button class="btn primary" type="submit" style="margin-top:14px">Sign In to Workspace</button>
-        </form>`}`);
+      <div style="display:flex;gap:8px;margin-bottom:14px"><button class="btn sm ${portalType==='member'?'primary':''}" onclick="openAuthTab('member','login')">Member Portal</button><button class="btn sm ${portalType==='staff'?'primary':''}" onclick="openAuthTab('staff','login')">Moderator / Owner</button></div>
+      ${portalType === 'member'
+        ? `<div style="display:flex;gap:8px;margin-bottom:12px"><button class="btn sm ${mode==='login'?'accent':''}" onclick="openAuthTab('member','login')">Sign In</button><button class="btn sm ${mode==='register'?'accent':''}" onclick="openAuthTab('member','register')">Create Account</button></div>${mode === 'login' ? `<form onsubmit="doMemberLogin(event)"><label>Email or Username</label><input name="identifier" required><label>Password</label><input name="password" type="password" required><button class="btn primary" type="submit" style="margin-top:14px">Sign In</button></form>` : `<form onsubmit="doMemberRegister(event)"><label>Username (3+ chars) *</label><input name="username" required minlength="3"><label>Display Name</label><input name="display_name"><label>Email *</label><input name="email" type="email" required><label>Password (8+ chars) *</label><input name="password" type="password" required minlength="8"><button class="btn primary" type="submit" style="margin-top:14px">Register</button></form>`}`
+        : `<form onsubmit="doStaffLogin(event)"><label>Staff / Owner Username</label><input name="username" required><label>Password / Access Key</label><input name="password" type="password" required><button class="btn primary" type="submit" style="margin-top:14px">Sign In</button></form>`}`);
   };
-
-  window.doMemberLogin = async (e) => {
-    e.preventDefault();
-    try {
-      const r = await api('/api/member/login', { method: 'POST', body: Object.fromEntries(new FormData(e.target)), authType: 'none' });
-      state.memberToken = r.token;
-      localStorage.setItem('akc_member_token', r.token);
-      closeModal();
-      await enterMemberPortal();
-    } catch (err) { toast(err.message, 'err'); }
-  };
-  window.doMemberRegister = async (e) => {
-    e.preventDefault();
-    try {
-      const r = await api('/api/member/register', { method: 'POST', body: Object.fromEntries(new FormData(e.target)), authType: 'none' });
-      state.memberToken = r.token;
-      localStorage.setItem('akc_member_token', r.token);
-      closeModal();
-      toast('Member account created.');
-      await enterMemberPortal();
-    } catch (err) { toast(err.message, 'err'); }
-  };
-  window.doStaffLogin = async (e) => {
-    e.preventDefault();
-    try {
-      const r = await api('/api/auth/login', { method: 'POST', body: Object.fromEntries(new FormData(e.target)), authType: 'none' });
-      state.staffToken = r.token;
-      sessionStorage.setItem('akc_staff_token', r.token);
-      closeModal();
-      await enterStaffPortal();
-    } catch (err) { toast(err.message, 'err'); }
-  };
-  window.logoutPortal = () => {
-    state.staffToken = ''; state.memberToken = '';
-    state.staffSession = null; state.memberDash = null; state.adminDash = null;
-    sessionStorage.removeItem('akc_staff_token');
-    localStorage.removeItem('akc_member_token');
-    showPublicSite();
-    toast('Signed out.');
-  };
+  window.doMemberLogin = async (e) => { e.preventDefault(); try { const r = await api('/api/member/login', { method: 'POST', body: Object.fromEntries(new FormData(e.target)), authType: 'none' }); state.memberToken = r.token; localStorage.setItem('akc_member_token', r.token); closeModal(); await enterMemberPortal(); } catch (err) { toast(err.message, 'err'); } };
+  window.doMemberRegister = async (e) => { e.preventDefault(); try { const r = await api('/api/member/register', { method: 'POST', body: Object.fromEntries(new FormData(e.target)), authType: 'none' }); state.memberToken = r.token; localStorage.setItem('akc_member_token', r.token); closeModal(); toast('Account created.'); await enterMemberPortal(); } catch (err) { toast(err.message, 'err'); } };
+  window.doStaffLogin = async (e) => { e.preventDefault(); try { const r = await api('/api/auth/login', { method: 'POST', body: Object.fromEntries(new FormData(e.target)), authType: 'none' }); state.staffToken = r.token; sessionStorage.setItem('akc_staff_token', r.token); closeModal(); await enterStaffPortal(); } catch (err) { toast(err.message, 'err'); } };
+  window.logoutPortal = () => { state.staffToken = ''; state.memberToken = ''; state.staffSession = null; state.memberDash = null; state.adminDash = null; sessionStorage.removeItem('akc_staff_token'); localStorage.removeItem('akc_member_token'); showPublicSite(); toast('Signed out.'); };
 
   async function enterMemberPortal() {
-    try {
-      const d = await api('/api/member/dashboard', { authType: 'member' });
-      state.memberDash = d;
-      state.activeTab = state.activeTab || 'wallet';
-      $('#portalRoleBadge').textContent = 'MEMBER PORTAL';
-      $('#portalHeading').textContent = `${d.member.display_name || d.member.username} (@${d.member.username})`;
-      renderMemberTabs();
-      showPortalShell();
-    } catch (err) {
-      state.memberToken = '';
-      localStorage.removeItem('akc_member_token');
-      toast(err.message, 'err');
-      openAuthTab('member', 'login');
-    }
+    try { const d = await api('/api/member/dashboard', { authType: 'member' }); state.memberDash = d; state.activeTab = state.activeTab || 'wallet'; $('#portalRoleBadge').textContent = 'MEMBER PORTAL'; $('#portalHeading').textContent = `${d.member.display_name || d.member.username} (@${d.member.username})`; renderMemberTabs(); showPortalShell(); }
+    catch (err) { state.memberToken = ''; localStorage.removeItem('akc_member_token'); toast(err.message, 'err'); openAuthTab('member', 'login'); }
   }
   function renderMemberTabs() {
     const d = state.memberDash;
-    const tabs = [
-      ['wallet', 'Wallet & Rewards'],
-      ['profile', 'Profile & Settings'],
-      ['activity', 'Orders, Bookings & Apps'],
-      ['notifications', `Notifications (${(d.notifications || []).filter((n) => !n.is_read).length})`],
-    ];
+    const tabs = [['wallet','Wallet & Rewards'],['profile','Profile & Settings'],['activity','Orders, Bookings & Apps'],['notifications',`Notifications (${(d.notifications || []).filter((n) => !n.is_read).length})`]];
     $('#portalTabs').innerHTML = tabs.map(([id, label]) => `<button class="tab-btn ${state.activeTab === id ? 'active' : ''}" onclick="switchMemberTab('${id}')">${esc(label)}</button>`).join('');
     renderMemberBody();
   }
@@ -1317,44 +1192,19 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
 
   function renderMemberBody() {
     const d = state.memberDash, m = d.member, body = $('#portalBody');
-    if (state.activeTab === 'profile') {
-      body.innerHTML = `<form class="card" style="max-width:560px" onsubmit="saveMemberProfile(event)"><h3>Account & Profile</h3><p class="small-note">Email: ${esc(m.email)} · Status: ${esc(m.status)}</p><label>Display Name</label><input name="display_name" value="${esc(m.display_name || '')}" required><label>Avatar URL</label><input name="avatar_url" value="${esc(m.avatar_url || '')}"><label>Bio</label><textarea name="bio">${esc(m.bio || '')}</textarea><button class="btn primary" type="submit" style="margin-top:14px">Save Profile</button></form>`;
-      return;
-    }
-    if (state.activeTab === 'activity') {
-      body.innerHTML = `<div class="grid-3"><div class="card"><h4>Store Orders</h4>${(d.orders || []).map((o) => `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><strong>${esc(o.product_title)}</strong> · <span class="tag gold">${esc(o.status)}</span><div class="small-note">ID: ${esc(o.order_id)}</div>${o.status === 'PAID' && o.download_url ? `<a class="btn sm primary" style="margin-top:6px" href="${esc(o.download_url)}" target="_blank" rel="noopener">Download ↗</a>` : ''}</div>`).join('') || '<p class="small-note muted">No orders yet.</p>'}</div><div class="card"><h4>Bookings</h4>${(d.bookings || []).map((b) => `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><strong>${esc(b.service_type)}</strong> · <span class="tag">${esc(b.status)}</span><div class="small-note">${esc(b.details)}</div></div>`).join('') || '<p class="small-note muted">No bookings yet.</p>'}</div><div class="card"><h4>Creator Applications</h4>${(d.applications || []).map((a) => `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><strong>${esc(a.name)}</strong> (${esc(a.handle)}) · <span class="tag gold">${esc(a.status)}</span></div>`).join('') || '<p class="small-note muted">No applications yet.</p>'}</div></div>`;
-      return;
-    }
-    if (state.activeTab === 'notifications') {
-      body.innerHTML = `<div class="card"><button class="btn sm" onclick="markNotifsRead()">Mark all read</button><div style="margin-top:12px">${(d.notifications || []).map((n) => `<div style="padding:10px 0;border-bottom:1px solid var(--line)">${esc(n.message)} <span class="small-note">(${esc((n.created_at || '').slice(0, 10))})</span></div>`).join('') || '<p class="small-note muted">No notifications.</p>'}</div></div>`;
-      return;
-    }
-    body.innerHTML = `<div class="grid-2"><div class="card"><div class="eyebrow">COIN WALLET</div><h3 style="font:700 36px/1.1 'Space Grotesk',sans-serif;color:var(--gold);margin:8px 0">${esc(m.coins)} Coins</h3><p class="small-note">Balances are controlled server-side and recorded in the immutable ledger.</p><h4 style="margin-top:18px">Redeemable Rewards</h4>${(d.rewards || []).map((rw) => `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)"><div><strong>${esc(rw.title)}</strong><div class="small-note">${esc(rw.description || '')} · Cost: ${esc(rw.cost_coins)} coins</div></div><button class="btn sm primary" onclick="redeemReward(${rw.id})">Redeem</button></div>`).join('') || '<p class="small-note muted">No rewards active yet.</p>'}</div><div class="card"><h4>Coin Transaction History</h4><div class="table-wrap"><table><thead><tr><th>Delta</th><th>Balance</th><th>Reason</th><th>Date</th></tr></thead><tbody>${(d.transactions || []).map((t) => `<tr><td style="color:${+t.delta >= 0 ? 'var(--ok)' : 'var(--err)'}">${+t.delta >= 0 ? '+' : ''}${esc(t.delta)}</td><td>${esc(t.balance_after)}</td><td>${esc(t.reason)}</td><td>${esc((t.created_at || '').slice(0, 10))}</td></tr>`).join('') || '<tr><td colspan="4">No transactions yet.</td></tr>'}</tbody></table></div></div></div>`;
+    if (state.activeTab === 'profile') { body.innerHTML = `<form class="card" style="max-width:560px" onsubmit="saveMemberProfile(event)"><h3>Account & Profile</h3><p class="small-note">Email: ${esc(m.email)}</p><label>Display Name</label><input name="display_name" value="${esc(m.display_name || '')}" required><label>Avatar URL</label><input name="avatar_url" value="${esc(m.avatar_url || '')}"><label>Bio</label><textarea name="bio">${esc(m.bio || '')}</textarea><button class="btn primary" type="submit" style="margin-top:14px">Save Profile</button></form>`; return; }
+    if (state.activeTab === 'activity') { body.innerHTML = `<div class="grid-3"><div class="card"><h4>Store Orders</h4>${(d.orders || []).map((o) => `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><strong>${esc(o.product_title)}</strong> · <span class="tag gold">${esc(o.status)}</span><div class="small-note">${esc(o.order_id)}</div>${o.status === 'PAID' && o.download_url ? `<a class="btn sm primary" style="margin-top:6px" href="${esc(o.download_url)}" target="_blank" rel="noopener">Download ↗</a>` : ''}</div>`).join('') || '<p class="small-note muted">None.</p>'}</div><div class="card"><h4>Bookings</h4>${(d.bookings || []).map((b) => `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><strong>${esc(b.service_type)}</strong> · <span class="tag">${esc(b.status)}</span></div>`).join('') || '<p class="small-note muted">None.</p>'}</div><div class="card"><h4>Creator Applications</h4>${(d.applications || []).map((a) => `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><strong>${esc(a.name)}</strong> · <span class="tag gold">${esc(a.status)}</span></div>`).join('') || '<p class="small-note muted">None.</p>'}</div></div>`; return; }
+    if (state.activeTab === 'notifications') { body.innerHTML = `<div class="card"><button class="btn sm" onclick="markNotifsRead()">Mark all read</button><div style="margin-top:12px">${(d.notifications || []).map((n) => `<div style="padding:10px 0;border-bottom:1px solid var(--line)">${esc(n.message)}</div>`).join('') || '<p class="small-note muted">None.</p>'}</div></div>`; return; }
+    body.innerHTML = `<div class="grid-2"><div class="card"><div class="eyebrow">COIN WALLET</div><h3 style="font:700 36px/1.1 'Space Grotesk',sans-serif;color:var(--gold);margin:8px 0">${esc(m.coins)} Coins</h3><h4 style="margin-top:18px">Redeemable Rewards</h4>${(d.rewards || []).map((rw) => `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)"><div><strong>${esc(rw.title)}</strong><div class="small-note">${esc(rw.cost_coins)} coins</div></div><button class="btn sm primary" onclick="redeemReward(${rw.id})">Redeem</button></div>`).join('') || '<p class="small-note muted">No rewards.</p>'}</div><div class="card"><h4>Coin Transaction History</h4><div class="table-wrap"><table><thead><tr><th>Delta</th><th>Balance</th><th>Reason</th><th>Date</th></tr></thead><tbody>${(d.transactions || []).map((t) => `<tr><td style="color:${+t.delta >= 0 ? 'var(--ok)' : 'var(--err)'}">${+t.delta >= 0 ? '+' : ''}${esc(t.delta)}</td><td>${esc(t.balance_after)}</td><td>${esc(t.reason)}</td><td>${esc((t.created_at || '').slice(0, 10))}</td></tr>`).join('') || '<tr><td colspan="4">No transactions.</td></tr>'}</tbody></table></div></div></div>`;
   }
-
-  window.saveMemberProfile = async (e) => {
-    e.preventDefault();
-    await api('/api/member/action', { method: 'POST', body: { action: 'update_profile', ...Object.fromEntries(new FormData(e.target)) }, authType: 'member' });
-    toast('Profile updated.');
-    await enterMemberPortal();
-  };
-  window.markNotifsRead = async () => {
-    await api('/api/member/action', { method: 'POST', body: { action: 'mark_notifications_read' }, authType: 'member' });
-    await enterMemberPortal();
-  };
-  window.redeemReward = async (rewardId) => {
-    try {
-      await api('/api/member/action', { method: 'POST', body: { action: 'redeem_reward', reward_id: rewardId }, authType: 'member' });
-      toast('Reward redeemed.');
-      await enterMemberPortal();
-    } catch (err) { toast(err.message, 'err'); }
-  };
+  window.saveMemberProfile = async (e) => { e.preventDefault(); await api('/api/member/action', { method: 'POST', body: { action: 'update_profile', ...Object.fromEntries(new FormData(e.target)) }, authType: 'member' }); toast('Profile saved.'); await enterMemberPortal(); };
+  window.markNotifsRead = async () => { await api('/api/member/action', { method: 'POST', body: { action: 'mark_notifications_read' }, authType: 'member' }); await enterMemberPortal(); };
+  window.redeemReward = async (rewardId) => { try { await api('/api/member/action', { method: 'POST', body: { action: 'redeem_reward', reward_id: rewardId }, authType: 'member' }); toast('Redeemed.'); await enterMemberPortal(); } catch (err) { toast(err.message, 'err'); } };
 
   async function enterStaffPortal() {
     try {
       const d = await api('/api/admin/dashboard', { authType: 'staff' });
-      state.adminDash = d;
-      state.staffSession = { username: d.username, role: d.role, permissions: d.permissions || [] };
+      state.adminDash = d; state.staffSession = { username: d.username, role: d.role, permissions: d.permissions || [] };
       const isOwner = d.role === 'admin';
       $('#portalRoleBadge').textContent = isOwner ? 'OWNER PORTAL · FULL CONTROL' : 'MODERATOR PORTAL · SCOPED ACCESS';
       $('#portalHeading').textContent = d.username;
@@ -1363,14 +1213,8 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
         : [['overview','Assigned Overview'],...(d.permissions.includes('creators')?[['creators','Creators']]:[]),...(d.permissions.includes('content')?[['content','Content & Live']]:[]),...(d.permissions.includes('bookings')?[['bookings','Bookings']]:[]),...(d.permissions.includes('campaigns')?[['campaigns','Campaigns']]:[]),...(d.permissions.includes('polls')?[['polls','Polls']]:[])];
       if (!tabs.some((t) => t[0] === state.activeTab)) state.activeTab = tabs[0][0];
       $('#portalTabs').innerHTML = tabs.map(([id, label]) => `<button class="tab-btn ${state.activeTab === id ? 'active' : ''}" onclick="switchStaffTab('${id}')">${esc(label)}</button>`).join('');
-      renderStaffBody();
-      showPortalShell();
-    } catch (err) {
-      state.staffToken = '';
-      sessionStorage.removeItem('akc_staff_token');
-      toast(err.message, 'err');
-      openAuthTab('staff', 'login');
-    }
+      renderStaffBody(); showPortalShell();
+    } catch (err) { state.staffToken = ''; sessionStorage.removeItem('akc_staff_token'); toast(err.message, 'err'); openAuthTab('staff', 'login'); }
   }
   window.switchStaffTab = (id) => { state.activeTab = id; enterStaffPortal(); };
 
@@ -1378,137 +1222,39 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
     const d = state.adminDash, isOwner = d.role === 'admin', body = $('#portalBody');
     if (state.activeTab === 'overview') {
       const an = d.analytics || {};
-      body.innerHTML = isOwner ? `
-        <div class="grid-4" style="margin-bottom:20px">
-          <div class="card"><span class="small-note">Live Active (5m · Verified)</span><h3 style="margin:6px 0 0;font:700 28px 'Space Grotesk',sans-serif;color:var(--ok)">${esc(an.active_visitors_5m ?? 0)}</h3></div>
-          <div class="card"><span class="small-note">Page Views (30d · Verified)</span><h3 style="margin:6px 0 0;font:700 28px 'Space Grotesk',sans-serif">${esc(an.views_30d ?? 0)}</h3></div>
-          <div class="card"><span class="small-note">Unique Visitors (30d · Est.)</span><h3 style="margin:6px 0 0;font:700 28px 'Space Grotesk',sans-serif">${esc(an.visitors_30d ?? 0)}</h3></div>
-          <div class="card"><span class="small-note">YouTube Milestone (Manual)</span><h3 style="margin:6px 0 0;font:700 28px 'Space Grotesk',sans-serif;color:var(--gold)">${esc(d.settings?.subscriber_milestone_label || '150K+')}</h3></div>
-        </div>
-        <div class="grid-2">
-          <div class="card"><h4>Daily Traffic (Last 30 Days)</h4><div class="table-wrap"><table><thead><tr><th>Date</th><th>Views</th><th>Est. Visitors</th></tr></thead><tbody>${(an.daily || []).map((r) => `<tr><td>${esc(r.day)}</td><td>${esc(r.views)}</td><td>${esc(r.visitors)}</td></tr>`).join('') || '<tr><td colspan="3">No events yet.</td></tr>'}</tbody></table></div></div>
-          <div class="card"><h4>Devices</h4><div class="table-wrap"><table><thead><tr><th>Device</th><th>Events</th></tr></thead><tbody>${(an.devices || []).map((r) => `<tr><td>${esc(r.device)}</td><td>${esc(r.events)}</td></tr>`).join('') || '<tr><td colspan="2">No device data.</td></tr>'}</tbody></table></div></div>
-        </div>` : `<div class="grid-3"><div class="card"><h4>Creator Apps</h4><strong>${(d.creators || []).filter((c) => c.status === 'pending').length} pending</strong></div><div class="card"><h4>Bookings</h4><strong>${(d.bookings || []).length} total</strong></div><div class="card"><h4>Active Polls</h4><strong>${(d.polls || []).filter((p) => p.active).length} active</strong></div></div>`;
+      body.innerHTML = isOwner ? `<div class="grid-4" style="margin-bottom:20px"><div class="card"><span class="small-note">Live Active (5m · Verified)</span><h3 style="margin:6px 0 0;font:700 28px 'Space Grotesk',sans-serif;color:var(--ok)">${esc(an.active_visitors_5m ?? 0)}</h3></div><div class="card"><span class="small-note">Page Views (30d · Verified)</span><h3 style="margin:6px 0 0;font:700 28px 'Space Grotesk',sans-serif">${esc(an.views_30d ?? 0)}</h3></div><div class="card"><span class="small-note">Unique Visitors (30d · Est.)</span><h3 style="margin:6px 0 0;font:700 28px 'Space Grotesk',sans-serif">${esc(an.visitors_30d ?? 0)}</h3></div><div class="card"><span class="small-note">YouTube Milestone (Manual)</span><h3 style="margin:6px 0 0;font:700 28px 'Space Grotesk',sans-serif;color:var(--gold)">${esc(d.settings?.subscriber_milestone_label || '150K+')}</h3></div></div><div class="grid-2"><div class="card"><h4>Daily Traffic (30d)</h4><div class="table-wrap"><table><thead><tr><th>Date</th><th>Views</th><th>Est. Visitors</th></tr></thead><tbody>${(an.daily || []).map((r) => `<tr><td>${esc(r.day)}</td><td>${esc(r.views)}</td><td>${esc(r.visitors)}</td></tr>`).join('') || '<tr><td colspan="3">No data.</td></tr>'}</tbody></table></div></div><div class="card"><h4>Devices</h4><div class="table-wrap"><table><thead><tr><th>Device</th><th>Events</th></tr></thead><tbody>${(an.devices || []).map((r) => `<tr><td>${esc(r.device)}</td><td>${esc(r.events)}</td></tr>`).join('') || '<tr><td colspan="2">No data.</td></tr>'}</tbody></table></div></div></div>` : `<div class="grid-3"><div class="card"><h4>Creator Apps</h4><strong>${(d.creators || []).filter((c) => c.status === 'pending').length} pending</strong></div><div class="card"><h4>Bookings</h4><strong>${(d.bookings || []).length} total</strong></div><div class="card"><h4>Active Polls</h4><strong>${(d.polls || []).filter((p) => p.active).length} active</strong></div></div>`;
       return;
     }
     if (state.activeTab === 'website' && isOwner) {
       const s = d.settings || {}, sec = s.sections || {};
-      body.innerHTML = `<form class="card" onsubmit="saveSiteSettings(event)"><h3>Homepage & Brand CMS</h3><div class="grid-2"><div><label>Brand Name</label><input name="brand_name" value="${esc(s.brand_name || '')}"></div><div><label>Tagline</label><input name="tagline" value="${esc(s.tagline || '')}"></div><div><label>Hero Eyebrow</label><input name="hero_eyebrow" value="${esc(s.hero_eyebrow || '')}"></div><div><label>Hero Headline</label><input name="hero_headline" value="${esc(s.hero_headline || '')}"></div><div><label>Creator Portrait URL (Real Photo)</label><input name="portrait_url" value="${esc(s.portrait_url || '/akshay-portrait.jpg')}"></div><div><label>Manual Subscriber Milestone Label</label><input name="subscriber_milestone_label" value="${esc(s.subscriber_milestone_label || '150K+')}"></div></div><label>Hero Subcopy</label><textarea name="hero_subcopy">${esc(s.hero_subcopy || '')}</textarea><label>Top Announcement Banner</label><input name="banner_announcement" value="${esc(s.banner_announcement || '')}"><h4 style="margin-top:18px">Section Visibility</h4><div style="display:flex;flex-wrap:wrap;gap:14px">${['about','content','live','community','store','help','contact'].map((k) => `<label class="check-row" style="margin:0"><input type="checkbox" name="sec_${k}" ${sec[k] !== false ? 'checked' : ''}><span>${k}</span></label>`).join('')}</div><button class="btn primary" type="submit" style="margin-top:16px">Save Website Settings</button></form>`;
+      body.innerHTML = `<form class="card" onsubmit="saveSiteSettings(event)"><h3>Homepage & Brand CMS</h3><div class="grid-2"><div><label>Brand Name</label><input name="brand_name" value="${esc(s.brand_name || '')}"></div><div><label>Tagline</label><input name="tagline" value="${esc(s.tagline || '')}"></div><div><label>Hero Eyebrow</label><input name="hero_eyebrow" value="${esc(s.hero_eyebrow || '')}"></div><div><label>Creator Portrait URL</label><input name="portrait_url" value="${esc(s.portrait_url || '/akshay-portrait.jpg')}"></div><div><label>Manual Subscriber Milestone</label><input name="subscriber_milestone_label" value="${esc(s.subscriber_milestone_label || '150K+')}"></div><div><label>Announcement Banner</label><input name="banner_announcement" value="${esc(s.banner_announcement || '')}"></div></div><label>Hero Subcopy</label><textarea name="hero_subcopy">${esc(s.hero_subcopy || '')}</textarea><h4 style="margin-top:16px">Section Visibility</h4><div style="display:flex;flex-wrap:wrap;gap:14px">${['about','content','live','community','store','help','contact'].map((k) => `<label class="check-row" style="margin:0"><input type="checkbox" name="sec_${k}" ${sec[k] !== false ? 'checked' : ''}><span>${k}</span></label>`).join('')}</div><button class="btn primary" type="submit" style="margin-top:16px">Save Settings</button></form>`;
       return;
     }
     if (state.activeTab === 'content') {
       const live = state.live || {};
-      body.innerHTML = `<div class="grid-2"><form class="card" onsubmit="saveLiveStream(event)"><h3>Live Stream Control</h3><label>Stream Title</label><input name="title" value="${esc(live.title || '')}"><label>YouTube Live URL</label><input name="youtube_url" value="${esc(live.youtube_url || '')}"><label class="check-row"><input type="checkbox" name="active" ${live.active ? 'checked' : ''}><span>Stream Active</span></label><button class="btn primary" type="submit" style="margin-top:12px">Update Live Status</button></form><form class="card" onsubmit="addContentItem(event)"><h3>Add Featured Content Item</h3><label>Title *</label><input name="title" required><label>Format</label><select name="format_type"><option value="video">Video</option><option value="short">YouTube Short</option><option value="reel">Instagram Reel</option><option value="tech">Tech & Trends</option><option value="project">Creative Project</option></select><label>Aspect Ratio</label><select name="aspect_ratio"><option value="16:9">16:9 Landscape</option><option value="9:16">9:16 Portrait</option><option value="1:1">1:1 Square</option></select><label>Category</label><input name="category"><label>Media / YouTube URL *</label><input name="media_url" required><label>Thumbnail URL</label><input name="thumbnail_url"><label>Summary</label><textarea name="summary"></textarea><button class="btn primary" type="submit" style="margin-top:12px">Publish Item</button></form></div><div class="card" style="margin-top:18px"><h4>Content Items (${(d.content_items || []).length})</h4><div class="table-wrap"><table><thead><tr><th>Title</th><th>Format</th><th>Ratio</th><th>Action</th></tr></thead><tbody>${(d.content_items || []).map((it) => `<tr><td>${esc(it.title)}</td><td>${esc(it.format_type)}</td><td>${esc(it.aspect_ratio)}</td><td><button class="btn sm danger" onclick="delRes('content',${it.id})">Delete</button></td></tr>`).join('') || '<tr><td colspan="4">No items yet.</td></tr>'}</tbody></table></div></div>`;
+      body.innerHTML = `<div class="grid-2"><form class="card" onsubmit="saveLiveStream(event)"><h3>Live Stream Control</h3><label>Stream Title</label><input name="title" value="${esc(live.title || '')}"><label>YouTube Live URL</label><input name="youtube_url" value="${esc(live.youtube_url || '')}"><label class="check-row"><input type="checkbox" name="active" ${live.active ? 'checked' : ''}><span>Stream Active</span></label><button class="btn primary" type="submit" style="margin-top:12px">Update Live Status</button></form><form class="card" onsubmit="addContentItem(event)"><h3>Add Content Item</h3><label>Title *</label><input name="title" required><label>Format</label><select name="format_type"><option value="video">Video</option><option value="short">YouTube Short</option><option value="reel">Instagram Reel</option><option value="tech">Tech & Trends</option><option value="project">Creative Project</option></select><label>Aspect Ratio</label><select name="aspect_ratio"><option value="16:9">16:9 Landscape</option><option value="9:16">9:16 Portrait</option><option value="1:1">1:1 Square</option></select><label>Category</label><input name="category"><label>Media / YouTube URL *</label><input name="media_url" required><label>Thumbnail URL</label><input name="thumbnail_url"><label>Summary</label><textarea name="summary"></textarea><button class="btn primary" type="submit" style="margin-top:12px">Publish Item</button></form></div><div class="card" style="margin-top:18px"><h4>Content Items (${(d.content_items || []).length})</h4><div class="table-wrap"><table><thead><tr><th>Title</th><th>Format</th><th>Ratio</th><th>Action</th></tr></thead><tbody>${(d.content_items || []).map((it) => `<tr><td>${esc(it.title)}</td><td>${esc(it.format_type)}</td><td>${esc(it.aspect_ratio)}</td><td><button class="btn sm danger" onclick="delRes('content',${it.id})">Delete</button></td></tr>`).join('') || '<tr><td colspan="4">None.</td></tr>'}</tbody></table></div></div>`;
       return;
     }
-    if (state.activeTab === 'creators') {
-      body.innerHTML = `<div class="card"><h3>Creator Applications & Profiles</h3><div class="table-wrap"><table><thead><tr><th>Name</th><th>Platform & Handle</th><th>Status</th><th>Actions</th></tr></thead><tbody>${(d.creators || []).map((c) => `<tr><td><strong>${esc(c.name)}</strong><div class="small-note">${esc(c.bio || '')}</div></td><td>${esc(c.platform)} · ${esc(c.handle)}</td><td><span class="tag gold">${esc(c.status)}</span></td><td style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm primary" onclick="setStatus('creators',${c.id},'approved')">Approve</button><button class="btn sm" onclick="setStatus('creators',${c.id},'rejected')">Reject</button><button class="btn sm danger" onclick="delRes('creators',${c.id})">Delete</button></td></tr>`).join('') || '<tr><td colspan="4">No creators yet.</td></tr>'}</tbody></table></div></div>`;
-      return;
-    }
-    if (state.activeTab === 'store' && isOwner) {
-      body.innerHTML = `<form class="card" onsubmit="addProduct(event)" style="margin-bottom:18px"><h3>Add Digital Product</h3><div class="grid-2"><div><label>Title *</label><input name="title" required></div><div><label>Category</label><input name="category"></div><div><label>Price (INR) *</label><input name="price_inr" type="number" step="0.01" required></div><div><label>Preview Image URL</label><input name="image_url"></div></div><label>Private Download URL (unlocked only when PAID)</label><input name="download_url"><label>Description</label><textarea name="description"></textarea><button class="btn primary" type="submit" style="margin-top:12px">Add Product</button></form><div class="card"><h3>Orders & UTR Verification</h3><div class="table-wrap"><table><thead><tr><th>Order ID</th><th>Product</th><th>Customer & UTR</th><th>Status</th><th>Verify</th></tr></thead><tbody>${(d.orders || []).map((o) => `<tr><td>${esc(o.order_id)}</td><td>${esc(o.product_title)} (₹${esc(o.amount_inr)})</td><td>${esc(o.customer_name)}<div class="small-note">UTR: <code>${esc(o.utr)}</code></div></td><td><span class="tag gold">${esc(o.status)}</span></td><td style="display:flex;gap:6px"><button class="btn sm primary" onclick="setStatus('orders',${o.id},'PAID')">Mark PAID</button><button class="btn sm danger" onclick="setStatus('orders',${o.id},'REJECTED')">Reject</button></td></tr>`).join('') || '<tr><td colspan="5">No orders yet.</td></tr>'}</tbody></table></div></div>`;
-      return;
-    }
-    if (state.activeTab === 'members' && isOwner) {
-      body.innerHTML = `<div class="card"><h3>Members & Coin Ledger Controls</h3><div class="table-wrap"><table><thead><tr><th>Member</th><th>Coins</th><th>Status</th><th>Adjust Coins</th><th>Account</th></tr></thead><tbody>${(d.members || []).map((m) => `<tr><td><strong>@${esc(m.username)}</strong><div class="small-note">${esc(m.email)}</div></td><td><strong>${esc(m.coins)}</strong></td><td><span class="tag">${esc(m.status)}</span></td><td><form style="display:flex;gap:6px" onsubmit="adjustCoins(event,${m.id})"><input name="delta" type="number" required placeholder="+50" style="width:76px"><input name="reason" required placeholder="Reason" style="width:140px"><button class="btn sm accent" type="submit">Apply</button></form></td><td><button class="btn sm" onclick="toggleMemberStatus(${m.id},'${m.status === 'active' ? 'suspended' : 'active'}')">${m.status === 'active' ? 'Suspend' : 'Activate'}</button></td></tr>`).join('') || '<tr><td colspan="5">No members yet.</td></tr>'}</tbody></table></div></div>`;
-      return;
-    }
-    if (state.activeTab === 'polls') {
-      body.innerHTML = `<form class="card" onsubmit="createPoll(event)" style="margin-bottom:18px"><h3>Create Community Poll</h3><label>Question *</label><input name="question" required><label>Options (one per line, 2–8 options) *</label><textarea name="options" required></textarea><button class="btn primary" type="submit" style="margin-top:12px">Create Poll</button></form><div class="card"><h4>Polls</h4>${(d.polls || []).map((p) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)"><div><strong>${esc(p.question)}</strong> (${p.total_votes} votes)</div><button class="btn sm danger" onclick="delRes('polls',${p.id})">Delete</button></div>`).join('') || '<p class="small-note muted">No polls.</p>'}</div>`;
-      return;
-    }
-    if (state.activeTab === 'campaigns') {
-      body.innerHTML = `<form class="card" onsubmit="addCampaign(event)" style="margin-bottom:18px"><h3>Add Community Help Campaign</h3><label>Title *</label><input name="title" required><label>Description</label><textarea name="description"></textarea><div class="grid-2"><div><label>Target Amount (INR)</label><input name="target_amount" type="number" value="0"></div><div><label>Recorded Amount (INR)</label><input name="raised_amount" type="number" value="0"></div></div><button class="btn primary" type="submit" style="margin-top:12px">Publish Campaign</button></form>${isOwner ? `<div class="card"><h4>Private Care Requests (Owner Only)</h4>${(d.care || []).map((c) => `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><strong>${esc(c.applicant_name)}</strong> — ${esc(c.case_title || '')}<p class="small-note muted" style="margin:4px 0 0">${esc(c.private_details)}</p></div>`).join('') || '<p class="small-note muted">No private care requests.</p>'}</div>` : ''}`;
-      return;
-    }
-    if (state.activeTab === 'bookings') {
-      body.innerHTML = `<div class="card"><h3>Bookings & Enquiries</h3><div class="table-wrap"><table><thead><tr><th>Client</th><th>Type</th><th>Details</th><th>Status</th></tr></thead><tbody>${(d.bookings || []).map((b) => `<tr><td><strong>${esc(b.client_name)}</strong><div class="small-note">${esc(b.client_email)}</div></td><td>${esc(b.service_type)}</td><td>${esc(b.details)}</td><td><span class="tag gold">${esc(b.status)}</span></td></tr>`).join('') || '<tr><td colspan="4">No bookings yet.</td></tr>'}</tbody></table></div></div>`;
-      return;
-    }
-    if (state.activeTab === 'staff' && isOwner) {
-      body.innerHTML = `<div class="grid-2"><form class="card" onsubmit="createModerator(event)"><h3>Add Moderator</h3><label>Username *</label><input name="username" required><label>Password (10+ chars) *</label><input name="password" type="password" minlength="10" required><label>Permissions</label><div style="display:flex;flex-wrap:wrap;gap:10px">${['creators','content','bookings','campaigns','polls','support'].map((p) => `<label class="check-row" style="margin:0"><input type="checkbox" name="perm_${p}" checked><span>${p}</span></label>`).join('')}</div><button class="btn primary" type="submit" style="margin-top:12px">Create Moderator</button></form><div class="card"><h4>Staff Accounts</h4>${(d.staff_users || []).map((s) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)"><div><strong>${esc(s.username)}</strong> (${esc(s.role)})<div class="small-note">Perms: ${(s.permissions || []).join(', ')}</div></div><button class="btn sm danger" onclick="delRes('staff',${s.id})">Remove</button></div>`).join('') || '<p class="small-note muted">No moderators yet.</p>'}</div></div><div class="card" style="margin-top:18px"><h4>Owner & Staff Audit Log</h4><div class="table-wrap"><table><thead><tr><th>Actor</th><th>Action</th><th>Target</th><th>Detail</th><th>Time</th></tr></thead><tbody>${(d.audit_logs || []).map((a) => `<tr><td>${esc(a.actor)}</td><td>${esc(a.action)}</td><td>${esc(a.target || '')}</td><td>${esc(a.detail || '')}</td><td>${esc((a.created_at || '').slice(0, 16).replace('T', ' '))}</td></tr>`).join('') || '<tr><td colspan="5">No logs yet.</td></tr>'}</tbody></table></div></div>`;
-    }
+    if (state.activeTab === 'creators') { body.innerHTML = `<div class="card"><h3>Creator Applications & Profiles</h3><div class="table-wrap"><table><thead><tr><th>Name</th><th>Platform & Handle</th><th>Status</th><th>Actions</th></tr></thead><tbody>${(d.creators || []).map((c) => `<tr><td><strong>${esc(c.name)}</strong><div class="small-note">${esc(c.bio || '')}</div></td><td>${esc(c.platform)} · ${esc(c.handle)}</td><td><span class="tag gold">${esc(c.status)}</span></td><td style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm primary" onclick="setStatus('creators',${c.id},'approved')">Approve</button><button class="btn sm" onclick="setStatus('creators',${c.id},'rejected')">Reject</button><button class="btn sm danger" onclick="delRes('creators',${c.id})">Delete</button></td></tr>`).join('') || '<tr><td colspan="4">None.</td></tr>'}</tbody></table></div></div>`; return; }
+    if (state.activeTab === 'store' && isOwner) { body.innerHTML = `<form class="card" onsubmit="addProduct(event)" style="margin-bottom:18px"><h3>Add Digital Product</h3><div class="grid-2"><div><label>Title *</label><input name="title" required></div><div><label>Category</label><input name="category"></div><div><label>Price (INR) *</label><input name="price_inr" type="number" step="0.01" required></div><div><label>Preview Image URL</label><input name="image_url"></div></div><label>Private Download URL (unlocked only when PAID)</label><input name="download_url"><label>Description</label><textarea name="description"></textarea><button class="btn primary" type="submit" style="margin-top:12px">Add Product</button></form><div class="card"><h3>Orders & UTR Verification</h3><div class="table-wrap"><table><thead><tr><th>Order ID</th><th>Product</th><th>Customer & UTR</th><th>Status</th><th>Verify</th></tr></thead><tbody>${(d.orders || []).map((o) => `<tr><td>${esc(o.order_id)}</td><td>${esc(o.product_title)} (₹${esc(o.amount_inr)})</td><td>${esc(o.customer_name)}<div class="small-note">UTR: <code>${esc(o.utr)}</code></div></td><td><span class="tag gold">${esc(o.status)}</span></td><td style="display:flex;gap:6px"><button class="btn sm primary" onclick="setStatus('orders',${o.id},'PAID')">Mark PAID</button><button class="btn sm danger" onclick="setStatus('orders',${o.id},'REJECTED')">Reject</button></td></tr>`).join('') || '<tr><td colspan="5">None.</td></tr>'}</tbody></table></div></div>`; return; }
+    if (state.activeTab === 'members' && isOwner) { body.innerHTML = `<div class="card"><h3>Members & Coin Ledger Controls</h3><div class="table-wrap"><table><thead><tr><th>Member</th><th>Coins</th><th>Status</th><th>Adjust Coins</th><th>Account</th></tr></thead><tbody>${(d.members || []).map((m) => `<tr><td><strong>@${esc(m.username)}</strong><div class="small-note">${esc(m.email)}</div></td><td><strong>${esc(m.coins)}</strong></td><td><span class="tag">${esc(m.status)}</span></td><td><form style="display:flex;gap:6px" onsubmit="adjustCoins(event,${m.id})"><input name="delta" type="number" required placeholder="+50" style="width:76px"><input name="reason" required placeholder="Reason" style="width:140px"><button class="btn sm accent" type="submit">Apply</button></form></td><td><button class="btn sm" onclick="toggleMemberStatus(${m.id},'${m.status === 'active' ? 'suspended' : 'active'}')">${m.status === 'active' ? 'Suspend' : 'Activate'}</button></td></tr>`).join('') || '<tr><td colspan="5">None.</td></tr>'}</tbody></table></div></div>`; return; }
+    if (state.activeTab === 'polls') { body.innerHTML = `<form class="card" onsubmit="createPoll(event)" style="margin-bottom:18px"><h3>Create Poll</h3><label>Question *</label><input name="question" required><label>Options (one per line, 2–8) *</label><textarea name="options" required></textarea><button class="btn primary" type="submit" style="margin-top:12px">Create Poll</button></form><div class="card"><h4>Polls</h4>${(d.polls || []).map((p) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)"><div><strong>${esc(p.question)}</strong> (${p.total_votes} votes)</div><button class="btn sm danger" onclick="delRes('polls',${p.id})">Delete</button></div>`).join('') || '<p class="small-note muted">None.</p>'}</div>`; return; }
+    if (state.activeTab === 'campaigns') { body.innerHTML = `<form class="card" onsubmit="addCampaign(event)" style="margin-bottom:18px"><h3>Add Campaign</h3><label>Title *</label><input name="title" required><label>Description</label><textarea name="description"></textarea><div class="grid-2"><div><label>Target (INR)</label><input name="target_amount" type="number" value="0"></div><div><label>Recorded (INR)</label><input name="raised_amount" type="number" value="0"></div></div><button class="btn primary" type="submit" style="margin-top:12px">Publish</button></form>${isOwner ? `<div class="card"><h4>Private Care Requests (Owner Only)</h4>${(d.care || []).map((c) => `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><strong>${esc(c.applicant_name)}</strong> — ${esc(c.case_title || '')}<p class="small-note muted" style="margin:4px 0 0">${esc(c.private_details)}</p></div>`).join('') || '<p class="small-note muted">None.</p>'}</div>` : ''}`; return; }
+    if (state.activeTab === 'bookings') { body.innerHTML = `<div class="card"><h3>Bookings & Enquiries</h3><div class="table-wrap"><table><thead><tr><th>Client</th><th>Type</th><th>Details</th><th>Status</th></tr></thead><tbody>${(d.bookings || []).map((b) => `<tr><td><strong>${esc(b.client_name)}</strong><div class="small-note">${esc(b.client_email)}</div></td><td>${esc(b.service_type)}</td><td>${esc(b.details)}</td><td><span class="tag gold">${esc(b.status)}</span></td></tr>`).join('') || '<tr><td colspan="4">None.</td></tr>'}</tbody></table></div></div>`; return; }
+    if (state.activeTab === 'staff' && isOwner) { body.innerHTML = `<div class="grid-2"><form class="card" onsubmit="createModerator(event)"><h3>Add Moderator</h3><label>Username *</label><input name="username" required><label>Password (10+ chars) *</label><input name="password" type="password" minlength="10" required><label>Permissions</label><div style="display:flex;flex-wrap:wrap;gap:10px">${['creators','content','bookings','campaigns','polls','support'].map((p) => `<label class="check-row" style="margin:0"><input type="checkbox" name="perm_${p}" checked><span>${p}</span></label>`).join('')}</div><button class="btn primary" type="submit" style="margin-top:12px">Create Moderator</button></form><div class="card"><h4>Staff</h4>${(d.staff_users || []).map((s) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)"><div><strong>${esc(s.username)}</strong> (${esc(s.role)})<div class="small-note">${(s.permissions || []).join(', ')}</div></div><button class="btn sm danger" onclick="delRes('staff',${s.id})">Remove</button></div>`).join('') || '<p class="small-note muted">None.</p>'}</div></div><div class="card" style="margin-top:18px"><h4>Audit Log</h4><div class="table-wrap"><table><thead><tr><th>Actor</th><th>Action</th><th>Target</th><th>Detail</th><th>Time</th></tr></thead><tbody>${(d.audit_logs || []).map((a) => `<tr><td>${esc(a.actor)}</td><td>${esc(a.action)}</td><td>${esc(a.target || '')}</td><td>${esc(a.detail || '')}</td><td>${esc((a.created_at || '').slice(0, 16).replace('T', ' '))}</td></tr>`).join('') || '<tr><td colspan="5">None.</td></tr>'}</tbody></table></div></div>`; }
   }
 
-  window.saveSiteSettings = async (e) => {
-    e.preventDefault();
-    const fd = new FormData(e.target), sections = {};
-    for (const k of ['about','content','live','community','store','help','contact']) sections[k] = fd.get(`sec_${k}`) === 'on';
-    await api('/api/admin/settings', { method: 'POST', body: { action: 'update', data: { brand_name: fd.get('brand_name'), tagline: fd.get('tagline'), hero_eyebrow: fd.get('hero_eyebrow'), hero_headline: fd.get('hero_headline'), hero_subcopy: fd.get('hero_subcopy'), portrait_url: fd.get('portrait_url'), subscriber_milestone_label: fd.get('subscriber_milestone_label'), banner_announcement: fd.get('banner_announcement'), sections } }, authType: 'staff' });
-    toast('Website settings saved.');
-    await loadOverview();
-    await enterStaffPortal();
-  };
-  window.saveLiveStream = async (e) => {
-    e.preventDefault();
-    const fd = new FormData(e.target);
-    await api('/api/admin/live-set', { method: 'POST', body: { title: fd.get('title'), youtube_url: fd.get('youtube_url'), active: fd.get('active') === 'on' }, authType: 'staff' });
-    toast('Live stream updated.');
-    await loadLive();
-    await enterStaffPortal();
-  };
-  window.addContentItem = async (e) => {
-    e.preventDefault();
-    await api('/api/admin/content', { method: 'POST', body: { action: 'create', data: Object.fromEntries(new FormData(e.target)) }, authType: 'staff' });
-    toast('Content item added.');
-    await loadOverview();
-    await enterStaffPortal();
-  };
-  window.addProduct = async (e) => {
-    e.preventDefault();
-    await api('/api/admin/products', { method: 'POST', body: { action: 'create', data: Object.fromEntries(new FormData(e.target)) }, authType: 'staff' });
-    toast('Product added.');
-    await loadOverview();
-    await enterStaffPortal();
-  };
-  window.createPoll = async (e) => {
-    e.preventDefault();
-    const fd = new FormData(e.target);
-    const options = String(fd.get('options') || '').split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
-    await api('/api/admin/polls', { method: 'POST', body: { action: 'create', data: { question: fd.get('question'), options } }, authType: 'staff' });
-    toast('Poll created.');
-    await loadOverview();
-    await enterStaffPortal();
-  };
-  window.addCampaign = async (e) => {
-    e.preventDefault();
-    await api('/api/admin/charity', { method: 'POST', body: { action: 'create', data: Object.fromEntries(new FormData(e.target)) }, authType: 'staff' });
-    toast('Campaign published.');
-    await loadOverview();
-    await enterStaffPortal();
-  };
-  window.createModerator = async (e) => {
-    e.preventDefault();
-    const fd = new FormData(e.target);
-    const permissions = ['creators','content','bookings','campaigns','polls','support'].filter((p) => fd.get(`perm_${p}`) === 'on');
-    await api('/api/admin/staff', { method: 'POST', body: { action: 'create', data: { username: fd.get('username'), password: fd.get('password'), role: 'moderator', permissions } }, authType: 'staff' });
-    toast('Moderator created.');
-    await enterStaffPortal();
-  };
-  window.adjustCoins = async (e, memberId) => {
-    e.preventDefault();
-    const fd = new FormData(e.target);
-    await api('/api/admin/members', { method: 'POST', body: { action: 'adjust_coins', id: memberId, delta: +fd.get('delta'), reason: fd.get('reason') }, authType: 'staff' });
-    toast('Coins updated.');
-    await enterStaffPortal();
-  };
-  window.toggleMemberStatus = async (memberId, status) => {
-    await api('/api/admin/members', { method: 'POST', body: { action: 'status', id: memberId, status }, authType: 'staff' });
-    toast('Member status updated.');
-    await enterStaffPortal();
-  };
-  window.setStatus = async (resName, id, status) => {
-    await api(`/api/admin/${resName}`, { method: 'POST', body: { action: 'status', id, status }, authType: 'staff' });
-    toast(`Updated to ${status}.`);
-    await loadOverview();
-    await enterStaffPortal();
-  };
-  window.delRes = async (resName, id) => {
-    await api(`/api/admin/${resName}`, { method: 'POST', body: { action: 'delete', id }, authType: 'staff' });
-    toast('Deleted.');
-    await loadOverview();
-    await enterStaffPortal();
-  };
+  window.saveSiteSettings = async (e) => { e.preventDefault(); const fd = new FormData(e.target), sections = {}; for (const k of ['about','content','live','community','store','help','contact']) sections[k] = fd.get(`sec_${k}`) === 'on'; await api('/api/admin/settings', { method: 'POST', body: { action: 'update', data: { brand_name: fd.get('brand_name'), tagline: fd.get('tagline'), hero_eyebrow: fd.get('hero_eyebrow'), portrait_url: fd.get('portrait_url'), subscriber_milestone_label: fd.get('subscriber_milestone_label'), banner_announcement: fd.get('banner_announcement'), hero_subcopy: fd.get('hero_subcopy'), sections } }, authType: 'staff' }); toast('Saved.'); await loadOverview(); await enterStaffPortal(); };
+  window.saveLiveStream = async (e) => { e.preventDefault(); const fd = new FormData(e.target); await api('/api/admin/live-set', { method: 'POST', body: { title: fd.get('title'), youtube_url: fd.get('youtube_url'), active: fd.get('active') === 'on' }, authType: 'staff' }); toast('Live updated.'); await loadLive(); await enterStaffPortal(); };
+  window.addContentItem = async (e) => { e.preventDefault(); await api('/api/admin/content', { method: 'POST', body: { action: 'create', data: Object.fromEntries(new FormData(e.target)) }, authType: 'staff' }); toast('Added.'); await loadOverview(); await enterStaffPortal(); };
+  window.addProduct = async (e) => { e.preventDefault(); await api('/api/admin/products', { method: 'POST', body: { action: 'create', data: Object.fromEntries(new FormData(e.target)) }, authType: 'staff' }); toast('Product added.'); await loadOverview(); await enterStaffPortal(); };
+  window.createPoll = async (e) => { e.preventDefault(); const fd = new FormData(e.target); const options = String(fd.get('options') || '').split(/\r?\n/).map((x) => x.trim()).filter(Boolean); await api('/api/admin/polls', { method: 'POST', body: { action: 'create', data: { question: fd.get('question'), options } }, authType: 'staff' }); toast('Poll created.'); await loadOverview(); await enterStaffPortal(); };
+  window.addCampaign = async (e) => { e.preventDefault(); await api('/api/admin/charity', { method: 'POST', body: { action: 'create', data: Object.fromEntries(new FormData(e.target)) }, authType: 'staff' }); toast('Campaign published.'); await loadOverview(); await enterStaffPortal(); };
+  window.createModerator = async (e) => { e.preventDefault(); const fd = new FormData(e.target); const permissions = ['creators','content','bookings','campaigns','polls','support'].filter((p) => fd.get(`perm_${p}`) === 'on'); await api('/api/admin/staff', { method: 'POST', body: { action: 'create', data: { username: fd.get('username'), password: fd.get('password'), role: 'moderator', permissions } }, authType: 'staff' }); toast('Moderator created.'); await enterStaffPortal(); };
+  window.adjustCoins = async (e, memberId) => { e.preventDefault(); const fd = new FormData(e.target); await api('/api/admin/members', { method: 'POST', body: { action: 'adjust_coins', id: memberId, delta: +fd.get('delta'), reason: fd.get('reason') }, authType: 'staff' }); toast('Coins updated.'); await enterStaffPortal(); };
+  window.toggleMemberStatus = async (memberId, status) => { await api('/api/admin/members', { method: 'POST', body: { action: 'status', id: memberId, status }, authType: 'staff' }); toast('Status updated.'); await enterStaffPortal(); };
+  window.setStatus = async (resName, id, status) => { await api(`/api/admin/${resName}`, { method: 'POST', body: { action: 'status', id, status }, authType: 'staff' }); toast(`Updated to ${status}.`); await loadOverview(); await enterStaffPortal(); };
+  window.delRes = async (resName, id) => { await api(`/api/admin/${resName}`, { method: 'POST', body: { action: 'delete', id }, authType: 'staff' }); toast('Deleted.'); await loadOverview(); await enterStaffPortal(); };
 
   function trackPresence() {
     let vid = localStorage.getItem('akc_vid');
@@ -1518,38 +1264,13 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
   }
 
   async function loadOverview() {
-    try {
-      const d = await api('/api/public/overview', { authType: 'none' });
-      applySettings(d.settings || {});
-      state.creators = d.creators || [];
-      state.content = d.content_items || [];
-      state.products = d.products || [];
-      state.charities = d.charities || [];
-      state.polls = d.polls || [];
-    } catch { applySettings({}); }
-    renderContent(); renderCreators(); renderStore(); renderPolls(); renderCampaigns();
+    try { const d = await api('/api/public/overview', { authType: 'none' }); applySettings(d.settings || {}); state.creators = d.creators || []; state.content = d.content_items || []; state.products = d.products || []; state.charities = d.charities || []; state.polls = d.polls || []; }
+    catch { applySettings({}); }
+    renderContent(); renderGallery(); renderCreators(); renderStore(); renderPolls(); renderCampaigns();
   }
+  async function loadLive() { try { const d = await api('/api/public/live', { authType: 'none' }); renderLive(d.live || null); } catch { renderLive(null); } }
 
-  async function loadLive() {
-    try { const d = await api('/api/public/live', { authType: 'none' }); renderLive(d.live || null); }
-    catch { renderLive(null); }
-  }
-
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    window.addEventListener('scroll', () => {
-      const box = $('#heroParallax');
-      if (box) box.style.transform = `translateY(${Math.min(26, window.scrollY * 0.055)}px)`;
-    }, { passive: true });
-  }
-
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
-  }
+  if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {})); }
 
   loadOverview(); loadLive(); trackPresence();
 })();
