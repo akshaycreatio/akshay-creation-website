@@ -11,6 +11,7 @@ const json = (data, status = 200, headers = {}) =>
       ...headers,
     },
   });
+
 const safeArr = (v, fallback = []) => {
   if (Array.isArray(v)) return v;
   if (typeof v === "string") {
@@ -25,6 +26,7 @@ const safeArr = (v, fallback = []) => {
   }
   return fallback;
 };
+
 const safeObj = (v, fallback = {}) => {
   if (v && typeof v === "object" && !Array.isArray(v)) return v;
   if (typeof v === "string") {
@@ -35,6 +37,7 @@ const safeObj = (v, fallback = {}) => {
   }
   return fallback;
 };
+
 const getDb = (env) =>
   env.DB || env.AKSHAY_CREATION_DB || env.akshay_creation_db || null;
 const clean = (v, max = 500) => String(v ?? "").trim().slice(0, max);
@@ -206,17 +209,12 @@ async function ensureSchema(db) {
     `CREATE TABLE IF NOT EXISTS analytics_events(id INTEGER PRIMARY KEY AUTOINCREMENT,visitor_hash TEXT NOT NULL,event_name TEXT NOT NULL,page TEXT,referrer TEXT,device TEXT,created_at TEXT)`,
     `CREATE TABLE IF NOT EXISTS site_settings(id INTEGER PRIMARY KEY CHECK(id=1),settings_json TEXT NOT NULL,updated_at TEXT)`,
     `CREATE TABLE IF NOT EXISTS content_items(id INTEGER PRIMARY KEY AUTOINCREMENT,title TEXT NOT NULL,format_type TEXT DEFAULT 'video',aspect_ratio TEXT DEFAULT '16:9',category TEXT DEFAULT 'Creative',media_url TEXT NOT NULL,thumbnail_url TEXT,summary TEXT,featured INTEGER DEFAULT 0,sort INTEGER DEFAULT 0,active INTEGER DEFAULT 1,created_at TEXT)`,
-    `CREATE TABLE IF NOT EXISTS members(id INTEGER PRIMARY KEY AUTOINCREMENT,username TEXT UNIQUE NOT NULL,email TEXT UNIQUE NOT NULL,password_hash TEXT NOT NULL,display_name TEXT,avatar_url TEXT,bio TEXT,coins INTEGER DEFAULT 0,status TEXT DEFAULT 'active',created_at TEXT)`,
-    `CREATE TABLE IF NOT EXISTS coin_transactions(id INTEGER PRIMARY KEY AUTOINCREMENT,member_id INTEGER NOT NULL,delta INTEGER NOT NULL,balance_after INTEGER NOT NULL,reason TEXT NOT NULL,actor TEXT,created_at TEXT)`,
-    `CREATE TABLE IF NOT EXISTS rewards(id INTEGER PRIMARY KEY AUTOINCREMENT,title TEXT NOT NULL,description TEXT,cost_coins INTEGER NOT NULL,stock INTEGER DEFAULT -1,active INTEGER DEFAULT 1,created_at TEXT)`,
-    `CREATE TABLE IF NOT EXISTS reward_redemptions(id INTEGER PRIMARY KEY AUTOINCREMENT,member_id INTEGER NOT NULL,reward_id INTEGER NOT NULL,reward_title TEXT NOT NULL,coins_spent INTEGER NOT NULL,status TEXT DEFAULT 'pending',created_at TEXT)`,
-    `CREATE TABLE IF NOT EXISTS member_notifications(id INTEGER PRIMARY KEY AUTOINCREMENT,member_id INTEGER NOT NULL,message TEXT NOT NULL,is_read INTEGER DEFAULT 0,created_at TEXT)`,
     `CREATE TABLE IF NOT EXISTS audit_logs(id INTEGER PRIMARY KEY AUTOINCREMENT,actor TEXT NOT NULL,role TEXT NOT NULL,action TEXT NOT NULL,target TEXT,detail TEXT,created_at TEXT)`,
     `CREATE INDEX IF NOT EXISTS idx_analytics_created ON analytics_events(created_at)`,
     `CREATE INDEX IF NOT EXISTS idx_orders_created ON orders(created_at)`,
-    `CREATE INDEX IF NOT EXISTS idx_coin_tx_member ON coin_transactions(member_id,id DESC)`,
   ];
   for (const q of sql) await db.prepare(q).run();
+
   const alters = [
     "ALTER TABLE polls ADD COLUMN options_json TEXT",
     "ALTER TABLE polls ADD COLUMN counts_json TEXT",
@@ -225,11 +223,9 @@ async function ensureSchema(db) {
     "ALTER TABLE polls ADD COLUMN created_at TEXT",
     "ALTER TABLE staff_users ADD COLUMN permissions_json TEXT",
     "ALTER TABLE staff_users ADD COLUMN active INTEGER DEFAULT 1",
-    "ALTER TABLE orders ADD COLUMN member_id INTEGER",
-    "ALTER TABLE bookings ADD COLUMN member_id INTEGER",
-    "ALTER TABLE creators ADD COLUMN member_id INTEGER",
   ];
   for (const q of alters) await db.prepare(q).run().catch(() => {});
+
   await db
     .prepare(
       "INSERT OR IGNORE INTO site_settings(id,settings_json,updated_at) VALUES(1,?,?)"
@@ -266,48 +262,6 @@ async function logAudit(db, actor, role, action, target = "", detail = "") {
     )
     .run()
     .catch(() => {});
-}
-
-async function notifyMember(db, memberId, message) {
-  if (!memberId) return;
-  await db
-    .prepare(
-      "INSERT INTO member_notifications(member_id,message,is_read,created_at) VALUES(?,?,0,?)"
-    )
-    .bind(+memberId, clean(message, 300), nowISO())
-    .run()
-    .catch(() => {});
-}
-
-async function adjustMemberCoins(db, memberId, delta, reason, actor) {
-  const amt = Math.trunc(+delta);
-  if (!Number.isInteger(amt) || amt === 0) {
-    return { error: "Non-zero integer coin amount required" };
-  }
-  const member = await db
-    .prepare("SELECT id,coins FROM members WHERE id=?")
-    .bind(+memberId)
-    .first();
-  if (!member) return { error: "Member not found" };
-  const nextCoins = (+member.coins || 0) + amt;
-  if (nextCoins < 0) return { error: "Insufficient coin balance" };
-  const ts = nowISO();
-  await db
-    .prepare("UPDATE members SET coins=? WHERE id=?")
-    .bind(nextCoins, +memberId)
-    .run();
-  await db
-    .prepare(
-      "INSERT INTO coin_transactions(member_id,delta,balance_after,reason,actor,created_at) VALUES(?,?,?,?,?,?)"
-    )
-    .bind(+memberId, amt, nextCoins, clean(reason, 200), clean(actor, 100), ts)
-    .run();
-  await notifyMember(
-    db,
-    +memberId,
-    `${amt > 0 ? `+${amt}` : amt} coins: ${clean(reason, 160)} (Balance: ${nextCoins})`
-  );
-  return { ok: true, coins: nextCoins };
 }
 
 function normalizePoll(row) {
@@ -357,29 +311,19 @@ function safeMediaUrl(v) {
   }
 }
 
-async function auth(request, env) {
-  return verifyToken(request, env);
-}
-
-function hasStaffPerm(u, perm) {
-  if (!u) return false;
-  if (u.role === "admin") return true;
-  if (u.role !== "moderator") return false;
-  const perms = Array.isArray(u.permissions) ? u.permissions : [];
-  return perms.includes(perm);
-}
-
 async function login(request, env, db) {
-  if (!env.JWT_SECRET || env.JWT_SECRET.length < 32)
+  if (!env.JWT_SECRET || env.JWT_SECRET.length < 32) {
     return json(
       { error: "JWT_SECRET must be configured (minimum 32 characters)" },
       503
     );
+  }
   const d = await request.json().catch(() => null);
   const username = clean(d?.username, 80);
   const password = String(d?.password || "");
-  if (!username || !password)
+  if (!username || !password) {
     return json({ error: "Username and password required" }, 400);
+  }
 
   const ownerKey = env.OWNER_SETUP_KEY || env.ADMIN_PASSWORD || "";
   const ownerUser = env.ADMIN_USERNAME || "OWNER_SETUP_KEY";
@@ -409,8 +353,9 @@ async function login(request, env, db) {
       .bind(username)
       .first();
     if (staff && (await checkPassword(password, staff.password_hash || ""))) {
-      if (staff.active === 0)
+      if (staff.active === 0) {
         return json({ error: "Staff account suspended" }, 403);
+      }
       if (!String(staff.password_hash).startsWith("pbkdf2$")) {
         await db
           .prepare("UPDATE staff_users SET password_hash=? WHERE id=?")
@@ -440,240 +385,16 @@ async function login(request, env, db) {
   return json({ error: "Invalid username or password" }, 401);
 }
 
-async function memberRegister(request, env, db) {
-  if (!env.JWT_SECRET || env.JWT_SECRET.length < 32)
-    return json({ error: "Authentication unavailable" }, 503);
-  const d = await request.json().catch(() => null);
-  const username = clean(d?.username, 40).replace(/[^a-zA-Z0-9_.-]/g, "");
-  const email = clean(d?.email, 160).toLowerCase();
-  const password = String(d?.password || "");
-  const displayName = clean(d?.display_name || username, 80);
-  if (username.length < 3 || !validEmail(email) || password.length < 8)
-    return json(
-      {
-        error:
-          "Username (3+ chars), valid email, and password (8+ chars) required",
-      },
-      400
-    );
-  const exists = await db
-    .prepare("SELECT id FROM members WHERE username=? OR email=?")
-    .bind(username, email)
-    .first();
-  if (exists)
-    return json({ error: "Username or email already registered" }, 409);
-  const ts = nowISO();
-  const res = await db
-    .prepare(
-      "INSERT INTO members(username,email,password_hash,display_name,avatar_url,bio,coins,status,created_at) VALUES(?,?,?,?,?,?,0,'active',?)"
-    )
-    .bind(
-      username,
-      email,
-      await hashPassword(password),
-      displayName,
-      safeMediaUrl(d?.avatar_url),
-      clean(d?.bio, 300),
-      ts
-    )
-    .run();
-  const memberId = res.meta?.last_row_id;
-  await notifyMember(
-    db,
-    memberId,
-    "Welcome to AKSHAY CREATION Member Portal."
-  );
-  const token = await makeToken(
-    { member_id: memberId, username, email, role: "member" },
-    env.JWT_SECRET,
-    7 * 24 * 60 * 60 * 1000
-  );
-  return json({
-    ok: true,
-    token,
-    member: {
-      id: memberId,
-      username,
-      email,
-      display_name: displayName,
-      coins: 0,
-      status: "active",
-    },
-  });
+async function auth(request, env) {
+  return verifyToken(request, env);
 }
 
-async function memberLogin(request, env, db) {
-  if (!env.JWT_SECRET || env.JWT_SECRET.length < 32)
-    return json({ error: "Authentication unavailable" }, 503);
-  const d = await request.json().catch(() => null);
-  const identifier = clean(d?.identifier || d?.username || d?.email, 160).toLowerCase();
-  const password = String(d?.password || "");
-  if (!identifier || !password)
-    return json({ error: "Email/username and password required" }, 400);
-  const m = await db
-    .prepare("SELECT * FROM members WHERE lower(email)=? OR lower(username)=?")
-    .bind(identifier, identifier)
-    .first();
-  if (!m || !(await checkPassword(password, m.password_hash || "")))
-    return json({ error: "Invalid credentials" }, 401);
-  if (m.status !== "active")
-    return json({ error: "Member account is suspended" }, 403);
-  const token = await makeToken(
-    { member_id: m.id, username: m.username, email: m.email, role: "member" },
-    env.JWT_SECRET,
-    7 * 24 * 60 * 60 * 1000
-  );
-  return json({
-    ok: true,
-    token,
-    member: {
-      id: m.id,
-      username: m.username,
-      email: m.email,
-      display_name: m.display_name || m.username,
-      avatar_url: m.avatar_url || "",
-      bio: m.bio || "",
-      coins: +m.coins || 0,
-      status: m.status,
-    },
-  });
-}
-
-async function memberDashboard(request, env, db) {
-  const u = await auth(request, env);
-  if (!u || u.role !== "member")
-    return json({ error: "Member login required" }, 401);
-  const m = await db
-    .prepare(
-      "SELECT id,username,email,display_name,avatar_url,bio,coins,status,created_at FROM members WHERE id=?"
-    )
-    .bind(+u.member_id)
-    .first();
-  if (!m || m.status !== "active")
-    return json({ error: "Account inactive" }, 403);
-
-  const [txRows, rewardsRows, redemptionsRows, notifRows, ordersRows, bookingsRows, appsRows] =
-    await Promise.all([
-      db
-        .prepare(
-          "SELECT id,delta,balance_after,reason,actor,created_at FROM coin_transactions WHERE member_id=? ORDER BY id DESC LIMIT 50"
-        )
-        .bind(m.id)
-        .all(),
-      db
-        .prepare(
-          "SELECT id,title,description,cost_coins,stock FROM rewards WHERE active=1 ORDER BY cost_coins ASC,id DESC"
-        )
-        .all(),
-      db
-        .prepare(
-          "SELECT id,reward_id,reward_title,coins_spent,status,created_at FROM reward_redemptions WHERE member_id=? ORDER BY id DESC LIMIT 30"
-        )
-        .bind(m.id)
-        .all(),
-      db
-        .prepare(
-          "SELECT id,message,is_read,created_at FROM member_notifications WHERE member_id=? ORDER BY id DESC LIMIT 30"
-        )
-        .bind(m.id)
-        .all(),
-      db
-        .prepare(
-          "SELECT o.order_id,o.product_title,o.amount_inr,o.utr,o.status,o.created_at,CASE WHEN o.status='PAID' THEN p.download_url ELSE '' END AS download_url FROM orders o LEFT JOIN products p ON p.id=o.product_id WHERE o.member_id=? OR lower(o.customer_email)=lower(?) ORDER BY o.id DESC LIMIT 30"
-        )
-        .bind(m.id, m.email)
-        .all(),
-      db
-        .prepare(
-          "SELECT id,service_type,details,status,created_at FROM bookings WHERE member_id=? OR lower(client_email)=lower(?) ORDER BY id DESC LIMIT 30"
-        )
-        .bind(m.id, m.email)
-        .all(),
-      db
-        .prepare(
-          "SELECT id,name,platform,handle,status,created_at FROM creators WHERE member_id=? ORDER BY id DESC LIMIT 20"
-        )
-        .bind(m.id)
-        .all(),
-    ]);
-
-  return json({
-    member: { ...m, coins: +m.coins || 0 },
-    transactions: txRows.results || [],
-    rewards: rewardsRows.results || [],
-    redemptions: redemptionsRows.results || [],
-    notifications: notifRows.results || [],
-    orders: ordersRows.results || [],
-    bookings: bookingsRows.results || [],
-    applications: appsRows.results || [],
-  });
-}
-
-async function memberAction(request, env, db) {
-  const u = await auth(request, env);
-  if (!u || u.role !== "member")
-    return json({ error: "Member login required" }, 401);
-  const body = await request.json().catch(() => null);
-  const action = clean(body?.action, 40);
-  const mid = +u.member_id;
-
-  if (action === "update_profile") {
-    const displayName = clean(body?.display_name, 80);
-    const bio = clean(body?.bio, 300);
-    const avatarUrl = safeMediaUrl(body?.avatar_url);
-    if (!displayName) return json({ error: "Display name required" }, 400);
-    await db
-      .prepare(
-        "UPDATE members SET display_name=?,bio=?,avatar_url=? WHERE id=?"
-      )
-      .bind(displayName, bio, avatarUrl, mid)
-      .run();
-    return json({ ok: true });
-  }
-
-  if (action === "mark_notifications_read") {
-    await db
-      .prepare("UPDATE member_notifications SET is_read=1 WHERE member_id=?")
-      .bind(mid)
-      .run();
-    return json({ ok: true });
-  }
-
-  if (action === "redeem_reward") {
-    const rewardId = +body?.reward_id;
-    const reward = await db
-      .prepare("SELECT * FROM rewards WHERE id=? AND active=1")
-      .bind(rewardId)
-      .first();
-    if (!reward) return json({ error: "Reward not available" }, 404);
-    const cost = Math.max(1, Math.trunc(+reward.cost_coins || 0));
-    if (reward.stock !== undefined && +reward.stock === 0)
-      return json({ error: "Reward out of stock" }, 409);
-
-    const adj = await adjustMemberCoins(
-      db,
-      mid,
-      -cost,
-      `Redeemed reward: ${reward.title}`,
-      `member:${u.username}`
-    );
-    if (adj.error) return json({ error: adj.error }, 400);
-    if (+reward.stock > 0) {
-      await db
-        .prepare("UPDATE rewards SET stock=stock-1 WHERE id=? AND stock>0")
-        .bind(reward.id)
-        .run();
-    }
-    await db
-      .prepare(
-        "INSERT INTO reward_redemptions(member_id,reward_id,reward_title,coins_spent,status,created_at) VALUES(?,?,?,?, 'pending', ?)"
-      )
-      .bind(mid, reward.id, reward.title, cost, nowISO())
-      .run();
-    return json({ ok: true, coins: adj.coins });
-  }
-
-  return json({ error: "Unsupported member action" }, 400);
+function hasStaffPerm(u, perm) {
+  if (!u) return false;
+  if (u.role === "admin") return true;
+  if (u.role !== "moderator") return false;
+  const perms = Array.isArray(u.permissions) ? u.permissions : [];
+  return perms.includes(perm);
 }
 
 async function buildAnalyticsSummary(db) {
@@ -778,34 +499,15 @@ async function dashboard(request, env, db) {
     orders = [],
     care = [],
     staff_users = [],
-    members = [],
-    rewards = [],
-    redemptions = [],
     audit_logs = [];
 
   if (isOwner) {
-    [
-      products,
-      orders,
-      care,
-      staff_users,
-      members,
-      rewards,
-      redemptions,
-      audit_logs,
-    ] = await Promise.all([
+    [products, orders, care, staff_users, audit_logs] = await Promise.all([
       all("SELECT * FROM products ORDER BY id DESC"),
       all("SELECT * FROM orders ORDER BY id DESC"),
       all("SELECT * FROM care ORDER BY id DESC"),
       all(
         "SELECT id,username,role,permissions_json,active,created_at FROM staff_users ORDER BY id DESC"
-      ),
-      all(
-        "SELECT id,username,email,display_name,coins,status,created_at FROM members ORDER BY id DESC LIMIT 200"
-      ),
-      all("SELECT * FROM rewards ORDER BY id DESC"),
-      all(
-        "SELECT r.*, m.username FROM reward_redemptions r LEFT JOIN members m ON m.id=r.member_id ORDER BY r.id DESC LIMIT 100"
       ),
       all("SELECT * FROM audit_logs ORDER BY id DESC LIMIT 100"),
     ]);
@@ -830,9 +532,6 @@ async function dashboard(request, env, db) {
       ...s,
       permissions: safeArr(s.permissions_json, MOD_PERMISSIONS),
     })),
-    members,
-    rewards,
-    redemptions,
     audit_logs,
     analytics,
   });
@@ -896,11 +595,6 @@ const MAP = {
   orders: { table: "orders", perm: null, cols: ["status"] },
   bookings: { table: "bookings", perm: "bookings", cols: ["status"] },
   care: { table: "care", perm: null, cols: ["status"] },
-  rewards: {
-    table: "rewards",
-    perm: null,
-    cols: ["title", "description", "cost_coins", "stock", "active"],
-  },
 };
 
 async function adminResource(name, request, env, db) {
@@ -909,12 +603,7 @@ async function adminResource(name, request, env, db) {
   const body = await request.json().catch(() => null);
   if (!body?.action) return json({ error: "Invalid request" }, 400);
 
-  if (
-    ["care", "staff", "products", "orders", "members", "coins", "settings", "rewards", "redemptions"].includes(
-      name
-    ) &&
-    u.role !== "admin"
-  ) {
+  if (["care", "staff", "products", "orders", "settings"].includes(name) && u.role !== "admin") {
     return json({ error: "Owner access required" }, 403);
   }
 
@@ -941,51 +630,6 @@ async function adminResource(name, request, env, db) {
       .run();
     await logAudit(db, u.username, u.role, "settings_update", "site_settings");
     return json({ ok: true, settings: next });
-  }
-
-  if (name === "members") {
-    const id = +body.id;
-    if (body.action === "status") {
-      const st = ["active", "suspended"].includes(body.status)
-        ? body.status
-        : "active";
-      await db.prepare("UPDATE members SET status=? WHERE id=?").bind(st, id).run();
-      await logAudit(db, u.username, u.role, "member_status", `member:${id}`, st);
-      return json({ ok: true });
-    }
-    if (body.action === "adjust_coins") {
-      const res = await adjustMemberCoins(
-        db,
-        id,
-        body.delta,
-        body.reason || "Owner coin adjustment",
-        u.username
-      );
-      if (res.error) return json({ error: res.error }, 400);
-      await logAudit(
-        db,
-        u.username,
-        u.role,
-        "member_coins",
-        `member:${id}`,
-        `delta=${body.delta} reason=${body.reason || ""}`
-      );
-      return json({ ok: true, coins: res.coins });
-    }
-    return json({ error: "Unsupported member action" }, 400);
-  }
-
-  if (name === "redemptions") {
-    const id = +body.id;
-    const st = ["pending", "fulfilled", "rejected"].includes(body.status)
-      ? body.status
-      : "fulfilled";
-    await db
-      .prepare("UPDATE reward_redemptions SET status=? WHERE id=?")
-      .bind(st, id)
-      .run();
-    await logAudit(db, u.username, u.role, "redemption_status", `redemption:${id}`, st);
-    return json({ ok: true });
   }
 
   if (name === "staff") {
@@ -1370,19 +1014,10 @@ async function handle(request, env) {
 
   try {
     await ensureSchema(db);
-    const maybeUser = await auth(request, env);
     let r;
 
     if (path === "/api/auth/login" && request.method === "POST")
       r = await login(request, env, db);
-    else if (path === "/api/member/register" && request.method === "POST")
-      r = await memberRegister(request, env, db);
-    else if (path === "/api/member/login" && request.method === "POST")
-      r = await memberLogin(request, env, db);
-    else if (path === "/api/member/dashboard" && request.method === "GET")
-      r = await memberDashboard(request, env, db);
-    else if (path === "/api/member/action" && request.method === "POST")
-      r = await memberAction(request, env, db);
     else if (path === "/api/admin/dashboard" && request.method === "GET")
       r = await dashboard(request, env, db);
     else if (path === "/api/admin/live-set") r = await liveAdmin(request, env, db);
@@ -1448,10 +1083,9 @@ async function handle(request, env) {
       if (!d || !clean(d.name, 100) || !clean(d.handle, 100))
         r = json({ error: "Name and handle required" }, 400);
       else {
-        const mid = maybeUser?.role === "member" ? +maybeUser.member_id : null;
         await db
           .prepare(
-            "INSERT INTO creators(name,platform,handle,profile_url,avatar_url,bio,status,member_id,created_at) VALUES(?,?,?,?,?,?,'pending',?,?)"
+            "INSERT INTO creators(name,platform,handle,profile_url,avatar_url,bio,status,created_at) VALUES(?,?,?,?,?,?,'pending',?)"
           )
           .bind(
             clean(d.name, 100),
@@ -1460,16 +1094,9 @@ async function handle(request, env) {
             safeMediaUrl(d.profile_url),
             safeMediaUrl(d.avatar_url),
             clean(d.bio, 1000),
-            mid,
             nowISO()
           )
           .run();
-        if (mid)
-          await notifyMember(
-            db,
-            mid,
-            `Creator application submitted for ${clean(d.name, 80)} (Status: pending).`
-          );
         r = json({ ok: true, status: "pending" });
       }
     } else if (path === "/api/services/book" && request.method === "POST") {
@@ -1485,10 +1112,9 @@ async function handle(request, env) {
           400
         );
       else {
-        const mid = maybeUser?.role === "member" ? +maybeUser.member_id : null;
         await db
           .prepare(
-            "INSERT INTO bookings(service_type,client_name,client_email,client_contact,details,status,member_id,created_at) VALUES(?,?,?,?,?,'new',?,?)"
+            "INSERT INTO bookings(service_type,client_name,client_email,client_contact,details,status,created_at) VALUES(?,?,?,?,?,'new',?)"
           )
           .bind(
             clean(d.service_type, 80) || "Collaboration / Service",
@@ -1496,16 +1122,9 @@ async function handle(request, env) {
             clean(d.client_email, 160),
             clean(d.client_contact, 80),
             clean(d.details, 3000),
-            mid,
             nowISO()
           )
           .run();
-        if (mid)
-          await notifyMember(
-            db,
-            mid,
-            `Booking request received (${clean(d.service_type, 60) || "Collaboration"}).`
-          );
         r = json({ ok: true });
       }
     } else if (path === "/api/care/submit" && request.method === "POST") {
@@ -1551,10 +1170,9 @@ async function handle(request, env) {
       else {
         const orderId =
           "AKC_" + crypto.randomUUID().replace(/-/g, "").toUpperCase();
-        const mid = maybeUser?.role === "member" ? +maybeUser.member_id : null;
         await db
           .prepare(
-            "INSERT INTO orders(order_id,product_id,product_title,amount_inr,customer_name,customer_email,utr,status,member_id,created_at) VALUES(?,?,?,?,?,?,?,'PENDING',?,?)"
+            "INSERT INTO orders(order_id,product_id,product_title,amount_inr,customer_name,customer_email,utr,status,created_at) VALUES(?,?,?,?,?,?,?,'PENDING',?)"
           )
           .bind(
             orderId,
@@ -1564,16 +1182,9 @@ async function handle(request, env) {
             clean(d.customer_name, 100),
             clean(d.customer_email, 160),
             clean(d.utr, 30),
-            mid,
             nowISO()
           )
           .run();
-        if (mid)
-          await notifyMember(
-            db,
-            mid,
-            `Order ${orderId} created with PENDING status for ${product.title}.`
-          );
         r = json({ ok: true, order_id: orderId, status: "PENDING" });
       }
     } else if (path === "/api/checkout/verify" && request.method === "GET") {
