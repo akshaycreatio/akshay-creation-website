@@ -11,9 +11,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-/* =========================================================
-   3 INDEPENDENT COLOR PALETTES
-   ========================================================= */
 :root,[data-palette="electric-lime"]{
   --bg:#060811;
   --surface:#0D1322;
@@ -65,18 +62,9 @@
   --err:#DC2626;
 }
 
-/* =========================================================
-   3 CORE SITE THEMES (EXTRA 5 THEMES REMOVED AS REQUESTED)
-   ========================================================= */
-[data-theme="sakura-crimson"]{
-  --line-accent:rgba(255,94,126,.46);
-}
-[data-theme="cyber-flow"]{
-  --line-accent:rgba(56,189,248,.48);
-}
-[data-theme="solar-minimal"]{
-  --line-accent:rgba(217,119,6,.48);
-}
+[data-theme="sakura-crimson"]{ --line-accent:rgba(255,94,126,.46); }
+[data-theme="cyber-flow"]{ --line-accent:rgba(56,189,248,.48); }
+[data-theme="solar-minimal"]{ --line-accent:rgba(217,119,6,.48); }
 
 :root{--max:1200px;--radius:22px}
 *{box-sizing:border-box}
@@ -94,51 +82,26 @@ body{
 
 .theme-backdrop{position:fixed;inset:0;pointer-events:none;z-index:-3;transition:opacity .5s ease}
 [data-theme="sakura-crimson"] .theme-backdrop{
-  background:
-    radial-gradient(75% 60% at 88% 8%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 65%),
-    radial-gradient(65% 55% at 14% 22%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 68%),
-    radial-gradient(70% 60% at 50% 92%, color-mix(in srgb, var(--accent-3) 13%, transparent), transparent 72%);
+  background:radial-gradient(75% 60% at 88% 8%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 65%),radial-gradient(65% 55% at 14% 22%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 68%),radial-gradient(70% 60% at 50% 92%, color-mix(in srgb, var(--accent-3) 13%, transparent), transparent 72%);
   animation:bgPulse 12s ease-in-out infinite alternate;
 }
 [data-theme="cyber-flow"] .theme-backdrop{
-  background:
-    radial-gradient(70% 55% at 20% 15%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 65%),
-    radial-gradient(65% 55% at 85% 25%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 65%);
+  background:radial-gradient(70% 55% at 20% 15%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 65%),radial-gradient(65% 55% at 85% 25%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 65%);
   animation:bgPulse 9s ease-in-out infinite alternate;
 }
 [data-theme="solar-minimal"] .theme-backdrop{
-  background:
-    radial-gradient(70% 55% at 82% 14%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 65%),
-    radial-gradient(65% 55% at 16% 80%, color-mix(in srgb, var(--accent-3) 14%, transparent), transparent 68%);
+  background:radial-gradient(70% 55% at 82% 14%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 65%),radial-gradient(65% 55% at 16% 80%, color-mix(in srgb, var(--accent-3) 14%, transparent), transparent 68%);
   animation:bgPulse 14s ease-in-out infinite alternate;
 }
 @keyframes bgPulse{0%{opacity:.78;transform:scale(1)}100%{opacity:1;transform:scale(1.04)}}
 
-.anime-tree-art{
-  position:fixed;top:52px;right:-24px;width:min(440px,68vw);height:auto;
-  pointer-events:none;z-index:-2;opacity:.48;transition:opacity .45s ease;
-  filter:drop-shadow(0 12px 32px rgba(255,65,108,.28));
-}
+.anime-tree-art{position:fixed;top:52px;right:-24px;width:min(440px,68vw);height:auto;pointer-events:none;z-index:-2;opacity:.48;transition:opacity .45s ease;filter:drop-shadow(0 12px 32px rgba(255,65,108,.28))}
 [data-theme="cyber-flow"] .anime-tree-art,[data-theme="solar-minimal"] .anime-tree-art{opacity:.14}
-
-.cyber-grid-art{
-  position:fixed;inset:0;pointer-events:none;z-index:-2;opacity:0;transition:opacity .45s ease;
-  background-image:linear-gradient(to right, color-mix(in srgb, var(--accent) 7%, transparent) 1px, transparent 1px),
-                   linear-gradient(to bottom, color-mix(in srgb, var(--accent-2) 7%, transparent) 1px, transparent 1px);
-  background-size:44px 44px;
-}
+.cyber-grid-art{position:fixed;inset:0;pointer-events:none;z-index:-2;opacity:0;transition:opacity .45s ease;background-image:linear-gradient(to right, color-mix(in srgb, var(--accent) 7%, transparent) 1px, transparent 1px),linear-gradient(to bottom, color-mix(in srgb, var(--accent-2) 7%, transparent) 1px, transparent 1px);background-size:44px 44px}
 [data-theme="cyber-flow"] .cyber-grid-art{opacity:1}
-
 .fx-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
 
-.custom-cursor{
-  position:fixed;top:0;left:0;z-index:999;pointer-events:none;
-  width:22px;height:22px;border-radius:50%;
-  border:1.5px solid var(--accent);background:color-mix(in srgb, var(--accent) 14%, transparent);
-  transform:translate(-50%,-50%);transition:width .22s cubic-bezier(.22,1,.36,1),height .22s cubic-bezier(.22,1,.36,1),background .22s ease;
-  display:none;align-items:center;justify-content:center;
-  font:700 9px/1 'Space Grotesk',sans-serif;color:var(--accent-ink);letter-spacing:.06em;
-}
+.custom-cursor{position:fixed;top:0;left:0;z-index:999;pointer-events:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--accent);background:color-mix(in srgb, var(--accent) 14%, transparent);transform:translate(-50%,-50%);transition:width .22s cubic-bezier(.22,1,.36,1),height .22s cubic-bezier(.22,1,.36,1),background .22s ease;display:none;align-items:center;justify-content:center;font:700 9px/1 'Space Grotesk',sans-serif;color:var(--accent-ink);letter-spacing:.06em}
 .custom-cursor.active-label{width:54px;height:54px;background:var(--accent);color:var(--accent-ink)}
 @media(hover:hover) and (pointer:fine){.custom-cursor{display:flex}}
 
@@ -163,13 +126,7 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .live-pulse{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);animation:pulseDot 1.8s infinite}
 @keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.35}}
 
-.btn,.mag-icon{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:11px 19px;border-radius:999px;border:1px solid var(--line);
-  background:var(--surface);color:var(--text);font-size:13px;font-weight:600;
-  cursor:pointer;will-change:transform;
-  transition:transform .24s cubic-bezier(.22,1,.36,1),border-color .24s ease,background .24s ease,box-shadow .24s ease;
-}
+.btn,.mag-icon{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 19px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:13px;font-weight:600;cursor:pointer;will-change:transform;transition:transform .24s cubic-bezier(.22,1,.36,1),border-color .24s ease,background .24s ease,box-shadow .24s ease}
 .btn:hover,.mag-icon:hover{border-color:var(--line-accent);background:var(--surface-2);transform:translateY(-1px)}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border:0}
 .btn.sm{padding:8px 14px;font-size:12px}
@@ -256,19 +213,10 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .media-thumb video.hover-vid{position:absolute;inset:0;opacity:0;transition:opacity .25s ease}
 .media-thumb:hover video.hover-vid{opacity:1}
 
-/* Smooth Poll Card + Like Counter */
-.poll-card-box{
-  padding:18px;border:1px solid var(--line);border-radius:20px;margin-bottom:14px;
-  background:linear-gradient(160deg,color-mix(in srgb, var(--accent) 6%, var(--bg)),var(--bg));
-  transition:border-color .25s ease,transform .25s ease;
-}
+.poll-card-box{padding:18px;border:1px solid var(--line);border-radius:20px;margin-bottom:14px;background:linear-gradient(160deg,color-mix(in srgb, var(--accent) 6%, var(--bg)),var(--bg));transition:border-color .25s ease,transform .25s ease}
 .poll-card-box:hover{border-color:var(--line-accent);transform:translateY(-2px)}
 .poll-top-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
-.poll-like-btn{
-  display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
-  border:1px solid var(--line-accent);background:var(--surface);font-size:12px;font-weight:700;
-  cursor:pointer;flex-shrink:0;transition:transform .2s cubic-bezier(.34,1.56,.64,1),background .2s ease,color .2s ease;
-}
+.poll-like-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line-accent);background:var(--surface);font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0;transition:transform .2s cubic-bezier(.34,1.56,.64,1),background .2s ease,color .2s ease}
 .poll-like-btn:hover{transform:scale(1.06)}
 .poll-like-btn.liked{background:color-mix(in srgb, var(--accent-2) 22%, var(--surface));border-color:var(--accent-2);color:var(--accent-2)}
 
@@ -277,10 +225,38 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .bar-track{height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-top:6px}
 .bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;transition:width .65s cubic-bezier(.22,1,.36,1)}
 
-.upi-modern-card{border-radius:22px;padding:20px;margin-bottom:16px;background:linear-gradient(135deg,color-mix(in srgb, var(--accent) 24%, var(--surface-2)),color-mix(in srgb, var(--accent-2) 16%, var(--surface)));border:1px solid var(--line-accent)}
-.amt-chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
-.amt-chip{padding:6px 12px;border-radius:999px;border:1px solid var(--line-accent);background:var(--bg);font-size:12px;font-weight:700;cursor:pointer;transition:.2s ease}
-.amt-chip.active{background:var(--accent);color:var(--accent-ink)}
+/* Upgraded Support Card (QR Code, No Raw UPI ID Shown, Custom/Zero + Tiered Chips, Thank You Return Animation) */
+.support-pro-card{
+  border-radius:24px;padding:22px;margin-bottom:16px;
+  background:linear-gradient(145deg,color-mix(in srgb, var(--accent) 18%, var(--surface-2)),color-mix(in srgb, var(--accent-2) 14%, var(--surface)));
+  border:1px solid var(--line-accent);
+  box-shadow:0 18px 42px rgba(0,0,0,.35);
+}
+.support-top-flex{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.qr-showcase-box{
+  width:106px;height:106px;border-radius:18px;padding:8px;
+  background:#FFFFFF;border:2px solid var(--line-accent);
+  display:grid;place-items:center;flex-shrink:0;
+  box-shadow:0 10px 24px rgba(0,0,0,.35);
+}
+.tier-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.tier-btn{
+  padding:9px 8px;border-radius:14px;border:1px solid var(--line);background:var(--bg);
+  cursor:pointer;text-align:center;transition:.2s ease;display:flex;flex-direction:column;gap:2px;
+}
+.tier-btn strong{font:700 13px/1.1 'Space Grotesk',sans-serif}
+.tier-btn span{font-size:10px;color:var(--muted)}
+.tier-btn.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tier-btn.active span{color:var(--accent-ink);opacity:.85}
+
+.thank-you-banner{
+  display:none;margin-top:14px;padding:14px 16px;border-radius:16px;
+  background:linear-gradient(90deg,rgba(52,211,153,.18),color-mix(in srgb, var(--accent) 18%, transparent));
+  border:1px solid rgba(52,211,153,.5);
+  animation:thankPop .5s cubic-bezier(.34,1.56,.64,1);
+}
+.thank-you-banner.show{display:block}
+@keyframes thankPop{0%{transform:scale(.9) translateY(8px);opacity:0}100%{transform:scale(1) translateY(0);opacity:1}}
 
 .mobile-bottom-bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:160;width:min(450px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-around;gap:4px;padding:8px 10px;border-radius:999px;background:color-mix(in srgb, var(--surface-2) 92%, transparent);backdrop-filter:blur(18px);border:1px solid var(--line-accent);box-shadow:0 18px 42px rgba(0,0,0,.48)}
 .dock-btn{border:0;background:transparent;color:var(--silver);font-size:10.5px;font-weight:600;padding:6px 9px;border-radius:999px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -339,7 +315,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
 @media(max-width:780px){
   .nav-links,.kbd-hint,.nav-actions .hide-sm{display:none}
   .burger{display:grid;place-items:center}
-  .grid-2,.pulse-line{grid-template-columns:1fr}
+  .grid-2,.pulse-line,.tier-grid{grid-template-columns:1fr 1fr}
   .hero-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .kpi-box{padding:11px}
   .kpi-box b{font-size:18px}
@@ -551,16 +527,18 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
 
   <div class="marquee-band" aria-hidden="true">
     <div class="marquee-track">
-      <span><strong>01</strong> CONTENT CREATOR</span>
-      <span><strong>02</strong> SOCIAL MEDIA INFLUENCER</span>
-      <span><strong>03</strong> STORYTELLER</span>
-      <span><strong>04</strong> VISUAL ARTIST</span>
-      <span><strong>05</strong> CREATE · CONNECT · GROW</span>
-      <span><strong>01</strong> CONTENT CREATOR</span>
-      <span><strong>02</strong> SOCIAL MEDIA INFLUENCER</span>
-      <span><strong>03</strong> STORYTELLER</span>
-      <span><strong>04</strong> VISUAL ARTIST</span>
-      <span><strong>05</strong> CREATE · CONNECT · GROW</span>
+      <span><strong>01</strong> CREATIVE VIDEOS</span>
+      <span><strong>02</strong> ENTERTAINMENT</span>
+      <span><strong>03</strong> TECHNOLOGY</span>
+      <span><strong>04</strong> TRENDING TOPICS</span>
+      <span><strong>05</strong> CREATOR COMMUNITY</span>
+      <span><strong>06</strong> CREATE · CONNECT · GROW</span>
+      <span><strong>01</strong> CREATIVE VIDEOS</span>
+      <span><strong>02</strong> ENTERTAINMENT</span>
+      <span><strong>03</strong> TECHNOLOGY</span>
+      <span><strong>04</strong> TRENDING TOPICS</span>
+      <span><strong>05</strong> CREATOR COMMUNITY</span>
+      <span><strong>06</strong> CREATE · CONNECT · GROW</span>
     </div>
   </div>
 
@@ -714,26 +692,70 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
         </div>
 
         <div class="card">
-          <div class="eyebrow">INSTANT UPI SUPPORT & CAMPAIGNS</div>
+          <div class="eyebrow">CREATOR SUPPORT & QR</div>
           <h3 style="margin:10px 0 14px;font:600 24px/1.2 'Space Grotesk',sans-serif">Support AKSHAY CREATION</h3>
 
-          <div class="upi-modern-card">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-              <span class="tag accent">ONE-TAP UPI REDIRECT</span>
-              <span class="small-note">GPay · PhonePe · Paytm</span>
+          <div class="support-pro-card">
+            <div class="support-top-flex">
+              <div style="flex:1;min-width:190px">
+                <span class="tag accent">INSTANT UPI / GPAY</span>
+                <h4 style="margin:8px 0 4px;font:700 19px 'Space Grotesk',sans-serif">Fuel Next Drop</h4>
+                <p class="muted small-note" style="margin:0">Pick Tier 1 for custom/zero entry, or tap a studio support tier below. Note auto-attaches on launch.</p>
+              </div>
+              <div class="qr-showcase-box" aria-label="Support QR Code">
+                <svg viewBox="0 0 84 84" width="88" height="88" fill="none">
+                  <rect x="4" y="4" width="24" height="24" rx="4" stroke="#060811" stroke-width="5"/>
+                  <rect x="11" y="11" width="10" height="10" fill="#060811"/>
+                  <rect x="56" y="4" width="24" height="24" rx="4" stroke="#060811" stroke-width="5"/>
+                  <rect x="63" y="11" width="10" height="10" fill="#060811"/>
+                  <rect x="4" y="56" width="24" height="24" rx="4" stroke="#060811" stroke-width="5"/>
+                  <rect x="11" y="63" width="10" height="10" fill="#060811"/>
+                  <rect x="36" y="8" width="6" height="6" fill="#060811"/>
+                  <rect x="36" y="20" width="6" height="12" fill="#060811"/>
+                  <rect x="8" y="36" width="14" height="6" fill="#060811"/>
+                  <rect x="28" y="36" width="14" height="14" fill="#E11D48"/>
+                  <rect x="48" y="36" width="10" height="6" fill="#060811"/>
+                  <rect x="64" y="36" width="16" height="10" fill="#060811"/>
+                  <rect x="36" y="56" width="12" height="12" fill="#060811"/>
+                  <rect x="54" y="54" width="8" height="16" fill="#060811"/>
+                  <rect x="68" y="58" width="12" height="22" fill="#060811"/>
+                  <rect x="36" y="74" width="22" height="6" fill="#060811"/>
+                </svg>
+              </div>
             </div>
-            <h4 style="margin:10px 0 4px;font:700 18px 'Space Grotesk',sans-serif">UPI: <span style="color:var(--accent)">akshaycreation7@naviaxis</span></h4>
-            <p class="muted small-note" style="margin:0">Select an amount to launch your UPI app automatically with a creative creator-support note:</p>
-            <div class="amt-chips" id="supportAmtChips">
-              <button class="amt-chip active" type="button" onclick="selectSupportAmt(99,this)">₹99</button>
-              <button class="amt-chip" type="button" onclick="selectSupportAmt(199,this)">₹199</button>
-              <button class="amt-chip" type="button" onclick="selectSupportAmt(499,this)">₹499</button>
-              <button class="amt-chip" type="button" onclick="selectSupportAmt(1000,this)">₹1,000</button>
+
+            <div class="tier-grid" id="supportTierGrid">
+              <button class="tier-btn active" type="button" onclick="selectSupportTier('custom',0,this)">
+                <strong>Custom / ₹0</strong>
+                <span>Enter amount</span>
+              </button>
+              <button class="tier-btn" type="button" onclick="selectSupportTier('spark',149,this)">
+                <strong>₹149</strong>
+                <span>✦ Edit Spark</span>
+              </button>
+              <button class="tier-btn" type="button" onclick="selectSupportTier('studio',299,this)">
+                <strong>₹299</strong>
+                <span>◈ Studio Boost</span>
+              </button>
+              <button class="tier-btn" type="button" onclick="selectSupportTier('vip',799,this)">
+                <strong>₹799</strong>
+                <span>♛ VIP Patron</span>
+              </button>
             </div>
+
+            <div id="customAmtWrap" style="margin-bottom:10px">
+              <label for="customSupportAmt" style="margin-top:4px">Custom Amount (INR — type any amount or 0)</label>
+              <input id="customSupportAmt" type="number" min="0" step="1" value="0" placeholder="Type amount e.g. 50 or 0" oninput="syncCustomSupportLabel()">
+            </div>
+
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <a class="btn sm primary" id="upiDirectLaunchBtn" href="upi://pay?pa=akshaycreation7@naviaxis&pn=AKSHAY%20CREATION&am=99&cu=INR&tn=AKSHAY%20CREATION%20-%20Creator%20Fuel%20%26%20200K%20Journey">Open UPI App (₹99) ↗</a>
-              <button class="btn sm" type="button" onclick="copyUpiId()">Tap to Copy UPI</button>
+              <button class="btn sm primary" id="payNowSupportBtn" type="button" onclick="launchSupportUpi()">Pay Now (Custom / ₹0) ↗</button>
               <button class="btn sm" type="button" onclick="openCareModal()">Private Help</button>
+            </div>
+
+            <div class="thank-you-banner" id="supportThankYouBanner">
+              <strong style="color:var(--ok);font:700 14px 'Space Grotesk',sans-serif;display:block">✦ Thank You for Supporting AKSHAY CREATION!</strong>
+              <span class="small-note" id="thankYouDetailText">Welcome back! Every bit of support powers new creative edits, tech drops, and community projects.</span>
             </div>
           </div>
 
@@ -941,27 +963,17 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
           p.spin += p.vspin + flutter * 0.012;
           if (p.y > fxCanvas.height + 16) { p.y = -16; p.x = Math.random() * fxCanvas.width; }
           if (p.x < -16) p.x = fxCanvas.width + 16;
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.spin);
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.spin);
           ctx.scale(1, Math.max(0.28, Math.abs(Math.cos(p.spin * 1.4))));
           ctx.fillStyle = curTheme === 'solar-minimal' ? (p.alt ? '#D97706' : '#E11D48') : (p.alt ? '#FF4D6D' : '#FF8FA3');
           ctx.globalAlpha = 0.65;
-          ctx.beginPath();
-          ctx.moveTo(0, -p.size);
-          ctx.quadraticCurveTo(p.size * 0.9, 0, 0, p.size);
-          ctx.quadraticCurveTo(-p.size * 0.9, 0, 0, -p.size);
-          ctx.fill();
+          ctx.beginPath(); ctx.moveTo(0, -p.size); ctx.quadraticCurveTo(p.size * 0.9, 0, 0, p.size); ctx.quadraticCurveTo(-p.size * 0.9, 0, 0, -p.size); ctx.fill();
           ctx.restore();
         } else {
-          p.y -= p.vy * 0.9;
-          p.x += Math.cos(now * 0.002 + p.phase) * 0.25;
+          p.y -= p.vy * 0.9; p.x += Math.cos(now * 0.002 + p.phase) * 0.25;
           if (p.y < -14) { p.y = fxCanvas.height + 14; p.x = Math.random() * fxCanvas.width; }
-          ctx.fillStyle = p.alt ? acc : '#38BDF8';
-          ctx.globalAlpha = 0.42;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size * 0.55, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.fillStyle = p.alt ? acc : '#38BDF8'; ctx.globalAlpha = 0.42;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.size * 0.55, 0, Math.PI * 2); ctx.fill();
         }
       }
       ctx.globalAlpha = 1;
@@ -970,7 +982,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     requestAnimationFrame(animateFx);
   }
 
-  /* 3 Theme Profiles */
   const themeProfiles = {
     'sakura-crimson': {
       eyebrow: 'CREATOR BRAND · KERALA, INDIA',
@@ -1055,6 +1066,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     pollBoostMap: JSON.parse(localStorage.getItem('akc_poll_boosts') || '{}'),
     pollLikesMap: JSON.parse(localStorage.getItem('akc_poll_likes') || '{}'),
     localOverrides: JSON.parse(localStorage.getItem('akc_local_overrides') || '{}'),
+    selectedTier: 'custom',
+    selectedTierAmt: 0,
+    pendingSupportReturn: false,
   };
 
   const $ = (s) => document.querySelector(s);
@@ -1066,6 +1080,88 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     el.classList.add('show'); clearTimeout(toast._t);
     toast._t = setTimeout(() => el.classList.remove('show'), 3400);
   }
+
+  /* Support Tier Selection, Auto-Note UPI Redirect & Return Thank-You Animation */
+  window.selectSupportTier = (tierKey, presetAmt, btn) => {
+    document.querySelectorAll('#supportTierGrid .tier-btn').forEach((b) => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    state.selectedTier = tierKey;
+    state.selectedTierAmt = presetAmt;
+    const customWrap = $('#customAmtWrap');
+    if (customWrap) customWrap.style.display = tierKey === 'custom' ? 'block' : 'none';
+    updatePayNowButtonText();
+    haptic(12);
+  };
+
+  window.syncCustomSupportLabel = () => {
+    const v = Math.max(0, Number($('#customSupportAmt')?.value || 0));
+    state.selectedTierAmt = v;
+    updatePayNowButtonText();
+  };
+
+  function updatePayNowButtonText() {
+    const btn = $('#payNowSupportBtn');
+    if (!btn) return;
+    if (state.selectedTier === 'custom') {
+      const v = Math.max(0, Number($('#customSupportAmt')?.value || 0));
+      btn.textContent = `Pay Now (₹${v}) ↗`;
+    } else {
+      btn.textContent = `Pay Now (₹${state.selectedTierAmt}) ↗`;
+    }
+  }
+
+  function getSupportNoteAndAmount() {
+    const amt = state.selectedTier === 'custom'
+      ? Math.max(0, Number($('#customSupportAmt')?.value || 0))
+      : state.selectedTierAmt;
+    const tierLabels = {
+      custom: 'Custom Creator Support',
+      spark: 'Edit Spark Support',
+      studio: 'Studio Boost Support',
+      vip: 'VIP Patron Support'
+    };
+    const note = `AKSHAY CREATION - ${tierLabels[state.selectedTier] || 'Creator Support'}`;
+    return { amt, note };
+  }
+
+  window.launchSupportUpi = () => {
+    const { amt, note } = getSupportNoteAndAmount();
+    const pa = encodeURIComponent('akshaycreation7@naviaxis');
+    const pn = encodeURIComponent('AKSHAY CREATION');
+    const tn = encodeURIComponent(note);
+    const upiUrl = `upi://pay?pa=${pa}&pn=${pn}&am=${encodeURIComponent(amt)}&cu=INR&tn=${tn}`;
+    state.pendingSupportReturn = true;
+    sessionStorage.setItem('akc_support_pending', JSON.stringify({ amt, note }));
+    haptic(18);
+    toast(`Launching UPI with note: "${note}"`);
+    window.location.href = upiUrl;
+    setTimeout(() => {
+      if (state.pendingSupportReturn) showSupportThankYou(amt, note);
+    }, 1600);
+  };
+
+  function showSupportThankYou(amt, note) {
+    state.pendingSupportReturn = false;
+    sessionStorage.removeItem('akc_support_pending');
+    const banner = $('#supportThankYouBanner');
+    const detail = $('#thankYouDetailText');
+    if (banner) {
+      if (detail) detail.textContent = `Thank you for supporting AKSHAY CREATION (${note} · ₹${amt}). Your support keeps new videos & drops rolling!`;
+      banner.classList.add('show');
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      const raw = sessionStorage.getItem('akc_support_pending');
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          showSupportThankYou(parsed.amt ?? 0, parsed.note || 'AKSHAY CREATION - Creator Support');
+        } catch {}
+      }
+    }
+  });
 
   const gearItems = [
     { title: 'Primary 4K Dual-Format Rig', desc: 'Shoots crisp 16:9 horizontal YouTube episodes and 9:16 vertical Shorts/Reels with stabilized framing.' },
@@ -1137,21 +1233,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
   window.copyCollabEmail = () => {
     navigator.clipboard?.writeText('collab.akshaycreation@gmail.com').catch(() => {});
     haptic(14); toast('Copied collab.akshaycreation@gmail.com');
-  };
-
-  function buildUpiLink(amount, noteText) {
-    return `upi://pay?pa=${encodeURIComponent('akshaycreation7@naviaxis')}&pn=${encodeURIComponent('AKSHAY CREATION')}&am=${encodeURIComponent(amount)}&cu=INR&tn=${encodeURIComponent(noteText)}`;
-  }
-  window.selectSupportAmt = (amt, btn) => {
-    document.querySelectorAll('#supportAmtChips .amt-chip').forEach((c) => c.classList.remove('active'));
-    if (btn) btn.classList.add('active');
-    const link = $('#upiDirectLaunchBtn');
-    if (link) { link.href = buildUpiLink(amt, `AKSHAY CREATION - Creator Fuel ₹${amt} | 200K Milestone`); link.textContent = `Open UPI App (₹${amt}) ↗`; }
-    haptic(12);
-  };
-  window.copyUpiId = () => {
-    navigator.clipboard?.writeText('akshaycreation7@naviaxis').catch(() => {});
-    haptic(14); toast('Copied UPI ID: akshaycreation7@naviaxis');
   };
 
   window.aiRecognizeMedia = (file) => {
@@ -1419,23 +1500,19 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     }).join('');
   }
 
-  /* Polls with Individual Like Button + Total Likes Count */
   window.togglePollLike = (pollId) => {
     const cur = state.pollLikesMap[pollId] || { count: 140 + (+pollId * 27), liked: false };
     cur.liked = !cur.liked;
     cur.count = Math.max(0, cur.count + (cur.liked ? 1 : -1));
     state.pollLikesMap[pollId] = cur;
     localStorage.setItem('akc_poll_likes', JSON.stringify(state.pollLikesMap));
-    haptic(14);
-    renderPolls();
-    toast(cur.liked ? 'Poll liked!' : 'Like removed.');
+    haptic(14); renderPolls(); toast(cur.liked ? 'Poll liked!' : 'Like removed.');
   };
 
   function renderPolls() {
     const box = $('#pollsList');
     if (!state.polls.length) { box.innerHTML = `<p class="muted small-note">No active community polls right now.</p>`; return; }
     let grandLikes = 0;
-
     box.innerHTML = state.polls.map((p) => {
       const boostCfg = state.pollBoostMap[p.id] || null;
       const baseCounts = (p.options || []).map((_, idx) => +(p.counts?.[idx] || 0));
@@ -1446,7 +1523,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
       const total = baseCounts.reduce((a, b) => a + b, 0);
       const likeState = state.pollLikesMap[p.id] || { count: 140 + (+p.id * 27), liked: false };
       grandLikes += likeState.count;
-
       return `<div class="poll-card-box">
         <div class="poll-top-row">
           <div>
@@ -1464,11 +1540,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
         }).join('')}
       </div>`;
     }).join('');
-
-    const badge = $('#pollsTotalLikesBadge');
-    if (badge) badge.textContent = `♥ ${grandLikes.toLocaleString()} TOTAL LIKES`;
-    const heroLikes = $('#kpiTotalLikes');
-    if (heroLikes) heroLikes.textContent = `${grandLikes.toLocaleString()}+`;
+    const badge = $('#pollsTotalLikesBadge'); if (badge) badge.textContent = `♥ ${grandLikes.toLocaleString()} TOTAL LIKES`;
+    const heroLikes = $('#kpiTotalLikes'); if (heroLikes) heroLikes.textContent = `${grandLikes.toLocaleString()}+`;
   }
 
   window.castVote = async (pollId, optionIndex) => {
@@ -1495,8 +1568,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
 
   window.openUpiCheckout = (productId) => {
     const p = state.products.find((x) => +x.id === +productId); if (!p) return;
-    const upiHref = buildUpiLink(p.price_inr, `AKSHAY CREATION Pack: ${p.title} (₹${p.price_inr})`);
-    openModal(`Instant UPI Checkout — ${p.title}`, `<div class="upi-modern-card" style="margin-bottom:14px"><span class="tag accent">STEP 1 · AUTO UPI REDIRECT</span><p class="small-note" style="margin:8px 0">Pay <strong style="color:var(--accent)">₹${esc(p.price_inr)}</strong> to <code>akshaycreation7@naviaxis</code>:</p><a class="btn sm primary" href="${upiHref}">Launch UPI App & Pay ₹${esc(p.price_inr)} ↗</a></div><form onsubmit="submitUpiOrder(event,${p.id})"><span class="tag">STEP 2 · VERIFY UTR</span><label>Your Name *</label><input name="customer_name" required><label>Email Address *</label><input name="customer_email" type="email" required><label>UPI Reference / UTR (8–30 chars) *</label><input name="utr" required pattern="[A-Za-z0-9_]{8,30}"><button class="btn primary" type="submit" style="margin-top:14px;width:100%">Submit UTR Order</button></form>`);
+    const tn = encodeURIComponent(`AKSHAY CREATION - ${p.title}`);
+    const upiHref = `upi://pay?pa=${encodeURIComponent('akshaycreation7@naviaxis')}&pn=${encodeURIComponent('AKSHAY CREATION')}&am=${encodeURIComponent(p.price_inr)}&cu=INR&tn=${tn}`;
+    openModal(`Instant UPI Checkout — ${p.title}`, `<div class="support-pro-card" style="margin-bottom:14px"><span class="tag accent">AUTO UPI REDIRECT</span><p class="small-note" style="margin:8px 0">Amount: <strong style="color:var(--accent)">₹${esc(p.price_inr)}</strong> · Note auto-fills on app launch.</p><a class="btn sm primary" href="${upiHref}">Pay ₹${esc(p.price_inr)} via UPI / GPay ↗</a></div><form onsubmit="submitUpiOrder(event,${p.id})"><span class="tag">VERIFY UTR</span><label>Your Name *</label><input name="customer_name" required><label>Email Address *</label><input name="customer_email" type="email" required><label>UPI Reference / UTR (8–30 chars) *</label><input name="utr" required pattern="[A-Za-z0-9_]{8,30}"><button class="btn primary" type="submit" style="margin-top:14px;width:100%">Submit UTR Order</button></form>`);
   };
   window.submitUpiOrder = async (e, productId) => { e.preventDefault(); try { const r = await api('/api/checkout/upi-submit', { method: 'POST', body: { ...Object.fromEntries(new FormData(e.target)), product_id: productId }, auth: false }); closeModal(); toast(`Order ${r.order_id} (${r.status}).`); openOrderLookupModal(r.order_id); } catch (err) { toast(err.message, 'err'); } };
 
@@ -1571,7 +1645,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     if (state.activeTab === 'featured_cms' && isOwner) {
       const s = d.settings || {}, sec = s.sections || {};
       body.innerHTML = `<div class="stack-col">
-        <form class="app-tile highlight" onsubmit="saveFeaturedVideoOnly(event)"><span class="tag accent">FEATURED REEL · MOBILE FILE OR LINK (PLAYS IN-SITE)</span><h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">Featured Reel Video</h3><label>Paste YouTube / Shorts / Direct MP4 Link</label><input id="cmsTeaserUrl" name="teaser_video_url" value="${esc(effectiveSetting('teaser_video_url', ''))}" placeholder="https://youtube.com/shorts/... or https://.../clip.mp4" oninput="onReelUrlInput(this.value)"><label>Or Pick Video File From Mobile</label><input type="file" accept="video/mp4,video/*" onchange="uploadMediaFile(this,'cmsTeaserUrl','featured_video_blob',false)"><div id="portalVideoPreview"></div><button class="btn primary" type="submit">Save Featured Reel</button></form>
+        <form class="app-tile highlight" onsubmit="saveFeaturedVideoOnly(event)"><span class="tag accent">FEATURED REEL (2x AUTOPLAY · DOUBLE-TAP MUTE)</span><h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">Featured Video Clip</h3><input id="cmsTeaserUrl" name="teaser_video_url" value="${esc(effectiveSetting('teaser_video_url', ''))}" placeholder="Paste YouTube/MP4 URL or pick file below" oninput="onReelUrlInput(this.value)"><input type="file" accept="video/mp4,video/*" onchange="uploadMediaFile(this,'cmsTeaserUrl','featured_video_blob',false)"><div id="portalVideoPreview"></div><button class="btn primary" type="submit">Save Featured Video</button></form>
         <form class="app-tile" onsubmit="saveHubMediaSlots(event)"><span class="tag sakura">SEPARATE SOCIAL MEDIA SLOTS</span><h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">YouTube & Instagram Showcase Media</h3><label>YouTube Hub Image or Video</label><input id="ytHubInput" name="youtube_media_url" value="${esc(effectiveSetting('youtube_media_url', ''))}"><input type="file" accept="image/*,video/mp4" onchange="uploadMediaFile(this,'ytHubInput','yt_hub_blob',false)"><label>Instagram Hub Image or Video</label><input id="igHubInput" name="instagram_media_url" value="${esc(effectiveSetting('instagram_media_url', ''))}"><input type="file" accept="image/*,video/mp4" onchange="uploadMediaFile(this,'igHubInput','ig_hub_blob',false)"><button class="btn primary" type="submit" style="margin-top:12px">Save YouTube & Instagram Media</button></form>
         <form class="app-tile" onsubmit="saveSiteSettings(event)"><h3 style="margin:0;font:700 18px 'Space Grotesk',sans-serif">Brand Copy & Section Visibility</h3><label>Brand Name</label><input name="brand_name" value="${esc(s.brand_name || '')}"><label>Tagline</label><input name="tagline" value="${esc(s.tagline || '')}"><label>Milestone Label</label><input name="subscriber_milestone_label" value="${esc(s.subscriber_milestone_label || '158K+')}"><label>Announcement Banner</label><input name="banner_announcement" value="${esc(s.banner_announcement || '')}"><label>Visible Sections</label><div style="display:flex;flex-wrap:wrap;gap:12px">${['teaser','about','content','live','community','store','help','contact'].map((k) => `<label class="check-row" style="margin:0"><input type="checkbox" name="sec_${k}" ${sec[k] !== false ? 'checked' : ''}><span>${k}</span></label>`).join('')}</div><button class="btn primary" type="submit" style="margin-top:12px">Save Brand Settings</button></form>
       </div>`;
@@ -1622,7 +1696,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     }
 
     if (state.activeTab === 'store' && isOwner) {
-      body.innerHTML = `<div class="stack-col"><div class="upi-modern-card"><span class="tag accent">REVENUE & UPI OVERVIEW</span><h3 style="margin:8px 0 2px;font:700 28px 'Space Grotesk',sans-serif">₹${totalCurrentRev.toLocaleString()}</h3><div class="small-note">30-Day Forecast: ₹${projected30dRev.toLocaleString()} · UPI: akshaycreation7@naviaxis</div></div><form class="app-tile" onsubmit="addProduct(event)"><h3>Add Digital Pack</h3><label>Title *</label><input name="title" required><label>Category</label><input name="category"><label>Price (INR) *</label><input name="price_inr" type="number" step="0.01" required><label>Preview Image URL</label><input id="prodImgUrl" name="image_url"><label>Private Download URL</label><input name="download_url"><label>Description</label><textarea name="description"></textarea><button class="btn primary" type="submit">Publish Pack</button></form><div class="app-tile"><h3>Orders & UTR Verification</h3><div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer & UTR</th><th>Status</th><th>Verify</th></tr></thead><tbody>${(d.orders || []).map((o) => `<tr><td>${esc(o.order_id)}</td><td>${esc(o.customer_name)}<div class="small-note"><code>${esc(o.utr)}</code></div></td><td><span class="tag accent">${esc(o.status)}</span></td><td style="display:flex;gap:6px"><button class="btn sm primary" onclick="setStatus('orders',${o.id},'PAID')">PAID</button><button class="btn sm danger" onclick="setStatus('orders',${o.id},'REJECTED')">✕</button></td></tr>`).join('') || '<tr><td colspan="4">None.</td></tr>'}</tbody></table></div></div></div>`;
+      body.innerHTML = `<div class="stack-col"><div class="support-pro-card"><span class="tag accent">REVENUE OVERVIEW</span><h3 style="margin:8px 0 2px;font:700 28px 'Space Grotesk',sans-serif">₹${totalCurrentRev.toLocaleString()}</h3><div class="small-note">30-Day Forecast: ₹${projected30dRev.toLocaleString()}</div></div><form class="app-tile" onsubmit="addProduct(event)"><h3>Add Digital Pack</h3><label>Title *</label><input name="title" required><label>Category</label><input name="category"><label>Price (INR) *</label><input name="price_inr" type="number" step="0.01" required><label>Preview Image URL</label><input id="prodImgUrl" name="image_url"><label>Private Download URL</label><input name="download_url"><label>Description</label><textarea name="description"></textarea><button class="btn primary" type="submit">Publish Pack</button></form><div class="app-tile"><h3>Orders & UTR Verification</h3><div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer & UTR</th><th>Status</th><th>Verify</th></tr></thead><tbody>${(d.orders || []).map((o) => `<tr><td>${esc(o.order_id)}</td><td>${esc(o.customer_name)}<div class="small-note"><code>${esc(o.utr)}</code></div></td><td><span class="tag accent">${esc(o.status)}</span></td><td style="display:flex;gap:6px"><button class="btn sm primary" onclick="setStatus('orders',${o.id},'PAID')">PAID</button><button class="btn sm danger" onclick="setStatus('orders',${o.id},'REJECTED')">✕</button></td></tr>`).join('') || '<tr><td colspan="4">None.</td></tr>'}</tbody></table></div></div></div>`;
       return;
     }
 
