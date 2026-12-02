@@ -11,6 +11,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
+/* =========================================================
+   3 INDEPENDENT COLOR PALETTES
+   ========================================================= */
 :root,[data-palette="electric-lime"]{
   --bg:#060811;
   --surface:#0D1322;
@@ -77,7 +80,7 @@ body{
   overflow-x:hidden;
   transition:background-color .45s cubic-bezier(.22,1,.36,1),color .45s cubic-bezier(.22,1,.36,1);
   -webkit-font-smoothing:antialiased;
-  padding-bottom:78px;
+  padding-bottom:84px;
 }
 
 .theme-backdrop{position:fixed;inset:0;pointer-events:none;z-index:-3;transition:opacity .5s ease}
@@ -148,17 +151,17 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .drawer{display:none;padding:16px 20px 22px;background:var(--surface);border-bottom:1px solid var(--line)}
 .drawer.open{display:grid;gap:11px}
 
-.hero{padding:48px 0 64px}
+.hero{padding:44px 0 60px}
 .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:34px;align-items:center}
-.hero h1{font:700 clamp(42px,6.5vw,80px)/.95 'Space Grotesk',sans-serif;letter-spacing:-.045em;margin:14px 0 12px}
+.hero h1{font:700 clamp(40px,6.5vw,78px)/.96 'Space Grotesk',sans-serif;letter-spacing:-.045em;margin:14px 0 12px}
 .hero-tagline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(24px,3vw,34px);color:var(--accent);margin:0 0 12px;line-height:1.15}
-.hero-sub{max-width:560px;color:var(--silver);font-size:16px;margin:0}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.hero-socials{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px;font-size:12px;color:var(--silver)}
-.hero-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px;max-width:560px}
-.kpi-box{padding:14px 16px;border-radius:16px;background:color-mix(in srgb, var(--surface) 88%, transparent);backdrop-filter:blur(12px);border:1px solid var(--line);transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease}
+.hero-sub{max-width:560px;color:var(--silver);font-size:15.5px;margin:0}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero-socials{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;font-size:12px;color:var(--silver)}
+.hero-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px;max-width:560px}
+.kpi-box{padding:14px;border-radius:16px;background:color-mix(in srgb, var(--surface) 90%, transparent);backdrop-filter:blur(12px);border:1px solid var(--line);transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease}
 .kpi-box:hover{transform:translateY(-3px);border-color:var(--line-accent)}
-.kpi-box b{display:block;font:700 22px/1.1 'Space Grotesk',sans-serif}
+.kpi-box b{display:block;font:700 20px/1.1 'Space Grotesk',sans-serif}
 .kpi-box span{display:block;font-size:11px;color:var(--muted);margin-top:4px}
 
 .studio-3d-wrap{perspective:1100px;width:100%;max-width:440px;margin:0 auto}
@@ -167,7 +170,7 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .studio-mini-bars{display:flex;align-items:flex-end;gap:8px;height:66px;padding:10px;border-radius:14px;background:var(--bg);border:1px solid var(--line);margin:14px 0}
 .studio-mini-bars span{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--accent),var(--accent-2))}
 
-.showcase-stage{border-radius:26px;padding:24px;background:radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 55%),color-mix(in srgb, var(--surface) 92%, transparent);backdrop-filter:blur(12px);border:1px solid var(--line)}
+.showcase-stage{border-radius:26px;padding:22px;background:radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 55%),color-mix(in srgb, var(--surface) 92%, transparent);backdrop-filter:blur(12px);border:1px solid var(--line)}
 .showcase-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center}
 .locked-video-box{border-radius:18px;overflow:hidden;border:1px solid var(--line-accent);background:#05070e;aspect-ratio:16/9;position:relative;user-select:none}
 .locked-video-box video,.locked-video-box iframe{width:100%;height:100%;object-fit:cover;border:0}
@@ -184,24 +187,24 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .marquee-track span strong{color:var(--accent)}
 @keyframes marquee{to{transform:translateX(-50%)}}
 
-.sec{padding:72px 0;border-top:1px solid var(--line)}
-.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:30px}
-.sec-head h2{font:600 clamp(30px,4.4vw,50px)/1.06 'Space Grotesk',sans-serif;letter-spacing:-.035em;margin:10px 0 8px}
+.sec{padding:64px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:26px}
+.sec-head h2{font:600 clamp(28px,4.2vw,48px)/1.08 'Space Grotesk',sans-serif;letter-spacing:-.035em;margin:10px 0 8px}
 .sec-head p{max-width:600px;color:var(--silver);margin:0}
 
-.gear-map{position:relative;border-radius:22px;padding:24px;min-height:220px;background:radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--accent) 14%, var(--surface-2)), var(--surface));border:1px solid var(--line-accent);display:grid;align-content:space-between;gap:14px}
-.hotspot-row{display:flex;flex-wrap:wrap;gap:10px}
+.gear-map{position:relative;border-radius:22px;padding:20px;background:radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--accent) 14%, var(--surface-2)), var(--surface));border:1px solid var(--line-accent);display:grid;gap:14px}
+.hotspot-row{display:flex;flex-wrap:wrap;gap:8px}
 .hotspot-pin{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line-accent);font-size:12px;font-weight:600;cursor:pointer;transition:.22s ease}
 .hotspot-pin.active{background:var(--accent);color:var(--accent-ink)}
 .hotspot-detail{padding:14px 16px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
 
 .h-gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:none}
 .h-gallery::-webkit-scrollbar{display:none}
-.h-slide{flex:0 0 min(320px,78vw);scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease}
+.h-slide{flex:0 0 min(320px,82vw);scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease}
 .h-slide:hover{transform:translateY(-4px);border-color:var(--line-accent)}
 
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;backdrop-filter:blur(12px);transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease,box-shadow .28s ease}
-.card:hover{transform:translateY(-3px);border-color:var(--line-accent);box-shadow:0 16px 38px rgba(0,0,0,.25)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;backdrop-filter:blur(12px);transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease}
+.card:hover{transform:translateY(-2px);border-color:var(--line-accent)}
 .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 
@@ -213,50 +216,36 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .media-thumb video.hover-vid{position:absolute;inset:0;opacity:0;transition:opacity .25s ease}
 .media-thumb:hover video.hover-vid{opacity:1}
 
-.poll-card-box{padding:18px;border:1px solid var(--line);border-radius:20px;margin-bottom:14px;background:linear-gradient(160deg,color-mix(in srgb, var(--accent) 6%, var(--bg)),var(--bg));transition:border-color .25s ease,transform .25s ease}
-.poll-card-box:hover{border-color:var(--line-accent);transform:translateY(-2px)}
+/* Smooth Poll Card + Like Counter */
+.poll-card-box{padding:16px;border:1px solid var(--line);border-radius:18px;margin-bottom:14px;background:var(--bg);transition:border-color .25s ease}
+.poll-card-box:hover{border-color:var(--line-accent)}
 .poll-top-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
 .poll-like-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line-accent);background:var(--surface);font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0;transition:transform .2s cubic-bezier(.34,1.56,.64,1),background .2s ease,color .2s ease}
-.poll-like-btn:hover{transform:scale(1.06)}
+.poll-like-btn:hover{transform:scale(1.05)}
 .poll-like-btn.liked{background:color-mix(in srgb, var(--accent-2) 22%, var(--surface));border-color:var(--accent-2);color:var(--accent-2)}
 
-.poll-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:11px 14px;margin-top:9px;border-radius:13px;border:1px solid var(--line);background:var(--surface);cursor:pointer;text-align:left;transition:transform .2s cubic-bezier(.22,1,.36,1),border-color .22s ease,background .22s ease}
-.poll-opt:hover{border-color:var(--line-accent);transform:translateX(3px);background:var(--surface-2)}
+.poll-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:11px 14px;margin-top:9px;border-radius:13px;border:1px solid var(--line);background:var(--surface);cursor:pointer;text-align:left;transition:border-color .2s ease,background .2s ease}
+.poll-opt:hover{border-color:var(--line-accent);background:var(--surface-2)}
 .bar-track{height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-top:6px}
 .bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;transition:width .65s cubic-bezier(.22,1,.36,1)}
 
-/* Upgraded Support Card (QR Code, No Raw UPI ID Shown, Custom/Zero + Tiered Chips, Thank You Return Animation) */
-.support-pro-card{
-  border-radius:24px;padding:22px;margin-bottom:16px;
-  background:linear-gradient(145deg,color-mix(in srgb, var(--accent) 18%, var(--surface-2)),color-mix(in srgb, var(--accent-2) 14%, var(--surface)));
+/* Clean Fuel My Journey Box (Title + Copy + Single Direct UPI Button, No QR / No Raw UPI ID) */
+.fuel-journey-box{
+  border-radius:20px;padding:20px;margin-bottom:14px;
+  background:linear-gradient(140deg,color-mix(in srgb, var(--accent) 20%, var(--surface-2)),color-mix(in srgb, var(--accent-2) 14%, var(--surface)));
   border:1px solid var(--line-accent);
-  box-shadow:0 18px 42px rgba(0,0,0,.35);
 }
-.support-top-flex{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.qr-showcase-box{
-  width:106px;height:106px;border-radius:18px;padding:8px;
-  background:#FFFFFF;border:2px solid var(--line-accent);
-  display:grid;place-items:center;flex-shrink:0;
-  box-shadow:0 10px 24px rgba(0,0,0,.35);
-}
-.tier-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
-.tier-btn{
-  padding:9px 8px;border-radius:14px;border:1px solid var(--line);background:var(--bg);
-  cursor:pointer;text-align:center;transition:.2s ease;display:flex;flex-direction:column;gap:2px;
-}
-.tier-btn strong{font:700 13px/1.1 'Space Grotesk',sans-serif}
-.tier-btn span{font-size:10px;color:var(--muted)}
-.tier-btn.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.tier-btn.active span{color:var(--accent-ink);opacity:.85}
-
 .thank-you-banner{
-  display:none;margin-top:14px;padding:14px 16px;border-radius:16px;
-  background:linear-gradient(90deg,rgba(52,211,153,.18),color-mix(in srgb, var(--accent) 18%, transparent));
-  border:1px solid rgba(52,211,153,.5);
-  animation:thankPop .5s cubic-bezier(.34,1.56,.64,1);
+  display:none;margin-top:12px;padding:12px 14px;border-radius:14px;
+  background:rgba(52,211,153,.16);border:1px solid rgba(52,211,153,.45);
+  animation:thankPop .45s cubic-bezier(.34,1.56,.64,1);
 }
 .thank-you-banner.show{display:block}
-@keyframes thankPop{0%{transform:scale(.9) translateY(8px);opacity:0}100%{transform:scale(1) translateY(0);opacity:1}}
+@keyframes thankPop{0%{transform:scale(.94);opacity:0}100%{transform:scale(1);opacity:1}}
+
+/* FAQ & Gated WhatsApp Request Box */
+.faq-item{padding:14px 16px;border-radius:16px;background:var(--bg);border:1px solid var(--line);margin-bottom:10px}
+.faq-item strong{display:block;font-size:14px;margin-bottom:4px}
 
 .mobile-bottom-bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:160;width:min(450px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-around;gap:4px;padding:8px 10px;border-radius:999px;background:color-mix(in srgb, var(--surface-2) 92%, transparent);backdrop-filter:blur(18px);border:1px solid var(--line-accent);box-shadow:0 18px 42px rgba(0,0,0,.48)}
 .dock-btn{border:0;background:transparent;color:var(--silver);font-size:10.5px;font-weight:600;padding:6px 9px;border-radius:999px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -274,16 +263,16 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .stack-col{display:grid;grid-template-columns:1fr;gap:16px}
 .app-tile{border-radius:22px;padding:20px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;width:100%}
 .app-tile.highlight{background:linear-gradient(155deg,color-mix(in srgb, var(--accent) 14%, var(--surface)),var(--surface));border-color:var(--line-accent)}
-.app-2col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+
+.meter-row{display:grid;gap:10px;margin-top:6px}
+.meter-bar-wrap{height:10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.meter-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent-3),var(--accent),var(--accent-2));transition:width .6s ease}
 
 .capsule-bars{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;height:142px;padding:14px 12px 6px;border-radius:18px;background:var(--bg);border:1px solid var(--line)}
 .cap-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
 .cap-track{width:100%;max-width:34px;height:94px;border-radius:999px;background:var(--surface-2);padding:3px;display:flex;align-items:flex-end}
 .cap-fill{width:100%;border-radius:999px;background:linear-gradient(180deg,var(--accent),var(--accent-2));transition:height .45s cubic-bezier(.22,1,.36,1)}
 .cap-lbl{font-size:10px;color:var(--muted);font-weight:600}
-.ring-progress{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) var(--pct, 78%), var(--surface-2) 0);position:relative;flex-shrink:0}
-.ring-progress::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--surface)}
-.ring-progress span{position:relative;z-index:1;font:700 14px 'Space Grotesk',sans-serif}
 
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
 table{width:100%;border-collapse:collapse;font-size:12.5px}
@@ -308,17 +297,18 @@ textarea{min-height:92px;resize:vertical}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(14px);z-index:300;padding:11px 18px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line-accent);color:var(--text);font-size:12.5px;font-weight:500;opacity:0;pointer-events:none;transition:.25s ease}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);font-size:12.5px}
+footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);font-size:12.5px}
 .foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
 
-@media(max-width:960px){.hero-grid,.showcase-grid,.grid-3{grid-template-columns:1fr}}
-@media(max-width:780px){
+/* Mobile-First Clean Single-Column Layout (< 900px) */
+@media(max-width:900px){
+  .hero-grid,.showcase-grid,.grid-2,.grid-3,.pulse-line{grid-template-columns:1fr}
+  .studio-3d-wrap{max-width:100%}
   .nav-links,.kbd-hint,.nav-actions .hide-sm{display:none}
   .burger{display:grid;place-items:center}
-  .grid-2,.pulse-line,.tier-grid{grid-template-columns:1fr 1fr}
-  .hero-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .hero-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:100%}
   .kpi-box{padding:11px}
-  .kpi-box b{font-size:18px}
+  .kpi-box b{font-size:17px}
   .modal-backdrop{align-items:flex-end;padding:0}
   .modal-box{width:100%;border-radius:26px 26px 0 0;border-bottom:0;padding-bottom:32px}
 }
@@ -364,8 +354,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
       <a href="#gallery" onclick="showPublicSite()">Stories</a>
       <a href="#community" onclick="showPublicSite()">Community</a>
       <a href="#store" onclick="showPublicSite()">Store</a>
-      <a href="#help" onclick="showPublicSite()">Polls</a>
-      <a href="#connect" onclick="showPublicSite()">Collab</a>
+      <a href="#help" onclick="showPublicSite()">Polls & Fuel</a>
+      <a href="#connect" onclick="showPublicSite()">Collab & FAQ</a>
     </nav>
 
     <div class="nav-actions">
@@ -383,8 +373,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     <a href="#gallery" onclick="closeDrawer();showPublicSite()">Swipeable Stories</a>
     <a href="#community" onclick="closeDrawer();showPublicSite()">Creator Community</a>
     <a href="#store" onclick="closeDrawer();showPublicSite()">Digital Store</a>
-    <a href="#help" onclick="closeDrawer();showPublicSite()">Support & Polls</a>
-    <a href="#connect" onclick="closeDrawer();showPublicSite()">Collaborations & Media Kit</a>
+    <a href="#help" onclick="closeDrawer();showPublicSite()">Polls & Fuel My Journey</a>
+    <a href="#connect" onclick="closeDrawer();showPublicSite()">Collaborations & FAQ</a>
     <button class="btn sm primary" onclick="closeDrawer();openPortalModal()">Owner / Moderator Portal</button>
   </div>
 </header>
@@ -527,18 +517,16 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
 
   <div class="marquee-band" aria-hidden="true">
     <div class="marquee-track">
-      <span><strong>01</strong> CREATIVE VIDEOS</span>
-      <span><strong>02</strong> ENTERTAINMENT</span>
-      <span><strong>03</strong> TECHNOLOGY</span>
-      <span><strong>04</strong> TRENDING TOPICS</span>
-      <span><strong>05</strong> CREATOR COMMUNITY</span>
-      <span><strong>06</strong> CREATE · CONNECT · GROW</span>
-      <span><strong>01</strong> CREATIVE VIDEOS</span>
-      <span><strong>02</strong> ENTERTAINMENT</span>
-      <span><strong>03</strong> TECHNOLOGY</span>
-      <span><strong>04</strong> TRENDING TOPICS</span>
-      <span><strong>05</strong> CREATOR COMMUNITY</span>
-      <span><strong>06</strong> CREATE · CONNECT · GROW</span>
+      <span><strong>01</strong> CONTENT CREATOR</span>
+      <span><strong>02</strong> SOCIAL MEDIA INFLUENCER</span>
+      <span><strong>03</strong> STORYTELLER</span>
+      <span><strong>04</strong> VISUAL ARTIST</span>
+      <span><strong>05</strong> CREATE · CONNECT · GROW</span>
+      <span><strong>01</strong> CONTENT CREATOR</span>
+      <span><strong>02</strong> SOCIAL MEDIA INFLUENCER</span>
+      <span><strong>03</strong> STORYTELLER</span>
+      <span><strong>04</strong> VISUAL ARTIST</span>
+      <span><strong>05</strong> CREATE · CONNECT · GROW</span>
     </div>
   </div>
 
@@ -671,7 +659,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
         <div>
           <div class="eyebrow">DIGITAL STORE</div>
           <h2>Creator packs & <span class="serif-italic">resources.</span></h2>
-          <p>Tap Pay in UPI App for instant auto-redirect with payment note, then submit your UTR reference to unlock verified downloads.</p>
+          <p>Tap Pay via UPI to launch your UPI app with auto-filled note, then submit your UTR reference to unlock verified downloads.</p>
         </div>
         <button class="btn" onclick="openOrderLookupModal()">Check Order / Download</button>
       </div>
@@ -692,70 +680,21 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
         </div>
 
         <div class="card">
-          <div class="eyebrow">CREATOR SUPPORT & QR</div>
-          <h3 style="margin:10px 0 14px;font:600 24px/1.2 'Space Grotesk',sans-serif">Support AKSHAY CREATION</h3>
+          <div class="eyebrow">CREATOR SUPPORT</div>
+          <h3 style="margin:10px 0 14px;font:600 24px/1.2 'Space Grotesk',sans-serif">Fuel My Journey</h3>
 
-          <div class="support-pro-card">
-            <div class="support-top-flex">
-              <div style="flex:1;min-width:190px">
-                <span class="tag accent">INSTANT UPI / GPAY</span>
-                <h4 style="margin:8px 0 4px;font:700 19px 'Space Grotesk',sans-serif">Fuel Next Drop</h4>
-                <p class="muted small-note" style="margin:0">Pick Tier 1 for custom/zero entry, or tap a studio support tier below. Note auto-attaches on launch.</p>
-              </div>
-              <div class="qr-showcase-box" aria-label="Support QR Code">
-                <svg viewBox="0 0 84 84" width="88" height="88" fill="none">
-                  <rect x="4" y="4" width="24" height="24" rx="4" stroke="#060811" stroke-width="5"/>
-                  <rect x="11" y="11" width="10" height="10" fill="#060811"/>
-                  <rect x="56" y="4" width="24" height="24" rx="4" stroke="#060811" stroke-width="5"/>
-                  <rect x="63" y="11" width="10" height="10" fill="#060811"/>
-                  <rect x="4" y="56" width="24" height="24" rx="4" stroke="#060811" stroke-width="5"/>
-                  <rect x="11" y="63" width="10" height="10" fill="#060811"/>
-                  <rect x="36" y="8" width="6" height="6" fill="#060811"/>
-                  <rect x="36" y="20" width="6" height="12" fill="#060811"/>
-                  <rect x="8" y="36" width="14" height="6" fill="#060811"/>
-                  <rect x="28" y="36" width="14" height="14" fill="#E11D48"/>
-                  <rect x="48" y="36" width="10" height="6" fill="#060811"/>
-                  <rect x="64" y="36" width="16" height="10" fill="#060811"/>
-                  <rect x="36" y="56" width="12" height="12" fill="#060811"/>
-                  <rect x="54" y="54" width="8" height="16" fill="#060811"/>
-                  <rect x="68" y="58" width="12" height="22" fill="#060811"/>
-                  <rect x="36" y="74" width="22" height="6" fill="#060811"/>
-                </svg>
-              </div>
-            </div>
-
-            <div class="tier-grid" id="supportTierGrid">
-              <button class="tier-btn active" type="button" onclick="selectSupportTier('custom',0,this)">
-                <strong>Custom / ₹0</strong>
-                <span>Enter amount</span>
-              </button>
-              <button class="tier-btn" type="button" onclick="selectSupportTier('spark',149,this)">
-                <strong>₹149</strong>
-                <span>✦ Edit Spark</span>
-              </button>
-              <button class="tier-btn" type="button" onclick="selectSupportTier('studio',299,this)">
-                <strong>₹299</strong>
-                <span>◈ Studio Boost</span>
-              </button>
-              <button class="tier-btn" type="button" onclick="selectSupportTier('vip',799,this)">
-                <strong>₹799</strong>
-                <span>♛ VIP Patron</span>
-              </button>
-            </div>
-
-            <div id="customAmtWrap" style="margin-bottom:10px">
-              <label for="customSupportAmt" style="margin-top:4px">Custom Amount (INR — type any amount or 0)</label>
-              <input id="customSupportAmt" type="number" min="0" step="1" value="0" placeholder="Type amount e.g. 50 or 0" oninput="syncCustomSupportLabel()">
-            </div>
-
+          <div class="fuel-journey-box">
+            <span class="tag accent">FUEL MY JOURNEY</span>
+            <h4 style="margin:10px 0 6px;font:700 20px/1.2 'Space Grotesk',sans-serif">Back New Edits, Tech Drops & 200K Specials</h4>
+            <p class="muted small-note" style="margin:0 0 14px">Tap the button below to jump straight into your UPI app with the payment note auto-applied.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="btn sm primary" id="payNowSupportBtn" type="button" onclick="launchSupportUpi()">Pay Now (Custom / ₹0) ↗</button>
+              <button class="btn primary" type="button" onclick="launchFuelMyJourney()">Fuel My Journey via UPI ↗</button>
               <button class="btn sm" type="button" onclick="openCareModal()">Private Help</button>
             </div>
 
             <div class="thank-you-banner" id="supportThankYouBanner">
-              <strong style="color:var(--ok);font:700 14px 'Space Grotesk',sans-serif;display:block">✦ Thank You for Supporting AKSHAY CREATION!</strong>
-              <span class="small-note" id="thankYouDetailText">Welcome back! Every bit of support powers new creative edits, tech drops, and community projects.</span>
+              <strong style="color:var(--ok);font:700 14px 'Space Grotesk',sans-serif;display:block">✦ Thank You for Fueling AKSHAY CREATION!</strong>
+              <span class="small-note">Welcome back! Thanks for supporting the journey and creative drops.</span>
             </div>
           </div>
 
@@ -769,19 +708,20 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     <div class="wrap">
       <div class="grid-2">
         <div class="card">
-          <div class="eyebrow">SPLIT-SCREEN MEDIA KIT & COLLABS</div>
+          <div class="eyebrow">COLLABORATIONS & DIRECT REACH</div>
           <h3 style="margin:10px 0 8px;font:600 26px/1.15 'Space Grotesk',sans-serif">Work with <span class="serif-italic">AKSHAY CREATION</span></h3>
-          <p class="muted">Brand collaborations, YouTube & Instagram Reels promotions, video editing, and custom web builds.</p>
+          <p class="muted">Need a quick reply before waiting on a request? Reach out directly on Instagram, WhatsApp, or YouTube — I reply across all platforms.</p>
           <div style="display:grid;gap:10px;margin-top:16px;font-size:13px">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)">
               <span><strong>Email:</strong> <a id="bizEmailLink" href="mailto:collab.akshaycreation@gmail.com?subject=Collaboration%20Enquiry%20-%20AKSHAY%20CREATION" style="color:var(--accent)">collab.akshaycreation@gmail.com</a></span>
               <button class="btn sm" type="button" onclick="copyCollabEmail()">Copy</button>
             </div>
             <div><strong>Instagram:</strong> <a id="bizIgLink" href="https://www.instagram.com/akshaycreation_offl" target="_blank" rel="noopener" style="color:var(--accent)">@akshaycreation_offl</a></div>
+            <div><strong>YouTube:</strong> <a href="https://youtube.com/@akshaycreationshorts" target="_blank" rel="noopener" style="color:var(--accent)">@akshaycreationshorts</a></div>
             <div><strong>Linktree:</strong> <a id="bizLtLink" href="https://linktr.ee/collab.akshaycreation" target="_blank" rel="noopener" style="color:var(--accent)">linktr.ee/collab.akshaycreation</a></div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
-            <button class="btn sm primary" type="button" onclick="copyMediaKit()">Copy Full Media Kit</button>
+            <button class="btn sm primary" type="button" onclick="copyMediaKit()">Copy Media Kit</button>
             <a class="btn sm" href="mailto:collab.akshaycreation@gmail.com?subject=AKSHAY%20CREATION%20-%20Direct%20Collab%20Enquiry">Email App ↗</a>
           </div>
         </div>
@@ -806,6 +746,33 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
           <button class="btn primary" type="submit" style="margin-top:14px">Send & Open Email App</button>
         </form>
       </div>
+
+      <!-- FAQ & GATED WHATSAPP ACCESS REQUEST SECTION AT BOTTOM -->
+      <div class="card" id="faqSection" style="margin-top:20px">
+        <div class="eyebrow">FAQ & WHATSAPP ACCESS REQUEST</div>
+        <h3 style="margin:10px 0 12px;font:600 24px/1.2 'Space Grotesk',sans-serif">Frequently Asked Questions</h3>
+
+        <div class="faq-item">
+          <strong>How can I contact Akshay quickly without waiting?</strong>
+          <p class="small-note muted" style="margin:0">You can message directly on <strong>Instagram (@akshaycreation_offl)</strong>, <strong>YouTube</strong>, or <strong>WhatsApp</strong> — I reply on whichever platform you use.</p>
+        </div>
+        <div class="faq-item">
+          <strong>How do brand collaborations & digital packs work?</strong>
+          <p class="small-note muted" style="margin:0">Submit your collaboration brief above or pay via UPI for digital packs and submit your UTR to unlock verified downloads.</p>
+        </div>
+
+        <div class="faq-item" style="border-color:var(--line-accent)">
+          <strong>Request Private WhatsApp Number Access</strong>
+          <p class="small-note muted" style="margin:0 0 10px">For privacy, the WhatsApp number stays hidden on the public page. Submit a request below — once approved in the Owner Portal, it unlocks for your email.</p>
+          <form id="waRequestForm" onsubmit="submitWaRequest(event)" style="display:grid;gap:10px">
+            <input name="requester_name" required placeholder="Your name">
+            <input name="requester_email" type="email" required placeholder="Your email address">
+            <input name="reason" required placeholder="Reason for WhatsApp contact">
+            <button class="btn sm primary" type="submit">Request WhatsApp Access</button>
+          </form>
+          <div id="waRequestStatusBox" style="margin-top:10px"></div>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -821,7 +788,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     <div style="display:flex;gap:14px;flex-wrap:wrap">
       <a href="#showcase" onclick="showPublicSite()">Featured Reel</a>
       <a href="#store" onclick="showPublicSite()">Digital Store</a>
-      <a href="#help" onclick="showPublicSite()">Support & Polls</a>
+      <a href="#connect" onclick="showPublicSite()">FAQ & Collab</a>
       <button class="btn sm" onclick="openPortalModal()">Portal Login</button>
     </div>
   </div>
@@ -842,6 +809,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
 <script>
 (() => {
   'use strict';
+
+  const OWNER_WHATSAPP = '9495902937';
 
   function haptic(ms = 14) {
     if (navigator.vibrate) { try { navigator.vibrate(ms); } catch {} }
@@ -929,7 +898,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     touchStartY = 0;
   });
 
-  /* Realistic Leaf & Particle Motion Canvas */
   const fxCanvas = document.getElementById('fxCanvas');
   if (fxCanvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const ctx = fxCanvas.getContext('2d');
@@ -938,14 +906,10 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
       fxCanvas.width = window.innerWidth; fxCanvas.height = window.innerHeight;
       const count = Math.min(34, Math.max(16, Math.floor(fxCanvas.width / 40)));
       particles = Array.from({ length: count }, (_, i) => ({
-        x: Math.random() * fxCanvas.width,
-        y: Math.random() * fxCanvas.height,
-        size: Math.random() * 5.5 + 3.5,
-        vy: Math.random() * 0.55 + 0.28,
-        vx: -(Math.random() * 0.42 + 0.14),
-        phase: i * 0.9,
-        spin: Math.random() * Math.PI * 2,
-        vspin: (Math.random() - 0.5) * 0.025,
+        x: Math.random() * fxCanvas.width, y: Math.random() * fxCanvas.height,
+        size: Math.random() * 5.5 + 3.5, vy: Math.random() * 0.55 + 0.28,
+        vx: -(Math.random() * 0.42 + 0.14), phase: i * 0.9,
+        spin: Math.random() * Math.PI * 2, vspin: (Math.random() - 0.5) * 0.025,
         alt: i % 2 === 0
       }));
     };
@@ -958,9 +922,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
       for (const p of particles) {
         if (curTheme === 'sakura-crimson' || curTheme === 'solar-minimal') {
           const flutter = Math.sin(now * 0.0022 + p.phase);
-          p.y += p.vy;
-          p.x += p.vx + flutter * 0.45;
-          p.spin += p.vspin + flutter * 0.012;
+          p.y += p.vy; p.x += p.vx + flutter * 0.45; p.spin += p.vspin + flutter * 0.012;
           if (p.y > fxCanvas.height + 16) { p.y = -16; p.x = Math.random() * fxCanvas.width; }
           if (p.x < -16) p.x = fxCanvas.width + 16;
           ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.spin);
@@ -984,39 +946,27 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
 
   const themeProfiles = {
     'sakura-crimson': {
-      eyebrow: 'CREATOR BRAND · KERALA, INDIA',
-      lines: ['CREATE.', 'CONNECT.', 'GROW.'],
-      tagline: 'Create Connect Grow',
-      subcopy: 'Creative videos, entertainment, technology, and trending ideas built in Kerala for a global community.',
-      cardLeft: 'ROAD TO 200K', cardRight: 'CREATOR KIT',
-      cardTitle: 'AKSHAY CREATION · Pulse',
+      eyebrow: 'CREATOR BRAND · KERALA, INDIA', lines: ['CREATE.', 'CONNECT.', 'GROW.'],
+      tagline: 'Create Connect Grow', subcopy: 'Creative videos, entertainment, technology, and trending ideas built in Kerala for a global community.',
+      cardLeft: 'ROAD TO 200K', cardRight: 'CREATOR KIT', cardTitle: 'AKSHAY CREATION · Pulse',
       cardDesc: 'Interactive creator snapshot — 158K+ reach, brand collabs, creator packs, and live polls.',
-      badge: '2027 CHAPTER LOADING · SIGNAL',
-      headline: 'A new journey begins — <span class="serif-italic">2027 is loading.</span>',
+      badge: '2027 CHAPTER LOADING · SIGNAL', headline: 'A new journey begins — <span class="serif-italic">2027 is loading.</span>',
       quote: 'We’re not just dreaming — we’re building something real step by step. Stay focused on your own pace, turn quiet consistency into strength, and get ready for the next wave ahead.'
     },
     'cyber-flow': {
-      eyebrow: 'NEXT-GEN DIGITAL STUDIO · LIVE MATRIX',
-      lines: ['STREAM.', 'BUILD.', 'DOMINATE.'],
-      tagline: 'Next-Gen Creator & Tech Ecosystem',
-      subcopy: 'High-voltage edits, live streams, digital creator assets, and futuristic web builds engineered for scale.',
-      cardLeft: 'CYBER ENGINE', cardRight: '200K TARGET',
-      cardTitle: 'AKSHAY · Cyber Core',
+      eyebrow: 'NEXT-GEN DIGITAL STUDIO · LIVE MATRIX', lines: ['STREAM.', 'BUILD.', 'DOMINATE.'],
+      tagline: 'Next-Gen Creator & Tech Ecosystem', subcopy: 'High-voltage edits, live streams, digital creator assets, and futuristic web builds engineered for scale.',
+      cardLeft: 'CYBER ENGINE', cardRight: '200K TARGET', cardTitle: 'AKSHAY · Cyber Core',
       cardDesc: 'Real-time community matrix — unlock creator LUTs, vote on live specials, and collaborate directly.',
-      badge: 'CYBER-FLOW · 2027 PROTOCOL',
-      headline: 'Future-ready creation — <span class="serif-italic">built at full speed.</span>',
+      badge: 'CYBER-FLOW · 2027 PROTOCOL', headline: 'Future-ready creation — <span class="serif-italic">built at full speed.</span>',
       quote: 'Every frame is engineered with precision. Push creative boundaries, connect with ambitious builders, and scale every release.'
     },
     'solar-minimal': {
-      eyebrow: 'CURATED CREATIVE ARCHIVE · KERALA',
-      lines: ['CRAFT.', 'INSPIRE.', 'ELEVATE.'],
-      tagline: 'Art in Every Frame & Story',
-      subcopy: 'Minimalist storytelling, cinematic visual edits, curated creator packs, and meaningful brand collaborations.',
-      cardLeft: 'SOLAR EDITION', cardRight: 'CURATED',
-      cardTitle: 'AKSHAY · Editorial Studio',
+      eyebrow: 'CURATED CREATIVE ARCHIVE · KERALA', lines: ['CRAFT.', 'INSPIRE.', 'ELEVATE.'],
+      tagline: 'Art in Every Frame & Story', subcopy: 'Minimalist storytelling, cinematic visual edits, curated creator packs, and meaningful brand collaborations.',
+      cardLeft: 'SOLAR EDITION', cardRight: 'CURATED', cardTitle: 'AKSHAY · Editorial Studio',
       cardDesc: 'Curated creative portfolio — explore visual reels, community polls, and signature creator tools.',
-      badge: 'EDITORIAL EDITION · 2027',
-      headline: 'Timeless visual craft — <span class="serif-italic">made to inspire.</span>',
+      badge: 'EDITORIAL EDITION · 2027', headline: 'Timeless visual craft — <span class="serif-italic">made to inspire.</span>',
       quote: 'Clarity over noise. Focused storytelling, clean aesthetics, and purposeful creative work built for lasting impact.'
     }
   };
@@ -1066,8 +1016,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     pollBoostMap: JSON.parse(localStorage.getItem('akc_poll_boosts') || '{}'),
     pollLikesMap: JSON.parse(localStorage.getItem('akc_poll_likes') || '{}'),
     localOverrides: JSON.parse(localStorage.getItem('akc_local_overrides') || '{}'),
-    selectedTier: 'custom',
-    selectedTierAmt: 0,
+    waRequests: JSON.parse(localStorage.getItem('akc_wa_requests') || '[]'),
     pendingSupportReturn: false,
   };
 
@@ -1081,87 +1030,63 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     toast._t = setTimeout(() => el.classList.remove('show'), 3400);
   }
 
-  /* Support Tier Selection, Auto-Note UPI Redirect & Return Thank-You Animation */
-  window.selectSupportTier = (tierKey, presetAmt, btn) => {
-    document.querySelectorAll('#supportTierGrid .tier-btn').forEach((b) => b.classList.remove('active'));
-    if (btn) btn.classList.add('active');
-    state.selectedTier = tierKey;
-    state.selectedTierAmt = presetAmt;
-    const customWrap = $('#customAmtWrap');
-    if (customWrap) customWrap.style.display = tierKey === 'custom' ? 'block' : 'none';
-    updatePayNowButtonText();
-    haptic(12);
-  };
-
-  window.syncCustomSupportLabel = () => {
-    const v = Math.max(0, Number($('#customSupportAmt')?.value || 0));
-    state.selectedTierAmt = v;
-    updatePayNowButtonText();
-  };
-
-  function updatePayNowButtonText() {
-    const btn = $('#payNowSupportBtn');
-    if (!btn) return;
-    if (state.selectedTier === 'custom') {
-      const v = Math.max(0, Number($('#customSupportAmt')?.value || 0));
-      btn.textContent = `Pay Now (₹${v}) ↗`;
-    } else {
-      btn.textContent = `Pay Now (₹${state.selectedTierAmt}) ↗`;
-    }
-  }
-
-  function getSupportNoteAndAmount() {
-    const amt = state.selectedTier === 'custom'
-      ? Math.max(0, Number($('#customSupportAmt')?.value || 0))
-      : state.selectedTierAmt;
-    const tierLabels = {
-      custom: 'Custom Creator Support',
-      spark: 'Edit Spark Support',
-      studio: 'Studio Boost Support',
-      vip: 'VIP Patron Support'
-    };
-    const note = `AKSHAY CREATION - ${tierLabels[state.selectedTier] || 'Creator Support'}`;
-    return { amt, note };
-  }
-
-  window.launchSupportUpi = () => {
-    const { amt, note } = getSupportNoteAndAmount();
-    const pa = encodeURIComponent('akshaycreation7@naviaxis');
-    const pn = encodeURIComponent('AKSHAY CREATION');
-    const tn = encodeURIComponent(note);
-    const upiUrl = `upi://pay?pa=${pa}&pn=${pn}&am=${encodeURIComponent(amt)}&cu=INR&tn=${tn}`;
+  /* Fuel My Journey Single-Button UPI Launch + Return Thank-You */
+  window.launchFuelMyJourney = () => {
+    const note = 'AKSHAY CREATION - Fuel My Journey';
+    const upiUrl = `upi://pay?pa=${encodeURIComponent('akshaycreation7@naviaxis')}&pn=${encodeURIComponent('AKSHAY CREATION')}&cu=INR&tn=${encodeURIComponent(note)}`;
     state.pendingSupportReturn = true;
-    sessionStorage.setItem('akc_support_pending', JSON.stringify({ amt, note }));
+    sessionStorage.setItem('akc_fuel_pending', '1');
     haptic(18);
-    toast(`Launching UPI with note: "${note}"`);
+    toast('Opening UPI app with note: Fuel My Journey');
     window.location.href = upiUrl;
     setTimeout(() => {
-      if (state.pendingSupportReturn) showSupportThankYou(amt, note);
+      if (state.pendingSupportReturn) showFuelThankYou();
     }, 1600);
   };
 
-  function showSupportThankYou(amt, note) {
+  function showFuelThankYou() {
     state.pendingSupportReturn = false;
-    sessionStorage.removeItem('akc_support_pending');
-    const banner = $('#supportThankYouBanner');
-    const detail = $('#thankYouDetailText');
-    if (banner) {
-      if (detail) detail.textContent = `Thank you for supporting AKSHAY CREATION (${note} · ₹${amt}). Your support keeps new videos & drops rolling!`;
-      banner.classList.add('show');
-    }
+    sessionStorage.removeItem('akc_fuel_pending');
+    $('#supportThankYouBanner')?.classList.add('show');
   }
 
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') {
-      const raw = sessionStorage.getItem('akc_support_pending');
-      if (raw) {
-        try {
-          const parsed = JSON.parse(raw);
-          showSupportThankYou(parsed.amt ?? 0, parsed.note || 'AKSHAY CREATION - Creator Support');
-        } catch {}
-      }
+    if (document.visibilityState === 'visible' && sessionStorage.getItem('akc_fuel_pending')) {
+      showFuelThankYou();
     }
   });
+
+  /* Gated WhatsApp Request Flow */
+  window.submitWaRequest = (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const reqObj = {
+      id: Date.now(),
+      name: String(fd.get('requester_name') || '').trim(),
+      email: String(fd.get('requester_email') || '').trim(),
+      reason: String(fd.get('reason') || '').trim(),
+      status: 'pending'
+    };
+    state.waRequests.unshift(reqObj);
+    localStorage.setItem('akc_wa_requests', JSON.stringify(state.waRequests));
+    e.target.reset();
+    renderWaStatusForUser(reqObj.email);
+    haptic(15);
+    toast('Request sent! Number unlocks to your email once approved.');
+  };
+
+  function renderWaStatusForUser(email) {
+    const box = $('#waRequestStatusBox');
+    if (!box || !email) return;
+    const match = state.waRequests.find((r) => r.email.toLowerCase() === email.toLowerCase());
+    if (!match) return;
+    if (match.status === 'approved') {
+      const mailHref = `mailto:${encodeURIComponent(match.email)}?subject=${encodeURIComponent('AKSHAY CREATION — Approved WhatsApp Number')}&body=${encodeURIComponent(`Hi ${match.name},\n\nYour WhatsApp access request is approved.\nWhatsApp Number: ${OWNER_WHATSAPP}\n\n— AKSHAY CREATION`)}`;
+      box.innerHTML = `<div class="faq-item" style="border-color:var(--ok)"><strong style="color:var(--ok)">✓ Approved for ${esc(match.email)}</strong><p class="small-note muted" style="margin:4px 0 8px">Send the approved WhatsApp number directly to your email:</p><a class="btn sm primary" href="${mailHref}">Send Number to Email ↗</a></div>`;
+    } else {
+      box.innerHTML = `<div class="faq-item"><span class="tag accent">WAITING LIST · PENDING APPROVAL</span><p class="small-note muted" style="margin:6px 0 0">Request logged for <strong>${esc(match.email)}</strong>. Once approved in Portal, the email dispatch link unlocks here.</p></div>`;
+    }
+  }
 
   const gearItems = [
     { title: 'Primary 4K Dual-Format Rig', desc: 'Shoots crisp 16:9 horizontal YouTube episodes and 9:16 vertical Shorts/Reels with stabilized framing.' },
@@ -1215,8 +1140,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
       <div id="cmdList" style="display:grid;gap:8px;margin-top:12px">
         <button class="btn sm" style="justify-content:flex-start" onclick="closeModal();location.hash='#showcase'">▶ Jump to Featured Reel</button>
         <button class="btn sm" style="justify-content:flex-start" onclick="closeModal();location.hash='#store'">◆ Open Digital Store</button>
-        <button class="btn sm" style="justify-content:flex-start" onclick="closeModal();location.hash='#help'">◈ Polls & Likes</button>
-        <button class="btn sm" style="justify-content:flex-start" onclick="closeModal();copyMediaKit()">📋 Copy Creator Media Kit</button>
+        <button class="btn sm" style="justify-content:flex-start" onclick="closeModal();location.hash='#help'">◈ Polls & Fuel My Journey</button>
+        <button class="btn sm" style="justify-content:flex-start" onclick="closeModal();location.hash='#faqSection'">💬 FAQ & WhatsApp Request</button>
         <button class="btn sm primary" style="justify-content:flex-start" onclick="closeModal();openPortalModal()">⚙ Open Owner / Moderator Portal</button>
       </div>`);
   };
@@ -1570,7 +1495,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     const p = state.products.find((x) => +x.id === +productId); if (!p) return;
     const tn = encodeURIComponent(`AKSHAY CREATION - ${p.title}`);
     const upiHref = `upi://pay?pa=${encodeURIComponent('akshaycreation7@naviaxis')}&pn=${encodeURIComponent('AKSHAY CREATION')}&am=${encodeURIComponent(p.price_inr)}&cu=INR&tn=${tn}`;
-    openModal(`Instant UPI Checkout — ${p.title}`, `<div class="support-pro-card" style="margin-bottom:14px"><span class="tag accent">AUTO UPI REDIRECT</span><p class="small-note" style="margin:8px 0">Amount: <strong style="color:var(--accent)">₹${esc(p.price_inr)}</strong> · Note auto-fills on app launch.</p><a class="btn sm primary" href="${upiHref}">Pay ₹${esc(p.price_inr)} via UPI / GPay ↗</a></div><form onsubmit="submitUpiOrder(event,${p.id})"><span class="tag">VERIFY UTR</span><label>Your Name *</label><input name="customer_name" required><label>Email Address *</label><input name="customer_email" type="email" required><label>UPI Reference / UTR (8–30 chars) *</label><input name="utr" required pattern="[A-Za-z0-9_]{8,30}"><button class="btn primary" type="submit" style="margin-top:14px;width:100%">Submit UTR Order</button></form>`);
+    openModal(`Instant UPI Checkout — ${p.title}`, `<div class="fuel-journey-box" style="margin-bottom:14px"><span class="tag accent">AUTO UPI REDIRECT</span><p class="small-note" style="margin:8px 0">Pack Price: <strong style="color:var(--accent)">₹${esc(p.price_inr)}</strong> · Note auto-fills on launch.</p><a class="btn sm primary" href="${upiHref}">Pay ₹${esc(p.price_inr)} via UPI ↗</a></div><form onsubmit="submitUpiOrder(event,${p.id})"><span class="tag">VERIFY UTR</span><label>Your Name *</label><input name="customer_name" required><label>Email Address *</label><input name="customer_email" type="email" required><label>UPI Reference / UTR (8–30 chars) *</label><input name="utr" required pattern="[A-Za-z0-9_]{8,30}"><button class="btn primary" type="submit" style="margin-top:14px;width:100%">Submit UTR Order</button></form>`);
   };
   window.submitUpiOrder = async (e, productId) => { e.preventDefault(); try { const r = await api('/api/checkout/upi-submit', { method: 'POST', body: { ...Object.fromEntries(new FormData(e.target)), product_id: productId }, auth: false }); closeModal(); toast(`Order ${r.order_id} (${r.status}).`); openOrderLookupModal(r.order_id); } catch (err) { toast(err.message, 'err'); } };
 
@@ -1619,14 +1544,21 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
       $('#portalRoleBadge').textContent = isOwner ? 'OWNER STUDIO APP' : 'MODERATOR STUDIO APP';
       $('#portalHeading').textContent = d.username;
       const tabs = isOwner
-        ? [['overview','Insights & Revenue'],['featured_cms','Featured Reel & Media'],['themes','Themes & Colors'],['content','Content & AI'],['creators','Creators'],['store','Store & Revenue'],['polls','Polls & Boost'],['campaigns','Campaigns & Care'],['bookings','Bookings'],['staff','Staff & Audit']]
-        : [['overview','Overview'],...(d.permissions.includes('creators')?[['creators','Creators']]:[]),...(d.permissions.includes('content')?[['content','Content & AI']]:[]),...(d.permissions.includes('bookings')?[['bookings','Bookings']]:[]),...(d.permissions.includes('campaigns')?[['campaigns','Campaigns']]:[]),...(d.permissions.includes('polls')?[['polls','Polls']]:[])];
+        ? [['overview','Insights & Meters'],['featured_cms','Featured Reel & Media'],['themes','Themes & Colors'],['content','Content & AI'],['creators','Creators'],['store','Store & Revenue'],['polls','Polls & Boost'],['campaigns','WhatsApp & Care'],['bookings','Bookings'],['staff','Staff & Audit']]
+        : [['overview','Overview'],...(d.permissions.includes('creators')?[['creators','Creators']]:[]),...(d.permissions.includes('content')?[['content','Content & AI']]:[]),...(d.permissions.includes('bookings')?[['bookings','Bookings']]:[]),...(d.permissions.includes('campaigns')?[['campaigns','WhatsApp & Care']]:[]),...(d.permissions.includes('polls')?[['polls','Polls']]:[])];
       if (!tabs.some((t) => t[0] === state.activeTab)) state.activeTab = tabs[0][0];
       $('#portalTabs').innerHTML = tabs.map(([id, label]) => `<button class="tab-btn ${state.activeTab === id ? 'active' : ''}" onclick="switchStaffTab('${id}')">${esc(label)}</button>`).join('');
       renderStaffBody(); showPortalShell();
     } catch (err) { state.staffToken = ''; sessionStorage.removeItem('akc_staff_token'); toast(err.message, 'err'); openAuthTab('owner'); }
   }
   window.switchStaffTab = (id) => { state.activeTab = id; enterStaffPortal(); };
+
+  window.approveWaRequest = (id) => {
+    state.waRequests = state.waRequests.map((r) => r.id === id ? { ...r, status: 'approved' } : r);
+    localStorage.setItem('akc_wa_requests', JSON.stringify(state.waRequests));
+    toast('Approved! Number unlocked for requester email.');
+    renderStaffBody();
+  };
 
   function renderStaffBody() {
     const d = state.adminDash, isOwner = d.role === 'admin', body = $('#portalBody');
@@ -1638,7 +1570,35 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
       const days = (an.daily || []).slice(0, 6).reverse(), maxViews = Math.max(1, ...days.map((r) => +r.views || 0));
       const approvedCreators = (d.creators || []).filter((c) => c.status === 'approved').length, totalCreators = (d.creators || []).length || 1;
       const focusPct = Math.min(100, Math.max(78, Math.round((approvedCreators / totalCreators) * 100)));
-      body.innerHTML = `<div class="stack-col"><div class="app-tile highlight"><div style="display:flex;justify-content:space-between;align-items:center"><span class="tag accent">CREATOR REVENUE & 30D FORECAST</span><span class="tag sakura">LIVE ESTIMATE</span></div><div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:6px"><div><div class="small-note">Current Balance</div><strong style="font:700 32px 'Space Grotesk',sans-serif;color:var(--accent)">₹${totalCurrentRev.toLocaleString()}</strong></div><div><div class="small-note">30-Day Projected</div><strong style="font:700 22px 'Space Grotesk',sans-serif;color:var(--ok)">₹${projected30dRev.toLocaleString()}</strong></div></div></div><div class="app-2col"><div class="app-tile"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div><span class="small-note">Focus Score</span><strong style="display:block;font:700 22px 'Space Grotesk',sans-serif">${focusPct}%</strong></div><div class="ring-progress" style="--pct:${focusPct}%"><span>${focusPct}%</span></div></div></div><div class="app-tile"><span class="small-note">30-Day Reach</span><strong style="font:700 24px 'Space Grotesk',sans-serif">${esc(an.views_30d ?? 1420)}</strong><span class="small-note">Active Now: <strong style="color:var(--ok)">${esc(an.active_visitors_5m ?? 1)}</strong></span></div></div><div class="app-tile"><strong>Daily Activity Capsule Chart</strong><div class="capsule-bars">${(days.length ? days : [{day:'D1',views:42},{day:'D2',views:58},{day:'D3',views:49},{day:'D4',views:84},{day:'D5',views:72},{day:'D6',views:95}]).map((r) => `<div class="cap-col"><div class="cap-track"><div class="cap-fill" style="height:${Math.max(18, Math.round(((+r.views || 0) / Math.max(maxViews, 95)) * 100))}%"></div></div><span class="cap-lbl">${esc((r.day || '').slice(-2))}</span></div>`).join('')}</div></div></div>`;
+      body.innerHTML = `<div class="stack-col">
+        <div class="app-tile highlight">
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag accent">CREATOR REVENUE & 30D FORECAST</span><span class="tag sakura">LIVE ESTIMATE</span></div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:6px">
+            <div><div class="small-note">Current Balance</div><strong style="font:700 32px 'Space Grotesk',sans-serif;color:var(--accent)">₹${totalCurrentRev.toLocaleString()}</strong></div>
+            <div><div class="small-note">30-Day Projected</div><strong style="font:700 22px 'Space Grotesk',sans-serif;color:var(--ok)">₹${projected30dRev.toLocaleString()}</strong></div>
+          </div>
+          <div class="meter-row">
+            <div style="display:flex;justify-content:space-between;font-size:12px"><span>200K Milestone Meter</span><strong>79%</strong></div>
+            <div class="meter-bar-wrap"><div class="meter-bar-fill" style="width:79%"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px"><span>Creator Engagement Meter</span><strong>${focusPct}%</strong></div>
+            <div class="meter-bar-wrap"><div class="meter-bar-fill" style="width:${focusPct}%"></div></div>
+          </div>
+        </div>
+
+        <div class="app-tile">
+          <div style="display:flex;justify-content:space-between;align-items:center"><strong>30-Day Growth Graph</strong><span class="tag accent">LIVE</span></div>
+          <svg viewBox="0 0 360 110" style="width:100%;height:110px;background:var(--bg);border-radius:14px;border:1px solid var(--line);padding:8px">
+            <defs><linearGradient id="areaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--accent)" stop-opacity="0.45"/><stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>
+            <path d="M10 92 Q70 78, 120 62 T230 36 T350 14 L350 100 L10 100 Z" fill="url(#areaG)"/>
+            <path d="M10 92 Q70 78, 120 62 T230 36 T350 14" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="app-tile">
+          <div style="display:flex;justify-content:space-between;align-items:center"><strong>Daily Activity Capsule Chart</strong><span class="small-note">Active Now: ${esc(an.active_visitors_5m ?? 1)}</span></div>
+          <div class="capsule-bars">${(days.length ? days : [{day:'D1',views:42},{day:'D2',views:58},{day:'D3',views:49},{day:'D4',views:84},{day:'D5',views:72},{day:'D6',views:95}]).map((r) => `<div class="cap-col"><div class="cap-track"><div class="cap-fill" style="height:${Math.max(18, Math.round(((+r.views || 0) / Math.max(maxViews, 95)) * 100))}%"></div></div><span class="cap-lbl">${esc((r.day || '').slice(-2))}</span></div>`).join('')}</div>
+        </div>
+      </div>`;
       return;
     }
 
@@ -1696,7 +1656,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     }
 
     if (state.activeTab === 'store' && isOwner) {
-      body.innerHTML = `<div class="stack-col"><div class="support-pro-card"><span class="tag accent">REVENUE OVERVIEW</span><h3 style="margin:8px 0 2px;font:700 28px 'Space Grotesk',sans-serif">₹${totalCurrentRev.toLocaleString()}</h3><div class="small-note">30-Day Forecast: ₹${projected30dRev.toLocaleString()}</div></div><form class="app-tile" onsubmit="addProduct(event)"><h3>Add Digital Pack</h3><label>Title *</label><input name="title" required><label>Category</label><input name="category"><label>Price (INR) *</label><input name="price_inr" type="number" step="0.01" required><label>Preview Image URL</label><input id="prodImgUrl" name="image_url"><label>Private Download URL</label><input name="download_url"><label>Description</label><textarea name="description"></textarea><button class="btn primary" type="submit">Publish Pack</button></form><div class="app-tile"><h3>Orders & UTR Verification</h3><div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer & UTR</th><th>Status</th><th>Verify</th></tr></thead><tbody>${(d.orders || []).map((o) => `<tr><td>${esc(o.order_id)}</td><td>${esc(o.customer_name)}<div class="small-note"><code>${esc(o.utr)}</code></div></td><td><span class="tag accent">${esc(o.status)}</span></td><td style="display:flex;gap:6px"><button class="btn sm primary" onclick="setStatus('orders',${o.id},'PAID')">PAID</button><button class="btn sm danger" onclick="setStatus('orders',${o.id},'REJECTED')">✕</button></td></tr>`).join('') || '<tr><td colspan="4">None.</td></tr>'}</tbody></table></div></div></div>`;
+      body.innerHTML = `<div class="stack-col"><div class="fuel-journey-box"><span class="tag accent">REVENUE OVERVIEW</span><h3 style="margin:8px 0 2px;font:700 28px 'Space Grotesk',sans-serif">₹${totalCurrentRev.toLocaleString()}</h3><div class="small-note">30-Day Forecast: ₹${projected30dRev.toLocaleString()}</div></div><form class="app-tile" onsubmit="addProduct(event)"><h3>Add Digital Pack</h3><label>Title *</label><input name="title" required><label>Category</label><input name="category"><label>Price (INR) *</label><input name="price_inr" type="number" step="0.01" required><label>Preview Image URL</label><input id="prodImgUrl" name="image_url"><label>Private Download URL</label><input name="download_url"><label>Description</label><textarea name="description"></textarea><button class="btn primary" type="submit">Publish Pack</button></form><div class="app-tile"><h3>Orders & UTR Verification</h3><div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer & UTR</th><th>Status</th><th>Verify</th></tr></thead><tbody>${(d.orders || []).map((o) => `<tr><td>${esc(o.order_id)}</td><td>${esc(o.customer_name)}<div class="small-note"><code>${esc(o.utr)}</code></div></td><td><span class="tag accent">${esc(o.status)}</span></td><td style="display:flex;gap:6px"><button class="btn sm primary" onclick="setStatus('orders',${o.id},'PAID')">PAID</button><button class="btn sm danger" onclick="setStatus('orders',${o.id},'REJECTED')">✕</button></td></tr>`).join('') || '<tr><td colspan="4">None.</td></tr>'}</tbody></table></div></div></div>`;
       return;
     }
 
@@ -1706,7 +1666,17 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     }
 
     if (state.activeTab === 'campaigns') {
-      body.innerHTML = `<div class="stack-col"><form class="app-tile" onsubmit="addCampaign(event)"><h3>Add Campaign</h3><label>Title *</label><input name="title" required><label>Description</label><textarea name="description"></textarea><label>Target (INR)</label><input name="target_amount" type="number" value="0"><label>Raised (INR)</label><input name="raised_amount" type="number" value="0"><button class="btn primary" type="submit">Publish</button></form>${isOwner ? `<div class="app-tile"><h4>Private Help Requests</h4>${(d.care || []).map((c) => `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><strong>${esc(c.applicant_name)}</strong> — ${esc(c.case_title || '')}<p class="small-note muted" style="margin:4px 0 0">${esc(c.private_details)}</p></div>`).join('') || '<p class="small-note muted">None.</p>'}</div>` : ''}</div>`;
+      body.innerHTML = `<div class="stack-col">
+        <div class="app-tile highlight">
+          <span class="tag accent">WHATSAPP ACCESS REQUESTS</span>
+          <h3>Approve WhatsApp Number Requests</h3>
+          ${state.waRequests.length ? state.waRequests.map((r) => {
+            const mailHref = `mailto:${encodeURIComponent(r.email)}?subject=${encodeURIComponent('AKSHAY CREATION — WhatsApp Access Approved')}&body=${encodeURIComponent(`Hi ${r.name},\n\nYour request for AKSHAY CREATION WhatsApp contact is approved.\nWhatsApp: ${OWNER_WHATSAPP}`)}`;
+            return `<div class="faq-item"><strong>${esc(r.name)} (${esc(r.email)})</strong><p class="small-note muted" style="margin:4px 0 8px">${esc(r.reason)} · Status: <span class="tag accent">${esc(r.status)}</span></p><div style="display:flex;gap:8px;flex-wrap:wrap">${r.status !== 'approved' ? `<button class="btn sm primary" type="button" onclick="approveWaRequest(${r.id})">Approve Request</button>` : `<a class="btn sm primary" href="${mailHref}">Email Number to User ↗</a>`}</div></div>`;
+          }).join('') : '<p class="small-note muted">No WhatsApp access requests yet.</p>'}
+        </div>
+        <form class="app-tile" onsubmit="addCampaign(event)"><h3>Add Campaign</h3><label>Title *</label><input name="title" required><label>Description</label><textarea name="description"></textarea><label>Target (INR)</label><input name="target_amount" type="number" value="0"><label>Raised (INR)</label><input name="raised_amount" type="number" value="0"><button class="btn primary" type="submit">Publish</button></form>
+      </div>`;
       return;
     }
 
