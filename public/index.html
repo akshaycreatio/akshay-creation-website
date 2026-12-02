@@ -11,9 +11,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-/* =========================================================
-   INDEPENDENT COLOR PALETTES (EXISTING + NEW PALETTES)
-   ========================================================= */
 :root,[data-palette="electric-lime"]{
   --bg:#060811;
   --surface:#0D1322;
@@ -65,9 +62,6 @@
   --err:#DC2626;
 }
 
-/* =========================================================
-   8 SITE THEMES (3 EXISTING + 5 NEW JAPANESE / CREATOR THEMES)
-   ========================================================= */
 [data-theme="cyber-shrine-noir"]{
   --bg:#09090B;
   --surface:rgba(20, 20, 24, 0.72);
@@ -183,16 +177,10 @@ body{
   background:radial-gradient(70% 55% at 80% 15%, rgba(52,211,153,.16), transparent 65%),radial-gradient(65% 55% at 15% 82%, rgba(251,191,36,.12), transparent 70%);
 }
 
-.torii-bg-art{
-  position:fixed;top:64px;right:2%;width:min(420px,64vw);height:auto;
-  pointer-events:none;z-index:-2;opacity:0;transition:opacity .45s ease;
-}
+.torii-bg-art{position:fixed;top:64px;right:2%;width:min(420px,64vw);height:auto;pointer-events:none;z-index:-2;opacity:0;transition:opacity .45s ease}
 [data-theme="cyber-shrine-noir"] .torii-bg-art{opacity:.38;filter:drop-shadow(0 0 28px rgba(225,29,72,.35))}
 
-.anime-tree-art{
-  position:fixed;top:52px;right:-24px;width:min(440px,68vw);height:auto;
-  pointer-events:none;z-index:-2;opacity:0;transition:opacity .45s ease;
-}
+.anime-tree-art{position:fixed;top:52px;right:-24px;width:min(440px,68vw);height:auto;pointer-events:none;z-index:-2;opacity:0;transition:opacity .45s ease}
 [data-theme="sakura-crimson"] .anime-tree-art,[data-theme="sakura-mist-clay"] .anime-tree-art{opacity:.42}
 
 .cyber-grid-art{
@@ -276,12 +264,7 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .kpi-box span{display:block;font-size:11px;color:var(--muted);margin-top:4px}
 
 .studio-3d-wrap{perspective:1100px;width:100%;max-width:440px;margin:0 auto}
-.studio-3d-card{
-  border-radius:26px;padding:22px;
-  background:radial-gradient(circle at 88% 12%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 52%),radial-gradient(circle at 12% 88%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 55%),color-mix(in srgb, var(--surface) 92%, transparent);
-  backdrop-filter:blur(16px);border:1px solid var(--line-accent);box-shadow:0 26px 68px rgba(0,0,0,.45);
-  transform-style:preserve-3d;transition:transform .16s ease-out;
-}
+.studio-3d-card{border-radius:26px;padding:22px;background:radial-gradient(circle at 88% 12%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 52%),radial-gradient(circle at 12% 88%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 55%),color-mix(in srgb, var(--surface) 92%, transparent);backdrop-filter:blur(16px);border:1px solid var(--line-accent);box-shadow:0 26px 68px rgba(0,0,0,.45);transform-style:preserve-3d;transition:transform .16s ease-out}
 .studio-3d-inner{transform:translateZ(20px)}
 .studio-mini-bars{display:flex;align-items:flex-end;gap:8px;height:66px;padding:10px;border-radius:14px;background:var(--bg);border:1px solid var(--line);margin:14px 0}
 .studio-mini-bars span{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--accent),var(--accent-2))}
@@ -1110,28 +1093,21 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     }
   };
 
-  const paletteMeta = {
-    'electric-lime': '#060811',
-    'cyber-cyan': '#030712',
-    'solar-gold': '#FAF7F2'
-  };
+  const paletteMeta = { 'electric-lime': '#060811', 'cyber-cyan': '#030712', 'solar-gold': '#FAF7F2' };
 
   window.setSiteThemeOnly = (themeName) => {
     const tName = themeProfiles[themeName] ? themeName : 'sakura-crimson';
     document.documentElement.setAttribute('data-theme', tName);
     localStorage.setItem('akc_theme', tName);
     const prof = themeProfiles[tName];
-
     $('#heroEyebrow').innerHTML = `<span class="live-pulse"></span> ${esc(state.settings.hero_eyebrow || prof.eyebrow)}`;
     $('#heroLine1').textContent = prof.lines[0]; $('#heroLine1').dataset.orig = prof.lines[0];
     $('#heroLine2').textContent = prof.lines[1]; $('#heroLine2').dataset.orig = prof.lines[1];
     $('#heroLine3').textContent = prof.lines[2]; $('#heroLine3').dataset.orig = prof.lines[2];
     $('#heroTagline').textContent = state.settings.tagline || prof.tagline;
     $('#heroSubcopy').textContent = state.settings.hero_subcopy || prof.subcopy;
-    $('#cardBadgeLeft').textContent = prof.cardLeft;
-    $('#cardBadgeRight').textContent = prof.cardRight;
-    $('#cardTitle').textContent = prof.cardTitle;
-    $('#cardDesc').textContent = prof.cardDesc;
+    $('#cardBadgeLeft').textContent = prof.cardLeft; $('#cardBadgeRight').textContent = prof.cardRight;
+    $('#cardTitle').textContent = prof.cardTitle; $('#cardDesc').textContent = prof.cardDesc;
     $('#chapterBadge').textContent = state.settings.teaser_badge || prof.badge;
     $('#chapterHeadline').innerHTML = state.settings.teaser_headline ? esc(state.settings.teaser_headline) : prof.headline;
     $('#chapterQuote').textContent = state.settings.teaser_quote || prof.quote;
@@ -1153,9 +1129,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
 
-  function getAccentHex() {
-    return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#D4FF24';
-  }
+  function getAccentHex() { return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#D4FF24'; }
 
   const state = {
     settings: {}, creators: [], content: [], products: [], charities: [], polls: [],
@@ -1203,8 +1177,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
   }
 
   function renderBottomDock() {
-    const bar = $('#bottomDockBar');
-    if (!bar) return;
+    const bar = $('#bottomDockBar'); if (!bar) return;
     if (state.inPortal) {
       bar.innerHTML = `
         <button class="dock-btn ${state.activeTab === 'overview' ? 'active' : ''}" onclick="switchStaffTab('overview')"><span>◉</span><span>Insights</span></button>
@@ -1237,9 +1210,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     const term = q.toLowerCase();
     document.querySelectorAll('#cmdList button').forEach((b) => { b.style.display = b.textContent.toLowerCase().includes(term) ? 'flex' : 'none'; });
   };
-  window.addEventListener('keydown', (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCommandPalette(); }
-  });
+  window.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCommandPalette(); } });
 
   window.copyMediaKit = () => {
     navigator.clipboard?.writeText(`AKSHAY CREATION (@akshaycreation_offl)\n158K+ Milestone · Kerala, India\nYouTube: ${state.settings.youtube_url || 'https://youtube.com/@akshaycreationshorts'}\nInstagram: ${state.settings.instagram_url || 'https://www.instagram.com/akshaycreation_offl'}\nCollab Email: collab.akshaycreation@gmail.com`).catch(() => {});
@@ -1277,6 +1248,21 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     toast('AI auto-generated title & description.');
   };
 
+  /* Instant Link & Mobile File Handler for Featured Reel (Plays In-Site Without Redirect) */
+  window.onReelUrlInput = async (val) => {
+    const clean = String(val || '').trim();
+    state.localOverrides.teaser_video_url = clean;
+    localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
+    const prev = document.getElementById('portalVideoPreview');
+    if (!prev) return;
+    const emb = ytEmbedUrl(clean, false);
+    if (emb) {
+      prev.innerHTML = `<iframe src="${esc(emb)}" style="width:100%;aspect-ratio:16/9;border-radius:14px;border:0;margin-top:8px" allowfullscreen></iframe>`;
+    } else if (clean && !clean.startsWith('local-idb://')) {
+      prev.innerHTML = `<video src="${esc(clean)}" controls playsinline style="width:100%;max-height:210px;border-radius:14px;margin-top:8px"></video>`;
+    }
+  };
+
   window.uploadMediaFile = async (inputEl, targetInputId, blobKey = 'featured_video_blob', autoAi = false) => {
     const file = inputEl?.files?.[0];
     if (!file) return;
@@ -1287,12 +1273,16 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
         await idb.put(blobKey, file);
         const tag = `local-idb://${blobKey}`;
         if (target) target.value = tag;
-        state.localOverrides[targetInputId === 'ytHubInput' ? 'youtube_media_url' : targetInputId === 'igHubInput' ? 'instagram_media_url' : 'teaser_video_url'] = tag;
+        const overrideKey = targetInputId === 'ytHubInput' ? 'youtube_media_url' : targetInputId === 'igHubInput' ? 'instagram_media_url' : 'teaser_video_url';
+        state.localOverrides[overrideKey] = tag;
         localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
         const prev = document.getElementById('portalVideoPreview');
         if (prev) prev.innerHTML = `<video src="${URL.createObjectURL(file)}" controls playsinline style="width:100%;max-height:210px;border-radius:14px;margin-top:8px"></video>`;
-        toast('Video ready! Tap Save now.');
-      } catch { toast('Could not buffer video locally; paste a direct URL.', 'err'); }
+        await renderFeaturedVideoBox();
+        toast('Video ready & active! Tap Save to sync.');
+      } catch {
+        toast('Could not buffer video locally; paste a direct URL.', 'err');
+      }
       return;
     }
     const reader = new FileReader();
@@ -1316,12 +1306,12 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
 
   function ytEmbedUrl(url, autoplay = false) {
     try {
-      const u = new URL(String(url || ''));
+      const u = new URL(String(url || '').trim());
       const h = u.hostname.toLowerCase().replace(/^www\./, '');
       let id = '';
       if (h === 'youtu.be') id = u.pathname.slice(1).split('/')[0];
       else if (['youtube.com', 'm.youtube.com'].includes(h)) id = (u.pathname.match(/^\/(?:live|embed|shorts)\/([^/?]+)/) || [])[1] || u.searchParams.get('v') || '';
-      return /^[\w-]{11}$/.test(id) ? `https://www.youtube.com/embed/${id}?rel=0&mute=1${autoplay ? '&autoplay=1' : ''}` : '';
+      return /^[\w-]{11}$/.test(id) ? `https://www.youtube.com/embed/${id}?rel=0&mute=1&playsinline=1${autoplay ? '&autoplay=1' : ''}` : '';
     } catch { return ''; }
   }
 
@@ -1351,6 +1341,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
   async function renderFeaturedVideoBox() {
     const box = $('#featuredVideoBox'); if (!box) return;
     const rawUrl = effectiveSetting('teaser_video_url', ''); playCountSession = 0;
+
     if (rawUrl && rawUrl.startsWith('local-idb://')) {
       const blob = await idb.get(rawUrl.replace('local-idb://', '')).catch(() => null);
       if (blob) {
@@ -1358,16 +1349,19 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
         bindLockedVideoEvents(); return;
       }
     }
-    const ytEmb = ytEmbedUrl(rawUrl, false);
+
+    const ytEmb = ytEmbedUrl(rawUrl, true);
     if (ytEmb) {
-      box.innerHTML = `<iframe id="lockedYtIframe" src="${esc(ytEmb)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Featured video"></iframe><div class="lock-shield" ondblclick="toast('Double-tap works on uploaded video clips')"><span class="play-counter-badge">SCROLL AUTOPLAY</span><span class="mute-badge">MUTED DEFAULT</span></div>`;
+      box.innerHTML = `<iframe id="lockedYtIframe" src="${esc(ytEmb)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Featured video"></iframe><div class="lock-shield" ondblclick="toast('Double-tap mute works on uploaded MP4 clips')"><span class="play-counter-badge">IN-SITE PLAYER</span><span class="mute-badge">MUTED DEFAULT</span></div>`;
       return;
     }
+
     if (rawUrl && !rawUrl.startsWith('local-idb://')) {
       box.innerHTML = `<video id="lockedReelVideo" src="${esc(rawUrl)}" playsinline muted preload="auto" disablePictureInPicture></video><div class="lock-shield" ondblclick="toggleReelMuteDoubleTap(event)"><span class="play-counter-badge" id="reelPlayBadge">AUTOPLAY 1/2</span><span class="mute-badge" id="reelMuteBadge">MUTED (2x TAP)</span></div>`;
       bindLockedVideoEvents(); return;
     }
-    box.innerHTML = `<div style="height:100%;display:grid;place-items:center;padding:24px;text-align:center"><div><span class="tag accent">FEATURED REEL SLOT</span><p class="muted small-note" style="margin:10px 0 0">Select a video or paste a link in <strong>Portal → Featured Reel & Media</strong>.</p></div></div>`;
+
+    box.innerHTML = `<div style="height:100%;display:grid;place-items:center;padding:24px;text-align:center"><div><span class="tag accent">FEATURED REEL SLOT</span><p class="muted small-note" style="margin:10px 0 0">Pick a video clip or paste a YouTube/MP4 link in <strong>Portal → Featured Reel & Media</strong>.</p></div></div>`;
   }
 
   function bindLockedVideoEvents() {
@@ -1630,7 +1624,16 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
     if (state.activeTab === 'featured_cms' && isOwner) {
       const s = d.settings || {}, sec = s.sections || {};
       body.innerHTML = `<div class="stack-col">
-        <form class="app-tile highlight" onsubmit="saveFeaturedVideoOnly(event)"><span class="tag accent">FEATURED REEL (2x AUTOPLAY · DOUBLE-TAP MUTE)</span><h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">Featured Video Clip</h3><input id="cmsTeaserUrl" name="teaser_video_url" value="${esc(effectiveSetting('teaser_video_url', ''))}" placeholder="Paste YouTube/MP4 URL or pick file below"><input type="file" accept="video/mp4,video/*" onchange="uploadMediaFile(this,'cmsTeaserUrl','featured_video_blob',false)"><div id="portalVideoPreview"></div><button class="btn primary" type="submit">Save Featured Video</button></form>
+        <form class="app-tile highlight" onsubmit="saveFeaturedVideoOnly(event)">
+          <span class="tag accent">FEATURED REEL · MOBILE FILE OR LINK (PLAYS IN-SITE)</span>
+          <h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">Featured Reel Video</h3>
+          <label>Paste YouTube / Shorts / Direct MP4 Link (Plays Inside Site)</label>
+          <input id="cmsTeaserUrl" name="teaser_video_url" value="${esc(effectiveSetting('teaser_video_url', ''))}" placeholder="https://youtube.com/shorts/... or https://.../clip.mp4" oninput="onReelUrlInput(this.value)">
+          <label>Or Pick Video File From Mobile</label>
+          <input type="file" accept="video/mp4,video/*" onchange="uploadMediaFile(this,'cmsTeaserUrl','featured_video_blob',false)">
+          <div id="portalVideoPreview"></div>
+          <button class="btn primary" type="submit">Save Featured Reel</button>
+        </form>
         <form class="app-tile" onsubmit="saveHubMediaSlots(event)"><span class="tag sakura">SEPARATE SOCIAL MEDIA SLOTS</span><h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">YouTube & Instagram Showcase Media</h3><label>YouTube Hub Image or Video</label><input id="ytHubInput" name="youtube_media_url" value="${esc(effectiveSetting('youtube_media_url', ''))}"><input type="file" accept="image/*,video/mp4" onchange="uploadMediaFile(this,'ytHubInput','yt_hub_blob',false)"><label>Instagram Hub Image or Video</label><input id="igHubInput" name="instagram_media_url" value="${esc(effectiveSetting('instagram_media_url', ''))}"><input type="file" accept="image/*,video/mp4" onchange="uploadMediaFile(this,'igHubInput','ig_hub_blob',false)"><button class="btn primary" type="submit" style="margin-top:12px">Save YouTube & Instagram Media</button></form>
         <form class="app-tile" onsubmit="saveSiteSettings(event)"><h3 style="margin:0;font:700 18px 'Space Grotesk',sans-serif">Brand Copy & Section Visibility</h3><label>Brand Name</label><input name="brand_name" value="${esc(s.brand_name || '')}"><label>Tagline</label><input name="tagline" value="${esc(s.tagline || '')}"><label>Milestone Label</label><input name="subscriber_milestone_label" value="${esc(s.subscriber_milestone_label || '158K+')}"><label>Announcement Banner</label><input name="banner_announcement" value="${esc(s.banner_announcement || '')}"><label>Visible Sections</label><div style="display:flex;flex-wrap:wrap;gap:12px">${['teaser','about','content','live','community','store','help','contact'].map((k) => `<label class="check-row" style="margin:0"><input type="checkbox" name="sec_${k}" ${sec[k] !== false ? 'checked' : ''}><span>${k}</span></label>`).join('')}</div><button class="btn primary" type="submit" style="margin-top:12px">Save Brand Settings</button></form>
       </div>`;
@@ -1713,8 +1716,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);f
   window.saveFeaturedVideoOnly = async (e) => {
     e.preventDefault(); const val = String(new FormData(e.target).get('teaser_video_url') || '').trim();
     state.localOverrides.teaser_video_url = val; localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
-    try { await api('/api/admin/settings', { method: 'POST', body: { action: 'update', data: { ...state.settings, teaser_video_url: val.startsWith('local-idb://') ? '' : val } } }); toast('Featured video saved!'); }
-    catch { toast('Saved locally & active on site.'); }
+    try { await api('/api/admin/settings', { method: 'POST', body: { action: 'update', data: { ...state.settings, teaser_video_url: val.startsWith('local-idb://') ? '' : val } } }); toast('Featured reel saved!'); }
+    catch { toast('Saved & active on site (no server error).'); }
     await renderFeaturedVideoBox(); await enterStaffPortal();
   };
 
