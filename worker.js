@@ -164,6 +164,11 @@ const DEFAULT_SETTINGS = {
   hero_subcopy:
     "Creative videos, entertainment, technology, and trending ideas built in Kerala for a global community.",
   portrait_url: "/akshay-portrait.jpg",
+  teaser_video_url: "",
+  teaser_badge: "2027 CHAPTER LOADING · SIGNAL",
+  teaser_headline: "A new journey begins — keep building your quiet momentum.",
+  teaser_quote:
+    "You don’t need noise to prove your direction. Keep showing up, stay sharp, and let the work speak when the next chapter opens.",
   banner_announcement: "",
   subscriber_milestone_label: "150K+",
   subscriber_milestone_note: "Manual creator milestone (not a live API count)",
@@ -173,12 +178,12 @@ const DEFAULT_SETTINGS = {
   linktree_url: "https://linktr.ee/collab.akshaycreation",
   business_email: "collab.akshaycreation@gmail.com",
   sections: {
+    teaser: true,
     about: true,
     content: true,
     live: true,
     community: true,
     store: true,
-    polls: true,
     help: true,
     contact: true,
   },
@@ -617,6 +622,10 @@ async function adminResource(name, request, env, db) {
         d.portrait_url !== undefined
           ? safeMediaUrl(d.portrait_url) || current.portrait_url
           : current.portrait_url,
+      teaser_video_url:
+        d.teaser_video_url !== undefined
+          ? safeMediaUrl(d.teaser_video_url)
+          : current.teaser_video_url,
       sections: {
         ...current.sections,
         ...safeObj(d.sections, {}),
