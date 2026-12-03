@@ -1107,7 +1107,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
         if (overrideKey === 'teaser_video_url') state.localOverrides.featured_reel_url = tag;
         localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
         await renderFeaturedVideoBox();
-        toast('Video selected from device! Tap Save.');
+        toast('Video selected! Tap Save Video.');
         return;
       } catch {}
     }
@@ -1194,7 +1194,6 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     try {
       await vid.play();
     } catch {
-      // If browser requires prior gesture for unmuted autoplay, start and unmute as soon as user touches/scrolls
       vid.muted = true;
       updateMuteBadgeUi();
       await vid.play().catch(() => {});
@@ -1270,12 +1269,12 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     if (rawUrl && rawUrl.startsWith('local-idb://')) {
       const blob = await idb.get(rawUrl.replace('local-idb://', '')).catch(() => null);
       if (blob) videoSrc = URL.createObjectURL(blob);
-    } else if (rawUrl && !rawUrl.startsWith('local-idb://') && !rawUrl.includes('instagram.com')) {
+    } else if (rawUrl && !rawUrl.startsWith('local-idb://')) {
       videoSrc = rawUrl;
     }
 
     if (!videoSrc) {
-      box.innerHTML = `<div style="height:100%;display:grid;place-items:center;padding:24px;text-align:center"><span class="small-note">Upload or paste a direct video file in Portal → Reel & Subs</span></div>`;
+      box.innerHTML = `<div style="height:100%;display:grid;place-items:center;padding:24px;text-align:center"><span class="small-note">Select a video file or paste a direct video URL in Portal → Reel & Subs</span></div>`;
       return;
     }
 
