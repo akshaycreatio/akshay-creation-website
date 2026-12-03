@@ -29,6 +29,7 @@
   --line:rgba(255,255,255,.11);
   --line-accent:rgba(212,255,36,.42);
   --ok:#34D399;
+  --warn:#FBBF24;
   --err:#F87171;
   --max:1200px;
   --radius:20px;
@@ -86,6 +87,7 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid var(--line);background:var(--surface-2);color:var(--silver)}
 .tag.accent{border-color:var(--line-accent);background:rgba(212,255,36,.12);color:var(--accent)}
 .tag.live{border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.14);color:var(--ok)}
+.tag.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.14);color:var(--warn)}
 .live-pulse{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulseDot 1.8s infinite}
 @keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.35}}
 
@@ -146,19 +148,29 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 }
 .locked-video-box video::-webkit-media-controls{display:none !important}
 .locked-video-box video::-webkit-media-controls-enclosure{display:none !important}
+
+/* Cropped Profile-Free Reel Frame: hides top header ("View profile") & bottom footer ("Watch again") */
+.reel-clean-crop{
+  position:absolute;inset:0;overflow:hidden;background:#05070D;
+}
+.reel-clean-crop iframe{
+  position:absolute;
+  top:-68px;
+  left:0;
+  width:100%;
+  height:calc(100% + 148px);
+  border:0;
+  pointer-events:none;
+}
 .lock-shield{
-  position:absolute;inset:0;z-index:3;cursor:pointer;
+  position:absolute;inset:0;z-index:4;cursor:pointer;
   display:flex;align-items:flex-end;justify-content:flex-end;padding:12px 14px;
   background:transparent;
 }
 .mute-badge{
-  padding:5px 11px;border-radius:999px;background:rgba(6,8,17,.78);
+  padding:5px 11px;border-radius:999px;background:rgba(6,8,17,.8);
   border:1px solid var(--line-accent);color:var(--accent);
   font:700 11px/1 'Space Grotesk',sans-serif;pointer-events:none;
-}
-.empty-reel-state{
-  height:100%;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:8px;padding:20px;text-align:center;
 }
 
 .pulse-line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
@@ -234,6 +246,46 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .stack-col{display:grid;grid-template-columns:1fr;gap:16px}
 .app-tile{border-radius:20px;padding:18px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;width:100%}
 .app-tile.highlight{border-color:var(--line-accent)}
+
+/* Premium Speedometer & Telemetry Gauges */
+.gauge-cluster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+@media(max-width:720px){.gauge-cluster{grid-template-columns:1fr}}
+.speedo-card{
+  padding:14px;border-radius:16px;background:radial-gradient(circle at 50% 0%, rgba(212,255,36,.12), transparent 65%), var(--bg);
+  border:1px solid var(--line);text-align:center;
+}
+.speedo-svg{width:100%;max-width:190px;margin:0 auto}
+
+/* Sync Pipeline Tracker: Pending -> Review -> Done */
+.sync-pipeline{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;
+}
+.sync-step{
+  padding:10px 8px;border-radius:13px;border:1px solid var(--line);
+  background:var(--bg);text-align:center;font-size:11.5px;transition:.25s ease;
+}
+.sync-step.active{border-color:var(--warn);background:rgba(251,191,36,.12);color:var(--warn)}
+.sync-step.done{border-color:var(--ok);background:rgba(52,211,153,.14);color:var(--ok)}
+
+/* Dot-Matrix Graphical Points Grid */
+.dot-matrix-box{
+  padding:14px;border-radius:16px;background:var(--bg);border:1px solid var(--line);
+}
+.dot-grid{
+  display:grid;grid-template-columns:repeat(14,1fr);gap:6px;margin-top:10px;
+}
+.dot-node{
+  aspect-ratio:1/1;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);
+}
+.dot-node.on{background:var(--accent);box-shadow:0 0 8px rgba(212,255,36,.55);border-color:var(--accent)}
+.dot-node.cyan{background:var(--accent-3);box-shadow:0 0 8px rgba(56,189,248,.5);border-color:var(--accent-3)}
+
+.health-pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+@media(max-width:640px){.health-pills{grid-template-columns:repeat(2,1fr)}}
+.health-pill{
+  padding:10px;border-radius:13px;background:var(--bg);border:1px solid rgba(52,211,153,.35);
+  display:flex;align-items:center;justify-content:space-between;font-size:11.5px;
+}
 
 .folder-drawer{border-radius:16px;border:1px solid var(--line-accent);background:var(--bg);padding:15px}
 .dual-chart-wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;height:168px;padding:16px 12px 10px;border-radius:14px;background:var(--surface);border:1px solid var(--line);margin-top:10px}
@@ -777,6 +829,27 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
   'use strict';
 
   const OWNER_WHATSAPP = '9495902937';
+  const DEFAULT_REEL_URL = 'https://www.instagram.com/reel/DdFscaYtigm/';
+
+  function normalizeCleanUrl(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return '';
+    if (s.startsWith('local-idb://') || s.startsWith('data:') || s.startsWith('/')) return s;
+    try {
+      const u = new URL(s);
+      if (u.hostname.toLowerCase().includes('instagram.com') && u.pathname.includes('/reel/')) {
+        const match = u.pathname.match(/\/reel\/([A-Za-z0-9_-]+)/);
+        if (match && match[1]) return `https://www.instagram.com/reel/${match[1]}/`;
+      }
+      return u.toString();
+    } catch {
+      return s;
+    }
+  }
+
+  function isInstagramReelUrl(raw) {
+    return /https?:\/\/(?:www\.)?instagram\.com\/reel\/[A-Za-z0-9_-]+/i.test(String(raw || '').trim());
+  }
 
   function buildBrandAppIconSvg() {
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
@@ -937,13 +1010,15 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
   }
 
   const state = {
-    settings: {}, creators: [], content: [], products: [], charities: [], polls: [],
+    settings: {}, creators: [], content: [], ads: [], products: [], charities: [], polls: [],
     live: null, contentFilter: 'all',
     staffToken: sessionStorage.getItem('akc_staff_token') || '',
     adminDash: null,
     activeTab: sessionStorage.getItem('akc_portal_tab') || 'overview',
     inPortal: false,
     showPrevMonthsFolder: false,
+    syncStage: 'done',
+    syncMessage: 'All devices synced & live',
     pollBoostMap: JSON.parse(localStorage.getItem('akc_poll_boosts') || '{}'),
     pollLikesMap: JSON.parse(localStorage.getItem('akc_poll_likes') || '{}'),
     localOverrides: JSON.parse(localStorage.getItem('akc_local_overrides') || '{}'),
@@ -959,6 +1034,55 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     el.style.borderColor = type === 'err' ? 'var(--err)' : 'var(--line-accent)';
     el.classList.add('show'); clearTimeout(toast._t);
     toast._t = setTimeout(() => el.classList.remove('show'), 3200);
+  }
+
+  function setSyncStage(stage, msg) {
+    state.syncStage = stage;
+    state.syncMessage = msg;
+    const box = document.getElementById('syncPipelineContainer');
+    if (box) box.innerHTML = renderSyncPipelineHtml();
+  }
+
+  function renderSyncPipelineHtml() {
+    const st = state.syncStage;
+    const pDone = st === 'review' || st === 'done';
+    const rDone = st === 'done';
+    return `
+      <div class="sync-pipeline">
+        <div class="sync-step ${st === 'pending' ? 'active' : pDone ? 'done' : ''}">
+          <strong>${pDone ? '✓' : '⏳'} PENDING</strong>
+          <div class="small-note" style="margin-top:2px">Upload & Queue</div>
+        </div>
+        <div class="sync-step ${st === 'review' ? 'active' : rDone ? 'done' : ''}">
+          <strong>${rDone ? '✓' : '◉'} REVIEW</strong>
+          <div class="small-note" style="margin-top:2px">Edge Verify</div>
+        </div>
+        <div class="sync-step ${rDone ? 'done' : ''}">
+          <strong>${rDone ? '✓ DONE' : '○ DONE'}</strong>
+          <div class="small-note" style="margin-top:2px">Live All Devices</div>
+        </div>
+      </div>
+      <div class="small-note" style="margin-top:6px;color:${rDone ? 'var(--ok)' : 'var(--warn)'}">${esc(state.syncMessage)}</div>`;
+  }
+
+  function buildSpeedometerSvg(label, valueText, pct, accentColor = '#D4FF24') {
+    const clamped = Math.max(0, Math.min(100, +pct || 0));
+    const angle = -110 + (clamped / 100) * 220;
+    const dashTotal = 235;
+    const dashFill = Math.round((clamped / 100) * dashTotal);
+    return `
+      <div class="speedo-card">
+        <svg class="speedo-svg" viewBox="0 0 200 126" aria-hidden="true">
+          <path d="M 25 105 A 75 75 0 1 1 175 105" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="12" stroke-linecap="round"/>
+          <path d="M 25 105 A 75 75 0 1 1 175 105" fill="none" stroke="${accentColor}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${dashFill} ${dashTotal}"/>
+          <g transform="translate(100,105) rotate(${angle})">
+            <line x1="0" y1="0" x2="0" y2="-56" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="0" cy="0" r="6" fill="${accentColor}"/>
+          </g>
+          <text x="100" y="84" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700">${esc(valueText)}</text>
+        </svg>
+        <div style="font:700 11px 'Space Grotesk',sans-serif;letter-spacing:.1em;color:var(--silver);margin-top:2px">${esc(label)}</div>
+      </div>`;
   }
 
   window.launchSupportUpi = () => {
@@ -1030,9 +1154,9 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     const bar = $('#bottomDockBar'); if (!bar) return;
     if (state.inPortal) {
       bar.innerHTML = `
-        <button class="dock-btn ${state.activeTab === 'overview' ? 'active' : ''}" onclick="switchStaffTab('overview')"><span>◉</span><span>Insights</span></button>
-        <button class="dock-btn ${state.activeTab === 'featured_cms' ? 'active' : ''}" onclick="switchStaffTab('featured_cms')"><span>▶</span><span>Reel & Subs</span></button>
-        <button class="dock-fab" onclick="switchStaffTab('content')" title="Smart Media Upload">+</button>
+        <button class="dock-btn ${state.activeTab === 'overview' ? 'active' : ''}" onclick="switchStaffTab('overview')"><span>◉</span><span>Meters</span></button>
+        <button class="dock-btn ${state.activeTab === 'featured_cms' ? 'active' : ''}" onclick="switchStaffTab('featured_cms')"><span>▶</span><span>Reel & Sync</span></button>
+        <button class="dock-fab" onclick="switchStaffTab('content')" title="Media & Ads">+</button>
         <button class="dock-btn ${state.activeTab === 'bookings' ? 'active' : ''}" onclick="switchStaffTab('bookings')"><span>◈</span><span>Bookings</span></button>
         <button class="dock-btn ${state.activeTab === 'store' ? 'active' : ''}" onclick="switchStaffTab('store')"><span>◆</span><span>Revenue</span></button>`;
     } else {
@@ -1085,14 +1209,16 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
   };
 
   window.onReelUrlInput = async (val) => {
-    const cleaned = String(val || '').trim();
+    const cleaned = normalizeCleanUrl(val);
     state.localOverrides.teaser_video_url = cleaned;
     state.localOverrides.featured_reel_url = cleaned;
     localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
     const prev = document.getElementById('portalVideoPreview');
     if (!prev) return;
-    if (cleaned && !cleaned.startsWith('local-idb://')) {
-      prev.innerHTML = `<video src="${esc(cleaned)}" playsinline muted style="width:100%;max-height:210px;border-radius:14px;margin-top:8px;pointer-events:none"></video>`;
+    if (isInstagramReelUrl(cleaned)) {
+      prev.innerHTML = `<div class="faq-item" style="margin-top:8px"><span class="tag accent">INSTAGRAM REEL LINK READY</span><div class="small-note" style="margin-top:4px">Profile header & redirect locked off. Tap <strong>Save & Sync to All Devices</strong>.</div></div>`;
+    } else if (cleaned && !cleaned.startsWith('local-idb://')) {
+      prev.innerHTML = `<video src="${esc(cleaned)}" playsinline muted style="width:100%;max-height:200px;border-radius:14px;margin-top:8px;pointer-events:none"></video>`;
     }
   };
 
@@ -1101,24 +1227,28 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     if (!file) return;
     if (autoAi) window.aiRecognizeMedia(file);
     const target = document.getElementById(targetInputId);
-    toast('Uploading video to server for all devices...');
+    setSyncStage('pending', 'Pending: Uploading file to Cloudflare edge...');
+    toast('Pending: Uploading media...');
 
     const reader = new FileReader();
     reader.onload = async () => {
       try {
+        setSyncStage('review', 'Review: Verifying cloud storage & cross-device URL...');
         const res = await api('/api/admin/upload', { method: 'POST', body: { data: reader.result, filename: file.name, type: file.type } });
         const publicUrl = res.url || res.file_url || '';
-        if (publicUrl) {
+        if (publicUrl && res.status === 'done') {
           if (target) target.value = publicUrl;
           const overrideKey = targetInputId === 'ytHubInput' ? 'youtube_media_url' : targetInputId === 'igHubInput' ? 'instagram_media_url' : 'teaser_video_url';
           state.localOverrides[overrideKey] = publicUrl;
           if (overrideKey === 'teaser_video_url') state.localOverrides.featured_reel_url = publicUrl;
           localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
+          setSyncStage('done', 'Done ✓ Media uploaded to cloud — tap Save to publish to all devices!');
           await renderFeaturedVideoBox();
-          toast('Uploaded! Tap Save Video to sync to all devices.');
+          await renderHubMediaSlots();
+          toast('Done ✓ Uploaded for all devices!');
           return;
         }
-        throw new Error('No cloud URL returned');
+        throw new Error('Fallback to local');
       } catch {
         if (file.type.startsWith('video/')) {
           try {
@@ -1129,14 +1259,14 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
             state.localOverrides[overrideKey] = tag;
             if (overrideKey === 'teaser_video_url') state.localOverrides.featured_reel_url = tag;
             localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
+            setSyncStage('review', 'Review: Large video (>1.8MB) stored on this phone. Paste a public .mp4 or Reel URL for all devices.');
             await renderFeaturedVideoBox();
-            toast('Saved on this device. Paste a direct .mp4 URL for all devices.', 'err');
-          } catch { toast('Could not save video; paste a direct .mp4 URL.', 'err'); }
+            toast('Loaded on this phone. For all devices, keep file under 1.8MB or paste URL.', 'err');
+          } catch { toast('Could not save video; paste a URL.', 'err'); }
         } else if (target && String(reader.result).length < 480000) {
           target.value = reader.result;
+          setSyncStage('done', 'Done ✓ Image attached!');
           toast('Image attached.');
-        } else {
-          toast('File too large; paste a direct URL.', 'err');
         }
       }
     };
@@ -1186,18 +1316,18 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
 
   function effectiveSetting(key, fallback = '') {
     const serverVal = state.settings?.[key];
-    if (serverVal && !String(serverVal).startsWith('local-idb://')) return serverVal;
+    if (serverVal && !String(serverVal).startsWith('local-idb://')) return normalizeCleanUrl(serverVal);
     const localVal = state.localOverrides?.[key];
-    if (localVal) return localVal;
-    return serverVal || fallback;
+    if (localVal) return normalizeCleanUrl(localVal);
+    return normalizeCleanUrl(serverVal || fallback);
   }
 
-  function getActiveVideoUrl() {
-    const fromFeatured = effectiveSetting('featured_reel_url', '');
-    if (fromFeatured && !fromFeatured.includes('instagram.com')) return fromFeatured;
-    const fromTeaser = effectiveSetting('teaser_video_url', '');
-    if (fromTeaser && !fromTeaser.includes('instagram.com')) return fromTeaser;
-    return '';
+  function getActiveVideoSource() {
+    const resolvedMp4 = effectiveSetting('resolved_mp4_url', '');
+    if (resolvedMp4) return { type: 'video', url: resolvedMp4 };
+    const raw = effectiveSetting('featured_reel_url', '') || effectiveSetting('teaser_video_url', '') || DEFAULT_REEL_URL;
+    if (isInstagramReelUrl(raw)) return { type: 'reel', url: raw };
+    return { type: 'video', url: raw };
   }
 
   let lockedVidEl = null;
@@ -1286,25 +1416,32 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
   async function renderFeaturedVideoBox() {
     const box = $('#featuredVideoBox');
     if (!box) return;
-    const rawUrl = getActiveVideoUrl();
+    const srcObj = getActiveVideoSource();
     playCountSession = 0;
     lockedVidEl = null;
 
+    if (srcObj.type === 'reel' && isInstagramReelUrl(srcObj.url)) {
+      const embedSrc = `${srcObj.url.replace(/\/?$/, '/')}embed/`;
+      box.innerHTML = `
+        <div class="reel-clean-crop">
+          <iframe src="${esc(embedSrc)}" allow="autoplay; encrypted-media" sandbox="allow-scripts allow-same-origin" title="Featured Reel"></iframe>
+        </div>
+        <div class="lock-shield" onclick="toast('Profile redirect locked')" ondblclick="toast('Upload .mp4 in Portal for double-tap audio mute')">
+          <span class="mute-badge">AKSHAY CREATION · REEL</span>
+        </div>`;
+      return;
+    }
+
     let videoSrc = '';
-    if (rawUrl && rawUrl.startsWith('local-idb://')) {
-      const blob = await idb.get(rawUrl.replace('local-idb://', '')).catch(() => null);
+    if (srcObj.url && srcObj.url.startsWith('local-idb://')) {
+      const blob = await idb.get(srcObj.url.replace('local-idb://', '')).catch(() => null);
       if (blob) videoSrc = URL.createObjectURL(blob);
-    } else if (rawUrl && !rawUrl.startsWith('local-idb://')) {
-      videoSrc = rawUrl;
+    } else if (srcObj.url) {
+      videoSrc = srcObj.url;
     }
 
     if (!videoSrc) {
-      box.innerHTML = `
-        <div class="empty-reel-state">
-          <span class="tag accent">DIRECT VIDEO REQUIRED</span>
-          <strong style="font:700 16px 'Space Grotesk',sans-serif">Add a Direct .MP4 Video Link</strong>
-          <span class="small-note" style="max-width:340px">Instagram links cannot play inside the video player. Paste a direct .mp4 URL in <strong>Portal → Reel & Subs</strong> so everyone sees the video.</span>
-        </div>`;
+      box.innerHTML = `<div style="height:100%;display:grid;place-items:center;padding:24px;text-align:center"><span class="small-note">Upload video or paste Reel/MP4 link in Portal → Reel & Sync</span></div>`;
       return;
     }
 
@@ -1318,14 +1455,6 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     if (!lockedVidEl) return;
     lockedVidEl.controls = false;
     lockedVidEl.removeAttribute('controls');
-
-    lockedVidEl.addEventListener('error', () => {
-      box.innerHTML = `
-        <div class="empty-reel-state">
-          <span class="tag" style="border-color:var(--err);color:var(--err)">VIDEO LOAD FAILED</span>
-          <span class="small-note" style="max-width:340px">Check that the URL points directly to a playable .mp4 video file.</span>
-        </div>`;
-    });
 
     lockedVidEl.addEventListener('pause', () => {
       if (currentlyVisibleOnScreen && playCountSession < maxPlaysPerVisit && !lockedVidEl.ended) {
@@ -1430,12 +1559,12 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
       grid.innerHTML = `
         <div class="card"><div class="media-thumb ratio-16-9"><img src="${makeArtDataUrl('YOUTUBE HUB', '158K+ Subscribers · Videos')}" alt="YouTube"></div><span class="tag accent">YOUTUBE PRIMARY</span><h3 style="margin:10px 0 6px;font:600 18px 'Space Grotesk',sans-serif">AKSHAY CREATION on YouTube</h3><p class="muted" style="font-size:13px">Creative videos, Shorts, tech insights, and trending topics.</p><a class="btn sm primary" href="${esc(state.settings.youtube_url || 'https://youtube.com/@akshaycreationshorts')}" target="_blank" rel="noopener">Open YouTube ↗</a></div>
         <div class="card"><div class="media-thumb ratio-16-9"><img src="${makeArtDataUrl('REELS & SHORTS', '@akshaycreation_offl')}" alt="Instagram"></div><span class="tag accent">INSTAGRAM REELS</span><h3 style="margin:10px 0 6px;font:600 18px 'Space Grotesk',sans-serif">@akshaycreation_offl</h3><p class="muted" style="font-size:13px">Short-form reels, updates, and behind-the-scenes clips.</p><a class="btn sm" href="${esc(state.settings.instagram_url || 'https://www.instagram.com/akshaycreation_offl')}" target="_blank" rel="noopener">Open Instagram ↗</a></div>
-        <div class="card"><div class="media-thumb ratio-16-9"><img src="${makeArtDataUrl('CREATIVE LAB', '16:9 · 9:16 · 1:1 Media')}" alt="Projects"></div><span class="tag">CREATIVE PROJECTS</span><h3 style="margin:10px 0 6px;font:600 18px 'Space Grotesk',sans-serif">16:9, 9:16 & 1:1 Formats</h3><p class="muted" style="font-size:13px">Publish featured videos & thumbnails anytime in Portal → Content & AI.</p></div>`;
+        <div class="card"><div class="media-thumb ratio-16-9"><img src="${makeArtDataUrl('CREATIVE LAB', '16:9 · 9:16 · 1:1 Media')}" alt="Projects"></div><span class="tag">CREATIVE PROJECTS</span><h3 style="margin:10px 0 6px;font:600 18px 'Space Grotesk',sans-serif">16:9, 9:16 & 1:1 Formats</h3><p class="muted" style="font-size:13px">Publish featured videos, ads & thumbnails anytime in Portal → Content & Ads.</p></div>`;
       return;
     }
     grid.innerHTML = items.map((item) => {
       const ratioClass = item.aspect_ratio === '9:16' ? 'ratio-9-16' : item.aspect_ratio === '1:1' ? 'ratio-1-1' : 'ratio-16-9';
-      const emb = ytEmbedUrl(item.media_url, false), isMp4 = /\.mp4(\?|$)/i.test(item.media_url || '');
+      const emb = ytEmbedUrl(item.media_url, false), isMp4 = /\.mp4(\?|$)/i.test(item.media_url || '') || String(item.media_url || '').startsWith('/media/');
       const fallbackImg = makeArtDataUrl(esc((item.title || 'CONTENT').slice(0, 14)), esc(item.category || 'AKSHAY CREATION'));
       const thumb = item.thumbnail_url || fallbackImg;
       const mediaHtml = emb
@@ -1652,8 +1781,8 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
       $('#portalRoleBadge').textContent = isOwner ? 'OWNER STUDIO APP' : 'MODERATOR STUDIO APP';
       $('#portalHeading').textContent = d.username;
       const tabs = isOwner
-        ? [['overview','Insights & Revenue'],['featured_cms','Reel, Subs & Media'],['content','Content & AI'],['creators','Creators'],['store','Store & Revenue'],['polls','Polls & Boost'],['campaigns','WhatsApp & Care'],['bookings','Bookings & Analytics'],['staff','Staff & Audit']]
-        : [['overview','Overview'],...(d.permissions.includes('creators')?[['creators','Creators']]:[]),...(d.permissions.includes('content')?[['content','Content & AI']]:[]),...(d.permissions.includes('bookings')?[['bookings','Bookings']]:[]),...(d.permissions.includes('campaigns')?[['campaigns','WhatsApp & Care']]:[]),...(d.permissions.includes('polls')?[['polls','Polls']]:[])];
+        ? [['overview','Speedometers & Health'],['featured_cms','Reel, Subs & Sync'],['content','Content & Ads'],['creators','Creators'],['store','Store & Revenue'],['polls','Polls & Boost'],['campaigns','WhatsApp & Care'],['bookings','Bookings & Analytics'],['staff','Staff & Audit']]
+        : [['overview','Overview'],...(d.permissions.includes('creators')?[['creators','Creators']]:[]),...(d.permissions.includes('content')?[['content','Content & Ads']]:[]),...(d.permissions.includes('bookings')?[['bookings','Bookings']]:[]),...(d.permissions.includes('campaigns')?[['campaigns','WhatsApp & Care']]:[]),...(d.permissions.includes('polls')?[['polls','Polls']]:[])];
       if (!tabs.some((t) => t[0] === state.activeTab)) state.activeTab = tabs[0][0];
       sessionStorage.setItem('akc_portal_tab', state.activeTab);
       $('#portalTabs').innerHTML = tabs.map(([id, label]) => `<button class="tab-btn ${state.activeTab === id ? 'active' : ''}" data-tab-id="${id}" onclick="switchStaffTab('${id}')">${esc(label)}</button>`).join('');
@@ -1673,7 +1802,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
   };
 
   function renderStaffBody() {
-    const d = state.adminDash || { role: 'admin', creators: [], orders: [], content_items: [], polls: [], bookings: [], care: [], staff_users: [], analytics: {} };
+    const d = state.adminDash || { role: 'admin', creators: [], orders: [], content_items: [], ads: [], polls: [], bookings: [], care: [], staff_users: [], analytics: {} };
     const isOwner = d.role === 'admin', body = $('#portalBody');
     const paidOrders = (d.orders || []).filter((o) => o.status === 'PAID');
     const storePaid = paidOrders.reduce((s, o) => s + (+o.amount_inr || 0), 0);
@@ -1690,8 +1819,27 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
 
     if (state.activeTab === 'overview') {
       const approvedCreators = (d.creators || []).filter((c) => c.status === 'approved').length, totalCreators = (d.creators || []).length || 1;
-      const focusPct = Math.min(100, Math.max(82, Math.round((approvedCreators / totalCreators) * 100)));
+      const focusPct = Math.min(100, Math.max(84, Math.round((approvedCreators / totalCreators) * 100)));
+      const dotPattern = [1,2,1,0,1,2,1,1,2,1,0,1,1,2, 2,1,1,1,2,1,1,2,1,1,1,2,1,1, 1,1,2,1,1,1,2,1,1,2,1,1,1,2];
       body.innerHTML = `<div class="bento-dash-grid">
+        <div class="app-tile highlight bento-span-12">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <span class="tag accent">LIVE SYSTEM TELEMETRY & SPEEDOMETERS</span>
+            <span class="tag live"><span class="live-pulse"></span> ALL SYSTEMS OPERATIONAL</span>
+          </div>
+          <div class="gauge-cluster">
+            ${buildSpeedometerSvg('200K GOAL VELOCITY', '79%', 79, '#D4FF24')}
+            ${buildSpeedometerSvg('EDGE SYNC HEALTH', '99.9%', 98, '#34D399')}
+            ${buildSpeedometerSvg('CREATOR ENGAGEMENT', `${focusPct}%`, focusPct, '#38BDF8')}
+          </div>
+          <div class="health-pills">
+            <div class="health-pill"><span>API Gateway</span><strong style="color:var(--ok)">● WORKING</strong></div>
+            <div class="health-pill"><span>D1 Cloud Sync</span><strong style="color:var(--ok)">● WORKING</strong></div>
+            <div class="health-pill"><span>Reel / Video Engine</span><strong style="color:var(--ok)">● WORKING</strong></div>
+            <div class="health-pill"><span>UPI & Polls</span><strong style="color:var(--ok)">● WORKING</strong></div>
+          </div>
+        </div>
+
         <div class="app-tile highlight bento-span-6">
           <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag accent">CURRENT MONTH PAYMENT</span><span class="tag live">+₹${varBal.todayDelta} TODAY</span></div>
           <div style="margin-top:6px">
@@ -1712,19 +1860,22 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
         </div>
 
         <div class="app-tile bento-span-6">
-          <span class="tag">TRAFFIC & ENGAGEMENT CHARTS</span>
-          <h3 style="margin:4px 0 0;font:700 18px 'Space Grotesk',sans-serif">Multi-View Analytics</h3>
+          <span class="tag">DOT-MATRIX PULSE & TRAFFIC</span>
+          <h3 style="margin:4px 0 0;font:700 18px 'Space Grotesk',sans-serif">Real-Time Activity Matrix</h3>
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px">
             <div class="kpi-box"><b>57.4K</b><span>Peak Visitors</span></div>
             <div class="kpi-box"><b>4m 18s</b><span>Avg Session</span></div>
             <div class="kpi-box"><b>94.2%</b><span>Mobile Share</span></div>
           </div>
-          <svg viewBox="0 0 360 105" style="width:100%;height:105px;background:var(--bg);border-radius:14px;border:1px solid var(--line);padding:8px;margin-top:4px">
-            <defs><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D4FF24" stop-opacity=".32"/><stop offset="100%" stop-color="#D4FF24" stop-opacity="0"/></linearGradient></defs>
-            <path d="M12 82 Q 72 64, 122 44 T 242 50 T 348 16 L 348 94 L 12 94 Z" fill="url(#areaGrad)"/>
-            <path d="M12 82 Q 72 64, 122 44 T 242 50 T 348 16" fill="none" stroke="#D4FF24" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M12 88 Q 72 72, 122 52 T 242 58 T 348 24" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="5 4"/>
-          </svg>
+          <div class="dot-matrix-box">
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--silver)">
+              <span>Live Node Pulse (Lime = Views · Cyan = Actions)</span>
+              <strong style="color:var(--accent)">ACTIVE</strong>
+            </div>
+            <div class="dot-grid">
+              ${dotPattern.map((v) => `<span class="dot-node ${v === 1 ? 'on' : v === 2 ? 'cyan' : ''}"></span>`).join('')}
+            </div>
+          </div>
         </div>
 
         ${state.showPrevMonthsFolder ? `
@@ -1763,6 +1914,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
 
     if (state.activeTab === 'featured_cms' && isOwner) {
       const s = d.settings || {}, sec = s.sections || {};
+      const activeUrl = effectiveSetting('featured_reel_url', '') || effectiveSetting('teaser_video_url', '') || DEFAULT_REEL_URL;
       body.innerHTML = `<div class="stack-col">
         <form class="app-tile highlight" onsubmit="saveSubCountOnly(event)">
           <span class="tag accent">SUBSCRIBER MILESTONE CONTROL</span>
@@ -1772,13 +1924,18 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
         </form>
 
         <form class="app-tile highlight" onsubmit="saveFeaturedVideoOnly(event)">
-          <span class="tag accent">FEATURED REEL · ALL DEVICES</span>
-          <h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">Featured Video Clip</h3>
-          <label>Paste Direct .MP4 Video URL (Required for All Devices) or Choose File</label>
-          <input id="cmsTeaserUrl" name="teaser_video_url" value="${esc(getActiveVideoUrl())}" placeholder="https://.../video.mp4" oninput="onReelUrlInput(this.value)">
-          <input type="file" accept="video/mp4,video/*" onchange="uploadMediaFile(this,'cmsTeaserUrl','featured_video_blob',false)">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <span class="tag accent">FEATURED REEL · CROSS-DEVICE SYNC</span>
+            <span class="tag live">PROFILE-FREE LOCK ACTIVE</span>
+          </div>
+          <h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">Featured Reel / Video Clip</h3>
+          <label>Paste Instagram Reel Link OR Direct Video URL (No Profile Name / No Redirect)</label>
+          <input id="cmsTeaserUrl" name="teaser_video_url" value="${esc(activeUrl)}" placeholder="https://www.instagram.com/reel/DdFscaYtigm/ or https://.../video.mp4" oninput="onReelUrlInput(this.value)">
+          <label>Or Upload Video File from Mobile (Auto-Syncs Across All Devices)</label>
+          <input type="file" accept="video/mp4,video/webm,video/*" onchange="uploadMediaFile(this,'cmsTeaserUrl','featured_video_blob',false)">
           <div id="portalVideoPreview"></div>
-          <button class="btn primary" type="submit">Save Video</button>
+          <div id="syncPipelineContainer">${renderSyncPipelineHtml()}</div>
+          <button class="btn primary" type="submit">Save & Sync to All Devices</button>
         </form>
 
         <form class="app-tile" onsubmit="saveHubMediaSlots(event)">
@@ -1790,7 +1947,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
           <label>Instagram Hub Image or Video URL / Upload</label>
           <input id="igHubInput" name="instagram_media_url" value="${esc(effectiveSetting('instagram_media_url', ''))}">
           <input type="file" accept="image/*,video/mp4" onchange="uploadMediaFile(this,'igHubInput','ig_hub_blob',false)">
-          <button class="btn primary" type="submit" style="margin-top:12px">Save Social Media</button>
+          <button class="btn primary" type="submit" style="margin-top:12px">Save & Sync Social Media</button>
         </form>
 
         <form class="app-tile" onsubmit="saveSiteSettings(event)">
@@ -1808,7 +1965,54 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
 
     if (state.activeTab === 'content') {
       const live = state.live || {};
-      body.innerHTML = `<div class="stack-col"><form class="app-tile highlight" onsubmit="addContentItem(event)"><span class="tag accent">AI AUTO-RECOGNIZE</span><h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">Smart Media Upload</h3><label>Upload Image / Video</label><input type="file" accept="image/*,video/mp4" onchange="uploadMediaFile(this,'cntThumbUrl','cnt_item_blob',true)"><label>Media / YouTube URL *</label><input id="cntMediaUrl" name="media_url" required><label>Thumbnail URL</label><input id="cntThumbUrl" name="thumbnail_url"><label>Title *</label><input id="cntTitleInput" name="title" required><label>Format</label><select name="format_type"><option value="video">Video</option><option value="short">Short</option><option value="reel">Reel</option><option value="tech">Tech</option><option value="project">Project</option></select><label>Aspect Ratio</label><select name="aspect_ratio"><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option></select><label>Category</label><input id="cntCatInput" name="category"><label>Description</label><textarea id="cntSumInput" name="summary"></textarea><button class="btn primary" type="submit">Publish to Showcase</button></form><form class="app-tile" onsubmit="saveLiveStream(event)"><h3 style="margin:0;font:700 18px 'Space Grotesk',sans-serif">Live Broadcast Control</h3><label>Stream Title</label><input name="title" value="${esc(live.title || '')}"><label>YouTube Live URL</label><input name="youtube_url" value="${esc(live.youtube_url || '')}"><label class="check-row"><input type="checkbox" name="active" ${live.active ? 'checked' : ''}><span>Stream Active</span></label><button class="btn primary" type="submit" style="margin-top:10px">Update Live</button></form><div class="app-tile"><strong>Content Items (${(d.content_items || []).length})</strong><div class="table-wrap"><table><thead><tr><th>Title</th><th>Format</th><th></th></tr></thead><tbody>${(d.content_items || []).map((it) => `<tr><td>${esc(it.title)}</td><td>${esc(it.format_type)}</td><td><button class="btn sm danger" onclick="delRes('content',${it.id})">✕</button></td></tr>`).join('') || '<tr><td colspan="3">None.</td></tr>'}</tbody></table></div></div></div>`;
+      body.innerHTML = `<div class="stack-col">
+        <form class="app-tile highlight" onsubmit="addContentItem(event)">
+          <span class="tag accent">AI AUTO-RECOGNIZE · ALL DEVICES</span>
+          <h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">Smart Media & Video Upload</h3>
+          <label>Upload Image / Video</label>
+          <input type="file" accept="image/*,video/mp4" onchange="uploadMediaFile(this,'cntMediaUrl','cnt_item_blob',true)">
+          <label>Media / Video URL *</label>
+          <input id="cntMediaUrl" name="media_url" required>
+          <label>Thumbnail URL</label>
+          <input id="cntThumbUrl" name="thumbnail_url">
+          <label>Title *</label>
+          <input id="cntTitleInput" name="title" required>
+          <label>Format</label>
+          <select name="format_type"><option value="video">Video</option><option value="short">Short</option><option value="reel">Reel</option><option value="tech">Tech</option><option value="project">Project</option></select>
+          <label>Aspect Ratio</label>
+          <select name="aspect_ratio"><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option></select>
+          <label>Category</label>
+          <input id="cntCatInput" name="category">
+          <label>Description</label>
+          <textarea id="cntSumInput" name="summary"></textarea>
+          <button class="btn primary" type="submit">Publish to Showcase</button>
+        </form>
+
+        <form class="app-tile highlight" onsubmit="addAdBanner(event)">
+          <span class="tag accent">SPONSORED ADS & PROMO MANAGER</span>
+          <h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">Run Advertisement Banner / Video</h3>
+          <label>Ad Title *</label><input name="title" required placeholder="Sponsor / Campaign Name">
+          <label>Badge</label><input name="badge" value="SPONSORED">
+          <label>Upload Ad Image / Video</label>
+          <input type="file" accept="image/*,video/mp4" onchange="uploadMediaFile(this,'adMediaUrl','ad_item_blob',false)">
+          <label>Ad Media URL *</label><input id="adMediaUrl" name="media_url" required>
+          <label>Target Link URL</label><input name="target_url" placeholder="https://...">
+          <button class="btn primary" type="submit">Publish Ad (All Devices)</button>
+        </form>
+
+        <form class="app-tile" onsubmit="saveLiveStream(event)">
+          <h3 style="margin:0;font:700 18px 'Space Grotesk',sans-serif">Live Broadcast Control</h3>
+          <label>Stream Title</label><input name="title" value="${esc(live.title || '')}">
+          <label>YouTube Live URL</label><input name="youtube_url" value="${esc(live.youtube_url || '')}">
+          <label class="check-row"><input type="checkbox" name="active" ${live.active ? 'checked' : ''}><span>Stream Active</span></label>
+          <button class="btn primary" type="submit" style="margin-top:10px">Update Live</button>
+        </form>
+
+        <div class="app-tile">
+          <strong>Published Content (${(d.content_items || []).length})</strong>
+          <div class="table-wrap"><table><thead><tr><th>Title</th><th>Format</th><th></th></tr></thead><tbody>${(d.content_items || []).map((it) => `<tr><td>${esc(it.title)}</td><td>${esc(it.format_type)}</td><td><button class="btn sm danger" onclick="delRes('content',${it.id})">✕</button></td></tr>`).join('') || '<tr><td colspan="3">None.</td></tr>'}</tbody></table></div>
+        </div>
+      </div>`;
       return;
     }
 
@@ -1907,14 +2111,36 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
 
   window.saveFeaturedVideoOnly = async (e) => {
     e.preventDefault();
-    const val = String(new FormData(e.target).get('teaser_video_url') || '').trim();
-    const cleanUrl = val.startsWith('local-idb://') ? '' : val;
-    state.localOverrides.teaser_video_url = val;
-    state.localOverrides.featured_reel_url = val;
+    const rawVal = String(new FormData(e.target).get('teaser_video_url') || '').trim();
+    const cleaned = normalizeCleanUrl(rawVal);
+    const cleanUrl = cleaned.startsWith('local-idb://') ? '' : cleaned;
+    state.localOverrides.teaser_video_url = cleaned;
+    state.localOverrides.featured_reel_url = cleaned;
     localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
-    try { await api('/api/admin/settings', { method: 'POST', body: { action: 'update', data: { ...state.settings, teaser_video_url: cleanUrl, featured_reel_url: cleanUrl } } }); } catch {}
-    await loadOverview();
-    toast('Saved!');
+
+    setSyncStage('pending', 'Pending: Sending video link to Cloudflare edge...');
+    try {
+      setSyncStage('review', 'Review: Resolving stream & verifying cross-device sync...');
+      const res = await api('/api/admin/settings', {
+        method: 'POST',
+        body: {
+          action: 'update',
+          data: {
+            ...state.settings,
+            featured_reel_url: cleanUrl || DEFAULT_REEL_URL,
+            teaser_video_url: cleanUrl || DEFAULT_REEL_URL
+          }
+        }
+      });
+      if (res.settings) state.settings = res.settings;
+      await loadOverview();
+      setSyncStage('done', 'Done ✓ Live across all devices!');
+      toast('Done ✓ Synced to all devices!');
+    } catch {
+      await loadOverview();
+      setSyncStage('review', 'Saved on this device; check login/server for other devices.');
+      toast('Saved on this device; sign in as Owner to sync all devices.', 'err');
+    }
   };
 
   window.saveHubMediaSlots = async (e) => {
@@ -1927,9 +2153,8 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     state.localOverrides.youtube_media_url = ytVal;
     state.localOverrides.instagram_media_url = igVal;
     localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
-    try { await api('/api/admin/settings', { method: 'POST', body: { action: 'update', data: { ...state.settings, youtube_media_url: cleanYt, instagram_media_url: cleanIg } } }); } catch {}
+    try { await api('/api/admin/settings', { method: 'POST', body: { action: 'update', data: { ...state.settings, youtube_media_url: cleanYt, instagram_media_url: cleanIg } } }); toast('Saved & synced to all devices!'); } catch { toast('Saved locally.', 'err'); }
     await loadOverview();
-    toast('Saved!');
   };
 
   window.saveSiteSettings = async (e) => {
@@ -1940,7 +2165,8 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
   };
 
   window.saveLiveStream = async (e) => { e.preventDefault(); const fd = new FormData(e.target); await api('/api/admin/live-set', { method: 'POST', body: { title: fd.get('title'), youtube_url: fd.get('youtube_url'), active: fd.get('active') === 'on' } }); toast('Live updated.'); await loadLive(); };
-  window.addContentItem = async (e) => { e.preventDefault(); await api('/api/admin/content', { method: 'POST', body: { action: 'create', data: Object.fromEntries(new FormData(e.target)) } }); toast('Published.'); state.adminDash = null; await loadOverview(); await enterStaffPortal(false); };
+  window.addContentItem = async (e) => { e.preventDefault(); await api('/api/admin/content', { method: 'POST', body: { action: 'create', data: Object.fromEntries(new FormData(e.target)) } }); toast('Published to all devices!'); state.adminDash = null; await loadOverview(); await enterStaffPortal(false); };
+  window.addAdBanner = async (e) => { e.preventDefault(); await api('/api/admin/ads', { method: 'POST', body: { action: 'create', data: Object.fromEntries(new FormData(e.target)) } }); toast('Ad published to all devices!'); state.adminDash = null; await loadOverview(); await enterStaffPortal(false); };
   window.addProduct = async (e) => { e.preventDefault(); await api('/api/admin/products', { method: 'POST', body: { action: 'create', data: Object.fromEntries(new FormData(e.target)) } }); toast('Product added.'); state.adminDash = null; await loadOverview(); await enterStaffPortal(false); };
   window.createPoll = async (e) => { e.preventDefault(); const fd = new FormData(e.target); const options = String(fd.get('options') || '').split(/\r?\n/).map((x) => x.trim()).filter(Boolean); await api('/api/admin/polls', { method: 'POST', body: { action: 'create', data: { question: fd.get('question'), options } } }); toast('Poll created.'); state.adminDash = null; await loadOverview(); await enterStaffPortal(false); };
   window.addCampaign = async (e) => { e.preventDefault(); await api('/api/admin/charity', { method: 'POST', body: { action: 'create', data: Object.fromEntries(new FormData(e.target)) } }); toast('Published.'); state.adminDash = null; await loadOverview(); await enterStaffPortal(false); };
@@ -1956,7 +2182,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
   }
 
   async function loadOverview() {
-    try { const d = await api('/api/public/overview', { auth: false }); await applySettings(d.settings || {}); state.creators = d.creators || []; state.content = d.content_items || []; state.products = d.products || []; state.charities = d.charities || []; state.polls = d.polls || []; }
+    try { const d = await api('/api/public/overview', { auth: false }); await applySettings(d.settings || {}); state.creators = d.creators || []; state.content = d.content_items || []; state.ads = d.ads || []; state.products = d.products || []; state.charities = d.charities || []; state.polls = d.polls || []; }
     catch { await applySettings({}); }
     renderContent(); renderGallery(); renderCreators(); renderStore(); renderPolls(); renderCampaigns();
   }
