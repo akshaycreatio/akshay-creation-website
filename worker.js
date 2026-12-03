@@ -165,6 +165,7 @@ const DEFAULT_SETTINGS = {
     "Creative videos, entertainment, technology, and trending ideas built in Kerala for a global community.",
   portrait_url: "",
   teaser_video_url: "",
+  featured_reel_url: "https://www.instagram.com/reel/DdFscaYtigm/",
   teaser_badge: "2027 CHAPTER LOADING · SIGNAL",
   teaser_headline: "A new journey begins — keep building your quiet momentum.",
   teaser_quote:
@@ -257,6 +258,10 @@ async function getSettings(db) {
   return {
     ...DEFAULT_SETTINGS,
     ...saved,
+    featured_reel_url:
+      saved.featured_reel_url !== undefined
+        ? safeMediaUrl(saved.featured_reel_url)
+        : DEFAULT_SETTINGS.featured_reel_url,
     sections: { ...DEFAULT_SETTINGS.sections, ...safeObj(saved.sections, {}) },
   };
 }
@@ -657,6 +662,10 @@ async function adminResource(name, request, env, db) {
         d.teaser_video_url !== undefined
           ? safeMediaUrl(d.teaser_video_url)
           : current.teaser_video_url,
+      featured_reel_url:
+        d.featured_reel_url !== undefined
+          ? safeMediaUrl(d.featured_reel_url)
+          : current.featured_reel_url,
       sections: {
         ...current.sections,
         ...safeObj(d.sections, {}),
