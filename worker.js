@@ -164,14 +164,14 @@ const DEFAULT_SETTINGS = {
   hero_subcopy:
     "Creative videos, entertainment, technology, and trending ideas built in Kerala for a global community.",
   portrait_url: "",
-  teaser_video_url: "",
+  teaser_video_url: "https://www.instagram.com/reel/DdFscaYtigm/",
   featured_reel_url: "https://www.instagram.com/reel/DdFscaYtigm/",
   teaser_badge: "2027 CHAPTER LOADING · SIGNAL",
   teaser_headline: "A new journey begins — keep building your quiet momentum.",
   teaser_quote:
     "You don’t need noise to prove your direction. Keep showing up, stay sharp, and let the work speak when the next chapter opens.",
   banner_announcement: "",
-  subscriber_milestone_label: "150K+",
+  subscriber_milestone_label: "158K+",
   subscriber_milestone_note: "Manual creator milestone (not a live API count)",
   youtube_url: "https://youtube.com/@akshaycreationshorts",
   instagram_url: "https://www.instagram.com/akshaycreation_offl",
@@ -255,13 +255,20 @@ async function getSettings(db) {
     .first()
     .catch(() => null);
   const saved = safeObj(row?.settings_json, {});
+  const reelUrl =
+    saved.featured_reel_url !== undefined
+      ? safeMediaUrl(saved.featured_reel_url)
+      : saved.teaser_video_url !== undefined
+      ? safeMediaUrl(saved.teaser_video_url)
+      : DEFAULT_SETTINGS.featured_reel_url;
   return {
     ...DEFAULT_SETTINGS,
     ...saved,
-    featured_reel_url:
-      saved.featured_reel_url !== undefined
-        ? safeMediaUrl(saved.featured_reel_url)
-        : DEFAULT_SETTINGS.featured_reel_url,
+    featured_reel_url: reelUrl,
+    teaser_video_url:
+      saved.teaser_video_url !== undefined
+        ? safeMediaUrl(saved.teaser_video_url) || reelUrl
+        : reelUrl,
     sections: { ...DEFAULT_SETTINGS.sections, ...safeObj(saved.sections, {}) },
   };
 }
@@ -651,6 +658,12 @@ async function adminResource(name, request, env, db) {
   if (name === "settings") {
     const current = await getSettings(db);
     const d = body.data || {};
+    const nextReel =
+      d.featured_reel_url !== undefined
+        ? safeMediaUrl(d.featured_reel_url)
+        : d.teaser_video_url !== undefined
+        ? safeMediaUrl(d.teaser_video_url)
+        : current.featured_reel_url;
     const next = {
       ...current,
       ...d,
@@ -660,12 +673,9 @@ async function adminResource(name, request, env, db) {
           : current.portrait_url,
       teaser_video_url:
         d.teaser_video_url !== undefined
-          ? safeMediaUrl(d.teaser_video_url)
-          : current.teaser_video_url,
-      featured_reel_url:
-        d.featured_reel_url !== undefined
-          ? safeMediaUrl(d.featured_reel_url)
-          : current.featured_reel_url,
+          ? safeMediaUrl(d.teaser_video_url) || nextReel
+          : nextReel,
+      featured_reel_url: nextReel,
       sections: {
         ...current.sections,
         ...safeObj(d.sections, {}),
