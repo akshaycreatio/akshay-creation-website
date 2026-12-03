@@ -166,6 +166,11 @@ const DEFAULT_SETTINGS = {
   portrait_url: "",
   teaser_video_url: "https://www.instagram.com/reel/DdFscaYtigm/",
   featured_reel_url: "https://www.instagram.com/reel/DdFscaYtigm/",
+  resolved_mp4_url: "",
+  youtube_media_url: "",
+  instagram_media_url: "",
+  media_sync_status: "done",
+  media_synced_at: "",
   teaser_badge: "2027 CHAPTER LOADING · SIGNAL",
   teaser_headline: "A new journey begins — keep building your quiet momentum.",
   teaser_quote:
@@ -219,6 +224,7 @@ async function ensureSchema(db) {
     `CREATE TABLE IF NOT EXISTS site_settings(id INTEGER PRIMARY KEY CHECK(id=1),settings_json TEXT NOT NULL,updated_at TEXT)`,
     `CREATE TABLE IF NOT EXISTS content_items(id INTEGER PRIMARY KEY AUTOINCREMENT,title TEXT NOT NULL,format_type TEXT DEFAULT 'video',aspect_ratio TEXT DEFAULT '16:9',category TEXT DEFAULT 'Creative',media_url TEXT NOT NULL,thumbnail_url TEXT,summary TEXT,featured INTEGER DEFAULT 0,sort INTEGER DEFAULT 0,active INTEGER DEFAULT 1,created_at TEXT)`,
     `CREATE TABLE IF NOT EXISTS audit_logs(id INTEGER PRIMARY KEY AUTOINCREMENT,actor TEXT NOT NULL,role TEXT NOT NULL,action TEXT NOT NULL,target TEXT,detail TEXT,created_at TEXT)`,
+    `CREATE TABLE IF NOT EXISTS media_assets(id TEXT PRIMARY KEY,mime TEXT NOT NULL,data_b64 TEXT NOT NULL,created_at TEXT)`,
   ];
   for (const q of sql) {
     await db.prepare(q).run().catch(() => {});
@@ -330,11 +336,41 @@ function safeMediaUrl(v) {
   const s = clean(v, 3000000);
   if (!s) return "";
   if (s.startsWith("/")) return s;
-  if (/^data:(?:image\/(?:png|jpeg|webp|gif)|video\/mp4);base64,/i.test(s))
+  if (/^data:(?:image\/(?:png|jpeg|webp|gif)|video\/(?:mp4|webm));base64,/i.test(s))
     return s;
   try {
     const u = new URL(s);
     return u.protocol === "https:" || u.protocol === "http:" ? u.toString() : "";
+  } catch {
+    return "";
+  }
+}
+
+async function resolveInstagramDirectVideo(reelUrl) {
+  try {
+    const u = new URL(String(reelUrl || "").trim());
+    if (!u.hostname.toLowerCase().includes("instagram.com")) return "";
+    const m = u.pathname.match(/\/(?:reel|p|tv)\/([A-Za-z0-9_-]+)/);
+    if (!m || !m[1]) return "";
+    const cleanPage = `https://www.instagram.com/reel/${m[1]}/`;
+    const res = await fetch(cleanPage, {
+      headers: {
+        "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+        Accept: "text/html,application/xhtml+xml",
+      },
+    });
+    if (!res.ok) return "";
+    const html = await res.text();
+    const ogVid =
+      html.match(/<meta[^>]+property=["']og:video(?::secure_url)?["'][^>]+content=["']([^"']+)["']/i)?.[1] ||
+      html.match(/"video_url"\s*:\s*"([^"]+)"/i)?.[1] ||
+      "";
+    if (!ogVid) return "";
+    return ogVid
+      .replace(/&amp;/g, "&")
+      .replace(/\\u0026/g, "&")
+      .replace(/\\\//g, "/");
   } catch {
     return "";
   }
@@ -664,6 +700,12 @@ async function adminResource(name, request, env, db) {
         : d.teaser_video_url !== undefined
         ? safeMediaUrl(d.teaser_video_url)
         : current.featured_reel_url;
+
+    let resolvedMp4 = "";
+    if (nextReel && nextReel.includes("instagram.com")) {
+      resolvedMp4 = await resolveInstagramDirectVideo(nextReel);
+    }
+
     const next = {
       ...current,
       ...d,
@@ -676,6 +718,17 @@ async function adminResource(name, request, env, db) {
           ? safeMediaUrl(d.teaser_video_url) || nextReel
           : nextReel,
       featured_reel_url: nextReel,
+      resolved_mp4_url: resolvedMp4,
+      youtube_media_url:
+        d.youtube_media_url !== undefined
+          ? safeMediaUrl(d.youtube_media_url)
+          : current.youtube_media_url,
+      instagram_media_url:
+        d.instagram_media_url !== undefined
+          ? safeMediaUrl(d.instagram_media_url)
+          : current.instagram_media_url,
+      media_sync_status: "done",
+      media_synced_at: nowISO(),
       sections: {
         ...current.sections,
         ...safeObj(d.sections, {}),
@@ -1003,6 +1056,27 @@ async function handle(request, env) {
     return new Response(r.body, { status: r.status, headers: h });
   };
 
+  if (path.startsWith("/media/") && request.method === "GET") {
+    const id = path.slice("/media/".length).trim();
+    if (!db || !id) return new Response("Not found", { status: 404 });
+    await ensureSchema(db);
+    const row = await db
+      .prepare("SELECT mime,data_b64 FROM media_assets WHERE id=?")
+      .bind(id)
+      .first()
+      .catch(() => null);
+    if (!row) return new Response("Not found", { status: 404 });
+    const bytes = Uint8Array.from(atob(row.data_b64), (c) => c.charCodeAt(0));
+    return new Response(bytes, {
+      status: 200,
+      headers: {
+        "Content-Type": row.mime,
+        "Cache-Control": "public, max-age=86400",
+        "Accept-Ranges": "bytes",
+      },
+    });
+  }
+
   if (!path.startsWith("/api/")) {
     if (env.ASSETS?.fetch) return env.ASSETS.fetch(request);
     return new Response("Not found", { status: 404 });
@@ -1023,26 +1097,28 @@ async function handle(request, env) {
       const d = await request.json().catch(() => null);
       const data = String(d?.data || "");
       const m = data.match(
-        /^data:(image\/(?:png|jpeg|webp|gif)|video\/mp4);base64,([A-Za-z0-9+/=]+)$/
+        /^data:(image\/(?:png|jpeg|webp|gif)|video\/(?:mp4|webm));base64,([A-Za-z0-9+/=]+)$/
       );
       if (!m)
         return reply(
           json(
             {
               error:
-                "Only PNG, JPEG, WEBP, GIF and MP4 data URLs are accepted",
+                "Only PNG, JPEG, WEBP, GIF, MP4 and WEBM files are accepted",
             },
             400
           )
         );
       const bytes = Uint8Array.from(atob(m[2]), (c) => c.charCodeAt(0));
       const max = m[1].startsWith("video/")
-        ? 50 * 1024 * 1024
+        ? 25 * 1024 * 1024
         : 4 * 1024 * 1024;
       if (bytes.byteLength > max)
-        return reply(json({ error: "File too large" }, 413));
+        return reply(json({ error: "File too large (max 25MB video / 4MB image)" }, 413));
       const ext = m[1].split("/")[1].replace("jpeg", "jpg");
-      const key = `uploads/${new Date().toISOString().slice(0, 10)}/${crypto.randomUUID()}.${ext}`;
+      const assetId = `${crypto.randomUUID()}.${ext}`;
+      const key = `uploads/${new Date().toISOString().slice(0, 10)}/${assetId}`;
+
       if (env.MEDIA_BUCKET) {
         await env.MEDIA_BUCKET.put(key, bytes, {
           httpMetadata: { contentType: m[1] },
@@ -1051,11 +1127,31 @@ async function handle(request, env) {
         await logAudit(db, u.username, u.role, "media_upload", key);
         r = json({
           ok: true,
+          status: "done",
           key,
-          url: base ? `${base}/${key}` : data.slice(0, 2000000),
+          url: base ? `${base}/${key}` : `/media/${assetId}`,
+        });
+      } else if (db && bytes.byteLength <= 1800000) {
+        await db
+          .prepare(
+            "INSERT OR REPLACE INTO media_assets(id,mime,data_b64,created_at) VALUES(?,?,?,?)"
+          )
+          .bind(assetId, m[1], m[2], nowISO())
+          .run();
+        await logAudit(db, u.username, u.role, "media_db_upload", assetId);
+        r = json({
+          ok: true,
+          status: "done",
+          key: assetId,
+          url: `/media/${assetId}`,
         });
       } else {
-        r = json({ ok: true, key, url: data });
+        r = json({
+          ok: true,
+          status: "local_only",
+          key: assetId,
+          url: data,
+        });
       }
     } else if (path.startsWith("/api/admin/") && request.method === "POST") {
       if (!db)
