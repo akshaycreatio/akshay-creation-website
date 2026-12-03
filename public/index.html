@@ -428,7 +428,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
             <div class="locked-video-box" id="featuredVideoBox"></div>
             <div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
               <strong style="font:700 13px 'Space Grotesk',sans-serif;letter-spacing:.08em;color:var(--accent)">AKSHAY CREATION · FEATURED REEL</strong>
-              <span class="small-note" id="featuredReelCaption">Synced via Portal · Tap to open or play</span>
+              <span class="small-note" id="featuredReelCaption">Auto-plays with sound on scroll · Double-tap to mute</span>
             </div>
           </div>
 
@@ -780,6 +780,13 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     return /https?:\/\/(?:www\.)?instagram\.com\/reel\/[A-Za-z0-9_-]+/i.test(String(raw || '').trim());
   }
 
+  function isDirectVideoUrl(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return false;
+    if (s.startsWith('local-idb://') || s.startsWith('data:video/')) return true;
+    return /\.(mp4|webm|ogg|mov)(\?|$)/i.test(s);
+  }
+
   function buildBrandAppIconSvg() {
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
@@ -1095,8 +1102,8 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     if (!prev) return;
     const emb = ytEmbedUrl(cleaned, false);
     if (emb) prev.innerHTML = `<iframe src="${esc(emb)}" style="width:100%;aspect-ratio:16/9;border-radius:14px;border:0;margin-top:8px" allowfullscreen></iframe>`;
-    else if (isInstagramReelUrl(cleaned)) prev.innerHTML = `<div class="faq-item" style="margin-top:8px"><strong>Instagram Reel Ready:</strong> <span class="small-note">${esc(cleaned)}</span></div>`;
-    else if (cleaned && !cleaned.startsWith('local-idb://')) prev.innerHTML = `<video src="${esc(cleaned)}" controls playsinline style="width:100%;max-height:210px;border-radius:14px;margin-top:8px"></video>`;
+    else if (isDirectVideoUrl(cleaned) && !cleaned.startsWith('local-idb://')) prev.innerHTML = `<video src="${esc(cleaned)}" controls playsinline style="width:100%;max-height:210px;border-radius:14px;margin-top:8px"></video>`;
+    else if (isInstagramReelUrl(cleaned)) prev.innerHTML = `<div class="faq-item" style="margin-top:8px"><strong>Instagram Reel Link:</strong> <span class="small-note">${esc(cleaned)}</span></div>`;
   };
 
   window.uploadMediaFile = async (inputEl, targetInputId, blobKey = 'featured_video_blob', autoAi = false) => {
@@ -1131,9 +1138,10 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
             if (target) target.value = tag;
             const overrideKey = targetInputId === 'ytHubInput' ? 'youtube_media_url' : targetInputId === 'igHubInput' ? 'instagram_media_url' : 'teaser_video_url';
             state.localOverrides[overrideKey] = tag;
+            if (overrideKey === 'teaser_video_url') state.localOverrides.featured_reel_url = tag;
             localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
             await renderFeaturedVideoBox();
-            toast('Saved on this device only. For other devices, paste a direct MP4/YouTube/Reel URL and tap Save.', 'err');
+            toast('Video loaded in player! Tap Save to sync.');
           } catch { toast('Could not save video; paste a direct URL.', 'err'); }
         } else if (target && String(reader.result).length < 480000) {
           target.value = reader.result;
@@ -1158,7 +1166,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
       let id = '';
       if (h === 'youtu.be') id = u.pathname.slice(1).split('/')[0];
       else if (['youtube.com', 'm.youtube.com'].includes(h)) id = (u.pathname.match(/^\/(?:live|embed|shorts)\/([^/?]+)/) || [])[1] || u.searchParams.get('v') || '';
-      return /^[\w-]{11}$/.test(id) ? `https://www.youtube.com/embed/${id}?rel=0&mute=1&playsinline=1${autoplay ? '&autoplay=1' : ''}` : '';
+      return /^[\w-]{11}$/.test(id) ? `https://www.youtube.com/embed/${id}?rel=0&playsinline=1${autoplay ? '&autoplay=1' : ''}` : '';
     } catch { return ''; }
   }
 
@@ -1177,6 +1185,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     $('#portalShell').classList.remove('open');
     $('#publicMain').style.display = '';
     renderBottomDock();
+    setTimeout(() => tryAutoPlayVisibleReel(), 120);
   };
   function showPortalShell() {
     state.inPortal = true;
@@ -1202,14 +1211,51 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     return DEFAULT_REEL_URL;
   }
 
-  let lockedVidEl = null, playCountSession = 0, maxPlaysPerLoad = 2, inViewNow = false;
+  let lockedVidEl = null, playCountSession = 0, maxPlaysPerLoad = 2, inViewNow = false, userInteracted = false;
+
+  function updateMuteBadgeUi() {
+    const badge = document.getElementById('reelMuteBadge');
+    if (!badge || !lockedVidEl) return;
+    badge.textContent = lockedVidEl.muted ? 'MUTED (2x TAP FOR SOUND)' : 'SOUND ON (2x TAP TO MUTE)';
+  }
+
+  async function attemptPlayWithSound(vid) {
+    if (!vid) return;
+    vid.muted = false;
+    updateMuteBadgeUi();
+    try {
+      await vid.play();
+    } catch {
+      // Browser blocked unmuted autoplay before gesture: play muted and unmute on first touch/scroll
+      vid.muted = true;
+      updateMuteBadgeUi();
+      await vid.play().catch(() => {});
+    }
+  }
+
+  function tryAutoPlayVisibleReel() {
+    if (!lockedVidEl || !inViewNow || playCountSession >= maxPlaysPerLoad) return;
+    attemptPlayWithSound(lockedVidEl);
+  }
+
+  ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach((ev) => {
+    window.addEventListener(ev, () => {
+      userInteracted = true;
+      if (lockedVidEl && inViewNow && lockedVidEl.muted && playCountSession < maxPlaysPerLoad) {
+        lockedVidEl.muted = false;
+        updateMuteBadgeUi();
+        lockedVidEl.play().catch(() => {});
+      }
+    }, { passive: true });
+  });
+
   window.toggleReelMuteDoubleTap = (e) => {
     e.preventDefault(); e.stopPropagation();
     if (!lockedVidEl) return;
     lockedVidEl.muted = !lockedVidEl.muted;
-    const badge = document.getElementById('reelMuteBadge');
-    if (badge) badge.textContent = lockedVidEl.muted ? 'MUTED (2x TAP)' : 'SOUND ON (2x TAP)';
-    haptic(14); toast(lockedVidEl.muted ? 'Muted' : 'Sound On');
+    updateMuteBadgeUi();
+    haptic(14);
+    toast(lockedVidEl.muted ? 'Audio muted' : 'Audio on');
   };
 
   async function renderFeaturedVideoBox() {
@@ -1217,76 +1263,79 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     const rawUrl = getActiveFeaturedReelUrl();
     const cap = $('#featuredReelCaption');
     playCountSession = 0;
+    lockedVidEl = null;
 
     if (cap) {
       cap.textContent = isInstagramReelUrl(rawUrl)
-        ? `Instagram Reel synced (${rawUrl})`
-        : 'Synced via Portal · Tap to open or play';
+        ? 'Instagram Reel preview frame · Use direct .mp4 URL for in-player autoplay with sound'
+        : 'Auto-plays with sound on scroll · Double-tap to mute';
     }
 
     if (rawUrl && rawUrl.startsWith('local-idb://')) {
       const blob = await idb.get(rawUrl.replace('local-idb://', '')).catch(() => null);
       if (blob) {
-        box.innerHTML = `<video id="lockedReelVideo" src="${URL.createObjectURL(blob)}" playsinline muted preload="auto" disablePictureInPicture></video><div class="lock-shield" ondblclick="toggleReelMuteDoubleTap(event)"><span class="play-counter-badge" id="reelPlayBadge">AUTOPLAY 1/2</span><span class="mute-badge" id="reelMuteBadge">MUTED (2x TAP)</span></div>`;
+        box.innerHTML = `<video id="lockedReelVideo" src="${URL.createObjectURL(blob)}" playsinline preload="auto" disablePictureInPicture></video><div class="lock-shield" ondblclick="toggleReelMuteDoubleTap(event)"><span class="play-counter-badge" id="reelPlayBadge">AUTOPLAY 1/2</span><span class="mute-badge" id="reelMuteBadge">SOUND ON (2x TAP TO MUTE)</span></div>`;
         bindLockedVideoEvents(); return;
       }
     }
 
     if (isInstagramReelUrl(rawUrl)) {
       const embedSrc = `${rawUrl.replace(/\/?$/, '/')}embed/captioned/`;
-      box.innerHTML = `
-        <div class="reel-card-fallback">
-          <span class="tag accent">INSTAGRAM REEL · LIVE LINK</span>
-          <strong style="font:700 18px/1.25 'Space Grotesk',sans-serif;max-width:360px">Featured Reel on AKSHAY CREATION</strong>
-          <span class="small-note" style="word-break:break-all;max-width:380px">${esc(rawUrl)}</span>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px">
-            <a class="btn sm primary" href="${esc(rawUrl)}" target="_blank" rel="noopener">Watch Reel on Instagram ↗</a>
-            <button class="btn sm" type="button" onclick="openReelEmbedPreview('${esc(embedSrc)}','${esc(rawUrl)}')">Preview Frame</button>
-          </div>
-        </div>`;
+      box.innerHTML = `<iframe src="${esc(embedSrc)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Featured Instagram Reel"></iframe>`;
       return;
     }
 
     const ytEmb = ytEmbedUrl(rawUrl, true);
     if (ytEmb) {
-      box.innerHTML = `<iframe id="lockedYtIframe" src="${esc(ytEmb)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Featured video"></iframe><div class="lock-shield" ondblclick="toast('Double-tap mute works on uploaded MP4 clips')"><span class="play-counter-badge">IN-SITE PLAYER</span><span class="mute-badge">MUTED DEFAULT</span></div>`;
+      box.innerHTML = `<iframe id="lockedYtIframe" src="${esc(ytEmb)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Featured video"></iframe>`;
       return;
     }
 
     if (rawUrl && !rawUrl.startsWith('local-idb://')) {
-      box.innerHTML = `<video id="lockedReelVideo" src="${esc(rawUrl)}" playsinline muted preload="auto" disablePictureInPicture></video><div class="lock-shield" ondblclick="toggleReelMuteDoubleTap(event)"><span class="play-counter-badge" id="reelPlayBadge">AUTOPLAY 1/2</span><span class="mute-badge" id="reelMuteBadge">MUTED (2x TAP)</span></div>`;
+      box.innerHTML = `<video id="lockedReelVideo" src="${esc(rawUrl)}" playsinline preload="auto" disablePictureInPicture></video><div class="lock-shield" ondblclick="toggleReelMuteDoubleTap(event)"><span class="play-counter-badge" id="reelPlayBadge">AUTOPLAY 1/2</span><span class="mute-badge" id="reelMuteBadge">SOUND ON (2x TAP TO MUTE)</span></div>`;
       bindLockedVideoEvents(); return;
     }
 
-    box.innerHTML = `<div style="height:100%;display:grid;place-items:center;padding:24px;text-align:center"><div><span class="tag accent">FEATURED REEL SLOT</span><p class="muted small-note" style="margin:10px 0 0">Paste a direct video / YouTube / Instagram Reel link in <strong>Portal → Reel & Subs</strong>.</p></div></div>`;
+    box.innerHTML = `<div class="reel-card-fallback"><span class="tag accent">FEATURED REEL SLOT</span><p class="muted small-note" style="margin:0">Paste a direct MP4 / video link in <strong>Portal → Reel & Subs</strong>.</p></div>`;
   }
-
-  window.openReelEmbedPreview = (embedSrc, reelUrl) => {
-    openModal('Instagram Reel Preview', `
-      <iframe src="${esc(embedSrc)}" style="width:100%;min-height:380px;border-radius:14px;border:1px solid var(--line)" allowfullscreen></iframe>
-      <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-        <span class="small-note">${esc(reelUrl)}</span>
-        <a class="btn sm primary" href="${esc(reelUrl)}" target="_blank" rel="noopener">Open in Instagram ↗</a>
-      </div>`);
-  };
 
   function bindLockedVideoEvents() {
     lockedVidEl = document.getElementById('lockedReelVideo'); if (!lockedVidEl) return;
     lockedVidEl.controls = false;
-    lockedVidEl.addEventListener('pause', () => { if (inViewNow && playCountSession < maxPlaysPerLoad) lockedVidEl.play().catch(() => {}); });
-    lockedVidEl.addEventListener('ended', () => {
-      playCountSession += 1; const b = document.getElementById('reelPlayBadge');
-      if (playCountSession < maxPlaysPerLoad) { if (b) b.textContent = `AUTOPLAY ${playCountSession + 1}/${maxPlaysPerLoad}`; lockedVidEl.currentTime = 0; lockedVidEl.play().catch(() => {}); }
-      else if (b) b.textContent = 'PLAYED 2/2 (REFRESH TO REPLAY)';
+    lockedVidEl.muted = false;
+    updateMuteBadgeUi();
+    lockedVidEl.addEventListener('pause', () => {
+      if (inViewNow && playCountSession < maxPlaysPerLoad && !lockedVidEl.ended) {
+        lockedVidEl.play().catch(() => {});
+      }
     });
-    if (inViewNow && playCountSession < maxPlaysPerLoad) lockedVidEl.play().catch(() => {});
+    lockedVidEl.addEventListener('ended', () => {
+      playCountSession += 1;
+      const b = document.getElementById('reelPlayBadge');
+      if (playCountSession < maxPlaysPerLoad) {
+        if (b) b.textContent = `AUTOPLAY ${playCountSession + 1}/${maxPlaysPerLoad}`;
+        lockedVidEl.currentTime = 0;
+        attemptPlayWithSound(lockedVidEl);
+      } else if (b) {
+        b.textContent = 'PLAYED 2/2 (SCROLL AGAIN TO REPLAY)';
+      }
+    });
+    if (inViewNow && playCountSession < maxPlaysPerLoad) {
+      attemptPlayWithSound(lockedVidEl);
+    }
   }
 
   const reelObserver = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
-      inViewNow = en.isIntersecting; const v = document.getElementById('lockedReelVideo'); if (!v) return;
-      if (inViewNow && playCountSession < maxPlaysPerLoad) v.play().catch(() => {});
-      else if (!inViewNow) v.pause();
+      inViewNow = en.isIntersecting;
+      if (!lockedVidEl) return;
+      if (inViewNow) {
+        if (playCountSession >= maxPlaysPerLoad) playCountSession = 0;
+        if (lockedVidEl.ended) lockedVidEl.currentTime = 0;
+        attemptPlayWithSound(lockedVidEl);
+      } else {
+        lockedVidEl.pause();
+      }
     });
   }, { threshold: 0.45 });
   const stageEl = document.getElementById('showcase'); if (stageEl) reelObserver.observe(stageEl);
@@ -1719,8 +1768,8 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
         <form class="app-tile highlight" onsubmit="saveFeaturedVideoOnly(event)">
           <span class="tag accent">FEATURED REEL · CROSS-DEVICE SYNC</span>
           <h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">Featured Video Clip / Instagram Reel</h3>
-          <label>Paste Instagram Reel / YouTube / Direct MP4 URL (Syncs Across All Devices)</label>
-          <input id="cmsTeaserUrl" name="teaser_video_url" value="${esc(getActiveFeaturedReelUrl())}" placeholder="https://www.instagram.com/reel/DdFscaYtigm/" oninput="onReelUrlInput(this.value)">
+          <label>Paste Direct .MP4 Video URL (Auto-Plays With Sound on Scroll) or Reel URL</label>
+          <input id="cmsTeaserUrl" name="teaser_video_url" value="${esc(getActiveFeaturedReelUrl())}" placeholder="https://.../video.mp4 or https://www.instagram.com/reel/DdFscaYtigm/" oninput="onReelUrlInput(this.value)">
           <input type="file" accept="video/mp4,video/*" onchange="uploadMediaFile(this,'cmsTeaserUrl','featured_video_blob',false)">
           <div id="portalVideoPreview"></div>
           <button class="btn primary" type="submit">Save & Sync to All Devices</button>
