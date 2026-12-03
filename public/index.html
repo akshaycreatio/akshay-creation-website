@@ -1,578 +1,294 @@
 <!doctype html>
-<html lang="en" data-world-theme="noto-waterfall">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#120E1D">
+<meta name="theme-color" content="#05070D">
 <meta name="description" content="AKSHAY CREATION — Create Connect Grow. Creator hub from Kerala, India.">
 <title>AKSHAY CREATION — Create Connect Grow</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
-/* =========================================================
-   4 COMPLETE CONTINUOUS-SCROLL WORLDS (COLORS + FONTS + ART)
-   ========================================================= */
-
-/* WORLD 1: NOTO SUNSET & WATERFALL (Matching Your Reference Video) */
-:root,[data-world-theme="noto-waterfall"]{
-  --bg:#100C1C;
-  --surface:rgba(24, 19, 42, 0.84);
-  --surface-2:rgba(37, 29, 64, 0.92);
+:root{
+  --bg:#05070D;
+  --surface:#0D121F;
+  --surface-2:#141C2E;
   --text:#FFFFFF;
-  --silver:#E2DDF5;
-  --muted:#A79EC7;
-  --c1:#FF9E44; /* Golden Sunset Peak */
-  --c2:#38BDF8; /* Cascade Waterfall Cyan */
-  --c3:#A855F7; /* Twilight Horizon Violet */
-  --c4:#34D399; /* Forest Glade Emerald */
-  --accent:var(--c1);
-  --accent-2:var(--c2);
-  --accent-3:var(--c3);
-  --accent-ink:#140B04;
-  --font-display:'Outfit',sans-serif;
-  --font-body:'Plus Jakarta Sans',sans-serif;
-  --line:rgba(255,255,255,.14);
-  --line-accent:rgba(255,158,68,.5);
+  --silver:#C8D3E6;
+  --muted:#8595B2;
+  --accent:#D4FF24;
+  --accent-2:#A3E635;
+  --accent-3:#38BDF8;
+  --accent-ink:#050802;
+  --line:rgba(255,255,255,.11);
+  --line-accent:rgba(212,255,36,.42);
   --ok:#34D399;
   --err:#F87171;
+  --max:1200px;
+  --radius:20px;
 }
 
-/* WORLD 2: MIST PINE & MOUNTAIN LAKE */
-[data-world-theme="mist-pine-lake"]{
-  --bg:#070A09;
-  --surface:rgba(15, 21, 19, 0.86);
-  --surface-2:rgba(23, 33, 30, 0.92);
-  --text:#F8FAFC;
-  --silver:#CBD5E1;
-  --muted:#8B9D96;
-  --c1:#A3E635;
-  --c2:#34D399;
-  --c3:#94A3B8;
-  --c4:#FBBF24;
-  --accent:var(--c1);
-  --accent-2:var(--c2);
-  --accent-3:var(--c3);
-  --accent-ink:#060A03;
-  --font-display:'Syne',sans-serif;
-  --font-body:'Plus Jakarta Sans',sans-serif;
-  --line:rgba(255,255,255,.12);
-  --line-accent:rgba(163,230,53,.46);
-  --ok:#34D399;
-  --err:#F87171;
-}
-
-/* WORLD 3: 3D CREATOR STUDIO (CRIMSON & GOLD) */
-[data-world-theme="creator-3d-studio"]{
-  --bg:#0A0507;
-  --surface:rgba(22, 11, 14, 0.86);
-  --surface-2:rgba(36, 17, 23, 0.92);
-  --text:#FFFFFF;
-  --silver:#E2D4D8;
-  --muted:#A68B93;
-  --c1:#E11D48;
-  --c2:#FACC15;
-  --c3:#38BDF8;
-  --c4:#FB7185;
-  --accent:var(--c1);
-  --accent-2:var(--c2);
-  --accent-3:var(--c3);
-  --accent-ink:#FFFFFF;
-  --font-display:'Outfit',sans-serif;
-  --font-body:'Outfit',sans-serif;
-  --line:rgba(255,255,255,.12);
-  --line-accent:rgba(225,29,72,.52);
-  --ok:#34D399;
-  --err:#F87171;
-}
-
-/* WORLD 4: TOKYO NEON & GRAFFITI NIGHT */
-[data-world-theme="tokyo-neon-street"]{
-  --bg:#070510;
-  --surface:rgba(17, 13, 36, 0.86);
-  --surface-2:rgba(27, 21, 56, 0.92);
-  --text:#FDF4FF;
-  --silver:#E9D5FF;
-  --muted:#A78BFA;
-  --c1:#EC4899;
-  --c2:#F59E0B;
-  --c3:#00F5D4;
-  --c4:#8B5CF6;
-  --accent:var(--c1);
-  --accent-2:var(--c2);
-  --accent-3:var(--c3);
-  --accent-ink:#FFFFFF;
-  --font-display:'Space Grotesk',sans-serif;
-  --font-body:'Plus Jakarta Sans',sans-serif;
-  --line:rgba(236,72,153,.18);
-  --line-accent:rgba(236,72,153,.52);
-  --ok:#34D399;
-  --err:#F87171;
-}
-
-:root{--max:1200px;--radius:22px}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:86px}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{
   margin:0;
-  background:var(--bg);
+  background:
+    radial-gradient(65% 45% at 85% 8%, rgba(212,255,36,.08), transparent 65%),
+    radial-gradient(60% 45% at 15% 85%, rgba(56,189,248,.06), transparent 65%),
+    var(--bg);
   color:var(--text);
-  font:400 15px/1.68 var(--font-body);
+  font:400 15px/1.65 'Plus Jakarta Sans',sans-serif;
   overflow-x:hidden;
-  transition:background-color .45s ease,color .45s ease;
   -webkit-font-smoothing:antialiased;
   padding-bottom:84px;
 }
 
-/* =========================================================
-   CONTINUOUS ILLUSTRATED SCROLL STORY PANORAMA (LIKE VIDEO)
-   Top: Golden Mountain Peak & Birds -> Mid: Glowing Waterfall -> Bottom: Deep Forest Glade
-   ========================================================= */
-.panorama-stage{
-  position:fixed;inset:0;pointer-events:none;z-index:-3;overflow:hidden;
-  background:linear-gradient(180deg,
-    color-mix(in srgb, var(--c1) 24%, var(--bg)) 0%,
-    color-mix(in srgb, var(--c3) 22%, var(--bg)) 42%,
-    color-mix(in srgb, var(--c2) 20%, var(--bg)) 74%,
-    #060913 100%);
+/* Subtle Tree & Falling Leaves Canvas Layer */
+.tree-backdrop{
+  position:fixed;top:64px;right:-24px;width:min(460px,74vw);height:auto;
+  pointer-events:none;z-index:-2;opacity:.34;
+  transform:translate3d(0, calc(var(--scroll-p, 0) * -40px), 0);
 }
-.panorama-svg{
-  position:absolute;left:0;top:0;width:100%;height:260vh;
-  transform:translate3d(0, calc(var(--scroll-p, 0) * -155vh), 0);
-  will-change:transform;
-}
-.waterfall-stream{
-  stroke-dasharray:18 14;
-  animation:cascadeFlow 1.4s linear infinite;
-}
-@keyframes cascadeFlow{to{stroke-dashoffset:-64}}
-.birds-glide{
-  animation:birdsDrift 14s ease-in-out infinite alternate;
-}
-@keyframes birdsDrift{0%{transform:translateX(-18px)}100%{transform:translateX(26px)}}
+.fx-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
 
-.fx-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2}
-
-/* =========================================================
-   CINEMATIC MOVIE JOURNEY OVERLAY (0 -> 158K+ -> 200K -> 500K -> 1M)
-   ========================================================= */
-.journey-cinema-overlay{
-  position:fixed;inset:0;z-index:880;display:none;overflow-y:auto;
-  background:radial-gradient(circle at 50% 25%, color-mix(in srgb, var(--c1) 26%, #05060B), #020306 85%);
-  backdrop-filter:blur(24px);
-}
-.journey-cinema-overlay.open{display:block;animation:fadeFast .32s ease}
-@keyframes fadeFast{from{opacity:0}to{opacity:1}}
-
-.cinema-hud{
-  position:sticky;top:0;z-index:20;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  padding:14px 18px;background:rgba(6,8,14,.88);backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--line-accent);
-}
-.cinema-stage-screen{
-  min-height:82vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;padding:34px 20px;position:relative;
-}
-.cinema-sub-counter{
-  font:800 clamp(44px,10vw,96px)/.95 var(--font-display);
-  letter-spacing:-.04em;margin:10px 0;
-  background:linear-gradient(120deg,#FFFFFF 15%,var(--c1) 55%,var(--c2) 95%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.cinema-dialogue{
-  font:800 clamp(22px,4.2vw,42px)/1.12 var(--font-display);
-  text-transform:uppercase;letter-spacing:-.02em;max-width:820px;margin:12px auto;
-}
-.cinema-progress-bar{
-  width:min(520px,88vw);height:5px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin:18px auto 0;
-}
-.cinema-progress-fill{
-  height:100%;width:0%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));transition:width .25s linear;
-}
-.journey-chapters-scroll{
-  max-width:820px;margin:0 auto;padding:12px 18px 96px;
-}
-.journey-node{
-  border-radius:24px;padding:24px;margin-bottom:18px;
-  background:rgba(16,18,28,.86);border:1px solid var(--line-accent);
-  box-shadow:0 20px 60px rgba(0,0,0,.55);
-}
-
-/* Studio Unlock Overlay */
+/* Premium Studio Login Transition */
 .studio-unlock-overlay{
   position:fixed;inset:0;z-index:850;display:none;align-items:center;justify-content:center;
-  background:radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--c1) 24%, var(--bg)), var(--bg) 82%);
-  backdrop-filter:blur(16px);
+  background:rgba(5,7,13,.88);backdrop-filter:blur(16px);
 }
-.studio-unlock-overlay.show{display:flex;animation:fadeFast .28s ease}
+.studio-unlock-overlay.show{display:flex;animation:fadeFast .25s ease}
+@keyframes fadeFast{from{opacity:0}to{opacity:1}}
 .unlock-card{
-  text-align:center;padding:30px 24px;border-radius:28px;max-width:410px;width:90%;
-  background:var(--surface-2);border:1px solid var(--line-accent);
-  box-shadow:0 28px 80px rgba(0,0,0,.6);
-  animation:popIn .38s cubic-bezier(.22,1,.36,1);
+  text-align:center;padding:28px 24px;border-radius:24px;max-width:380px;width:90%;
+  background:var(--surface);border:1px solid var(--line-accent);
+  box-shadow:0 24px 70px rgba(0,0,0,.65);
+  animation:popIn .32s cubic-bezier(.22,1,.36,1);
 }
-@keyframes popIn{0%{transform:scale(.9) translateY(14px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes popIn{0%{transform:scale(.94) translateY(10px);opacity:0}100%{transform:none;opacity:1}}
 
-.reveal-block{opacity:0;transform:translateY(18px);transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1)}
+.reveal-block{opacity:0;transform:translateY(14px);transition:opacity .48s ease,transform .48s ease}
 .reveal-block.in{opacity:1;transform:none}
-
-.spotlight-card{position:relative;overflow:hidden}
-.spotlight-card::after{
-  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
-  background:radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 15%, transparent), transparent 70%);
-  opacity:0;transition:opacity .25s ease;
-}
-.spotlight-card:hover::after{opacity:1}
-
-.graffiti-badge{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:6px 14px;border-radius:999px;
-  font:800 11px/1 var(--font-display);letter-spacing:.16em;text-transform:uppercase;
-  background:linear-gradient(120deg,color-mix(in srgb, var(--c1) 25%, var(--surface-2)),color-mix(in srgb, var(--c2) 20%, var(--surface)));
-  border:1.5px solid var(--line-accent);color:var(--accent);
-}
 
 a{color:inherit;text-decoration:none}
 img,video,iframe{max-width:100%;display:block}
 button,input,select,textarea{font:inherit;color:var(--text)}
 .wrap{width:min(var(--max),calc(100% - 36px));margin:0 auto}
 
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 11px/1 var(--font-display);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
-.eyebrow::before{content:"";width:18px;height:1px;background:var(--accent)}
-.serif-italic{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;color:var(--accent-2)}
-.accent-grad{background:linear-gradient(115deg,var(--text) 12%,var(--c1) 52%,var(--c2) 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 11px/1 'Space Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.eyebrow::before{content:"";width:16px;height:1px;background:var(--accent)}
+.serif-italic{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;color:var(--accent)}
 .muted{color:var(--silver)}
 .small-note{font-size:12px;color:var(--muted)}
-.tag{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.04em;border:1px solid var(--line);background:var(--surface-2);color:var(--silver)}
-.tag.accent{border-color:var(--line-accent);background:color-mix(in srgb, var(--accent) 16%, transparent);color:var(--accent)}
-.tag.sakura{border-color:color-mix(in srgb, var(--c1) 45%, transparent);background:color-mix(in srgb, var(--c1) 15%, transparent);color:var(--c1)}
-.tag.live{border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.14);color:var(--ok)}
-.live-pulse{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);animation:pulseDot 1.8s infinite}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid var(--line);background:var(--surface-2);color:var(--silver)}
+.tag.accent{border-color:var(--line-accent);background:rgba(212,255,36,.12);color:var(--accent)}
+.tag.live{border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.14);color:var(--ok)}
+.live-pulse{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulseDot 1.8s infinite}
 @keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.35}}
 
 .btn,.mag-icon{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:11px 19px;border-radius:999px;border:1px solid var(--line);
-  background:var(--surface);backdrop-filter:blur(12px);color:var(--text);font-size:13px;font-weight:600;
-  cursor:pointer;transition:transform .2s cubic-bezier(.34,1.56,.64,1),border-color .2s ease,background .2s ease;
+  padding:10px 18px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--text);font-size:13px;font-weight:600;
+  cursor:pointer;transition:transform .18s ease,border-color .18s ease,background .18s ease;
 }
-.btn:hover,.mag-icon:hover{border-color:var(--line-accent);background:var(--surface-2);transform:translateY(-2px)}
-.btn:active,.mag-icon:active{transform:scale(.96)}
+.btn:hover,.mag-icon:hover{border-color:var(--line-accent);background:var(--surface-2);transform:translateY(-1px)}
+.btn:active,.mag-icon:active{transform:scale(.97)}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border:0}
-.btn.sm{padding:8px 14px;font-size:12px}
+.btn.sm{padding:7px 13px;font-size:12px}
 .btn.danger{border-color:rgba(248,113,113,.4);color:var(--err)}
-.mag-icon{width:38px;height:38px;padding:0;font-size:13px}
+.mag-icon{width:36px;height:36px;padding:0;font-size:13px}
 
-.announcement{display:none;background:linear-gradient(90deg,color-mix(in srgb, var(--c1) 20%, var(--surface)),color-mix(in srgb, var(--c2) 18%, var(--surface)));border-bottom:1px solid var(--line-accent);padding:8px 16px;text-align:center;font-size:12px;font-weight:600;color:var(--accent)}
+.announcement{display:none;background:rgba(212,255,36,.1);border-bottom:1px solid var(--line-accent);padding:8px 16px;text-align:center;font-size:12px;font-weight:600;color:var(--accent)}
 .announcement.show{display:block}
 
-.nav{position:sticky;top:0;z-index:120;background:color-mix(in srgb, var(--bg) 78%, transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.nav-in{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.brand{display:flex;align-items:center;gap:11px;font:700 15px/1 var(--font-display);letter-spacing:.09em;white-space:nowrap}
-.brand-logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,color-mix(in srgb, var(--c1) 24%, var(--surface)),var(--surface-2));border:1px solid var(--line-accent)}
-.nav-links{display:flex;align-items:center;gap:15px;font-size:12px;font-weight:500;color:var(--silver);flex-wrap:wrap}
+.nav{position:sticky;top:0;z-index:120;background:rgba(5,7,13,.84);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav-in{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font:700 15px/1 'Space Grotesk',sans-serif;letter-spacing:.08em;white-space:nowrap}
+.brand-logo{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-accent)}
+.nav-links{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:500;color:var(--silver);flex-wrap:wrap}
 .nav-links a:hover{color:var(--accent)}
 .nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .kbd-hint{padding:3px 7px;border-radius:6px;border:1px solid var(--line);font-size:10px;color:var(--muted)}
 .burger{display:none;width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:var(--surface);font-size:18px;cursor:pointer}
-.drawer{display:none;padding:16px 20px 22px;background:var(--surface-2);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-.drawer.open{display:grid;gap:11px}
+.drawer{display:none;padding:16px 20px 22px;background:var(--surface);border-bottom:1px solid var(--line)}
+.drawer.open{display:grid;gap:10px}
 
-.hero{padding:46px 0 64px;min-height:84vh;display:flex;align-items:center}
-.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:34px;align-items:center}
-.hero h1{font:800 clamp(40px,6.4vw,76px)/.96 var(--font-display);letter-spacing:-.04em;margin:14px 0 12px}
-.hero-tagline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(24px,3vw,34px);color:var(--accent);margin:0 0 12px;line-height:1.15}
-.hero-sub{max-width:560px;color:var(--silver);font-size:15.5px;margin:0}
-.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.hero-socials{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;font-size:12px;color:var(--silver)}
-.hero-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px;max-width:560px}
-.kpi-box{padding:14px;border-radius:16px;background:var(--surface);backdrop-filter:blur(14px);border:1px solid var(--line);transition:transform .24s ease,border-color .24s ease}
-.kpi-box:hover{transform:translateY(-2px);border-color:var(--line-accent)}
-.kpi-box b{display:block;font:700 20px/1.1 var(--font-display)}
+/* Hero Section */
+.hero{padding:42px 0 54px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+.hero h1{font:700 clamp(36px,5.6vw,64px)/1.02 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:12px 0 10px}
+.hero-tagline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(22px,2.6vw,30px);color:var(--accent);margin:0 0 10px}
+.hero-sub{max-width:540px;color:var(--silver);font-size:15px;margin:0}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.hero-socials{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;font-size:12px;color:var(--silver)}
+.hero-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px;max-width:540px}
+.kpi-box{padding:13px;border-radius:15px;background:var(--surface);border:1px solid var(--line)}
+.kpi-box b{display:block;font:700 19px/1.1 'Space Grotesk',sans-serif}
 .kpi-box span{display:block;font-size:11px;color:var(--muted);margin-top:4px}
 
-.studio-3d-wrap{perspective:1100px;width:100%;max-width:440px;margin:0 auto}
-.studio-3d-card{border-radius:26px;padding:22px;background:radial-gradient(circle at 88% 12%, color-mix(in srgb, var(--c1) 24%, transparent), transparent 52%),radial-gradient(circle at 12% 88%, color-mix(in srgb, var(--c2) 20%, transparent), transparent 55%),var(--surface);backdrop-filter:blur(18px);border:1px solid var(--line-accent);box-shadow:0 24px 60px rgba(0,0,0,.45);transform-style:preserve-3d;transition:transform .18s ease-out}
-.studio-3d-inner{transform:translateZ(18px)}
-.studio-mini-bars{display:flex;align-items:flex-end;gap:8px;height:66px;padding:10px;border-radius:14px;background:rgba(0,0,0,.32);border:1px solid var(--line);margin:14px 0}
-.studio-mini-bars span{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--c1),var(--c2),var(--c3))}
+.studio-card{border-radius:24px;padding:22px;background:var(--surface);border:1px solid var(--line-accent);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.studio-mini-bars{display:flex;align-items:flex-end;gap:8px;height:62px;padding:10px;border-radius:13px;background:var(--bg);border:1px solid var(--line);margin:14px 0}
+.studio-mini-bars span{flex:1;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--accent),var(--accent-3))}
 
-.showcase-stage{border-radius:26px;padding:22px;background:var(--surface);backdrop-filter:blur(16px);border:1px solid var(--line)}
+/* Showcase & Sections */
+.showcase-stage{border-radius:24px;padding:22px;background:var(--surface);border:1px solid var(--line)}
 .showcase-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center}
-.locked-video-box{border-radius:18px;overflow:hidden;border:1px solid var(--line-accent);background:#05070e;aspect-ratio:16/9;position:relative;user-select:none}
+.locked-video-box{border-radius:16px;overflow:hidden;border:1px solid var(--line-accent);background:#05070e;aspect-ratio:16/9;position:relative;user-select:none}
 .locked-video-box video,.locked-video-box iframe{width:100%;height:100%;object-fit:cover;border:0}
 .lock-shield{position:absolute;inset:0;z-index:3;cursor:pointer;display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;background:linear-gradient(to top, rgba(0,0,0,.55), transparent 45%)}
-.mute-badge{padding:5px 11px;border-radius:999px;background:rgba(6,8,17,.82);border:1px solid var(--line-accent);color:var(--accent);font:700 11px/1 var(--font-display);letter-spacing:.08em}
-.play-counter-badge{padding:5px 11px;border-radius:999px;background:rgba(6,8,17,.82);border:1px solid var(--line);color:var(--silver);font:600 11px/1 var(--font-display)}
+.mute-badge{padding:5px 11px;border-radius:999px;background:rgba(6,8,17,.84);border:1px solid var(--line-accent);color:var(--accent);font:700 11px/1 'Space Grotesk',sans-serif}
+.play-counter-badge{padding:5px 11px;border-radius:999px;background:rgba(6,8,17,.84);border:1px solid var(--line);color:var(--silver);font:600 11px/1 'Space Grotesk',sans-serif}
 
 .pulse-line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
-.pulse-tile{padding:14px;border-radius:16px;background:rgba(0,0,0,.28);border:1px solid var(--line)}
+.pulse-tile{padding:13px;border-radius:15px;background:var(--bg);border:1px solid var(--line)}
 
-.marquee-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface);backdrop-filter:blur(12px);overflow:hidden;padding:13px 0}
-.marquee-track{display:flex;gap:34px;white-space:nowrap;width:max-content;animation:marquee 24s linear infinite;font:600 12px/1 var(--font-display);letter-spacing:.2em;text-transform:uppercase;color:var(--silver)}
+.marquee-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface);overflow:hidden;padding:12px 0}
+.marquee-track{display:flex;gap:32px;white-space:nowrap;width:max-content;animation:marquee 24s linear infinite;font:600 12px/1 'Space Grotesk',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--silver)}
 .marquee-track span strong{color:var(--accent)}
 @keyframes marquee{to{transform:translateX(-50%)}}
 
-.sec{padding:68px 0;border-top:1px solid var(--line)}
-.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:26px}
-.sec-head h2{font:700 clamp(28px,4.2vw,48px)/1.08 var(--font-display);letter-spacing:-.035em;margin:10px 0 8px}
-.sec-head p{max-width:600px;color:var(--silver);margin:0}
+.sec{padding:58px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}
+.sec-head h2{font:700 clamp(26px,3.8vw,42px)/1.1 'Space Grotesk',sans-serif;letter-spacing:-.03em;margin:8px 0 6px}
+.sec-head p{max-width:580px;color:var(--silver);margin:0}
 
-.gear-map{position:relative;border-radius:22px;padding:20px;background:var(--surface);backdrop-filter:blur(14px);border:1px solid var(--line-accent);display:grid;gap:14px}
+.gear-map{border-radius:20px;padding:18px;background:var(--surface);border:1px solid var(--line);display:grid;gap:12px}
 .hotspot-row{display:flex;flex-wrap:wrap;gap:8px}
-.hotspot-pin{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.3);border:1px solid var(--line-accent);font-size:12px;font-weight:600;cursor:pointer}
-.hotspot-pin.active{background:var(--accent);color:var(--accent-ink)}
-.hotspot-detail{padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.28);border:1px solid var(--line)}
+.hotspot-pin{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:12px;font-weight:600;cursor:pointer}
+.hotspot-pin.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.hotspot-detail{padding:13px 15px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
 
-.h-gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:none}
+.h-gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:none}
 .h-gallery::-webkit-scrollbar{display:none}
-.h-slide{flex:0 0 min(320px,82vw);scroll-snap-align:start;background:var(--surface);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.h-slide{flex:0 0 min(310px,82vw);scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:15px}
 
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;backdrop-filter:blur(16px);transition:border-color .22s ease}
-.card:hover{border-color:var(--line-accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
 .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 
-.media-thumb{border-radius:14px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line);margin-bottom:14px;position:relative}
+.media-thumb{border-radius:13px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line);margin-bottom:12px;position:relative}
 .media-thumb.ratio-16-9{aspect-ratio:16/9}
 .media-thumb.ratio-9-16{aspect-ratio:9/16;max-height:360px;margin-inline:auto}
 .media-thumb.ratio-1-1{aspect-ratio:1/1}
 .media-thumb img,.media-thumb video,.media-thumb iframe{width:100%;height:100%;object-fit:cover;border:0}
-.media-thumb video.hover-vid{position:absolute;inset:0;opacity:0;transition:opacity .25s ease}
+.media-thumb video.hover-vid{position:absolute;inset:0;opacity:0;transition:opacity .22s ease}
 .media-thumb:hover video.hover-vid{opacity:1}
 
-.poll-card-box{padding:16px;border:1px solid var(--line);border-radius:18px;margin-bottom:14px;background:rgba(0,0,0,.26)}
-.poll-top-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
-.poll-like-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line-accent);background:var(--surface);font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0}
-.poll-like-btn.liked{background:color-mix(in srgb, var(--c1) 22%, var(--surface));border-color:var(--c1);color:var(--c1)}
+.poll-card-box{padding:15px;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;background:var(--bg)}
+.poll-top-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+.poll-like-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:12px;font-weight:700;cursor:pointer}
+.poll-like-btn.liked{background:rgba(212,255,36,.15);border-color:var(--line-accent);color:var(--accent)}
 
-.poll-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:11px 14px;margin-top:9px;border-radius:13px;border:1px solid var(--line);background:var(--surface);cursor:pointer;text-align:left}
+.poll-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:10px 13px;margin-top:8px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;text-align:left}
 .poll-opt:hover{border-color:var(--line-accent);background:var(--surface-2)}
-.bar-track{height:6px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:6px}
-.bar-fill{height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));border-radius:999px;transition:width .5s ease}
+.bar-track{height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-top:6px}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-3));border-radius:999px;transition:width .45s ease}
 
-.fuel-journey-box{border-radius:20px;padding:20px;margin-bottom:14px;background:linear-gradient(140deg,color-mix(in srgb, var(--c1) 20%, var(--surface-2)),color-mix(in srgb, var(--c2) 14%, var(--surface)));border:1px solid var(--line-accent)}
-.thank-you-banner{display:none;margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(52,211,153,.16);border:1px solid rgba(52,211,153,.45)}
+.support-box{border-radius:18px;padding:18px;margin-bottom:14px;background:var(--bg);border:1px solid var(--line-accent)}
+.thank-you-banner{display:none;margin-top:12px;padding:12px 14px;border-radius:13px;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.4)}
 .thank-you-banner.show{display:block}
 
-.faq-item{padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.26);border:1px solid var(--line);margin-bottom:10px}
+.faq-item{padding:13px 15px;border-radius:15px;background:var(--bg);border:1px solid var(--line);margin-bottom:10px}
 .faq-item strong{display:block;font-size:14px;margin-bottom:4px}
 
-.mobile-bottom-bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:160;width:min(450px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-around;gap:4px;padding:8px 10px;border-radius:999px;background:var(--surface-2);backdrop-filter:blur(18px);border:1px solid var(--line-accent);box-shadow:0 18px 42px rgba(0,0,0,.5)}
+.mobile-bottom-bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:160;width:min(440px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-around;gap:4px;padding:8px 10px;border-radius:999px;background:var(--surface-2);backdrop-filter:blur(16px);border:1px solid var(--line-accent);box-shadow:0 16px 36px rgba(0,0,0,.5)}
 .dock-btn{border:0;background:transparent;color:var(--silver);font-size:10.5px;font-weight:600;padding:6px 9px;border-radius:999px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
 .dock-btn.active,.dock-btn:hover{color:var(--accent)}
-.dock-fab{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);font:700 18px var(--font-display);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px color-mix(in srgb, var(--accent) 36%, transparent)}
+.dock-fab{width:42px;height:42px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);font:700 18px 'Space Grotesk',sans-serif;display:grid;place-items:center;cursor:pointer}
 
-/* Bento Grid Analytics & Portal Shell */
+/* Portal & Multi-Graph Analytics */
 .portal-shell{display:none;padding:24px 0 116px;min-height:85vh}
 .portal-shell.open{display:block}
-.app-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:22px;background:var(--surface);backdrop-filter:blur(16px);border:1px solid var(--line);margin-bottom:14px}
+.app-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:20px;background:var(--surface);border:1px solid var(--line);margin-bottom:14px}
 .app-pill-strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:18px;scrollbar-width:none}
 .app-pill-strip::-webkit-scrollbar{display:none}
-.tab-btn{flex:0 0 auto;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--silver);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.tab-btn{flex:0 0 auto;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--silver);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
 .tab-btn.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 
 .bento-dash-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
 .bento-span-12{grid-column:span 12}
-.bento-span-8{grid-column:span 8}
 .bento-span-6{grid-column:span 6}
-.bento-span-4{grid-column:span 4}
-@media(max-width:900px){
-  .bento-span-8,.bento-span-6,.bento-span-4{grid-column:span 12}
-}
+@media(max-width:900px){.bento-span-6{grid-column:span 12}}
 
 .stack-col{display:grid;grid-template-columns:1fr;gap:16px}
-.app-tile{border-radius:22px;padding:20px;background:var(--surface);backdrop-filter:blur(16px);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;width:100%}
-.app-tile.highlight{background:linear-gradient(155deg,color-mix(in srgb, var(--accent) 16%, var(--surface)),var(--surface));border-color:var(--line-accent)}
+.app-tile{border-radius:20px;padding:18px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;width:100%}
+.app-tile.highlight{border-color:var(--line-accent)}
 
-.folder-drawer{border-radius:18px;border:1px solid var(--line-accent);background:rgba(0,0,0,.32);padding:16px}
-.dual-chart-wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;height:175px;padding:18px 12px 10px;border-radius:16px;background:var(--surface);border:1px solid var(--line);margin-top:12px}
-.dual-col{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
-.dual-pair{display:flex;align-items:flex-end;gap:5px;height:112px;width:100%;justify-content:center}
-.bar-rev{width:14px;border-radius:6px 6px 2px 2px;background:var(--c1)}
-.bar-vis{width:14px;border-radius:6px 6px 2px 2px;background:var(--c2)}
+.folder-drawer{border-radius:16px;border:1px solid var(--line-accent);background:var(--bg);padding:15px}
+.dual-chart-wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;height:168px;padding:16px 12px 10px;border-radius:14px;background:var(--surface);border:1px solid var(--line);margin-top:10px}
+.dual-col{display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+.dual-pair{display:flex;align-items:flex-end;gap:5px;height:106px;width:100%;justify-content:center}
+.bar-rev{width:14px;border-radius:5px 5px 2px 2px;background:var(--accent)}
+.bar-vis{width:14px;border-radius:5px 5px 2px 2px;background:var(--accent-3)}
 
-.meter-row{display:grid;gap:10px;margin-top:6px}
-.meter-bar-wrap{height:10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid var(--line);overflow:hidden}
-.meter-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--c3),var(--c2),var(--c1))}
+.meter-row{display:grid;gap:9px;margin-top:4px}
+.meter-bar-wrap{height:9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.meter-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent-3),var(--accent))}
 
-.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:rgba(0,0,0,.32)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
 table{width:100%;border-collapse:collapse;font-size:12.5px}
-th,td{padding:11px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
 
 label{display:block;font-size:12px;font-weight:600;color:var(--silver);margin:12px 0 6px}
 label:first-child{margin-top:0}
-input,select,textarea{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--text);outline:none}
+input,select,textarea{width:100%;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-textarea{min-height:92px;resize:vertical}
+textarea{min-height:88px;resize:vertical}
 .check-row{display:flex;align-items:flex-start;gap:10px;margin-top:12px;font-size:12px;color:var(--silver)}
 .check-row input{width:auto;margin-top:3px}
 
-.modal-backdrop{position:fixed;inset:0;z-index:220;background:rgba(2,4,9,.78);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:18px}
+.modal-backdrop{position:fixed;inset:0;z-index:220;background:rgba(2,4,9,.78);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:18px}
 .modal-backdrop.open{display:flex}
-.modal-box{
-  width:min(480px,100%);max-height:88vh;overflow-y:auto;
-  background:
-    radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--c1) 24%, transparent), transparent 55%),
-    radial-gradient(circle at 88% 90%, color-mix(in srgb, var(--c2) 20%, transparent), transparent 55%),
-    var(--surface-2);
-  backdrop-filter:blur(22px);
-  border:1.5px solid var(--line-accent);border-radius:28px;padding:24px;
-  box-shadow:0 30px 90px rgba(0,0,0,.68);
-  animation:modalUp .22s ease;
-}
-@keyframes modalUp{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
-.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.modal-head h3{margin:0;font:700 20px/1.2 var(--font-display)}
+.modal-box{width:min(460px,100%);max-height:88vh;overflow-y:auto;background:var(--surface);border:1px solid var(--line-accent);border-radius:24px;padding:22px;animation:modalUp .2s ease}
+@keyframes modalUp{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.modal-head h3{margin:0;font:700 19px/1.2 'Space Grotesk',sans-serif}
 
-.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(14px);z-index:300;padding:11px 18px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line-accent);color:var(--text);font-size:12.5px;font-weight:500;opacity:0;pointer-events:none;transition:.22s ease}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(14px);z-index:300;padding:10px 18px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line-accent);color:var(--text);font-size:12.5px;font-weight:500;opacity:0;pointer-events:none;transition:.2s ease}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-filter:blur(14px);padding:34px 0 88px;color:var(--muted);font-size:12.5px}
-.foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);font-size:12.5px}
+.foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
 
 @media(max-width:900px){
   .hero-grid,.showcase-grid,.grid-2,.grid-3,.pulse-line{grid-template-columns:1fr}
-  .studio-3d-wrap{max-width:100%}
+  .studio-card{max-width:100%}
   .nav-links,.kbd-hint,.nav-actions .hide-sm{display:none}
   .burger{display:grid;place-items:center}
   .hero-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:100%}
-  .kpi-box{padding:11px}
-  .kpi-box b{font-size:17px}
+  .kpi-box{padding:10px}
+  .kpi-box b{font-size:16px}
   .modal-backdrop{align-items:flex-end;padding:0}
-  .modal-box{width:100%;border-radius:26px 26px 0 0;border-bottom:0;padding-bottom:32px}
+  .modal-box{width:100%;border-radius:24px 24px 0 0;border-bottom:0;padding-bottom:30px}
 }
 </style>
 </head>
 <body>
 
-<!-- =========================================================
-     CINEMATIC AUTO-PLAYING MOVIE JOURNEY (0 -> 158K+ -> 200K -> 500K -> 1M)
-     ========================================================= -->
-<div class="journey-cinema-overlay" id="journeyCinemaOverlay">
-  <div class="cinema-hud">
-    <span class="graffiti-badge">AKSHAY CREATION · THE MOVIE</span>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn sm" type="button" id="cinemaAudioBtn" onclick="toggleCinemaMusic()">♪ Music: ON</button>
-      <button class="btn sm" type="button" id="cinemaPlayBtn" onclick="toggleCinemaPlay()">❚❚ Pause</button>
-      <button class="btn sm primary" type="button" onclick="toggleJourneyMode(false)">← Back to Site</button>
-    </div>
-  </div>
-
-  <!-- Auto-Playing Movie Frame -->
-  <div class="cinema-stage-screen" id="cinemaStageScreen">
-    <span class="tag accent" id="cinemaActTag">SCENE 01 / 05 · DAY ONE</span>
-    <div class="cinema-sub-counter" id="cinemaSubCounter">0</div>
-    <div class="small-note" style="letter-spacing:.18em;text-transform:uppercase;color:var(--accent)">SUBSCRIBERS MILESTONE</div>
-    <h2 class="cinema-dialogue accent-grad" id="cinemaDialogue">"THEY LAUGHED AT ZERO. WATCH WHAT HAPPENS NEXT."</h2>
-    <p class="muted" style="max-width:640px;margin:8px auto 0;font-size:15px" id="cinemaCaption">Started in Kerala with a phone, green screen, and zero shortcuts.</p>
-    <div class="cinema-progress-bar"><div class="cinema-progress-fill" id="cinemaProgressFill"></div></div>
-    <div class="small-note" style="margin-top:14px">Auto-playing cinematic sequence · Swipe down anytime to read full chapters ↓</div>
-  </div>
-
-  <!-- Swipeable Full Chapters Below the Movie Screen -->
-  <div class="journey-chapters-scroll">
-    <div class="journey-node">
-      <span class="tag accent">CHAPTER 01 · 0 SUBSCRIBERS</span>
-      <h3 style="margin:8px 0 4px;font:800 24px var(--font-display)">"IT'S NOT OVER UNTIL I WIN."</h3>
-      <p class="muted" style="margin:0">Started from zero with late-night edits, testing ideas, and learning every frame from scratch.</p>
-    </div>
-    <div class="journey-node">
-      <span class="tag sakura">CHAPTER 02 · HATE, NEGATIVES & REAL SUPPORT</span>
-      <h3 style="margin:8px 0 4px;font:800 24px var(--font-display)">"YOU VS YOU — PROVE THEM WRONG."</h3>
-      <p class="muted" style="margin:0">Faced doubts, negative noise, and algorithm drops — turned every setback into fuel while loyal supporters stood strong.</p>
-    </div>
-    <div class="journey-node">
-      <span class="tag live">CHAPTER 03 · 158K+ SUBSCRIBERS</span>
-      <h3 style="margin:8px 0 4px;font:800 24px var(--font-display)">"DISCIPLINE BEATS TALENT EVERY TIME."</h3>
-      <p class="muted" style="margin:0">Crossed 158,000+ subscribers on AKSHAY CREATION — a community built on real energy and consistency.</p>
-    </div>
-    <div class="journey-node">
-      <span class="tag accent">CHAPTER 04 · THE PAUSE & 2027 COMEBACK</span>
-      <h3 style="margin:8px 0 4px;font:800 24px var(--font-display)">"SILENCE BEFORE THE 2027 STORM."</h3>
-      <p class="muted" style="margin:0">Taking a strategic creative pause right now — upgrading storytelling, visuals, and systems for a massive 2027 return.</p>
-    </div>
-    <div class="journey-node" style="border-color:var(--accent)">
-      <span class="tag sakura">CHAPTER 05 · 200K → 500K → 1 MILLION</span>
-      <h3 style="margin:8px 0 4px;font:800 24px var(--font-display)">"NEXT STOP: 200K · 500K · 1M COMING SOON."</h3>
-      <p class="muted" style="margin:0 0 14px">The roadmap is locked in: 200K next, scaling to 500K, and marching straight toward 1 Million subscribers.</p>
-      <button class="btn primary" type="button" onclick="toggleJourneyMode(false)">Return to Home Page</button>
-    </div>
-  </div>
-</div>
-
-<!-- Studio Unlock Animation on Portal Login -->
+<!-- Portal Login Entry Animation -->
 <div class="studio-unlock-overlay" id="studioUnlockOverlay">
   <div class="unlock-card">
-    <span class="graffiti-badge">COMMAND CENTER UNLOCKED</span>
-    <h3 style="margin:14px 0 6px;font:800 26px/1.15 var(--font-display)" class="accent-grad" id="unlockTitle">WELCOME TO AKSHAY STUDIO</h3>
-    <p class="small-note muted" style="margin:0">Syncing Bento analytics, variable daily revenue & worlds...</p>
+    <span class="tag accent">STUDIO ACCESS</span>
+    <h3 style="margin:12px 0 6px;font:700 24px/1.15 'Space Grotesk',sans-serif" id="unlockTitle">AKSHAY CREATION</h3>
+    <p class="small-note muted" style="margin:0">Opening your creator dashboard...</p>
   </div>
 </div>
 
-<!-- =========================================================
-     CONTINUOUS ILLUSTRATED SCENERY (LIKE YOUR REFERENCE VIDEO)
-     Top: Sunlit Mountain Peaks & Flying Birds
-     Mid: Glowing Cascading Waterfall into Valley Pool
-     Bottom: Deep Emerald Forest Glade & Lake Ripples
-     ========================================================= -->
-<div class="panorama-stage" aria-hidden="true">
-  <svg class="panorama-svg" viewBox="0 0 1440 2400" preserveAspectRatio="xMidYMid slice" fill="none">
-    <defs>
-      <linearGradient id="peakSun" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="var(--c1)" stop-opacity=".85"/>
-        <stop offset="60%" stop-color="var(--c3)" stop-opacity=".45"/>
-        <stop offset="100%" stop-color="#141026" stop-opacity=".9"/>
-      </linearGradient>
-      <linearGradient id="ridgeShadow" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#1C1635"/>
-        <stop offset="100%" stop-color="#0B0918"/>
-      </linearGradient>
-      <linearGradient id="waterfallBeam" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".75"/>
-        <stop offset="45%" stop-color="var(--c2)" stop-opacity=".68"/>
-        <stop offset="100%" stop-color="var(--c3)" stop-opacity=".15"/>
-      </linearGradient>
-      <radialGradient id="poolGlow" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="var(--c2)" stop-opacity=".55"/>
-        <stop offset="100%" stop-color="var(--c2)" stop-opacity="0"/>
-      </radialGradient>
-    </defs>
-
-    <!-- ACT I (TOP): Sunlit Mountain Peak & Gliding Birds -->
-    <circle cx="1040" cy="240" r="190" fill="var(--c1)" fill-opacity=".22"/>
-    <path d="M480 620 L980 180 L1440 520 L1440 760 L480 760 Z" fill="url(#peakSun)"/>
-    <path d="M0 680 L380 390 L760 660 L1140 440 L1440 640 L1440 880 L0 880 Z" fill="url(#ridgeShadow)"/>
-    <g class="birds-glide" stroke="#FFFFFF" stroke-opacity=".72" stroke-width="2.5" stroke-linecap="round">
-      <path d="M620 260 Q632 248 644 260 Q656 248 668 260"/>
-      <path d="M690 235 Q700 225 710 235 Q720 225 730 235"/>
-      <path d="M755 270 Q766 258 777 270 Q788 258 799 270"/>
-      <path d="M820 225 Q830 215 840 225 Q850 215 860 225"/>
-    </g>
-
-    <!-- ACT II (MIDDLE): Cliffside & Glowing Waterfall -->
-    <path d="M0 820 L420 820 L460 1520 L0 1520 Z" fill="#120E24"/>
-    <path d="M640 840 L1440 840 L1440 1560 L610 1560 Z" fill="#15112B"/>
-    <rect x="445" y="820" width="175" height="760" fill="url(#waterfallBeam)"/>
-    <line x1="485" y1="830" x2="485" y2="1560" stroke="#FFFFFF" stroke-width="4" stroke-opacity=".6" class="waterfall-stream"/>
-    <line x1="532" y1="830" x2="532" y2="1560" stroke="var(--c2)" stroke-width="5" stroke-opacity=".75" class="waterfall-stream"/>
-    <line x1="580" y1="830" x2="580" y2="1560" stroke="#FFFFFF" stroke-width="3" stroke-opacity=".55" class="waterfall-stream"/>
-    <ellipse cx="532" cy="1565" rx="340" ry="70" fill="url(#poolGlow)"/>
-
-    <!-- ACT III (BOTTOM): Forest Glade, Lower Falls & Lake Ripples -->
-    <path d="M0 1560 Q 720 1490 1440 1580 L1440 2400 L0 2400 Z" fill="#080B18"/>
-    <path d="M980 1560 L1140 1560 L1160 2140 L960 2140 Z" fill="url(#waterfallBeam)" opacity=".7"/>
-    <ellipse cx="1060" cy="2145" rx="290" ry="58" fill="url(#poolGlow)"/>
-    <g stroke="var(--c2)" stroke-opacity=".35" stroke-width="2">
-      <line x1="180" y1="1840" x2="620" y2="1840"/>
-      <line x1="340" y1="1960" x2="880" y2="1960"/>
-      <line x1="220" y1="2120" x2="780" y2="2120"/>
-    </g>
-  </svg>
-</div>
+<!-- Subtle Tree Silhouette & Falling Leaves Layer -->
+<svg class="tree-backdrop" viewBox="0 0 460 360" fill="none" aria-hidden="true">
+  <defs>
+    <radialGradient id="leafGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D4FF24" stop-opacity=".42"/><stop offset="100%" stop-color="#22C55E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M470 20 C365 48, 285 95, 200 165 M375 62 C320 118, 282 165, 250 220 M305 100 C235 110, 175 135, 118 175" stroke="#1E293B" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="355" cy="52" r="78" fill="url(#leafGlow)"/>
+  <circle cx="275" cy="98" r="90" fill="url(#leafGlow)"/>
+  <circle cx="195" cy="148" r="72" fill="url(#leafGlow)"/>
+</svg>
 <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
 
 <div class="announcement" id="announcementBar"></div>
@@ -581,9 +297,9 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
   <div class="wrap nav-in">
     <a class="brand" href="#home" onclick="showPublicSite()">
       <span class="brand-logo" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+        <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
           <path d="M16 3L28 27H22.2L16 14.2L9.8 27H4L16 3Z" fill="var(--accent)"/>
-          <circle cx="16" cy="23.5" r="3" fill="var(--accent-2)"/>
+          <circle cx="16" cy="23.5" r="3" fill="var(--accent-3)"/>
         </svg>
       </span>
       <span id="brandTitle">AKSHAY CREATION</span>
@@ -596,7 +312,7 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
       <a href="#gallery" onclick="showPublicSite()">Stories</a>
       <a href="#community" onclick="showPublicSite()">Community</a>
       <a href="#store" onclick="showPublicSite()">Store</a>
-      <a href="#help" onclick="showPublicSite()">Polls & Fuel</a>
+      <a href="#help" onclick="showPublicSite()">Polls & Support</a>
       <a href="#connect" onclick="showPublicSite()">Collab & FAQ</a>
     </nav>
 
@@ -615,7 +331,7 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
     <a href="#gallery" onclick="closeDrawer();showPublicSite()">Swipeable Stories</a>
     <a href="#community" onclick="closeDrawer();showPublicSite()">Creator Community</a>
     <a href="#store" onclick="closeDrawer();showPublicSite()">Digital Store</a>
-    <a href="#help" onclick="closeDrawer();showPublicSite()">Polls & Fuel My Journey</a>
+    <a href="#help" onclick="closeDrawer();showPublicSite()">Polls & Support</a>
     <a href="#connect" onclick="closeDrawer();showPublicSite()">Collaborations & FAQ</a>
     <button class="btn sm primary" onclick="closeDrawer();openPortalModal()">Owner / Moderator Portal</button>
   </div>
@@ -626,7 +342,7 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
     <div class="app-topbar">
       <div>
         <div class="eyebrow" id="portalRoleBadge">OWNER STUDIO APP</div>
-        <h2 style="margin:4px 0 0;font:700 22px/1.1 var(--font-display)" id="portalHeading">Dashboard</h2>
+        <h2 style="margin:4px 0 0;font:700 22px/1.1 'Space Grotesk',sans-serif" id="portalHeading">Dashboard</h2>
       </div>
       <div style="display:flex;gap:8px">
         <button class="btn sm" onclick="showPublicSite()">← Site</button>
@@ -642,19 +358,15 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
   <section class="hero" id="home">
     <div class="wrap hero-grid">
       <div class="reveal-block in">
-        <div class="graffiti-badge" id="heroEyebrow"><span class="live-pulse"></span> JOURNEY TO NEW FRONTIERS · KERALA</div>
-        <h1 id="heroHeadline">
-          <span class="accent-grad" id="heroLine1">CREATE.</span><br>
-          <span class="accent-grad" id="heroLine2">CONNECT.</span><br>
-          <span class="accent-grad" id="heroLine3">GROW.</span>
-        </h1>
-        <p class="hero-tagline" id="heroTagline">From zero to hero · Creativity in every frame</p>
+        <div class="eyebrow" id="heroEyebrow"><span class="live-pulse"></span> CREATOR BRAND · KERALA, INDIA</div>
+        <h1 id="heroHeadline">Create. Connect. <span class="serif-italic">Grow.</span></h1>
+        <p class="hero-tagline" id="heroTagline">Create Connect Grow</p>
         <p class="hero-sub" id="heroSubcopy">Creative videos, entertainment, technology, and trending ideas built in Kerala for a global community.</p>
 
         <div class="hero-cta">
           <a class="btn primary" id="heroYtBtn" href="https://youtube.com/@akshaycreationshorts" target="_blank" rel="noopener">YouTube Channel ↗</a>
           <a class="btn" id="heroIgBtn" href="https://www.instagram.com/akshaycreation_offl" target="_blank" rel="noopener">Instagram Hub ↗</a>
-          <button class="btn" type="button" onclick="toggleJourneyMode(true)">▶ Start The Journey (0 → 1M)</button>
+          <a class="btn" href="#showcase">Watch Reel</a>
         </div>
 
         <div class="hero-socials">
@@ -665,50 +377,46 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
         </div>
 
         <div class="hero-kpis">
-          <div class="kpi-box spotlight-card">
+          <div class="kpi-box">
             <b id="kpiSubs">158K+</b>
             <span id="kpiSubsLabel">YouTube milestone</span>
           </div>
-          <div class="kpi-box spotlight-card">
+          <div class="kpi-box">
             <b id="kpiLiveStatus">ONLINE</b>
             <span>Creator hub status</span>
           </div>
-          <div class="kpi-box spotlight-card">
+          <div class="kpi-box">
             <b id="kpiTotalLikes">1.2K+</b>
             <span>Total Poll Likes</span>
           </div>
         </div>
       </div>
 
-      <div class="studio-3d-wrap reveal-block in">
-        <div class="studio-3d-card spotlight-card" id="studio3dCard">
-          <div class="studio-3d-inner">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-              <span class="tag sakura" id="cardBadgeLeft">01 · HORIZON</span>
-              <span class="tag accent" id="cardBadgeRight">MOVIE MODE</span>
-            </div>
-            <h3 style="margin:12px 0 4px;font:700 22px/1.2 var(--font-display)" id="cardTitle">AKSHAY CREATION · Pulse</h3>
-            <p class="small-note muted" style="margin:0" id="cardDesc">Scroll down as the scenery flows from sunlit mountain peaks into cascading waterfalls and forest glades below.</p>
+      <div class="studio-card" style="max-width:440px;width:100%;margin:0 auto">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <span class="tag accent">ROAD TO 200K</span>
+          <span class="tag">CREATOR HUB</span>
+        </div>
+        <h3 style="margin:12px 0 4px;font:700 21px/1.2 'Space Grotesk',sans-serif">AKSHAY CREATION · Pulse</h3>
+        <p class="small-note muted" style="margin:0">Interactive creator snapshot — live subscriber milestone, featured reel, community polls, and collaborations.</p>
 
-            <div class="studio-mini-bars" aria-hidden="true">
-              <span style="height:44%"></span>
-              <span style="height:68%"></span>
-              <span style="height:54%"></span>
-              <span style="height:86%"></span>
-              <span style="height:74%"></span>
-              <span style="height:96%"></span>
-            </div>
+        <div class="studio-mini-bars" aria-hidden="true">
+          <span style="height:44%"></span>
+          <span style="height:68%"></span>
+          <span style="height:54%"></span>
+          <span style="height:86%"></span>
+          <span style="height:74%"></span>
+          <span style="height:96%"></span>
+        </div>
 
-            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:14px">
-              <span class="muted">200K Goal Tracker</span>
-              <strong style="color:var(--accent)" id="cardGoalLabel">158K+ / 200K</strong>
-            </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:14px">
+          <span class="muted">200K Goal Tracker</span>
+          <strong style="color:var(--accent)" id="cardGoalLabel">158K+ / 200K</strong>
+        </div>
 
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-              <button class="btn sm primary" type="button" onclick="toggleJourneyMode(true)">Play Journey ↗</button>
-              <a class="btn sm" href="#connect">Book Collab</a>
-            </div>
-          </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <button class="btn sm primary" type="button" onclick="copyMediaKit()">Copy Media Kit</button>
+          <a class="btn sm" href="#connect">Book Collab</a>
         </div>
       </div>
     </div>
@@ -716,20 +424,20 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
 
   <section class="sec reveal-block" id="showcase">
     <div class="wrap">
-      <div class="showcase-stage spotlight-card">
+      <div class="showcase-stage">
         <div class="showcase-grid">
           <div>
             <div class="locked-video-box" id="featuredVideoBox"></div>
             <div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
-              <strong style="font:700 13px var(--font-display);letter-spacing:.1em;color:var(--accent)">02 / EXPERIENCE · FEATURED REEL</strong>
+              <strong style="font:700 13px 'Space Grotesk',sans-serif;letter-spacing:.08em;color:var(--accent)">AKSHAY CREATION · FEATURED REEL</strong>
               <span class="small-note">Double-tap video to Mute / Unmute · Auto-plays 2x on scroll</span>
             </div>
           </div>
 
           <div>
-            <div class="eyebrow" id="chapterBadge">2027 CHAPTER LOADING · SIGNAL</div>
-            <h2 style="font:700 clamp(26px,3.6vw,40px)/1.12 var(--font-display);margin:12px 0 10px" id="chapterHeadline">
-              A new journey begins — <span class="serif-italic">every scroll continues the story.</span>
+            <div class="eyebrow" id="chapterBadge">2027 CHAPTER · SIGNAL</div>
+            <h2 style="font:700 clamp(26px,3.4vw,38px)/1.12 'Space Grotesk',sans-serif;margin:10px 0 10px" id="chapterHeadline">
+              A new journey begins — <span class="serif-italic">2027 is loading.</span>
             </h2>
             <p class="muted" style="margin:0" id="chapterQuote">
               We’re not just dreaming — we’re building something real step by step. Stay focused on your own pace, turn quiet consistency into strength, and get ready for the next wave ahead.
@@ -737,17 +445,17 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
             <div class="pulse-line">
               <div class="pulse-tile">
                 <span class="tag accent">01 / MINDSET</span>
-                <h3 style="margin:8px 0 4px;font:600 16px var(--font-display)">Quiet Momentum</h3>
+                <h3 style="margin:8px 0 4px;font:600 15px 'Space Grotesk',sans-serif">Quiet Momentum</h3>
                 <p class="muted small-note" style="margin:0">Show up consistently and let progress compound.</p>
               </div>
               <div class="pulse-tile">
-                <span class="tag sakura">02 / 2027 SIGNAL</span>
-                <h3 style="margin:8px 0 4px;font:600 16px var(--font-display)">The Story Starts Soon</h3>
+                <span class="tag">02 / 2027 SIGNAL</span>
+                <h3 style="margin:8px 0 4px;font:600 15px 'Space Grotesk',sans-serif">The Story Starts Soon</h3>
                 <p class="muted small-note" style="margin:0">Fresh stories, sharper edits, and bigger milestones.</p>
               </div>
               <div class="pulse-tile">
                 <span class="tag">03 / ENERGY</span>
-                <h3 style="margin:8px 0 4px;font:600 16px var(--font-display)">Keep Moving</h3>
+                <h3 style="margin:8px 0 4px;font:600 15px 'Space Grotesk',sans-serif">Keep Moving</h3>
                 <p class="muted small-note" style="margin:0">Stay sharp, stay original, and build forward.</p>
               </div>
             </div>
@@ -776,37 +484,37 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="eyebrow">03 / HABITAT · CHANNELS & STUDIO GEAR</div>
+          <div class="eyebrow">PLATFORM CHANNELS & STUDIO GEAR</div>
           <h2>YouTube, Instagram & <span class="serif-italic">Studio Setup</span></h2>
           <p>Separate media slots for YouTube and Instagram, plus interactive hotspots for our creator setup.</p>
         </div>
       </div>
 
       <div class="grid-2" style="margin-bottom:18px">
-        <article class="card spotlight-card">
+        <article class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
             <span class="tag accent">YOUTUBE CHANNEL MEDIA</span>
             <span class="tag">16:9</span>
           </div>
           <div class="media-thumb ratio-16-9" id="ytHubMediaBox"></div>
-          <h3 style="margin:4px 0 6px;font:600 20px/1.2 var(--font-display)">AKSHAY CREATION · YouTube</h3>
+          <h3 style="margin:4px 0 6px;font:600 19px/1.2 'Space Grotesk',sans-serif">AKSHAY CREATION · YouTube</h3>
           <p class="muted" style="font-size:13px;margin:0 0 14px">Long-form creative edits, tech insights, entertainment, and Shorts.</p>
           <a class="btn sm primary" id="ytHubLink" href="https://youtube.com/@akshaycreationshorts" target="_blank" rel="noopener">Open YouTube ↗</a>
         </article>
 
-        <article class="card spotlight-card">
+        <article class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
-            <span class="tag sakura">INSTAGRAM PROFILE MEDIA</span>
+            <span class="tag accent">INSTAGRAM PROFILE MEDIA</span>
             <span class="tag">16:9 / REELS</span>
           </div>
           <div class="media-thumb ratio-16-9" id="igHubMediaBox"></div>
-          <h3 style="margin:4px 0 6px;font:600 20px/1.2 var(--font-display)">@akshaycreation_offl · Instagram</h3>
+          <h3 style="margin:4px 0 6px;font:600 19px/1.2 'Space Grotesk',sans-serif">@akshaycreation_offl · Instagram</h3>
           <p class="muted" style="font-size:13px;margin:0 0 14px">Reels, daily creator drops, studio moments, and community updates.</p>
           <a class="btn sm" id="igHubLink" href="https://www.instagram.com/akshaycreation_offl" target="_blank" rel="noopener">Open Instagram ↗</a>
         </article>
       </div>
 
-      <div class="gear-map spotlight-card">
+      <div class="gear-map">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
           <span class="tag accent">INTERACTIVE STUDIO & GEAR MAP</span>
           <span class="small-note">Tap a hotspot to inspect gear</span>
@@ -861,14 +569,14 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
 
   <section class="sec reveal-block" id="live">
     <div class="wrap">
-      <div class="card spotlight-card" id="liveBox">
+      <div class="card" id="liveBox">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
           <div>
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
               <span class="eyebrow">LIVE BROADCAST STAGE</span>
               <span class="tag" id="liveBadge">OFFLINE</span>
             </div>
-            <h3 style="margin:10px 0 6px;font:600 24px/1.2 var(--font-display)" id="liveTitle">No live stream active right now</h3>
+            <h3 style="margin:10px 0 6px;font:600 22px/1.2 'Space Grotesk',sans-serif" id="liveTitle">No live stream active right now</h3>
             <p class="muted" style="margin:0" id="liveDesc">When a stream is active, the live indicator, Watch Live button, and embedded player appear here.</p>
           </div>
           <a class="btn primary" id="liveWatchBtn" href="https://youtube.com/@akshaycreationshorts" target="_blank" rel="noopener">Visit YouTube Channel ↗</a>
@@ -912,31 +620,31 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
   <section class="sec reveal-block" id="help">
     <div class="wrap">
       <div class="grid-2">
-        <div class="card spotlight-card">
+        <div class="card">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
             <div class="eyebrow">COMMUNITY POLLS & LIKES</div>
-            <span class="tag sakura" id="pollsTotalLikesBadge">♥ 0 TOTAL LIKES</span>
+            <span class="tag accent" id="pollsTotalLikesBadge">♥ 0 TOTAL LIKES</span>
           </div>
-          <h3 style="margin:10px 0 14px;font:600 24px/1.2 var(--font-display)">Active Polls</h3>
+          <h3 style="margin:10px 0 14px;font:600 22px/1.2 'Space Grotesk',sans-serif">Active Polls</h3>
           <div id="pollsList"></div>
         </div>
 
-        <div class="card spotlight-card">
-          <div class="eyebrow">04 / SANCTUARY & SUPPORT</div>
-          <h3 style="margin:10px 0 14px;font:600 24px/1.2 var(--font-display)">Fuel My Journey</h3>
+        <div class="card">
+          <div class="eyebrow">CREATOR SUPPORT</div>
+          <h3 style="margin:10px 0 14px;font:600 22px/1.2 'Space Grotesk',sans-serif">Support AKSHAY CREATION</h3>
 
-          <div class="fuel-journey-box">
-            <span class="tag accent">FUEL MY JOURNEY</span>
-            <h4 style="margin:10px 0 6px;font:700 20px/1.2 var(--font-display)">Back New Edits, Tech Drops & 200K Specials</h4>
-            <p class="muted small-note" style="margin:0 0 14px">Tap the button below to jump straight into your UPI app with the payment note auto-applied.</p>
+          <div class="support-box">
+            <span class="tag accent">DIRECT UPI SUPPORT</span>
+            <h4 style="margin:10px 0 6px;font:700 18px/1.2 'Space Grotesk',sans-serif">Back New Edits, Tech Drops & 200K Specials</h4>
+            <p class="muted small-note" style="margin:0 0 14px">Tap the button below to open your UPI app with the payment note auto-applied.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="btn primary" type="button" onclick="launchFuelMyJourney()">Fuel My Journey via UPI ↗</button>
+              <button class="btn primary" type="button" onclick="launchSupportUpi()">Support via UPI ↗</button>
               <button class="btn sm" type="button" onclick="openCareModal()">Private Help</button>
             </div>
 
             <div class="thank-you-banner" id="supportThankYouBanner">
-              <strong style="color:var(--ok);font:700 14px var(--font-display);display:block">✦ Thank You for Fueling AKSHAY CREATION!</strong>
-              <span class="small-note">Welcome back! Thanks for supporting the journey and creative drops.</span>
+              <strong style="color:var(--ok);font:700 14px 'Space Grotesk',sans-serif;display:block">✦ Thank You for Supporting AKSHAY CREATION!</strong>
+              <span class="small-note">Welcome back! Thanks for being part of the community.</span>
             </div>
           </div>
 
@@ -949,12 +657,12 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
   <section class="sec reveal-block" id="connect">
     <div class="wrap">
       <div class="grid-2">
-        <div class="card spotlight-card">
+        <div class="card">
           <div class="eyebrow">COLLABORATIONS & DIRECT REACH</div>
-          <h3 style="margin:10px 0 8px;font:600 26px/1.15 var(--font-display)">Work with <span class="serif-italic">AKSHAY CREATION</span></h3>
-          <p class="muted">Need a quick reply before waiting on a request? Reach out directly on Instagram, WhatsApp, or YouTube — I reply across all platforms.</p>
+          <h3 style="margin:10px 0 8px;font:600 24px/1.15 'Space Grotesk',sans-serif">Work with <span class="serif-italic">AKSHAY CREATION</span></h3>
+          <p class="muted">Reach out directly on Instagram, WhatsApp, or YouTube for collaborations, edits, and business enquiries.</p>
           <div style="display:grid;gap:10px;margin-top:16px;font-size:13px">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.28);border:1px solid var(--line)">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)">
               <span><strong>Email:</strong> <a id="bizEmailLink" href="mailto:collab.akshaycreation@gmail.com?subject=Collaboration%20Enquiry%20-%20AKSHAY%20CREATION" style="color:var(--accent)">collab.akshaycreation@gmail.com</a></span>
               <button class="btn sm" type="button" onclick="copyCollabEmail()">Copy</button>
             </div>
@@ -968,7 +676,7 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
           </div>
         </div>
 
-        <form class="card spotlight-card" id="bookingForm" onsubmit="submitBooking(event)">
+        <form class="card" id="bookingForm" onsubmit="submitBooking(event)">
           <div class="eyebrow">DIRECT ENQUIRY / BOOKING</div>
           <label for="bkType">Enquiry / Service Type</label>
           <select id="bkType" name="service_type">
@@ -989,13 +697,13 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
         </form>
       </div>
 
-      <div class="card spotlight-card" id="faqSection" style="margin-top:20px">
+      <div class="card" id="faqSection" style="margin-top:20px">
         <div class="eyebrow">FAQ & WHATSAPP ACCESS REQUEST</div>
-        <h3 style="margin:10px 0 12px;font:600 24px/1.2 var(--font-display)">Frequently Asked Questions</h3>
+        <h3 style="margin:10px 0 12px;font:600 22px/1.2 'Space Grotesk',sans-serif">Frequently Asked Questions</h3>
 
         <div class="faq-item">
-          <strong>How can I contact Akshay quickly without waiting?</strong>
-          <p class="small-note muted" style="margin:0">You can message directly on <strong>Instagram (@akshaycreation_offl)</strong>, <strong>YouTube</strong>, or <strong>WhatsApp</strong> — I reply on whichever platform you use.</p>
+          <strong>How can I contact Akshay quickly?</strong>
+          <p class="small-note muted" style="margin:0">Message directly on <strong>Instagram (@akshaycreation_offl)</strong>, <strong>YouTube</strong>, or request WhatsApp access below.</p>
         </div>
         <div class="faq-item">
           <strong>How do brand collaborations & digital packs work?</strong>
@@ -1027,7 +735,7 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
       <div class="small-note" style="margin-top:4px">Kerala, India · All rights reserved.</div>
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-      <button class="btn sm primary" type="button" onclick="triggerInstallApp()">⬇ Install Studio App</button>
+      <button class="btn sm primary" type="button" onclick="triggerInstallApp()">⬇ Install App</button>
       <a href="#showcase" onclick="showPublicSite()">Featured Reel</a>
       <a href="#store" onclick="showPublicSite()">Digital Store</a>
       <button class="btn sm" onclick="openPortalModal()">Portal Login</button>
@@ -1053,32 +761,13 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
 
   const OWNER_WHATSAPP = '9495902937';
 
-  /* PWA Install Prompt Support */
   let deferredInstallPrompt = null;
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredInstallPrompt = e;
-  });
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; });
   window.triggerInstallApp = async () => {
-    if (deferredInstallPrompt) {
-      deferredInstallPrompt.prompt();
-      await deferredInstallPrompt.userChoice;
-      deferredInstallPrompt = null;
-      return;
-    }
-    openModal('Install AKSHAY CREATION App', `
-      <p class="muted" style="margin-top:0">Add <strong>AKSHAY CREATION</strong> to your home screen as a full-screen mobile app:</p>
-      <div class="faq-item">
-        <strong>Android (Google Chrome)</strong>
-        <p class="small-note muted" style="margin:4px 0 0">Tap the <strong>⋮ (3 dots)</strong> menu at the top right of Chrome → select <strong>"Add to Home screen"</strong> or <strong>"Install app"</strong>.</p>
-      </div>
-      <div class="faq-item">
-        <strong>iPhone / iPad (Safari)</strong>
-        <p class="small-note muted" style="margin:4px 0 0">Tap the <strong>Share</strong> icon → select <strong>"Add to Home Screen"</strong>.</p>
-      </div>`);
+    if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt = null; return; }
+    openModal('Install AKSHAY CREATION App', `<p class="muted" style="margin-top:0">Install <strong>AKSHAY CREATION</strong> on your phone via Chrome:</p><div class="faq-item"><strong>Android (Chrome)</strong><p class="small-note muted" style="margin:4px 0 0">Tap <strong>⋮ (3 dots)</strong> → <strong>"Add to Home screen"</strong> or <strong>"Install app"</strong>.</p></div><div class="faq-item"><strong>iPhone / iPad (Safari)</strong><p class="small-note muted" style="margin:4px 0 0">Tap <strong>Share</strong> → <strong>"Add to Home Screen"</strong>.</p></div>`);
   };
 
-  /* Continuous Illustrated Scroll Panorama Driver */
   let scrollTick = false;
   window.addEventListener('scroll', () => {
     if (scrollTick) return;
@@ -1092,175 +781,11 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
   }, { passive: true });
 
   const revealObs = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (en.isIntersecting) { en.target.classList.add('in'); revealObs.unobserve(en.target); }
-    });
+    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); revealObs.unobserve(en.target); } });
   }, { threshold: 0.08 });
   document.querySelectorAll('.reveal-block').forEach((el) => revealObs.observe(el));
 
-  document.addEventListener('mousemove', (e) => {
-    const card = e.target.closest('.spotlight-card');
-    if (!card) return;
-    const r = card.getBoundingClientRect();
-    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-  }, { passive: true });
-
-  function haptic(ms = 14) {
-    if (navigator.vibrate) { try { navigator.vibrate(ms); } catch {} }
-  }
-
-  /* =========================================================
-     CINEMATIC AUTO-PLAYING MOVIE JOURNEY + AMBIENT SCORE
-     ========================================================= */
-  const cinemaScenes = [
-    {
-      tag: 'SCENE 01 / 05 · DAY ONE',
-      subs: 0,
-      label: '0 SUBSCRIBERS · KERALA',
-      quote: '"THEY LAUGHED AT ZERO. WATCH WHAT HAPPENS NEXT."',
-      caption: 'Started in Kerala with a Vivo smartphone, homemade lighting, and pure determination.'
-    },
-    {
-      tag: 'SCENE 02 / 05 · HATE & STRUGGLE',
-      subs: 24500,
-      label: 'EARLY DOUBTS & NEGATIVE NOISE',
-      quote: '"YOU VS YOU — PROVE EVERY DOUBTER WRONG."',
-      caption: 'Hate comments, late nights, and silent uploads became the fuel that forged the brand.'
-    },
-    {
-      tag: 'SCENE 03 / 05 · BREAKTHROUGH',
-      subs: 158000,
-      label: '158K+ SUBSCRIBERS MILESTONE',
-      quote: '"DISCIPLINE BEATS TALENT WHEN TALENT STOPS WORKING."',
-      caption: '158,000+ strong on AKSHAY CREATION — powered by real audience love and relentless edits.'
-    },
-    {
-      tag: 'SCENE 04 / 05 · THE PAUSE & 2027',
-      subs: 158900,
-      label: 'CURRENT PAUSE · 2027 COMEBACK',
-      quote: '"SILENCE BEFORE THE STORM — 2027 WE RETURN STRONGER."',
-      caption: 'Taking a focused pause right now to engineer bigger stories, visuals, and next-level drops for 2027.'
-    },
-    {
-      tag: 'SCENE 05 / 05 · THE VISION',
-      subs: 1000000,
-      label: '200K → 500K → 1 MILLION COMING SOON',
-      quote: '"IT\'S NOT OVER UNTIL WE HIT 1 MILLION."',
-      caption: 'Next target: 200K → 500K → 1,000,000 subscribers. Swipe down anytime to read every chapter.'
-    }
-  ];
-
-  let cinemaTimer = null, cinemaIdx = 0, cinemaPlaying = false, cinemaMusicOn = true, audioCtx = null, musicIv = null;
-
-  function startAmbientScore() {
-    if (!cinemaMusicOn) return;
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      if (!audioCtx) audioCtx = new AC();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const notes = [220, 261.63, 329.63, 392.0, 329.63, 293.66];
-      let step = 0;
-      clearInterval(musicIv);
-      musicIv = setInterval(() => {
-        if (!cinemaMusicOn || !cinemaPlaying || !audioCtx) return;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = notes[step % notes.length];
-        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.045, audioCtx.currentTime + 0.15);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.1);
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(); osc.stop(audioCtx.currentTime + 1.15);
-        step += 1;
-      }, 950);
-    } catch {}
-  }
-
-  function stopAmbientScore() {
-    clearInterval(musicIv);
-  }
-
-  function renderCinemaFrame(idx) {
-    const sc = cinemaScenes[idx] || cinemaScenes[0];
-    $('#cinemaActTag').textContent = sc.tag;
-    $('#cinemaDialogue').textContent = sc.quote;
-    $('#cinemaCaption').textContent = `${sc.label} — ${sc.caption}`;
-    $('#cinemaProgressFill').style.width = `${((idx + 1) / cinemaScenes.length) * 100}%`;
-
-    const counterEl = $('#cinemaSubCounter');
-    const targetVal = sc.subs;
-    const startVal = idx > 0 ? cinemaScenes[idx - 1].subs : 0;
-    const t0 = performance.now();
-    const dur = 1100;
-    const tickNum = (now) => {
-      const k = Math.min(1, (now - t0) / dur);
-      const cur = Math.round(startVal + (targetVal - startVal) * (1 - Math.pow(1 - k, 3)));
-      counterEl.textContent = cur >= 1000000 ? '1,000,000+' : cur >= 158000 ? '158K+' : cur.toLocaleString();
-      if (k < 1) requestAnimationFrame(tickNum);
-    };
-    requestAnimationFrame(tickNum);
-  }
-
-  function runCinemaLoop() {
-    clearInterval(cinemaTimer);
-    cinemaPlaying = true;
-    $('#cinemaPlayBtn').textContent = '❚❚ Pause';
-    startAmbientScore();
-    cinemaTimer = setInterval(() => {
-      if (!cinemaPlaying) return;
-      cinemaIdx += 1;
-      if (cinemaIdx >= cinemaScenes.length) {
-        cinemaPlaying = false;
-        clearInterval(cinemaTimer);
-        stopAmbientScore();
-        $('#cinemaPlayBtn').textContent = '↻ Replay Movie';
-        cinemaIdx = 0;
-        return;
-      }
-      renderCinemaFrame(cinemaIdx);
-    }, 3400);
-  }
-
-  window.toggleCinemaPlay = () => {
-    if (cinemaPlaying) {
-      cinemaPlaying = false;
-      clearInterval(cinemaTimer);
-      stopAmbientScore();
-      $('#cinemaPlayBtn').textContent = '▶ Play';
-    } else {
-      renderCinemaFrame(cinemaIdx);
-      runCinemaLoop();
-    }
-  };
-
-  window.toggleCinemaMusic = () => {
-    cinemaMusicOn = !cinemaMusicOn;
-    $('#cinemaAudioBtn').textContent = cinemaMusicOn ? '♪ Music: ON' : '♪ Music: OFF';
-    if (cinemaMusicOn && cinemaPlaying) startAmbientScore();
-    else stopAmbientScore();
-  };
-
-  window.toggleJourneyMode = (show) => {
-    const ov = document.getElementById('journeyCinemaOverlay');
-    if (!ov) return;
-    if (show) {
-      ov.classList.add('open');
-      ov.scrollTop = 0;
-      cinemaIdx = 0;
-      renderCinemaFrame(0);
-      runCinemaLoop();
-      haptic(18);
-    } else {
-      ov.classList.remove('open');
-      cinemaPlaying = false;
-      clearInterval(cinemaTimer);
-      stopAmbientScore();
-      haptic(12);
-    }
-  };
+  function haptic(ms = 14) { if (navigator.vibrate) { try { navigator.vibrate(ms); } catch {} } }
 
   const idb = {
     open() {
@@ -1290,37 +815,36 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
     }
   };
 
-  /* Ambient Floating Mist & Leaf Particles */
+  /* Falling Leaves Animation Layer */
   const fxCanvas = document.getElementById('fxCanvas');
   if (fxCanvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const ctx = fxCanvas.getContext('2d');
-    let particles = [];
+    let leaves = [];
     const resize = () => {
       fxCanvas.width = window.innerWidth; fxCanvas.height = window.innerHeight;
-      const count = Math.min(28, Math.max(12, Math.floor(fxCanvas.width / 48)));
-      particles = Array.from({ length: count }, (_, i) => ({
+      const count = Math.min(26, Math.max(12, Math.floor(fxCanvas.width / 48)));
+      leaves = Array.from({ length: count }, (_, i) => ({
         x: Math.random() * fxCanvas.width, y: Math.random() * fxCanvas.height,
-        size: Math.random() * 5 + 3, vy: Math.random() * 0.45 + 0.2,
-        vx: -(Math.random() * 0.35 + 0.1), phase: i * 0.9,
-        spin: Math.random() * Math.PI * 2, vspin: (Math.random() - 0.5) * 0.02,
+        size: Math.random() * 5.5 + 4, vy: Math.random() * 0.55 + 0.25,
+        vx: -(Math.random() * 0.35 + 0.12), phase: i * 0.85,
+        spin: Math.random() * Math.PI * 2, vspin: (Math.random() - 0.5) * 0.022,
         alt: i % 2 === 0
       }));
     };
     resize();
     window.addEventListener('resize', resize, { passive: true });
     const animateFx = (now = 0) => {
-      const c1 = getComputedStyle(document.documentElement).getPropertyValue('--c1').trim() || '#FF9E44';
-      const c2 = getComputedStyle(document.documentElement).getPropertyValue('--c2').trim() || '#38BDF8';
       ctx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
-      for (const p of particles) {
+      for (const p of leaves) {
         const flutter = Math.sin(now * 0.002 + p.phase);
-        p.y += p.vy; p.x += p.vx + flutter * 0.42; p.spin += p.vspin + flutter * 0.01;
+        p.y += p.vy; p.x += p.vx + flutter * 0.45; p.spin += p.vspin + flutter * 0.01;
         if (p.y > fxCanvas.height + 16) { p.y = -16; p.x = Math.random() * fxCanvas.width; }
         if (p.x < -16) p.x = fxCanvas.width + 16;
         ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.spin);
-        ctx.fillStyle = p.alt ? c1 : c2;
-        ctx.globalAlpha = 0.52;
-        ctx.beginPath(); ctx.arc(0, 0, p.size * 0.65, 0, Math.PI * 2); ctx.fill();
+        ctx.scale(1, Math.max(0.3, Math.abs(Math.cos(p.spin * 1.4))));
+        ctx.fillStyle = p.alt ? '#D4FF24' : '#4ADE80';
+        ctx.globalAlpha = 0.62;
+        ctx.beginPath(); ctx.moveTo(0, -p.size); ctx.quadraticCurveTo(p.size * 0.9, 0, 0, p.size); ctx.quadraticCurveTo(-p.size * 0.9, 0, 0, -p.size); ctx.fill();
         ctx.restore();
       }
       ctx.globalAlpha = 1;
@@ -1329,105 +853,18 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
     requestAnimationFrame(animateFx);
   }
 
-  /* 4 Distinct Continuous-Scroll Worlds */
-  const worldThemes = {
-    'noto-waterfall': {
-      label: '1. Noto Sunset & Waterfall Panorama (Golden Sunset + Cascade Cyan + Violet)',
-      meta: '#100C1C',
-      badge: 'JOURNEY TO NEW FRONTIERS · KERALA',
-      lines: ['CREATE.', 'CONNECT.', 'GROW.'],
-      tagline: 'From zero to hero · Creativity in every frame',
-      subcopy: 'Starting at the sunlit mountain peak above and flowing down into the cascading waterfall and forest glade as you scroll.',
-      cardLeft: '01 · HORIZON', cardRight: 'MOVIE MODE',
-      cardTitle: 'AKSHAY CREATION · Journey',
-      cardDesc: 'Scroll down as the scenery flows continuously from peak to waterfall, or tap Play Journey for the full 0 → 1M movie.',
-      chBadge: '02 / EXPERIENCE · 2027 SIGNAL',
-      chHeadline: 'A new journey begins — <span class="serif-italic">every scroll continues the story.</span>',
-      chQuote: 'We’re not just dreaming — we’re building something real step by step. Stay focused on your own pace, turn quiet consistency into strength, and get ready for the next wave ahead.'
-    },
-    'mist-pine-lake': {
-      label: '2. Mist Pine & Mountain Lake (Pine Lime + Emerald + Mist Silver)',
-      meta: '#070A09',
-      badge: 'MIST PINE RIDGE · KERALA STUDIO',
-      lines: ['FOCUS.', 'CREATE.', 'RISE.'],
-      tagline: 'Quiet Consistency & Visual Craft',
-      subcopy: 'Japanese pine foliage, misty mountain ridges, and calm lake reflections flowing as you scroll.',
-      cardLeft: 'PINE RIDGE', cardRight: '200K ROAD',
-      cardTitle: 'AKSHAY · Horizon Pulse',
-      cardDesc: 'Follow the continuous landscape down to polls, digital creator packs, and collaborations.',
-      chBadge: '02 / EXPERIENCE · MOMENTUM',
-      chHeadline: 'Calm focus & steady growth — <span class="serif-italic">built frame by frame.</span>',
-      chQuote: 'Show up consistently, sharpen your storytelling, and let progress compound.'
-    },
-    'creator-3d-studio': {
-      label: '3. 3D Creator Studio (Crimson + Studio Gold + Rim Cyan)',
-      meta: '#0A0507',
-      badge: '3D STUDIO · CREATOR EDITION',
-      lines: ['FILMING.', 'EDITING.', 'SCALING.'],
-      tagline: 'Creativity in every frame · 4K Studio',
-      subcopy: 'Bold 3D crimson & gold studio aesthetics built for high-impact edits, Reels, and YouTube stories.',
-      cardLeft: '3D STUDIO', cardRight: '158K+ SUBS',
-      cardTitle: 'AKSHAY · 3D Production',
-      cardDesc: 'Interactive creator pulse — featured reels, milestone tracking, and direct brand bookings.',
-      chBadge: '02 / EXPERIENCE · ON STAGE',
-      chHeadline: 'Every frame crafted with precision — <span class="serif-italic">from zero to hero.</span>',
-      chQuote: 'From bedroom lighting setups to 200K+ community milestones — bold edits and original ideas.'
-    },
-    'tokyo-neon-street': {
-      label: '4. Tokyo Neon Street (Magenta + Halo Gold + Electric Mint)',
-      meta: '#070510',
-      badge: 'TOKYO NIGHT · STREET EDITION',
-      lines: ['STREAM.', 'BUILD.', 'DOMINATE.'],
-      tagline: 'High-Energy Creator & Tech Culture',
-      subcopy: 'Neon magenta, halo gold, and electric mint highlights for next-gen digital creators.',
-      cardLeft: 'NEON STREET', cardRight: 'NIGHT FLOW',
-      cardTitle: 'AKSHAY · Night Pulse',
-      cardDesc: 'Dynamic night-mode creator hub with instant polls, digital packs, and live updates.',
-      chBadge: '02 / EXPERIENCE · NIGHT SIGNAL',
-      chHeadline: 'Midnight energy & clear vision — <span class="serif-italic">keep moving forward.</span>',
-      chQuote: 'Push creative boundaries, connect with ambitious builders, and scale every drop.'
-    }
-  };
-
-  window.applyWorldTheme = (key) => {
-    const tKey = worldThemes[key] ? key : 'noto-waterfall';
-    document.documentElement.setAttribute('data-world-theme', tKey);
-    localStorage.setItem('akc_world_theme', tKey);
-    const prof = worldThemes[tKey];
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', prof.meta);
-
-    $('#heroEyebrow').innerHTML = `<span class="live-pulse"></span> ${esc(state.settings.hero_eyebrow || prof.badge)}`;
-    $('#heroLine1').textContent = prof.lines[0];
-    $('#heroLine2').textContent = prof.lines[1];
-    $('#heroLine3').textContent = prof.lines[2];
-    $('#heroTagline').textContent = state.settings.tagline || prof.tagline;
-    $('#heroSubcopy').textContent = state.settings.hero_subcopy || prof.subcopy;
-    $('#cardBadgeLeft').textContent = prof.cardLeft; $('#cardBadgeRight').textContent = prof.cardRight;
-    $('#cardTitle').textContent = prof.cardTitle; $('#cardDesc').textContent = prof.cardDesc;
-    $('#chapterBadge').textContent = state.settings.teaser_badge || prof.chBadge;
-    $('#chapterHeadline').innerHTML = state.settings.teaser_headline ? esc(state.settings.teaser_headline) : prof.chHeadline;
-    $('#chapterQuote').textContent = state.settings.teaser_quote || prof.chQuote;
-    renderContent(); renderGallery(); renderHubMediaSlots();
-    haptic(12);
-  };
-
-  function makeArtDataUrl(title, sub, accentHex) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#14182B"/><stop offset="55%" stop-color="#070914"/><stop offset="100%" stop-color="#1F162B"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/><circle cx="660" cy="110" r="160" fill="${accentHex}" fill-opacity="0.18"/><circle cx="140" cy="410" r="180" fill="${accentHex}" fill-opacity="0.14"/><rect x="28" y="28" width="744" height="444" rx="26" fill="none" stroke="${accentHex}" stroke-opacity="0.35" stroke-width="2"/><text x="64" y="96" fill="${accentHex}" font-family="sans-serif" font-size="18" font-weight="700" letter-spacing="5">AKSHAY CREATION</text><text x="64" y="370" fill="#ffffff" font-family="sans-serif" font-size="44" font-weight="700">${title}</text><text x="64" y="416" fill="#c3cee0" font-family="sans-serif" font-size="22">${sub}</text></svg>`;
+  function makeArtDataUrl(title, sub) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#141C2E"/><stop offset="60%" stop-color="#060810"/><stop offset="100%" stop-color="#111927"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/><circle cx="650" cy="110" r="150" fill="#D4FF24" fill-opacity="0.14"/><rect x="28" y="28" width="744" height="444" rx="24" fill="none" stroke="#D4FF24" stroke-opacity="0.3" stroke-width="2"/><text x="64" y="96" fill="#D4FF24" font-family="sans-serif" font-size="18" font-weight="700" letter-spacing="5">AKSHAY CREATION</text><text x="64" y="370" fill="#ffffff" font-family="sans-serif" font-size="42" font-weight="700">${title}</text><text x="64" y="416" fill="#C8D3E6" font-family="sans-serif" font-size="21">${sub}</text></svg>`;
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
 
-  function getAccentHex() { return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#FF9E44'; }
-
-  /* Variable Daily Incrementing Current Month Balance (Different amounts each day: ₹12, ₹28, ₹19, ₹34, ₹15, ₹24, ₹31) */
+  /* Variable Daily Incrementing Current Month Balance (Different amounts each day: ₹12, ₹28, ₹14, ₹34, ₹22, ₹31, ₹16) */
   function getVariableDailyBalance() {
     const dailySteps = [19, 28, 14, 34, 22, 31, 16];
     const anchorMs = Date.parse('2026-12-01T00:00:00Z');
     const daysElapsed = Math.max(0, Math.floor((Date.now() - anchorMs) / 86400000));
     let added = 0;
-    for (let i = 0; i < daysElapsed; i++) {
-      added += dailySteps[i % dailySteps.length];
-    }
+    for (let i = 0; i < daysElapsed; i++) added += dailySteps[i % dailySteps.length];
     const todayDelta = dailySteps[daysElapsed % dailySteps.length];
     return { total: 1460 + added, todayDelta };
   }
@@ -1457,25 +894,25 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
     toast._t = setTimeout(() => el.classList.remove('show'), 3200);
   }
 
-  window.launchFuelMyJourney = () => {
-    const note = 'AKSHAY CREATION - Fuel My Journey';
+  window.launchSupportUpi = () => {
+    const note = 'AKSHAY CREATION - Support';
     const upiUrl = `upi://pay?pa=${encodeURIComponent('akshaycreation7@naviaxis')}&pn=${encodeURIComponent('AKSHAY CREATION')}&cu=INR&tn=${encodeURIComponent(note)}`;
     state.pendingSupportReturn = true;
-    sessionStorage.setItem('akc_fuel_pending', '1');
-    haptic(18);
-    toast('Opening UPI app with note: Fuel My Journey');
+    sessionStorage.setItem('akc_support_pending', '1');
+    haptic(16);
+    toast('Opening UPI app...');
     window.location.href = upiUrl;
-    setTimeout(() => { if (state.pendingSupportReturn) showFuelThankYou(); }, 1600);
+    setTimeout(() => { if (state.pendingSupportReturn) showSupportThankYou(); }, 1600);
   };
 
-  function showFuelThankYou() {
+  function showSupportThankYou() {
     state.pendingSupportReturn = false;
-    sessionStorage.removeItem('akc_fuel_pending');
+    sessionStorage.removeItem('akc_support_pending');
     $('#supportThankYouBanner')?.classList.add('show');
   }
 
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && sessionStorage.getItem('akc_fuel_pending')) showFuelThankYou();
+    if (document.visibilityState === 'visible' && sessionStorage.getItem('akc_support_pending')) showSupportThankYou();
   });
 
   window.submitWaRequest = (e) => {
@@ -1492,7 +929,7 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
     localStorage.setItem('akc_wa_requests', JSON.stringify(state.waRequests));
     e.target.reset();
     renderWaStatusForUser(reqObj.email);
-    haptic(15);
+    haptic(14);
     toast('Request sent! Number unlocks to your email once approved.');
   };
 
@@ -1511,8 +948,8 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
 
   const gearItems = [
     { title: 'Primary 4K Dual-Format Rig', desc: 'Shoots crisp 16:9 horizontal YouTube episodes and 9:16 vertical Shorts/Reels with stabilized framing.' },
-    { title: 'Key Softbox & Rim Lighting', desc: 'Balanced key softbox paired with color-accented rim lights for crisp contrast.' },
-    { title: 'Wall-Mounted Chroma Green Stage', desc: 'Dedicated bedroom green-screen backdrop for fast compositing, tech explainers, and dynamic overlays.' },
+    { title: 'Key Softbox & Rim Lighting', desc: 'Balanced key softbox paired with rim lighting for clean contrast.' },
+    { title: 'Wall-Mounted Chroma Green Stage', desc: 'Dedicated bedroom green-screen backdrop for fast compositing, tech explainers, and overlays.' },
     { title: 'Edge Cloud & D1 Studio Pipeline', desc: 'Deployed on Cloudflare Workers with instant database sync, UTR verification, and live polls.' }
   ];
   window.selectGear = (idx, btn) => {
@@ -1520,17 +957,7 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
     if (btn) btn.classList.add('active');
     const g = gearItems[idx] || gearItems[0];
     $('#gearDetailBox').innerHTML = `<strong>${esc(g.title)}</strong><p class="small-note muted" style="margin:4px 0 0">${esc(g.desc)}</p>`;
-    haptic(10);
   };
-
-  const sCard = $('#studio3dCard');
-  if (sCard && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    sCard.addEventListener('mousemove', (e) => {
-      const r = sCard.getBoundingClientRect();
-      sCard.style.transform = `rotateY(${((e.clientX - r.left) / r.width - 0.5) * 10}deg) rotateX(${-((e.clientY - r.top) / r.height - 0.5) * 10}deg)`;
-    });
-    sCard.addEventListener('mouseleave', () => { sCard.style.transform = ''; });
-  }
 
   function renderBottomDock() {
     const bar = $('#bottomDockBar'); if (!bar) return;
@@ -1539,12 +966,12 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
         <button class="dock-btn ${state.activeTab === 'overview' ? 'active' : ''}" onclick="switchStaffTab('overview')"><span>◉</span><span>Insights</span></button>
         <button class="dock-btn ${state.activeTab === 'featured_cms' ? 'active' : ''}" onclick="switchStaffTab('featured_cms')"><span>▶</span><span>Reel & Subs</span></button>
         <button class="dock-fab" onclick="switchStaffTab('content')" title="Smart Media Upload">+</button>
-        <button class="dock-btn ${state.activeTab === 'themes' ? 'active' : ''}" onclick="switchStaffTab('themes')"><span>◈</span><span>4 Worlds</span></button>
+        <button class="dock-btn ${state.activeTab === 'bookings' ? 'active' : ''}" onclick="switchStaffTab('bookings')"><span>◈</span><span>Bookings</span></button>
         <button class="dock-btn ${state.activeTab === 'store' ? 'active' : ''}" onclick="switchStaffTab('store')"><span>◆</span><span>Revenue</span></button>`;
     } else {
       bar.innerHTML = `
         <a class="dock-btn" href="#home" onclick="showPublicSite()"><span>⌂</span><span>Home</span></a>
-        <button class="dock-btn" type="button" onclick="toggleJourneyMode(true)"><span>▶</span><span>Journey</span></button>
+        <a class="dock-btn" href="#showcase" onclick="showPublicSite()"><span>▶</span><span>Reel</span></a>
         <a class="dock-fab" href="#connect" onclick="showPublicSite()" title="Collaborate">+</a>
         <a class="dock-btn" href="#store" onclick="showPublicSite()"><span>◆</span><span>Store</span></a>
         <button class="dock-btn" type="button" onclick="openPortalModal()"><span>⚙</span><span>Portal</span></button>`;
@@ -1555,11 +982,11 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
     openModal('Quick Search & Commands (Ctrl+K)', `
       <input id="cmdSearchInput" placeholder="Type section or action..." oninput="filterCmdList(this.value)" autofocus>
       <div id="cmdList" style="display:grid;gap:8px;margin-top:12px">
-        <button class="btn sm primary" style="justify-content:flex-start" onclick="closeModal();toggleJourneyMode(true)">▶ Play Our Journey Movie (0 → 1M)</button>
-        <button class="btn sm" style="justify-content:flex-start" onclick="closeModal();location.hash='#showcase'">◈ Jump to Featured Reel</button>
+        <button class="btn sm" style="justify-content:flex-start" onclick="closeModal();location.hash='#showcase'">▶ Jump to Featured Reel</button>
         <button class="btn sm" style="justify-content:flex-start" onclick="closeModal();location.hash='#store'">◆ Open Digital Store</button>
+        <button class="btn sm" style="justify-content:flex-start" onclick="closeModal();location.hash='#help'">◈ Polls & Support</button>
         <button class="btn sm" style="justify-content:flex-start" onclick="closeModal();triggerInstallApp()">⬇ Install Studio App</button>
-        <button class="btn sm" style="justify-content:flex-start" onclick="closeModal();openPortalModal()">⚙ Open Owner / Moderator Portal</button>
+        <button class="btn sm primary" style="justify-content:flex-start" onclick="closeModal();openPortalModal()">⚙ Open Owner / Moderator Portal</button>
       </div>`);
   };
   window.filterCmdList = (q) => {
@@ -1571,11 +998,11 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
   window.copyMediaKit = () => {
     const subs = effectiveSetting('subscriber_milestone_label', '158K+');
     navigator.clipboard?.writeText(`AKSHAY CREATION (@akshaycreation_offl)\n${subs} Milestone · Kerala, India\nYouTube: ${state.settings.youtube_url || 'https://youtube.com/@akshaycreationshorts'}\nInstagram: ${state.settings.instagram_url || 'https://www.instagram.com/akshaycreation_offl'}\nCollab Email: collab.akshaycreation@gmail.com`).catch(() => {});
-    haptic(16); toast('Creator Media Kit copied!');
+    haptic(14); toast('Creator Media Kit copied!');
   };
   window.copyCollabEmail = () => {
     navigator.clipboard?.writeText('collab.akshaycreation@gmail.com').catch(() => {});
-    haptic(14); toast('Copied collab.akshaycreation@gmail.com');
+    haptic(12); toast('Copied collab.akshaycreation@gmail.com');
   };
 
   window.aiRecognizeMedia = (file) => {
@@ -1683,7 +1110,7 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
     lockedVidEl.muted = !lockedVidEl.muted;
     const badge = document.getElementById('reelMuteBadge');
     if (badge) badge.textContent = lockedVidEl.muted ? 'MUTED (2x TAP)' : 'SOUND ON (2x TAP)';
-    haptic(15); toast(lockedVidEl.muted ? 'Muted' : 'Sound On');
+    haptic(14); toast(lockedVidEl.muted ? 'Muted' : 'Sound On');
   };
 
   async function renderFeaturedVideoBox() {
@@ -1734,21 +1161,21 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
   const stageEl = document.getElementById('showcase'); if (stageEl) reelObserver.observe(stageEl);
 
   async function renderHubMediaSlots() {
-    const acc = getAccentHex(), ytBox = $('#ytHubMediaBox'), igBox = $('#igHubMediaBox');
+    const ytBox = $('#ytHubMediaBox'), igBox = $('#igHubMediaBox');
     const ytMedia = effectiveSetting('youtube_media_url', ''), igMedia = effectiveSetting('instagram_media_url', '');
     if (ytBox) {
       if (ytMedia.startsWith('local-idb://')) {
         const blob = await idb.get(ytMedia.replace('local-idb://', '')).catch(() => null);
-        ytBox.innerHTML = blob ? `<video src="${URL.createObjectURL(blob)}" controls playsinline muted style="width:100%;height:100%;object-fit:cover"></video>` : `<img src="${makeArtDataUrl('YOUTUBE HUB', '158K+ Subscribers', acc)}" alt="YouTube">`;
+        ytBox.innerHTML = blob ? `<video src="${URL.createObjectURL(blob)}" controls playsinline muted style="width:100%;height:100%;object-fit:cover"></video>` : `<img src="${makeArtDataUrl('YOUTUBE HUB', '158K+ Subscribers')}" alt="YouTube">`;
       } else if (ytMedia && /\.(mp4|webm|ogg)(\?|$)/i.test(ytMedia)) ytBox.innerHTML = `<video src="${esc(ytMedia)}" controls playsinline muted style="width:100%;height:100%;object-fit:cover"></video>`;
-      else ytBox.innerHTML = `<img src="${esc(ytMedia || makeArtDataUrl('YOUTUBE HUB', 'AKSHAY CREATION · 158K+', acc))}" alt="YouTube Hub" loading="lazy">`;
+      else ytBox.innerHTML = `<img src="${esc(ytMedia || makeArtDataUrl('YOUTUBE HUB', 'AKSHAY CREATION · 158K+'))}" alt="YouTube Hub" loading="lazy">`;
     }
     if (igBox) {
       if (igMedia.startsWith('local-idb://')) {
         const blob = await idb.get(igMedia.replace('local-idb://', '')).catch(() => null);
-        igBox.innerHTML = blob ? `<video src="${URL.createObjectURL(blob)}" controls playsinline muted style="width:100%;height:100%;object-fit:cover"></video>` : `<img src="${makeArtDataUrl('INSTAGRAM HUB', '@akshaycreation_offl', acc)}" alt="Instagram">`;
+        igBox.innerHTML = blob ? `<video src="${URL.createObjectURL(blob)}" controls playsinline muted style="width:100%;height:100%;object-fit:cover"></video>` : `<img src="${makeArtDataUrl('INSTAGRAM HUB', '@akshaycreation_offl')}" alt="Instagram">`;
       } else if (igMedia && /\.(mp4|webm|ogg)(\?|$)/i.test(igMedia)) igBox.innerHTML = `<video src="${esc(igMedia)}" controls playsinline muted style="width:100%;height:100%;object-fit:cover"></video>`;
-      else igBox.innerHTML = `<img src="${esc(igMedia || makeArtDataUrl('INSTAGRAM HUB', '@akshaycreation_offl', acc))}" alt="Instagram Hub" loading="lazy">`;
+      else igBox.innerHTML = `<img src="${esc(igMedia || makeArtDataUrl('INSTAGRAM HUB', '@akshaycreation_offl'))}" alt="Instagram Hub" loading="lazy">`;
     }
   }
 
@@ -1763,7 +1190,12 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
     const goalEl = $('#cardGoalLabel');
     if (goalEl) goalEl.textContent = `${subLabel} / 200K`;
 
-    window.applyWorldTheme(localStorage.getItem('akc_world_theme') || 'noto-waterfall');
+    if (s.hero_eyebrow) $('#heroEyebrow').innerHTML = `<span class="live-pulse"></span> ${esc(s.hero_eyebrow)}`;
+    if (s.hero_subcopy) $('#heroSubcopy').textContent = s.hero_subcopy;
+    if (s.teaser_badge) $('#chapterBadge').textContent = s.teaser_badge;
+    if (s.teaser_headline) $('#chapterHeadline').innerHTML = esc(s.teaser_headline);
+    if (s.teaser_quote) $('#chapterQuote').textContent = s.teaser_quote;
+
     await renderFeaturedVideoBox(); await renderHubMediaSlots();
 
     if (s.youtube_url) { $('#heroYtBtn').href = s.youtube_url; $('#ytHubLink').href = s.youtube_url; $('#linkYt').href = s.youtube_url; if (!state.live) $('#liveWatchBtn').href = s.youtube_url; }
@@ -1806,37 +1238,37 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
   };
 
   function renderContent() {
-    const grid = $('#contentGrid'), acc = getAccentHex();
+    const grid = $('#contentGrid');
     const items = state.content.filter((c) => state.contentFilter === 'all' || String(c.format_type || '').toLowerCase() === state.contentFilter || String(c.category || '').toLowerCase().includes(state.contentFilter));
     if (!items.length) {
       grid.innerHTML = `
-        <div class="card spotlight-card"><div class="media-thumb ratio-16-9"><img src="${makeArtDataUrl('YOUTUBE HUB', '158K+ Subscribers · Videos', acc)}" alt="YouTube"></div><span class="tag accent">YOUTUBE PRIMARY</span><h3 style="margin:10px 0 6px;font:600 19px var(--font-display)">AKSHAY CREATION on YouTube</h3><p class="muted" style="font-size:13px">Creative videos, Shorts, tech insights, and trending topics.</p><a class="btn sm primary" href="${esc(state.settings.youtube_url || 'https://youtube.com/@akshaycreationshorts')}" target="_blank" rel="noopener">Open YouTube ↗</a></div>
-        <div class="card spotlight-card"><div class="media-thumb ratio-16-9"><img src="${makeArtDataUrl('REELS & SHORTS', '@akshaycreation_offl', acc)}" alt="Instagram"></div><span class="tag sakura">INSTAGRAM REELS</span><h3 style="margin:10px 0 6px;font:600 19px var(--font-display)">@akshaycreation_offl</h3><p class="muted" style="font-size:13px">Short-form reels, updates, and behind-the-scenes clips.</p><a class="btn sm" href="${esc(state.settings.instagram_url || 'https://www.instagram.com/akshaycreation_offl')}" target="_blank" rel="noopener">Open Instagram ↗</a></div>
-        <div class="card spotlight-card"><div class="media-thumb ratio-16-9"><img src="${makeArtDataUrl('CREATIVE LAB', '16:9 · 9:16 · 1:1 Media', acc)}" alt="Projects"></div><span class="tag">CREATIVE PROJECTS</span><h3 style="margin:10px 0 6px;font:600 19px var(--font-display)">16:9, 9:16 & 1:1 Formats</h3><p class="muted" style="font-size:13px">Publish featured videos & thumbnails anytime in Portal → Content & AI.</p></div>`;
+        <div class="card"><div class="media-thumb ratio-16-9"><img src="${makeArtDataUrl('YOUTUBE HUB', '158K+ Subscribers · Videos')}" alt="YouTube"></div><span class="tag accent">YOUTUBE PRIMARY</span><h3 style="margin:10px 0 6px;font:600 18px 'Space Grotesk',sans-serif">AKSHAY CREATION on YouTube</h3><p class="muted" style="font-size:13px">Creative videos, Shorts, tech insights, and trending topics.</p><a class="btn sm primary" href="${esc(state.settings.youtube_url || 'https://youtube.com/@akshaycreationshorts')}" target="_blank" rel="noopener">Open YouTube ↗</a></div>
+        <div class="card"><div class="media-thumb ratio-16-9"><img src="${makeArtDataUrl('REELS & SHORTS', '@akshaycreation_offl')}" alt="Instagram"></div><span class="tag accent">INSTAGRAM REELS</span><h3 style="margin:10px 0 6px;font:600 18px 'Space Grotesk',sans-serif">@akshaycreation_offl</h3><p class="muted" style="font-size:13px">Short-form reels, updates, and behind-the-scenes clips.</p><a class="btn sm" href="${esc(state.settings.instagram_url || 'https://www.instagram.com/akshaycreation_offl')}" target="_blank" rel="noopener">Open Instagram ↗</a></div>
+        <div class="card"><div class="media-thumb ratio-16-9"><img src="${makeArtDataUrl('CREATIVE LAB', '16:9 · 9:16 · 1:1 Media')}" alt="Projects"></div><span class="tag">CREATIVE PROJECTS</span><h3 style="margin:10px 0 6px;font:600 18px 'Space Grotesk',sans-serif">16:9, 9:16 & 1:1 Formats</h3><p class="muted" style="font-size:13px">Publish featured videos & thumbnails anytime in Portal → Content & AI.</p></div>`;
       return;
     }
     grid.innerHTML = items.map((item) => {
       const ratioClass = item.aspect_ratio === '9:16' ? 'ratio-9-16' : item.aspect_ratio === '1:1' ? 'ratio-1-1' : 'ratio-16-9';
       const emb = ytEmbedUrl(item.media_url, false), isMp4 = /\.mp4(\?|$)/i.test(item.media_url || '');
-      const fallbackImg = makeArtDataUrl(esc((item.title || 'CONTENT').slice(0, 14)), esc(item.category || 'AKSHAY CREATION'), acc);
+      const fallbackImg = makeArtDataUrl(esc((item.title || 'CONTENT').slice(0, 14)), esc(item.category || 'AKSHAY CREATION'));
       const thumb = item.thumbnail_url || fallbackImg;
       const mediaHtml = emb
         ? `<div class="media-thumb ${ratioClass}" id="video-slot-${item.id}"><img src="${esc(thumb)}" alt="${esc(item.title)}" loading="lazy" onerror="this.src='${fallbackImg}'"><button class="btn sm primary" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)" onclick="playEmbeddedVideo(${item.id},'${esc(emb)}')">▶ Play</button></div>`
         : `<div class="media-thumb ${ratioClass}" onmouseenter="const v=this.querySelector('video');if(v)v.play().catch(()=>{})" onmouseleave="const v=this.querySelector('video');if(v){v.pause();v.currentTime=0}"><img src="${esc(thumb)}" alt="${esc(item.title)}" loading="lazy" onerror="this.src='${fallbackImg}'">${isMp4 ? `<video class="hover-vid" src="${esc(item.media_url)}" muted loop playsinline preload="none"></video>` : ''}</div>`;
-      return `<article class="card spotlight-card"><div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:10px"><span class="tag accent">${esc(item.category || item.format_type || 'Content')}</span><span class="tag">${esc(item.aspect_ratio || '16:9')}</span></div>${mediaHtml}<h3 style="margin:4px 0 6px;font:600 18px/1.25 var(--font-display)">${esc(item.title)}</h3><p class="muted" style="font-size:13px;margin:0 0 14px">${esc(item.summary || '')}</p>${item.media_url ? `<a class="btn sm" href="${esc(item.media_url)}" target="_blank" rel="noopener">Open ↗</a>` : ''}</article>`;
+      return `<article class="card"><div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:10px"><span class="tag accent">${esc(item.category || item.format_type || 'Content')}</span><span class="tag">${esc(item.aspect_ratio || '16:9')}</span></div>${mediaHtml}<h3 style="margin:4px 0 6px;font:600 18px/1.25 'Space Grotesk',sans-serif">${esc(item.title)}</h3><p class="muted" style="font-size:13px;margin:0 0 14px">${esc(item.summary || '')}</p>${item.media_url ? `<a class="btn sm" href="${esc(item.media_url)}" target="_blank" rel="noopener">Open ↗</a>` : ''}</article>`;
     }).join('');
   }
 
   function renderGallery() {
-    const gal = $('#horizontalGallery'), acc = getAccentHex();
+    const gal = $('#horizontalGallery');
     const source = state.content.length ? state.content : [
-      { title: 'Creative Storytelling', category: 'YouTube Story', thumbnail_url: makeArtDataUrl('STORYTELLING', 'Creative Edits · Kerala', acc), summary: 'Visual edits and narrative pacing from Kerala.' },
-      { title: 'Short-Form & Reels', category: 'Shorts / Reels', thumbnail_url: makeArtDataUrl('SHORTS & REELS', 'Fast-Paced Formats', acc), summary: 'Vertical formats and trend experiments.' },
-      { title: 'Tech & Ideas Hub', category: 'Technology', thumbnail_url: makeArtDataUrl('TECH & TRENDS', 'Digital & Creator Tools', acc), summary: 'Digital tools, workflows, and creator insights.' },
+      { title: 'Creative Storytelling', category: 'YouTube Story', thumbnail_url: makeArtDataUrl('STORYTELLING', 'Creative Edits · Kerala'), summary: 'Visual edits and narrative pacing from Kerala.' },
+      { title: 'Short-Form & Reels', category: 'Shorts / Reels', thumbnail_url: makeArtDataUrl('SHORTS & REELS', 'Fast-Paced Formats'), summary: 'Vertical formats and trend experiments.' },
+      { title: 'Tech & Ideas Hub', category: 'Technology', thumbnail_url: makeArtDataUrl('TECH & TRENDS', 'Digital & Creator Tools'), summary: 'Digital tools, workflows, and creator insights.' },
     ];
     gal.innerHTML = source.slice(0, 8).map((it) => {
-      const fb = makeArtDataUrl(esc((it.title || 'FRAME').slice(0, 14)), esc(it.category || 'AKSHAY CREATION'), acc);
-      return `<div class="h-slide spotlight-card"><div class="media-thumb ratio-16-9"><img src="${esc(it.thumbnail_url || fb)}" alt="${esc(it.title)}" loading="lazy" onerror="this.src='${fb}'"></div><span class="tag accent">${esc(it.category || 'Story')}</span><h4 style="margin:10px 0 4px;font:600 17px var(--font-display)">${esc(it.title)}</h4><p class="small-note muted" style="margin:0">${esc(it.summary || '')}</p></div>`;
+      const fb = makeArtDataUrl(esc((it.title || 'FRAME').slice(0, 14)), esc(it.category || 'AKSHAY CREATION'));
+      return `<div class="h-slide"><div class="media-thumb ratio-16-9"><img src="${esc(it.thumbnail_url || fb)}" alt="${esc(it.title)}" loading="lazy" onerror="this.src='${fb}'"></div><span class="tag accent">${esc(it.category || 'Story')}</span><h4 style="margin:10px 0 4px;font:600 16px 'Space Grotesk',sans-serif">${esc(it.title)}</h4><p class="small-note muted" style="margin:0">${esc(it.summary || '')}</p></div>`;
     }).join('');
   }
 
@@ -1845,16 +1277,15 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
     const list = state.creators.filter((c) => !q || `${c.name} ${c.platform} ${c.handle} ${c.bio}`.toLowerCase().includes(q));
     const grid = $('#creatorsGrid');
     if (!list.length) { grid.innerHTML = `<div class="card"><p class="muted" style="margin:0">No approved creators match this filter yet. Apply to be featured in the AKSHAY CREATION creator community.</p></div>`; return; }
-    grid.innerHTML = list.map((c) => `<article class="card spotlight-card"><div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">${c.avatar_url ? `<img src="${esc(c.avatar_url)}" alt="${esc(c.name)}" loading="lazy" style="width:46px;height:46px;border-radius:14px;object-fit:cover;border:1px solid var(--line)" onerror="this.style.display='none'">` : `<div class="brand-logo">${esc((c.name || 'C').slice(0,2).toUpperCase())}</div>`}<div><strong style="font:600 16px var(--font-display);display:block">${esc(c.name)}</strong><span class="small-note">${esc(c.platform || 'Creator')} · ${esc(c.handle || '')}</span></div></div><p class="muted" style="font-size:13px;margin:0 0 14px">${esc(c.bio || '')}</p>${c.profile_url ? `<a class="btn sm" href="${esc(c.profile_url)}" target="_blank" rel="noopener">View Profile ↗</a>` : ''}</article>`).join('');
+    grid.innerHTML = list.map((c) => `<article class="card"><div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">${c.avatar_url ? `<img src="${esc(c.avatar_url)}" alt="${esc(c.name)}" loading="lazy" style="width:46px;height:46px;border-radius:14px;object-fit:cover;border:1px solid var(--line)" onerror="this.style.display='none'">` : `<div class="brand-logo">${esc((c.name || 'C').slice(0,2).toUpperCase())}</div>`}<div><strong style="font:600 16px 'Space Grotesk',sans-serif;display:block">${esc(c.name)}</strong><span class="small-note">${esc(c.platform || 'Creator')} · ${esc(c.handle || '')}</span></div></div><p class="muted" style="font-size:13px;margin:0 0 14px">${esc(c.bio || '')}</p>${c.profile_url ? `<a class="btn sm" href="${esc(c.profile_url)}" target="_blank" rel="noopener">View Profile ↗</a>` : ''}</article>`).join('');
   };
 
   function renderStore() {
     const grid = $('#storeGrid');
     if (!state.products.length) { grid.innerHTML = `<div class="card"><p class="muted" style="margin:0">Digital products will appear here once published from the Owner Portal.</p></div>`; return; }
-    const acc = getAccentHex();
     grid.innerHTML = state.products.map((p) => {
-      const fb = makeArtDataUrl(esc((p.title || 'PACK').slice(0, 14)), `₹${esc(p.price_inr ?? 0)}`, acc);
-      return `<article class="card spotlight-card"><div class="media-thumb ratio-16-9"><img src="${esc(p.image_url || fb)}" alt="${esc(p.title)}" loading="lazy" onerror="this.src='${fb}'"></div><span class="tag accent">${esc(p.category || 'Digital Product')}</span><h3 style="margin:10px 0 6px;font:600 19px var(--font-display)">${esc(p.title)}</h3><p class="muted" style="font-size:13px;margin:0 0 12px">${esc(p.description || '')}</p><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto"><strong style="font:700 18px var(--font-display);color:var(--accent)">₹${esc(p.price_inr ?? 0)}</strong><button class="btn sm primary" onclick="openUpiCheckout(${p.id})">Pay & Unlock ↗</button></div></article>`;
+      const fb = makeArtDataUrl(esc((p.title || 'PACK').slice(0, 14)), `₹${esc(p.price_inr ?? 0)}`);
+      return `<article class="card"><div class="media-thumb ratio-16-9"><img src="${esc(p.image_url || fb)}" alt="${esc(p.title)}" loading="lazy" onerror="this.src='${fb}'"></div><span class="tag accent">${esc(p.category || 'Digital Product')}</span><h3 style="margin:10px 0 6px;font:600 18px 'Space Grotesk',sans-serif">${esc(p.title)}</h3><p class="muted" style="font-size:13px;margin:0 0 12px">${esc(p.description || '')}</p><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto"><strong style="font:700 18px 'Space Grotesk',sans-serif;color:var(--accent)">₹${esc(p.price_inr ?? 0)}</strong><button class="btn sm primary" onclick="openUpiCheckout(${p.id})">Pay & Unlock ↗</button></div></article>`;
     }).join('');
   }
 
@@ -1864,7 +1295,7 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
     cur.count = Math.max(0, cur.count + (cur.liked ? 1 : -1));
     state.pollLikesMap[pollId] = cur;
     localStorage.setItem('akc_poll_likes', JSON.stringify(state.pollLikesMap));
-    haptic(14); renderPolls(); toast(cur.liked ? 'Poll liked!' : 'Like removed.');
+    haptic(12); renderPolls(); toast(cur.liked ? 'Poll liked!' : 'Like removed.');
   };
 
   function renderPolls() {
@@ -1890,9 +1321,7 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
         const addTarget = Math.round((boostCfg.goalVotes || 450) * (elapsedHrs / 48));
         baseCounts[boostCfg.targetIdx] = (baseCounts[boostCfg.targetIdx] || 0) + addTarget;
         opts.forEach((_, idx) => {
-          if (idx !== boostCfg.targetIdx) {
-            baseCounts[idx] += Math.round(addTarget * (0.28 + (idx % 2) * 0.12));
-          }
+          if (idx !== boostCfg.targetIdx) baseCounts[idx] += Math.round(addTarget * (0.28 + (idx % 2) * 0.12));
         });
       }
 
@@ -1921,7 +1350,7 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
   }
 
   window.castVote = async (pollId, optionIndex) => {
-    try { await api('/api/polls/vote', { method: 'POST', body: { poll_id: pollId, option_index: optionIndex }, auth: false }); haptic(15); toast('Vote recorded.'); await loadOverview(); }
+    try { await api('/api/polls/vote', { method: 'POST', body: { poll_id: pollId, option_index: optionIndex }, auth: false }); haptic(14); toast('Vote recorded.'); await loadOverview(); }
     catch (e) { toast(e.message, 'err'); }
   };
   window.setPollMomentum = (pollId, targetIdx, goalVotes) => {
@@ -1935,7 +1364,7 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
     if (!state.charities.length) { box.innerHTML = `<p class="muted small-note">No public community campaigns active right now.</p>`; return; }
     box.innerHTML = state.charities.map((c) => {
       const target = +c.target_amount || 0, raised = +c.raised_amount || 0, pct = target > 0 ? Math.min(100, Math.round((raised / target) * 100)) : 0;
-      return `<div style="padding:14px;border:1px solid var(--line);border-radius:16px;margin-bottom:12px"><strong>${esc(c.title)}</strong><p class="muted small-note" style="margin:6px 0">${esc(c.description || '')}</p>${target > 0 ? `<div class="small-note">Recorded progress: ₹${raised} / ₹${target} (${pct}%)</div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>` : ''}${c.donate_link ? `<a class="btn sm" style="margin-top:10px" href="${esc(c.donate_link)}" target="_blank" rel="noopener">Campaign Details ↗</a>` : ''}</div>`;
+      return `<div style="padding:14px;border:1px solid var(--line);border-radius:15px;margin-bottom:12px"><strong>${esc(c.title)}</strong><p class="muted small-note" style="margin:6px 0">${esc(c.description || '')}</p>${target > 0 ? `<div class="small-note">Recorded progress: ₹${raised} / ₹${target} (${pct}%)</div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>` : ''}${c.donate_link ? `<a class="btn sm" style="margin-top:10px" href="${esc(c.donate_link)}" target="_blank" rel="noopener">Campaign Details ↗</a>` : ''}</div>`;
     }).join('');
   }
 
@@ -1946,7 +1375,7 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
     const p = state.products.find((x) => +x.id === +productId); if (!p) return;
     const tn = encodeURIComponent(`AKSHAY CREATION - ${p.title}`);
     const upiHref = `upi://pay?pa=${encodeURIComponent('akshaycreation7@naviaxis')}&pn=${encodeURIComponent('AKSHAY CREATION')}&am=${encodeURIComponent(p.price_inr)}&cu=INR&tn=${tn}`;
-    openModal(`Instant UPI Checkout — ${p.title}`, `<div class="fuel-journey-box" style="margin-bottom:14px"><span class="tag accent">AUTO UPI REDIRECT</span><p class="small-note" style="margin:8px 0">Pack Price: <strong style="color:var(--accent)">₹${esc(p.price_inr)}</strong> · Note auto-fills on launch.</p><a class="btn sm primary" href="${upiHref}">Pay ₹${esc(p.price_inr)} via UPI ↗</a></div><form onsubmit="submitUpiOrder(event,${p.id})"><span class="tag">VERIFY UTR</span><label>Your Name *</label><input name="customer_name" required><label>Email Address *</label><input name="customer_email" type="email" required><label>UPI Reference / UTR (8–30 chars) *</label><input name="utr" required pattern="[A-Za-z0-9_]{8,30}"><button class="btn primary" type="submit" style="margin-top:14px;width:100%">Submit UTR Order</button></form>`);
+    openModal(`Instant UPI Checkout — ${p.title}`, `<div class="support-box" style="margin-bottom:14px"><span class="tag accent">AUTO UPI REDIRECT</span><p class="small-note" style="margin:8px 0">Pack Price: <strong style="color:var(--accent)">₹${esc(p.price_inr)}</strong> · Note auto-fills on launch.</p><a class="btn sm primary" href="${upiHref}">Pay ₹${esc(p.price_inr)} via UPI ↗</a></div><form onsubmit="submitUpiOrder(event,${p.id})"><span class="tag">VERIFY UTR</span><label>Your Name *</label><input name="customer_name" required><label>Email Address *</label><input name="customer_email" type="email" required><label>UPI Reference / UTR (8–30 chars) *</label><input name="utr" required pattern="[A-Za-z0-9_]{8,30}"><button class="btn primary" type="submit" style="margin-top:14px;width:100%">Submit UTR Order</button></form>`);
   };
   window.submitUpiOrder = async (e, productId) => { e.preventDefault(); try { const r = await api('/api/checkout/upi-submit', { method: 'POST', body: { ...Object.fromEntries(new FormData(e.target)), product_id: productId }, auth: false }); closeModal(); toast(`Order ${r.order_id} (${r.status}).`); openOrderLookupModal(r.order_id); } catch (err) { toast(err.message, 'err'); } };
 
@@ -1979,20 +1408,16 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
   function playStudioUnlock(userLabel) {
     const ov = $('#studioUnlockOverlay');
     if (!ov) return;
-    $('#unlockTitle').textContent = `WELCOME TO AKSHAY STUDIO · ${String(userLabel || 'OWNER').toUpperCase()}`;
+    $('#unlockTitle').textContent = `STUDIO READY · ${String(userLabel || 'OWNER').toUpperCase()}`;
     ov.classList.add('show');
-    haptic(20);
-    setTimeout(() => ov.classList.remove('show'), 750);
+    haptic(18);
+    setTimeout(() => ov.classList.remove('show'), 650);
   }
 
   window.openPortalModal = () => { if (state.staffToken) return enterStaffPortal(false); openAuthTab('owner'); };
   window.openAuthTab = (loginType = 'owner') => {
     const isOwner = loginType === 'owner';
     openModal('AKSHAY CREATION · STUDIO LOGIN', `
-      <div style="margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-        <span class="graffiti-badge">CREATE · CONNECT · GROW</span>
-        <span class="small-note">Zero to Hero Studio</span>
-      </div>
       <div style="display:flex;gap:8px;margin-bottom:14px">
         <button class="btn sm ${isOwner ? 'primary' : ''}" type="button" onclick="openAuthTab('owner')">Owner Login</button>
         <button class="btn sm ${!isOwner ? 'primary' : ''}" type="button" onclick="openAuthTab('moderator')">Moderator Login</button>
@@ -2027,47 +1452,32 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
   window.switchStaffTab = (id) => {
     state.activeTab = id;
     sessionStorage.setItem('akc_portal_tab', id);
-    document.querySelectorAll('#portalTabs .tab-btn').forEach((b) => {
-      b.classList.toggle('active', b.dataset.tabId === id);
-    });
+    document.querySelectorAll('#portalTabs .tab-btn').forEach((b) => { b.classList.toggle('active', b.dataset.tabId === id); });
     renderBottomDock();
     renderStaffBody();
   };
 
   async function enterStaffPortal(isReloadRestore = false) {
-    if (state.adminDash && !isReloadRestore) {
-      renderStaffBody();
-      showPortalShell();
-      return;
-    }
-    if (isReloadRestore && state.staffToken) {
-      renderStaffBody();
-      showPortalShell();
-    }
+    if (state.adminDash && !isReloadRestore) { renderStaffBody(); showPortalShell(); return; }
+    if (isReloadRestore && state.staffToken) { renderStaffBody(); showPortalShell(); }
     try {
       const d = await api('/api/admin/dashboard');
       state.adminDash = d; const isOwner = d.role === 'admin';
       $('#portalRoleBadge').textContent = isOwner ? 'OWNER STUDIO APP' : 'MODERATOR STUDIO APP';
       $('#portalHeading').textContent = d.username;
       const tabs = isOwner
-        ? [['overview','Bento Insights & Revenue'],['featured_cms','Reel, Subs & Media'],['themes','4 Story Worlds'],['content','Content & AI'],['creators','Creators'],['store','Store & Revenue'],['polls','Polls & Boost'],['campaigns','WhatsApp & Care'],['bookings','Bookings & Analytics'],['staff','Staff & Audit']]
+        ? [['overview','Insights & Revenue'],['featured_cms','Reel, Subs & Media'],['content','Content & AI'],['creators','Creators'],['store','Store & Revenue'],['polls','Polls & Boost'],['campaigns','WhatsApp & Care'],['bookings','Bookings & Analytics'],['staff','Staff & Audit']]
         : [['overview','Overview'],...(d.permissions.includes('creators')?[['creators','Creators']]:[]),...(d.permissions.includes('content')?[['content','Content & AI']]:[]),...(d.permissions.includes('bookings')?[['bookings','Bookings']]:[]),...(d.permissions.includes('campaigns')?[['campaigns','WhatsApp & Care']]:[]),...(d.permissions.includes('polls')?[['polls','Polls']]:[])];
       if (!tabs.some((t) => t[0] === state.activeTab)) state.activeTab = tabs[0][0];
       sessionStorage.setItem('akc_portal_tab', state.activeTab);
       $('#portalTabs').innerHTML = tabs.map(([id, label]) => `<button class="tab-btn ${state.activeTab === id ? 'active' : ''}" data-tab-id="${id}" onclick="switchStaffTab('${id}')">${esc(label)}</button>`).join('');
       renderStaffBody(); showPortalShell();
     } catch (err) {
-      if (!isReloadRestore) {
-        state.staffToken = ''; sessionStorage.removeItem('akc_staff_token');
-        toast(err.message, 'err'); openAuthTab('owner');
-      }
+      if (!isReloadRestore) { state.staffToken = ''; sessionStorage.removeItem('akc_staff_token'); toast(err.message, 'err'); openAuthTab('owner'); }
     }
   }
 
-  window.togglePrevMonthsFolder = () => {
-    state.showPrevMonthsFolder = !state.showPrevMonthsFolder;
-    renderStaffBody();
-  };
+  window.togglePrevMonthsFolder = () => { state.showPrevMonthsFolder = !state.showPrevMonthsFolder; renderStaffBody(); };
 
   window.approveWaRequest = (id) => {
     state.waRequests = state.waRequests.map((r) => r.id === id ? { ...r, status: 'approved' } : r);
@@ -2097,10 +1507,10 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
       const focusPct = Math.min(100, Math.max(82, Math.round((approvedCreators / totalCreators) * 100)));
       body.innerHTML = `<div class="bento-dash-grid">
         <div class="app-tile highlight bento-span-6">
-          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag accent">CURRENT MONTH PAYMENT</span><span class="tag live">+₹${varBal.todayDelta} TODAY (VARIABLE)</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag accent">CURRENT MONTH PAYMENT</span><span class="tag live">+₹${varBal.todayDelta} TODAY</span></div>
           <div style="margin-top:6px">
             <div class="small-note">This Month Live Balance</div>
-            <strong style="font:800 34px var(--font-display);color:var(--accent)">₹${currentMonthRev.toLocaleString()}</strong>
+            <strong style="font:700 32px 'Space Grotesk',sans-serif;color:var(--accent)">₹${currentMonthRev.toLocaleString()}</strong>
           </div>
           <div class="meter-row">
             <div style="display:flex;justify-content:space-between;font-size:12px"><span>Subscriber Goal (${esc(effectiveSetting('subscriber_milestone_label', '158K+'))} / 200K)</span><strong>79%</strong></div>
@@ -2116,18 +1526,18 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
         </div>
 
         <div class="app-tile bento-span-6">
-          <span class="tag sakura">TRAFFIC & ENGAGEMENT PULSE</span>
-          <h3 style="margin:4px 0 0;font:700 18px var(--font-display)">Real-Time Creator Telemetry</h3>
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px">
+          <span class="tag">TRAFFIC & ENGAGEMENT CHARTS</span>
+          <h3 style="margin:4px 0 0;font:700 18px 'Space Grotesk',sans-serif">Multi-View Analytics</h3>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px">
             <div class="kpi-box"><b>57.4K</b><span>Peak Visitors</span></div>
             <div class="kpi-box"><b>4m 18s</b><span>Avg Session</span></div>
             <div class="kpi-box"><b>94.2%</b><span>Mobile Share</span></div>
           </div>
-          <svg viewBox="0 0 360 110" style="width:100%;height:110px;background:rgba(0,0,0,.3);border-radius:14px;border:1px solid var(--line);padding:8px;margin-top:6px">
-            <defs><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--c1)" stop-opacity=".35"/><stop offset="100%" stop-color="var(--c1)" stop-opacity="0"/></linearGradient></defs>
-            <path d="M12 86 Q 75 68, 125 46 T 245 52 T 348 18 L 348 98 L 12 98 Z" fill="url(#areaGrad)"/>
-            <path d="M12 86 Q 75 68, 125 46 T 245 52 T 348 18" fill="none" stroke="var(--c1)" stroke-width="3" stroke-linecap="round"/>
-            <path d="M12 92 Q 75 74, 125 54 T 245 60 T 348 26" fill="none" stroke="var(--c2)" stroke-width="2" stroke-dasharray="5 4"/>
+          <svg viewBox="0 0 360 105" style="width:100%;height:105px;background:var(--bg);border-radius:14px;border:1px solid var(--line);padding:8px;margin-top:4px">
+            <defs><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D4FF24" stop-opacity=".32"/><stop offset="100%" stop-color="#D4FF24" stop-opacity="0"/></linearGradient></defs>
+            <path d="M12 82 Q 72 64, 122 44 T 242 50 T 348 16 L 348 94 L 12 94 Z" fill="url(#areaGrad)"/>
+            <path d="M12 82 Q 72 64, 122 44 T 242 50 T 348 16" fill="none" stroke="#D4FF24" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M12 88 Q 72 72, 122 52 T 242 58 T 348 24" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="5 4"/>
           </svg>
         </div>
 
@@ -2135,8 +1545,8 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
         <div class="app-tile bento-span-12">
           <div class="folder-drawer">
             <span class="tag accent">📁 PREVIOUS 4 MONTHS ARCHIVE</span>
-            <h3 style="margin:6px 0 2px;font:700 18px var(--font-display)">4-Month Total: ₹${fourMonthTotal.toLocaleString()}</h3>
-            <p class="small-note muted" style="margin:0">Matched Payment (Gold/Lime) & Visitors (Cyan) across 4 previous months.</p>
+            <h3 style="margin:6px 0 2px;font:700 18px 'Space Grotesk',sans-serif">4-Month Total: ₹${fourMonthTotal.toLocaleString()}</h3>
+            <p class="small-note muted" style="margin:0">Matched Payment (Lime) & Visitors (Cyan) across 4 previous months.</p>
 
             <div class="dual-chart-wrap">
               ${prevMonths.map((m) => `
@@ -2170,14 +1580,14 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
       body.innerHTML = `<div class="stack-col">
         <form class="app-tile highlight" onsubmit="saveSubCountOnly(event)">
           <span class="tag accent">SUBSCRIBER MILESTONE CONTROL</span>
-          <h3 style="margin:2px 0;font:700 18px var(--font-display)">Adjust YouTube Subscriber Count</h3>
+          <h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">Adjust YouTube Subscriber Count</h3>
           <input name="subscriber_milestone_label" value="${esc(effectiveSetting('subscriber_milestone_label', '158K+'))}" placeholder="e.g. 158K+ or 165K+">
           <button class="btn primary" type="submit">Update Subscriber Count</button>
         </form>
 
         <form class="app-tile highlight" onsubmit="saveFeaturedVideoOnly(event)">
           <span class="tag accent">FEATURED REEL · DIRECT MOBILE VIDEO OR LINK</span>
-          <h3 style="margin:2px 0;font:700 18px var(--font-display)">Featured Video Clip</h3>
+          <h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">Featured Video Clip</h3>
           <label>Select Video Directly From Mobile</label>
           <input type="file" accept="video/mp4,video/*" onchange="uploadMediaFile(this,'cmsTeaserUrl','featured_video_blob',false)">
           <label>Or Paste Video / YouTube URL</label>
@@ -2187,8 +1597,8 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
         </form>
 
         <form class="app-tile" onsubmit="saveHubMediaSlots(event)">
-          <span class="tag sakura">SEPARATE SOCIAL MEDIA SLOTS</span>
-          <h3 style="margin:2px 0;font:700 18px var(--font-display)">YouTube & Instagram Showcase Media</h3>
+          <span class="tag">SEPARATE SOCIAL MEDIA SLOTS</span>
+          <h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">YouTube & Instagram Showcase Media</h3>
           <label>YouTube Hub Image or Video</label>
           <input id="ytHubInput" name="youtube_media_url" value="${esc(effectiveSetting('youtube_media_url', ''))}">
           <input type="file" accept="image/*,video/mp4" onchange="uploadMediaFile(this,'ytHubInput','yt_hub_blob',false)">
@@ -2199,7 +1609,7 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
         </form>
 
         <form class="app-tile" onsubmit="saveSiteSettings(event)">
-          <h3 style="margin:0;font:700 18px var(--font-display)">Brand Copy & Section Visibility</h3>
+          <h3 style="margin:0;font:700 18px 'Space Grotesk',sans-serif">Brand Copy & Section Visibility</h3>
           <label>Brand Name</label><input name="brand_name" value="${esc(s.brand_name || '')}">
           <label>Tagline</label><input name="tagline" value="${esc(s.tagline || '')}">
           <label>Announcement Banner</label><input name="banner_announcement" value="${esc(s.banner_announcement || '')}">
@@ -2211,27 +1621,9 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
       return;
     }
 
-    if (state.activeTab === 'themes' && isOwner) {
-      const currentWorld = localStorage.getItem('akc_world_theme') || 'noto-waterfall';
-      body.innerHTML = `<div class="stack-col">
-        <div class="app-tile highlight">
-          <span class="tag accent">4 COMPLETE CONTINUOUS-SCROLL WORLDS</span>
-          <h3>Choose Website World (Colors + Fonts + Illustrated Scenery Continuation)</h3>
-          <p class="small-note muted" style="margin:0">Each theme changes the full color palette, typography, scenery layers, and scroll continuation across desktop and mobile.</p>
-          <div style="display:grid;gap:10px;margin-top:10px">
-            ${Object.entries(worldThemes).map(([key, obj]) => `
-              <button class="btn ${currentWorld === key ? 'primary' : ''}" type="button" onclick="applyWorldTheme('${key}');switchStaffTab('themes');toast('Applied ${obj.label.split('(')[0].trim()}')" style="justify-content:flex-start;text-align:left;padding:13px 16px;border-radius:16px">
-                <span>${currentWorld === key ? '●' : '○'} ${obj.label}</span>
-              </button>`).join('')}
-          </div>
-        </div>
-      </div>`;
-      return;
-    }
-
     if (state.activeTab === 'content') {
       const live = state.live || {};
-      body.innerHTML = `<div class="stack-col"><form class="app-tile highlight" onsubmit="addContentItem(event)"><span class="tag accent">AI AUTO-RECOGNIZE</span><h3 style="margin:2px 0;font:700 18px var(--font-display)">Smart Media Upload</h3><label>Upload Image / Video</label><input type="file" accept="image/*,video/mp4" onchange="uploadMediaFile(this,'cntThumbUrl','cnt_item_blob',true)"><label>Media / YouTube URL *</label><input id="cntMediaUrl" name="media_url" required><label>Thumbnail URL</label><input id="cntThumbUrl" name="thumbnail_url"><label>Title *</label><input id="cntTitleInput" name="title" required><label>Format</label><select name="format_type"><option value="video">Video</option><option value="short">Short</option><option value="reel">Reel</option><option value="tech">Tech</option><option value="project">Project</option></select><label>Aspect Ratio</label><select name="aspect_ratio"><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option></select><label>Category</label><input id="cntCatInput" name="category"><label>Description</label><textarea id="cntSumInput" name="summary"></textarea><button class="btn primary" type="submit">Publish to Showcase</button></form><form class="app-tile" onsubmit="saveLiveStream(event)"><h3 style="margin:0;font:700 18px var(--font-display)">Live Broadcast Control</h3><label>Stream Title</label><input name="title" value="${esc(live.title || '')}"><label>YouTube Live URL</label><input name="youtube_url" value="${esc(live.youtube_url || '')}"><label class="check-row"><input type="checkbox" name="active" ${live.active ? 'checked' : ''}><span>Stream Active</span></label><button class="btn primary" type="submit" style="margin-top:10px">Update Live</button></form><div class="app-tile"><strong>Content Items (${(d.content_items || []).length})</strong><div class="table-wrap"><table><thead><tr><th>Title</th><th>Format</th><th></th></tr></thead><tbody>${(d.content_items || []).map((it) => `<tr><td>${esc(it.title)}</td><td>${esc(it.format_type)}</td><td><button class="btn sm danger" onclick="delRes('content',${it.id})">✕</button></td></tr>`).join('') || '<tr><td colspan="3">None.</td></tr>'}</tbody></table></div></div></div>`;
+      body.innerHTML = `<div class="stack-col"><form class="app-tile highlight" onsubmit="addContentItem(event)"><span class="tag accent">AI AUTO-RECOGNIZE</span><h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">Smart Media Upload</h3><label>Upload Image / Video</label><input type="file" accept="image/*,video/mp4" onchange="uploadMediaFile(this,'cntThumbUrl','cnt_item_blob',true)"><label>Media / YouTube URL *</label><input id="cntMediaUrl" name="media_url" required><label>Thumbnail URL</label><input id="cntThumbUrl" name="thumbnail_url"><label>Title *</label><input id="cntTitleInput" name="title" required><label>Format</label><select name="format_type"><option value="video">Video</option><option value="short">Short</option><option value="reel">Reel</option><option value="tech">Tech</option><option value="project">Project</option></select><label>Aspect Ratio</label><select name="aspect_ratio"><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option></select><label>Category</label><input id="cntCatInput" name="category"><label>Description</label><textarea id="cntSumInput" name="summary"></textarea><button class="btn primary" type="submit">Publish to Showcase</button></form><form class="app-tile" onsubmit="saveLiveStream(event)"><h3 style="margin:0;font:700 18px 'Space Grotesk',sans-serif">Live Broadcast Control</h3><label>Stream Title</label><input name="title" value="${esc(live.title || '')}"><label>YouTube Live URL</label><input name="youtube_url" value="${esc(live.youtube_url || '')}"><label class="check-row"><input type="checkbox" name="active" ${live.active ? 'checked' : ''}><span>Stream Active</span></label><button class="btn primary" type="submit" style="margin-top:10px">Update Live</button></form><div class="app-tile"><strong>Content Items (${(d.content_items || []).length})</strong><div class="table-wrap"><table><thead><tr><th>Title</th><th>Format</th><th></th></tr></thead><tbody>${(d.content_items || []).map((it) => `<tr><td>${esc(it.title)}</td><td>${esc(it.format_type)}</td><td><button class="btn sm danger" onclick="delRes('content',${it.id})">✕</button></td></tr>`).join('') || '<tr><td colspan="3">None.</td></tr>'}</tbody></table></div></div></div>`;
       return;
     }
 
@@ -2241,7 +1633,7 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
     }
 
     if (state.activeTab === 'store' && isOwner) {
-      body.innerHTML = `<div class="stack-col"><div class="fuel-journey-box"><span class="tag accent">CURRENT MONTH PAYMENT</span><h3 style="margin:8px 0 2px;font:700 28px var(--font-display)">₹${currentMonthRev.toLocaleString()}</h3><div class="small-note">Previous 4 Months Total: ₹${fourMonthTotal.toLocaleString()}</div></div><form class="app-tile" onsubmit="addProduct(event)"><h3>Add Digital Pack</h3><label>Title *</label><input name="title" required><label>Category</label><input name="category"><label>Price (INR) *</label><input name="price_inr" type="number" step="0.01" required><label>Preview Image URL</label><input id="prodImgUrl" name="image_url"><label>Private Download URL</label><input name="download_url"><label>Description</label><textarea name="description"></textarea><button class="btn primary" type="submit">Publish Pack</button></form><div class="app-tile"><h3>Orders & UTR Verification</h3><div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer & UTR</th><th>Status</th><th>Verify</th></tr></thead><tbody>${(d.orders || []).map((o) => `<tr><td>${esc(o.order_id)}</td><td>${esc(o.customer_name)}<div class="small-note"><code>${esc(o.utr)}</code></div></td><td><span class="tag accent">${esc(o.status)}</span></td><td style="display:flex;gap:6px"><button class="btn sm primary" onclick="setStatus('orders',${o.id},'PAID')">PAID</button><button class="btn sm danger" onclick="setStatus('orders',${o.id},'REJECTED')">✕</button></td></tr>`).join('') || '<tr><td colspan="4">None.</td></tr>'}</tbody></table></div></div></div>`;
+      body.innerHTML = `<div class="stack-col"><div class="support-box"><span class="tag accent">CURRENT MONTH PAYMENT</span><h3 style="margin:8px 0 2px;font:700 28px 'Space Grotesk',sans-serif">₹${currentMonthRev.toLocaleString()}</h3><div class="small-note">Previous 4 Months Total: ₹${fourMonthTotal.toLocaleString()}</div></div><form class="app-tile" onsubmit="addProduct(event)"><h3>Add Digital Pack</h3><label>Title *</label><input name="title" required><label>Category</label><input name="category"><label>Price (INR) *</label><input name="price_inr" type="number" step="0.01" required><label>Preview Image URL</label><input id="prodImgUrl" name="image_url"><label>Private Download URL</label><input name="download_url"><label>Description</label><textarea name="description"></textarea><button class="btn primary" type="submit">Publish Pack</button></form><div class="app-tile"><h3>Orders & UTR Verification</h3><div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer & UTR</th><th>Status</th><th>Verify</th></tr></thead><tbody>${(d.orders || []).map((o) => `<tr><td>${esc(o.order_id)}</td><td>${esc(o.customer_name)}<div class="small-note"><code>${esc(o.utr)}</code></div></td><td><span class="tag accent">${esc(o.status)}</span></td><td style="display:flex;gap:6px"><button class="btn sm primary" onclick="setStatus('orders',${o.id},'PAID')">PAID</button><button class="btn sm danger" onclick="setStatus('orders',${o.id},'REJECTED')">✕</button></td></tr>`).join('') || '<tr><td colspan="4">None.</td></tr>'}</tbody></table></div></div></div>`;
       return;
     }
 
@@ -2359,7 +1751,7 @@ footer{border-top:1px solid var(--line);background:rgba(5,7,14,.72);backdrop-fil
   window.addProduct = async (e) => { e.preventDefault(); await api('/api/admin/products', { method: 'POST', body: { action: 'create', data: Object.fromEntries(new FormData(e.target)) } }); toast('Product added.'); state.adminDash = null; await loadOverview(); await enterStaffPortal(false); };
   window.createPoll = async (e) => { e.preventDefault(); const fd = new FormData(e.target); const options = String(fd.get('options') || '').split(/\r?\n/).map((x) => x.trim()).filter(Boolean); await api('/api/admin/polls', { method: 'POST', body: { action: 'create', data: { question: fd.get('question'), options } } }); toast('Poll created.'); state.adminDash = null; await loadOverview(); await enterStaffPortal(false); };
   window.addCampaign = async (e) => { e.preventDefault(); await api('/api/admin/charity', { method: 'POST', body: { action: 'create', data: Object.fromEntries(new FormData(e.target)) } }); toast('Published.'); state.adminDash = null; await loadOverview(); await enterStaffPortal(false); };
-  window.createModerator = async (e) => { e.preventDefault(); const fd = new FormData(e.target); await api('/api/admin/staff', { method: 'POST', body: { action: 'create', data: { username: fd.get('username'), password: fd.get('password'), role: 'moderator', permissions: ['creators','content','bookings','campaigns','polls','support'] } } }); toast('Moderator created.'); state.adminDash = null; await loadOverview(); await enterStaffPortal(false); };
+  window.createModerator = async (e) => { e.preventDefault(); const fd = new FormData(e.target); await api('/api/admin/staff', { method: 'POST', body: { action: 'create', data: { username: fd.get('username'), password: fd.get('password'), role: 'moderator', permissions: ['creators','content','bookings','campaigns','polls','support'] } } }); toast('Moderator created.'); state.adminDash = null; await enterStaffPortal(false); };
   window.setStatus = async (resName, id, status) => { await api(`/api/admin/${resName}`, { method: 'POST', body: { action: 'status', id, status } }); toast(`Updated to ${status}.`); state.adminDash = null; await loadOverview(); await enterStaffPortal(false); };
   window.delRes = async (resName, id) => { await api(`/api/admin/${resName}`, { method: 'POST', body: { action: 'delete', id } }); toast('Deleted.'); state.adminDash = null; await loadOverview(); await enterStaffPortal(false); };
 
