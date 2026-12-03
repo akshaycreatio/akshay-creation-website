@@ -137,7 +137,8 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .showcase-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center}
 .locked-video-box{
   border-radius:16px;overflow:hidden;border:1px solid var(--line-accent);
-  background:#05070e;aspect-ratio:16/9;position:relative;user-select:none;
+  background:radial-gradient(circle at 70% 25%, rgba(212,255,36,.12), transparent 55%), #070B16;
+  aspect-ratio:16/9;position:relative;user-select:none;
   -webkit-user-select:none;-webkit-touch-callout:none;
 }
 .locked-video-box video{
@@ -151,9 +152,13 @@ button,input,select,textarea{font:inherit;color:var(--text)}
   background:transparent;
 }
 .mute-badge{
-  padding:5px 11px;border-radius:999px;background:rgba(6,8,17,.76);
+  padding:5px 11px;border-radius:999px;background:rgba(6,8,17,.78);
   border:1px solid var(--line-accent);color:var(--accent);
   font:700 11px/1 'Space Grotesk',sans-serif;pointer-events:none;
+}
+.empty-reel-state{
+  height:100%;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;padding:20px;text-align:center;
 }
 
 .pulse-line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
@@ -1096,31 +1101,43 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     if (!file) return;
     if (autoAi) window.aiRecognizeMedia(file);
     const target = document.getElementById(targetInputId);
-
-    if (file.type.startsWith('video/')) {
-      try {
-        await idb.put(blobKey, file);
-        const tag = `local-idb://${blobKey}`;
-        if (target) target.value = tag;
-        const overrideKey = targetInputId === 'ytHubInput' ? 'youtube_media_url' : targetInputId === 'igHubInput' ? 'instagram_media_url' : 'teaser_video_url';
-        state.localOverrides[overrideKey] = tag;
-        if (overrideKey === 'teaser_video_url') state.localOverrides.featured_reel_url = tag;
-        localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
-        await renderFeaturedVideoBox();
-        toast('Video selected! Tap Save Video.');
-        return;
-      } catch {}
-    }
+    toast('Uploading video to server for all devices...');
 
     const reader = new FileReader();
     reader.onload = async () => {
       try {
         const res = await api('/api/admin/upload', { method: 'POST', body: { data: reader.result, filename: file.name, type: file.type } });
         const publicUrl = res.url || res.file_url || '';
-        if (publicUrl && target) target.value = publicUrl;
-        toast('Uploaded!');
+        if (publicUrl) {
+          if (target) target.value = publicUrl;
+          const overrideKey = targetInputId === 'ytHubInput' ? 'youtube_media_url' : targetInputId === 'igHubInput' ? 'instagram_media_url' : 'teaser_video_url';
+          state.localOverrides[overrideKey] = publicUrl;
+          if (overrideKey === 'teaser_video_url') state.localOverrides.featured_reel_url = publicUrl;
+          localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
+          await renderFeaturedVideoBox();
+          toast('Uploaded! Tap Save Video to sync to all devices.');
+          return;
+        }
+        throw new Error('No cloud URL returned');
       } catch {
-        if (target && String(reader.result).length < 480000) target.value = reader.result;
+        if (file.type.startsWith('video/')) {
+          try {
+            await idb.put(blobKey, file);
+            const tag = `local-idb://${blobKey}`;
+            if (target) target.value = tag;
+            const overrideKey = targetInputId === 'ytHubInput' ? 'youtube_media_url' : targetInputId === 'igHubInput' ? 'instagram_media_url' : 'teaser_video_url';
+            state.localOverrides[overrideKey] = tag;
+            if (overrideKey === 'teaser_video_url') state.localOverrides.featured_reel_url = tag;
+            localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
+            await renderFeaturedVideoBox();
+            toast('Saved on this device. Paste a direct .mp4 URL for all devices.', 'err');
+          } catch { toast('Could not save video; paste a direct .mp4 URL.', 'err'); }
+        } else if (target && String(reader.result).length < 480000) {
+          target.value = reader.result;
+          toast('Image attached.');
+        } else {
+          toast('File too large; paste a direct URL.', 'err');
+        }
       }
     };
     reader.readAsDataURL(file);
@@ -1173,6 +1190,14 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     const localVal = state.localOverrides?.[key];
     if (localVal) return localVal;
     return serverVal || fallback;
+  }
+
+  function getActiveVideoUrl() {
+    const fromFeatured = effectiveSetting('featured_reel_url', '');
+    if (fromFeatured && !fromFeatured.includes('instagram.com')) return fromFeatured;
+    const fromTeaser = effectiveSetting('teaser_video_url', '');
+    if (fromTeaser && !fromTeaser.includes('instagram.com')) return fromTeaser;
+    return '';
   }
 
   let lockedVidEl = null;
@@ -1261,7 +1286,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
   async function renderFeaturedVideoBox() {
     const box = $('#featuredVideoBox');
     if (!box) return;
-    const rawUrl = effectiveSetting('teaser_video_url', '');
+    const rawUrl = getActiveVideoUrl();
     playCountSession = 0;
     lockedVidEl = null;
 
@@ -1274,7 +1299,12 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     }
 
     if (!videoSrc) {
-      box.innerHTML = `<div style="height:100%;display:grid;place-items:center;padding:24px;text-align:center"><span class="small-note">Select a video file or paste a direct video URL in Portal → Reel & Subs</span></div>`;
+      box.innerHTML = `
+        <div class="empty-reel-state">
+          <span class="tag accent">DIRECT VIDEO REQUIRED</span>
+          <strong style="font:700 16px 'Space Grotesk',sans-serif">Add a Direct .MP4 Video Link</strong>
+          <span class="small-note" style="max-width:340px">Instagram links cannot play inside the video player. Paste a direct .mp4 URL in <strong>Portal → Reel & Subs</strong> so everyone sees the video.</span>
+        </div>`;
       return;
     }
 
@@ -1288,6 +1318,14 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     if (!lockedVidEl) return;
     lockedVidEl.controls = false;
     lockedVidEl.removeAttribute('controls');
+
+    lockedVidEl.addEventListener('error', () => {
+      box.innerHTML = `
+        <div class="empty-reel-state">
+          <span class="tag" style="border-color:var(--err);color:var(--err)">VIDEO LOAD FAILED</span>
+          <span class="small-note" style="max-width:340px">Check that the URL points directly to a playable .mp4 video file.</span>
+        </div>`;
+    });
 
     lockedVidEl.addEventListener('pause', () => {
       if (currentlyVisibleOnScreen && playCountSession < maxPlaysPerVisit && !lockedVidEl.ended) {
@@ -1734,11 +1772,11 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
         </form>
 
         <form class="app-tile highlight" onsubmit="saveFeaturedVideoOnly(event)">
-          <span class="tag accent">FEATURED REEL · AUTOPLAY WITH SOUND</span>
+          <span class="tag accent">FEATURED REEL · ALL DEVICES</span>
           <h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">Featured Video Clip</h3>
-          <label>Select Video from Phone or Paste Direct Video URL</label>
+          <label>Paste Direct .MP4 Video URL (Required for All Devices) or Choose File</label>
+          <input id="cmsTeaserUrl" name="teaser_video_url" value="${esc(getActiveVideoUrl())}" placeholder="https://.../video.mp4" oninput="onReelUrlInput(this.value)">
           <input type="file" accept="video/mp4,video/*" onchange="uploadMediaFile(this,'cmsTeaserUrl','featured_video_blob',false)">
-          <input id="cmsTeaserUrl" name="teaser_video_url" value="${esc(effectiveSetting('teaser_video_url', ''))}" placeholder="https://.../video.mp4" oninput="onReelUrlInput(this.value)">
           <div id="portalVideoPreview"></div>
           <button class="btn primary" type="submit">Save Video</button>
         </form>
