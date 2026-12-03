@@ -135,12 +135,26 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 
 .showcase-stage{border-radius:24px;padding:22px;background:var(--surface);border:1px solid var(--line)}
 .showcase-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center}
-.locked-video-box{border-radius:16px;overflow:hidden;border:1px solid var(--line-accent);background:#05070e;aspect-ratio:16/9;position:relative;user-select:none}
-.locked-video-box video,.locked-video-box iframe{width:100%;height:100%;object-fit:cover;border:0}
-.lock-shield{position:absolute;inset:0;z-index:3;cursor:pointer;display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;background:linear-gradient(to top, rgba(0,0,0,.55), transparent 45%)}
-.mute-badge{padding:5px 11px;border-radius:999px;background:rgba(6,8,17,.84);border:1px solid var(--line-accent);color:var(--accent);font:700 11px/1 'Space Grotesk',sans-serif}
-.play-counter-badge{padding:5px 11px;border-radius:999px;background:rgba(6,8,17,.84);border:1px solid var(--line);color:var(--silver);font:600 11px/1 'Space Grotesk',sans-serif}
-.reel-card-fallback{height:100%;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px;text-align:center;background:radial-gradient(circle at 75% 20%, rgba(212,255,36,.14), transparent 55%), radial-gradient(circle at 20% 80%, rgba(56,189,248,.14), transparent 55%), #070A14}
+.locked-video-box{
+  border-radius:16px;overflow:hidden;border:1px solid var(--line-accent);
+  background:#05070e;aspect-ratio:16/9;position:relative;user-select:none;
+  -webkit-user-select:none;-webkit-touch-callout:none;
+}
+.locked-video-box video{
+  width:100%;height:100%;object-fit:cover;border:0;pointer-events:none;
+}
+.locked-video-box video::-webkit-media-controls{display:none !important}
+.locked-video-box video::-webkit-media-controls-enclosure{display:none !important}
+.lock-shield{
+  position:absolute;inset:0;z-index:3;cursor:pointer;
+  display:flex;align-items:flex-end;justify-content:flex-end;padding:12px 14px;
+  background:transparent;
+}
+.mute-badge{
+  padding:5px 11px;border-radius:999px;background:rgba(6,8,17,.76);
+  border:1px solid var(--line-accent);color:var(--accent);
+  font:700 11px/1 'Space Grotesk',sans-serif;pointer-events:none;
+}
 
 .pulse-line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
 .pulse-tile{padding:13px;border-radius:15px;background:var(--bg);border:1px solid var(--line)}
@@ -425,10 +439,10 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
       <div class="showcase-stage">
         <div class="showcase-grid">
           <div>
-            <div class="locked-video-box" id="featuredVideoBox"></div>
+            <div class="locked-video-box" id="featuredVideoBox" oncontextmenu="return false"></div>
             <div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
               <strong style="font:700 13px 'Space Grotesk',sans-serif;letter-spacing:.08em;color:var(--accent)">AKSHAY CREATION · FEATURED REEL</strong>
-              <span class="small-note" id="featuredReelCaption">Auto-plays with sound on scroll · Double-tap to mute</span>
+              <span class="small-note">Double-tap video to mute / unmute</span>
             </div>
           </div>
 
@@ -758,34 +772,6 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
   'use strict';
 
   const OWNER_WHATSAPP = '9495902937';
-  const DEFAULT_REEL_URL = 'https://www.instagram.com/reel/DdFscaYtigm/';
-
-  function normalizeCleanUrl(raw) {
-    const s = String(raw || '').trim();
-    if (!s) return '';
-    if (s.startsWith('local-idb://') || s.startsWith('data:') || s.startsWith('/')) return s;
-    try {
-      const u = new URL(s);
-      if (u.hostname.toLowerCase().includes('instagram.com') && u.pathname.includes('/reel/')) {
-        const match = u.pathname.match(/\/reel\/([A-Za-z0-9_-]+)/);
-        if (match && match[1]) return `https://www.instagram.com/reel/${match[1]}/`;
-      }
-      return u.toString();
-    } catch {
-      return s;
-    }
-  }
-
-  function isInstagramReelUrl(raw) {
-    return /https?:\/\/(?:www\.)?instagram\.com\/reel\/[A-Za-z0-9_-]+/i.test(String(raw || '').trim());
-  }
-
-  function isDirectVideoUrl(raw) {
-    const s = String(raw || '').trim();
-    if (!s) return false;
-    if (s.startsWith('local-idb://') || s.startsWith('data:video/')) return true;
-    return /\.(mp4|webm|ogg|mov)(\?|$)/i.test(s);
-  }
 
   function buildBrandAppIconSvg() {
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
@@ -1094,16 +1080,15 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
   };
 
   window.onReelUrlInput = async (val) => {
-    const cleaned = normalizeCleanUrl(val);
+    const cleaned = String(val || '').trim();
     state.localOverrides.teaser_video_url = cleaned;
     state.localOverrides.featured_reel_url = cleaned;
     localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
     const prev = document.getElementById('portalVideoPreview');
     if (!prev) return;
-    const emb = ytEmbedUrl(cleaned, false);
-    if (emb) prev.innerHTML = `<iframe src="${esc(emb)}" style="width:100%;aspect-ratio:16/9;border-radius:14px;border:0;margin-top:8px" allowfullscreen></iframe>`;
-    else if (isDirectVideoUrl(cleaned) && !cleaned.startsWith('local-idb://')) prev.innerHTML = `<video src="${esc(cleaned)}" controls playsinline style="width:100%;max-height:210px;border-radius:14px;margin-top:8px"></video>`;
-    else if (isInstagramReelUrl(cleaned)) prev.innerHTML = `<div class="faq-item" style="margin-top:8px"><strong>Instagram Reel Link:</strong> <span class="small-note">${esc(cleaned)}</span></div>`;
+    if (cleaned && !cleaned.startsWith('local-idb://')) {
+      prev.innerHTML = `<video src="${esc(cleaned)}" playsinline muted style="width:100%;max-height:210px;border-radius:14px;margin-top:8px;pointer-events:none"></video>`;
+    }
   };
 
   window.uploadMediaFile = async (inputEl, targetInputId, blobKey = 'featured_video_blob', autoAi = false) => {
@@ -1111,44 +1096,31 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     if (!file) return;
     if (autoAi) window.aiRecognizeMedia(file);
     const target = document.getElementById(targetInputId);
-    toast('Uploading media for all devices...');
+
+    if (file.type.startsWith('video/')) {
+      try {
+        await idb.put(blobKey, file);
+        const tag = `local-idb://${blobKey}`;
+        if (target) target.value = tag;
+        const overrideKey = targetInputId === 'ytHubInput' ? 'youtube_media_url' : targetInputId === 'igHubInput' ? 'instagram_media_url' : 'teaser_video_url';
+        state.localOverrides[overrideKey] = tag;
+        if (overrideKey === 'teaser_video_url') state.localOverrides.featured_reel_url = tag;
+        localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
+        await renderFeaturedVideoBox();
+        toast('Video selected from device! Tap Save.');
+        return;
+      } catch {}
+    }
 
     const reader = new FileReader();
     reader.onload = async () => {
       try {
         const res = await api('/api/admin/upload', { method: 'POST', body: { data: reader.result, filename: file.name, type: file.type } });
         const publicUrl = res.url || res.file_url || '';
-        if (publicUrl) {
-          if (target) target.value = publicUrl;
-          const overrideKey = targetInputId === 'ytHubInput' ? 'youtube_media_url' : targetInputId === 'igHubInput' ? 'instagram_media_url' : 'teaser_video_url';
-          state.localOverrides[overrideKey] = publicUrl;
-          if (overrideKey === 'teaser_video_url') state.localOverrides.featured_reel_url = publicUrl;
-          localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
-          await renderFeaturedVideoBox();
-          await renderHubMediaSlots();
-          toast('Uploaded to server! Tap Save to publish to all devices.');
-          return;
-        }
-        throw new Error('No cloud URL returned');
+        if (publicUrl && target) target.value = publicUrl;
+        toast('Uploaded!');
       } catch {
-        if (file.type.startsWith('video/')) {
-          try {
-            await idb.put(blobKey, file);
-            const tag = `local-idb://${blobKey}`;
-            if (target) target.value = tag;
-            const overrideKey = targetInputId === 'ytHubInput' ? 'youtube_media_url' : targetInputId === 'igHubInput' ? 'instagram_media_url' : 'teaser_video_url';
-            state.localOverrides[overrideKey] = tag;
-            if (overrideKey === 'teaser_video_url') state.localOverrides.featured_reel_url = tag;
-            localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
-            await renderFeaturedVideoBox();
-            toast('Video loaded in player! Tap Save to sync.');
-          } catch { toast('Could not save video; paste a direct URL.', 'err'); }
-        } else if (target && String(reader.result).length < 480000) {
-          target.value = reader.result;
-          toast('Image attached.');
-        } else {
-          toast('File too large for direct upload; paste a direct URL.', 'err');
-        }
+        if (target && String(reader.result).length < 480000) target.value = reader.result;
       }
     };
     reader.readAsDataURL(file);
@@ -1166,7 +1138,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
       let id = '';
       if (h === 'youtu.be') id = u.pathname.slice(1).split('/')[0];
       else if (['youtube.com', 'm.youtube.com'].includes(h)) id = (u.pathname.match(/^\/(?:live|embed|shorts)\/([^/?]+)/) || [])[1] || u.searchParams.get('v') || '';
-      return /^[\w-]{11}$/.test(id) ? `https://www.youtube.com/embed/${id}?rel=0&playsinline=1${autoplay ? '&autoplay=1' : ''}` : '';
+      return /^[\w-]{11}$/.test(id) ? `https://www.youtube.com/embed/${id}?rel=0&mute=1&playsinline=1${autoplay ? '&autoplay=1' : ''}` : '';
     } catch { return ''; }
   }
 
@@ -1185,7 +1157,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     $('#portalShell').classList.remove('open');
     $('#publicMain').style.display = '';
     renderBottomDock();
-    setTimeout(() => tryAutoPlayVisibleReel(), 120);
+    setTimeout(() => checkReelVisibilityAndPlay(), 120);
   };
   function showPortalShell() {
     state.inPortal = true;
@@ -1197,51 +1169,79 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
 
   function effectiveSetting(key, fallback = '') {
     const serverVal = state.settings?.[key];
-    if (serverVal && !String(serverVal).startsWith('local-idb://')) return normalizeCleanUrl(serverVal);
+    if (serverVal && !String(serverVal).startsWith('local-idb://')) return serverVal;
     const localVal = state.localOverrides?.[key];
-    if (localVal) return normalizeCleanUrl(localVal);
-    return normalizeCleanUrl(serverVal || fallback);
+    if (localVal) return localVal;
+    return serverVal || fallback;
   }
 
-  function getActiveFeaturedReelUrl() {
-    const fromFeatured = effectiveSetting('featured_reel_url', '');
-    if (fromFeatured) return fromFeatured;
-    const fromTeaser = effectiveSetting('teaser_video_url', '');
-    if (fromTeaser) return fromTeaser;
-    return DEFAULT_REEL_URL;
-  }
-
-  let lockedVidEl = null, playCountSession = 0, maxPlaysPerLoad = 2, inViewNow = false, userInteracted = false;
+  let lockedVidEl = null;
+  let playCountSession = 0;
+  const maxPlaysPerVisit = 2;
+  let currentlyVisibleOnScreen = false;
+  let hasLeftScreenSinceLastRun = true;
 
   function updateMuteBadgeUi() {
     const badge = document.getElementById('reelMuteBadge');
     if (!badge || !lockedVidEl) return;
-    badge.textContent = lockedVidEl.muted ? 'MUTED (2x TAP FOR SOUND)' : 'SOUND ON (2x TAP TO MUTE)';
+    badge.textContent = lockedVidEl.muted ? 'MUTED (2x TAP)' : 'SOUND ON (2x TAP)';
   }
 
-  async function attemptPlayWithSound(vid) {
+  async function startVideoWithAudio(vid) {
     if (!vid) return;
     vid.muted = false;
     updateMuteBadgeUi();
     try {
       await vid.play();
     } catch {
-      // Browser blocked unmuted autoplay before gesture: play muted and unmute on first touch/scroll
+      // If browser requires prior gesture for unmuted autoplay, start and unmute as soon as user touches/scrolls
       vid.muted = true;
       updateMuteBadgeUi();
       await vid.play().catch(() => {});
     }
   }
 
-  function tryAutoPlayVisibleReel() {
-    if (!lockedVidEl || !inViewNow || playCountSession >= maxPlaysPerLoad) return;
-    attemptPlayWithSound(lockedVidEl);
+  function runTwoPlaySequence() {
+    if (!lockedVidEl || !currentlyVisibleOnScreen) return;
+    playCountSession = 0;
+    hasLeftScreenSinceLastRun = false;
+    lockedVidEl.currentTime = 0;
+    startVideoWithAudio(lockedVidEl);
+  }
+
+  function checkReelVisibilityAndPlay() {
+    const box = document.getElementById('featuredVideoBox');
+    if (!box || state.inPortal) return;
+    const rect = box.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const isCompletelyOffScreen = rect.bottom <= 0 || rect.top >= vh;
+    const isInView = rect.bottom > 40 && rect.top < (vh - 40);
+
+    if (isCompletelyOffScreen) {
+      currentlyVisibleOnScreen = false;
+      hasLeftScreenSinceLastRun = true;
+      if (lockedVidEl) {
+        lockedVidEl.pause();
+        lockedVidEl.currentTime = 0;
+      }
+      return;
+    }
+
+    if (isInView) {
+      const justEntered = !currentlyVisibleOnScreen && hasLeftScreenSinceLastRun;
+      currentlyVisibleOnScreen = true;
+      if (justEntered && lockedVidEl) {
+        runTwoPlaySequence();
+      } else if (lockedVidEl && lockedVidEl.paused && playCountSession < maxPlaysPerVisit) {
+        startVideoWithAudio(lockedVidEl);
+      }
+    }
   }
 
   ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach((ev) => {
     window.addEventListener(ev, () => {
-      userInteracted = true;
-      if (lockedVidEl && inViewNow && lockedVidEl.muted && playCountSession < maxPlaysPerLoad) {
+      checkReelVisibilityAndPlay();
+      if (lockedVidEl && currentlyVisibleOnScreen && lockedVidEl.muted && playCountSession < maxPlaysPerVisit) {
         lockedVidEl.muted = false;
         updateMuteBadgeUi();
         lockedVidEl.play().catch(() => {});
@@ -1250,7 +1250,8 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
   });
 
   window.toggleReelMuteDoubleTap = (e) => {
-    e.preventDefault(); e.stopPropagation();
+    e.preventDefault();
+    e.stopPropagation();
     if (!lockedVidEl) return;
     lockedVidEl.muted = !lockedVidEl.muted;
     updateMuteBadgeUi();
@@ -1259,86 +1260,54 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
   };
 
   async function renderFeaturedVideoBox() {
-    const box = $('#featuredVideoBox'); if (!box) return;
-    const rawUrl = getActiveFeaturedReelUrl();
-    const cap = $('#featuredReelCaption');
+    const box = $('#featuredVideoBox');
+    if (!box) return;
+    const rawUrl = effectiveSetting('teaser_video_url', '');
     playCountSession = 0;
     lockedVidEl = null;
 
-    if (cap) {
-      cap.textContent = isInstagramReelUrl(rawUrl)
-        ? 'Instagram Reel preview frame · Use direct .mp4 URL for in-player autoplay with sound'
-        : 'Auto-plays with sound on scroll · Double-tap to mute';
-    }
-
+    let videoSrc = '';
     if (rawUrl && rawUrl.startsWith('local-idb://')) {
       const blob = await idb.get(rawUrl.replace('local-idb://', '')).catch(() => null);
-      if (blob) {
-        box.innerHTML = `<video id="lockedReelVideo" src="${URL.createObjectURL(blob)}" playsinline preload="auto" disablePictureInPicture></video><div class="lock-shield" ondblclick="toggleReelMuteDoubleTap(event)"><span class="play-counter-badge" id="reelPlayBadge">AUTOPLAY 1/2</span><span class="mute-badge" id="reelMuteBadge">SOUND ON (2x TAP TO MUTE)</span></div>`;
-        bindLockedVideoEvents(); return;
-      }
+      if (blob) videoSrc = URL.createObjectURL(blob);
+    } else if (rawUrl && !rawUrl.startsWith('local-idb://') && !rawUrl.includes('instagram.com')) {
+      videoSrc = rawUrl;
     }
 
-    if (isInstagramReelUrl(rawUrl)) {
-      const embedSrc = `${rawUrl.replace(/\/?$/, '/')}embed/captioned/`;
-      box.innerHTML = `<iframe src="${esc(embedSrc)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Featured Instagram Reel"></iframe>`;
+    if (!videoSrc) {
+      box.innerHTML = `<div style="height:100%;display:grid;place-items:center;padding:24px;text-align:center"><span class="small-note">Upload or paste a direct video file in Portal → Reel & Subs</span></div>`;
       return;
     }
 
-    const ytEmb = ytEmbedUrl(rawUrl, true);
-    if (ytEmb) {
-      box.innerHTML = `<iframe id="lockedYtIframe" src="${esc(ytEmb)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Featured video"></iframe>`;
-      return;
-    }
+    box.innerHTML = `
+      <video id="lockedReelVideo" src="${esc(videoSrc)}" playsinline preload="auto" disablePictureInPicture></video>
+      <div class="lock-shield" ondblclick="toggleReelMuteDoubleTap(event)">
+        <span class="mute-badge" id="reelMuteBadge">SOUND ON (2x TAP)</span>
+      </div>`;
 
-    if (rawUrl && !rawUrl.startsWith('local-idb://')) {
-      box.innerHTML = `<video id="lockedReelVideo" src="${esc(rawUrl)}" playsinline preload="auto" disablePictureInPicture></video><div class="lock-shield" ondblclick="toggleReelMuteDoubleTap(event)"><span class="play-counter-badge" id="reelPlayBadge">AUTOPLAY 1/2</span><span class="mute-badge" id="reelMuteBadge">SOUND ON (2x TAP TO MUTE)</span></div>`;
-      bindLockedVideoEvents(); return;
-    }
-
-    box.innerHTML = `<div class="reel-card-fallback"><span class="tag accent">FEATURED REEL SLOT</span><p class="muted small-note" style="margin:0">Paste a direct MP4 / video link in <strong>Portal → Reel & Subs</strong>.</p></div>`;
-  }
-
-  function bindLockedVideoEvents() {
-    lockedVidEl = document.getElementById('lockedReelVideo'); if (!lockedVidEl) return;
+    lockedVidEl = document.getElementById('lockedReelVideo');
+    if (!lockedVidEl) return;
     lockedVidEl.controls = false;
-    lockedVidEl.muted = false;
-    updateMuteBadgeUi();
+    lockedVidEl.removeAttribute('controls');
+
     lockedVidEl.addEventListener('pause', () => {
-      if (inViewNow && playCountSession < maxPlaysPerLoad && !lockedVidEl.ended) {
+      if (currentlyVisibleOnScreen && playCountSession < maxPlaysPerVisit && !lockedVidEl.ended) {
         lockedVidEl.play().catch(() => {});
       }
     });
+
     lockedVidEl.addEventListener('ended', () => {
       playCountSession += 1;
-      const b = document.getElementById('reelPlayBadge');
-      if (playCountSession < maxPlaysPerLoad) {
-        if (b) b.textContent = `AUTOPLAY ${playCountSession + 1}/${maxPlaysPerLoad}`;
+      if (playCountSession < maxPlaysPerVisit && currentlyVisibleOnScreen) {
         lockedVidEl.currentTime = 0;
-        attemptPlayWithSound(lockedVidEl);
-      } else if (b) {
-        b.textContent = 'PLAYED 2/2 (SCROLL AGAIN TO REPLAY)';
-      }
-    });
-    if (inViewNow && playCountSession < maxPlaysPerLoad) {
-      attemptPlayWithSound(lockedVidEl);
-    }
-  }
-
-  const reelObserver = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      inViewNow = en.isIntersecting;
-      if (!lockedVidEl) return;
-      if (inViewNow) {
-        if (playCountSession >= maxPlaysPerLoad) playCountSession = 0;
-        if (lockedVidEl.ended) lockedVidEl.currentTime = 0;
-        attemptPlayWithSound(lockedVidEl);
+        startVideoWithAudio(lockedVidEl);
       } else {
-        lockedVidEl.pause();
+        lockedVidEl.currentTime = 0;
       }
     });
-  }, { threshold: 0.45 });
-  const stageEl = document.getElementById('showcase'); if (stageEl) reelObserver.observe(stageEl);
+
+    checkReelVisibilityAndPlay();
+  }
 
   async function renderHubMediaSlots() {
     const ytBox = $('#ytHubMediaBox'), igBox = $('#igHubMediaBox');
@@ -1346,15 +1315,15 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     if (ytBox) {
       if (ytMedia.startsWith('local-idb://')) {
         const blob = await idb.get(ytMedia.replace('local-idb://', '')).catch(() => null);
-        ytBox.innerHTML = blob ? `<video src="${URL.createObjectURL(blob)}" controls playsinline muted style="width:100%;height:100%;object-fit:cover"></video>` : `<img src="${makeArtDataUrl('YOUTUBE HUB', '158K+ Subscribers')}" alt="YouTube">`;
-      } else if (ytMedia && /\.(mp4|webm|ogg)(\?|$)/i.test(ytMedia)) ytBox.innerHTML = `<video src="${esc(ytMedia)}" controls playsinline muted style="width:100%;height:100%;object-fit:cover"></video>`;
+        ytBox.innerHTML = blob ? `<video src="${URL.createObjectURL(blob)}" playsinline muted style="width:100%;height:100%;object-fit:cover;pointer-events:none"></video>` : `<img src="${makeArtDataUrl('YOUTUBE HUB', '158K+ Subscribers')}" alt="YouTube">`;
+      } else if (ytMedia && /\.(mp4|webm|ogg)(\?|$)/i.test(ytMedia)) ytBox.innerHTML = `<video src="${esc(ytMedia)}" playsinline muted style="width:100%;height:100%;object-fit:cover;pointer-events:none"></video>`;
       else ytBox.innerHTML = `<img src="${esc(ytMedia || makeArtDataUrl('YOUTUBE HUB', 'AKSHAY CREATION · 158K+'))}" alt="YouTube Hub" loading="lazy">`;
     }
     if (igBox) {
       if (igMedia.startsWith('local-idb://')) {
         const blob = await idb.get(igMedia.replace('local-idb://', '')).catch(() => null);
-        igBox.innerHTML = blob ? `<video src="${URL.createObjectURL(blob)}" controls playsinline muted style="width:100%;height:100%;object-fit:cover"></video>` : `<img src="${makeArtDataUrl('INSTAGRAM HUB', '@akshaycreation_offl')}" alt="Instagram">`;
-      } else if (igMedia && /\.(mp4|webm|ogg)(\?|$)/i.test(igMedia)) igBox.innerHTML = `<video src="${esc(igMedia)}" controls playsinline muted style="width:100%;height:100%;object-fit:cover"></video>`;
+        igBox.innerHTML = blob ? `<video src="${URL.createObjectURL(blob)}" playsinline muted style="width:100%;height:100%;object-fit:cover;pointer-events:none"></video>` : `<img src="${makeArtDataUrl('INSTAGRAM HUB', '@akshaycreation_offl')}" alt="Instagram">`;
+      } else if (igMedia && /\.(mp4|webm|ogg)(\?|$)/i.test(igMedia)) igBox.innerHTML = `<video src="${esc(igMedia)}" playsinline muted style="width:100%;height:100%;object-fit:cover;pointer-events:none"></video>`;
       else igBox.innerHTML = `<img src="${esc(igMedia || makeArtDataUrl('INSTAGRAM HUB', '@akshaycreation_offl'))}" alt="Instagram Hub" loading="lazy">`;
     }
   }
@@ -1766,13 +1735,13 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
         </form>
 
         <form class="app-tile highlight" onsubmit="saveFeaturedVideoOnly(event)">
-          <span class="tag accent">FEATURED REEL · CROSS-DEVICE SYNC</span>
-          <h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">Featured Video Clip / Instagram Reel</h3>
-          <label>Paste Direct .MP4 Video URL (Auto-Plays With Sound on Scroll) or Reel URL</label>
-          <input id="cmsTeaserUrl" name="teaser_video_url" value="${esc(getActiveFeaturedReelUrl())}" placeholder="https://.../video.mp4 or https://www.instagram.com/reel/DdFscaYtigm/" oninput="onReelUrlInput(this.value)">
+          <span class="tag accent">FEATURED REEL · AUTOPLAY WITH SOUND</span>
+          <h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">Featured Video Clip</h3>
+          <label>Select Video from Phone or Paste Direct Video URL</label>
           <input type="file" accept="video/mp4,video/*" onchange="uploadMediaFile(this,'cmsTeaserUrl','featured_video_blob',false)">
+          <input id="cmsTeaserUrl" name="teaser_video_url" value="${esc(effectiveSetting('teaser_video_url', ''))}" placeholder="https://.../video.mp4" oninput="onReelUrlInput(this.value)">
           <div id="portalVideoPreview"></div>
-          <button class="btn primary" type="submit">Save & Sync to All Devices</button>
+          <button class="btn primary" type="submit">Save Video</button>
         </form>
 
         <form class="app-tile" onsubmit="saveHubMediaSlots(event)">
@@ -1784,7 +1753,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
           <label>Instagram Hub Image or Video URL / Upload</label>
           <input id="igHubInput" name="instagram_media_url" value="${esc(effectiveSetting('instagram_media_url', ''))}">
           <input type="file" accept="image/*,video/mp4" onchange="uploadMediaFile(this,'igHubInput','ig_hub_blob',false)">
-          <button class="btn primary" type="submit" style="margin-top:12px">Save & Sync Social Media</button>
+          <button class="btn primary" type="submit" style="margin-top:12px">Save Social Media</button>
         </form>
 
         <form class="app-tile" onsubmit="saveSiteSettings(event)">
@@ -1901,30 +1870,14 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
 
   window.saveFeaturedVideoOnly = async (e) => {
     e.preventDefault();
-    const rawVal = String(new FormData(e.target).get('teaser_video_url') || '').trim();
-    const cleaned = normalizeCleanUrl(rawVal);
-    const cleanUrl = cleaned.startsWith('local-idb://') ? '' : cleaned;
-    state.localOverrides.teaser_video_url = cleaned;
-    state.localOverrides.featured_reel_url = cleaned;
+    const val = String(new FormData(e.target).get('teaser_video_url') || '').trim();
+    const cleanUrl = val.startsWith('local-idb://') ? '' : val;
+    state.localOverrides.teaser_video_url = val;
+    state.localOverrides.featured_reel_url = val;
     localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
-    try {
-      await api('/api/admin/settings', {
-        method: 'POST',
-        body: {
-          action: 'update',
-          data: {
-            ...state.settings,
-            featured_reel_url: cleanUrl || DEFAULT_REEL_URL,
-            teaser_video_url: cleanUrl || DEFAULT_REEL_URL
-          }
-        }
-      });
-      await loadOverview();
-      toast('Featured reel saved & synced to all devices!');
-    } catch {
-      await loadOverview();
-      toast('Saved locally; check server connection for other devices.', 'err');
-    }
+    try { await api('/api/admin/settings', { method: 'POST', body: { action: 'update', data: { ...state.settings, teaser_video_url: cleanUrl, featured_reel_url: cleanUrl } } }); } catch {}
+    await loadOverview();
+    toast('Saved!');
   };
 
   window.saveHubMediaSlots = async (e) => {
@@ -1937,13 +1890,9 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     state.localOverrides.youtube_media_url = ytVal;
     state.localOverrides.instagram_media_url = igVal;
     localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
-    try {
-      await api('/api/admin/settings', { method: 'POST', body: { action: 'update', data: { ...state.settings, youtube_media_url: cleanYt, instagram_media_url: cleanIg } } });
-      await loadOverview();
-      toast('YouTube & Instagram media saved for all devices!');
-    } catch {
-      toast('Saved locally; check server connection for other devices.', 'err');
-    }
+    try { await api('/api/admin/settings', { method: 'POST', body: { action: 'update', data: { ...state.settings, youtube_media_url: cleanYt, instagram_media_url: cleanIg } } }); } catch {}
+    await loadOverview();
+    toast('Saved!');
   };
 
   window.saveSiteSettings = async (e) => {
