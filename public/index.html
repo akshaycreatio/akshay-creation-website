@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="realistic-autumn" data-palette="electric-lime">
+<html lang="en" data-day-theme="mon-green-pine" data-palette="electric-lime">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -21,12 +21,12 @@
   --text:#FFFFFF;
   --silver:#C8D3E6;
   --muted:#8796B0;
-  --accent:#D4FF24;
+  --accent:#A3E635;
   --accent-2:#FF5E7E;
   --accent-3:#38BDF8;
   --accent-ink:#050802;
   --line:rgba(255,255,255,.11);
-  --line-accent:rgba(212,255,36,.44);
+  --line-accent:rgba(163,230,53,.45);
   --ok:#34D399;
   --err:#F87171;
 }
@@ -65,6 +65,31 @@
   --err:#DC2626;
 }
 
+/* =========================================================
+   7 DAILY AUTO-ROTATING THEMES (MON - SUN)
+   ========================================================= */
+[data-day-theme="mon-green-pine"]{
+  --accent:#A3E635; --accent-2:#22C55E; --accent-3:#38BDF8; --accent-ink:#050802;
+}
+[data-day-theme="tue-crimson-torii"]{
+  --accent:#F43F5E; --accent-2:#FB7185; --accent-3:#38BDF8; --accent-ink:#FFFFFF;
+}
+[data-day-theme="wed-cyber-grid"]{
+  --accent:#00F5D4; --accent-2:#A855F7; --accent-3:#3B82F6; --accent-ink:#021014;
+}
+[data-day-theme="thu-amber-kintsugi"]{
+  --accent:#F59E0B; --accent-2:#D97706; --accent-3:#FBBF24; --accent-ink:#0C0A09;
+}
+[data-day-theme="fri-neon-arcade"]{
+  --accent:#F97316; --accent-2:#EC4899; --accent-3:#38BDF8; --accent-ink:#090D16;
+}
+[data-day-theme="sat-jade-monolith"]{
+  --accent:#34D399; --accent-2:#10B981; --accent-3:#FBBF24; --accent-ink:#05140E;
+}
+[data-day-theme="sun-aurora-mist"]{
+  --accent:#38BDF8; --accent-2:#C084FC; --accent-3:#A3E635; --accent-ink:#040B14;
+}
+
 :root{--max:1200px;--radius:22px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -79,61 +104,38 @@ body{
   padding-bottom:84px;
 }
 
-/* =========================================================
-   CODING-FOR-DESIGNERS LOADING CURTAIN
-   ========================================================= */
+/* Coding-for-Designers Loader */
 .designer-loader{
   position:fixed;inset:0;z-index:900;background:var(--bg);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-  clip-path:inset(0 0 0 0);
-  transition:clip-path .75s cubic-bezier(.77,0,.175,1);
+  clip-path:inset(0 0 0 0);transition:clip-path .72s cubic-bezier(.77,0,.175,1);
 }
 .designer-loader.done{clip-path:inset(0 0 100% 0);pointer-events:none}
-.loader-title{font:700 clamp(26px,6vw,54px)/1 'Space Grotesk',sans-serif;letter-spacing:-.04em}
+.loader-title{font:700 clamp(24px,6vw,52px)/1 'Space Grotesk',sans-serif;letter-spacing:-.04em}
 .loader-track{width:min(240px,64vw);height:3px;border-radius:999px;background:var(--surface-2);overflow:hidden}
 .loader-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--accent-3),var(--accent),var(--accent-2));animation:loadFill .65s cubic-bezier(.22,1,.36,1) forwards}
 @keyframes loadFill{to{width:100%}}
 
-/* =========================================================
-   YUNA-STYLE MULTI-LAYER REALISTIC BACKGROUND ANIMATIONS
-   ========================================================= */
+/* Yuna Multi-Layer Realistic Background + Scroll Continuation Flow */
 .yuna-bg-stage{position:fixed;inset:0;pointer-events:none;z-index:-3;overflow:hidden}
-.yuna-orb{position:absolute;border-radius:50%;filter:blur(72px);opacity:.55;animation:yunaFloat 15s ease-in-out infinite alternate}
-.yuna-orb.one{width:54vw;height:54vw;top:-12%;right:-8%;background:radial-gradient(circle, color-mix(in srgb, var(--accent-2) 48%, transparent), transparent 70%)}
-.yuna-orb.two{width:48vw;height:48vw;bottom:-14%;left:-10%;background:radial-gradient(circle, color-mix(in srgb, var(--accent) 34%, transparent), transparent 70%);animation-delay:-5s}
+.yuna-orb{position:absolute;border-radius:50%;filter:blur(74px);opacity:.55;animation:yunaFloat 15s ease-in-out infinite alternate}
+.yuna-orb.one{width:54vw;height:54vw;top:-12%;right:-8%;background:radial-gradient(circle, color-mix(in srgb, var(--accent) 42%, transparent), transparent 70%)}
+.yuna-orb.two{width:48vw;height:48vw;bottom:-14%;left:-10%;background:radial-gradient(circle, color-mix(in srgb, var(--accent-2) 34%, transparent), transparent 70%);animation-delay:-5s}
 .yuna-orb.three{width:40vw;height:40vw;top:38%;left:32%;background:radial-gradient(circle, color-mix(in srgb, var(--accent-3) 30%, transparent), transparent 70%);animation-duration:19s}
-@keyframes yunaFloat{
-  0%{transform:translate3d(0,0,0) scale(1)}
-  50%{transform:translate3d(3%,-4%,0) scale(1.08)}
-  100%{transform:translate3d(-3%,3%,0) scale(.96)}
-}
+@keyframes yunaFloat{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(3%,-4%,0) scale(1.08)}100%{transform:translate3d(-3%,3%,0) scale(.96)}}
 
-/* Realistic 4K-Style Botanical Branch Silhouette */
+/* Realistic 4K-Style Green Japanese Pine/Maple Tree Silhouette (Inspired by Uploaded Image) */
 .realistic-tree-layer{
-  position:fixed;top:48px;right:-18px;width:min(480px,74vw);height:auto;
-  pointer-events:none;z-index:-2;opacity:.58;transition:opacity .5s ease;
-  filter:drop-shadow(0 18px 36px rgba(0,0,0,.5));
-  transform-origin:top right;
-  animation:treeSway 8s ease-in-out infinite alternate;
+  position:fixed;top:50px;right:-16px;width:min(520px,78vw);height:auto;
+  pointer-events:none;z-index:-2;opacity:.54;transition:opacity .45s ease;
+  filter:drop-shadow(0 18px 36px rgba(0,0,0,.55));
+  transform-origin:top right;animation:treeSway 8.5s ease-in-out infinite alternate;
 }
-[data-theme="youtube-4k-stage"] .realistic-tree-layer,[data-theme="aurora-4k-horizon"] .realistic-tree-layer{opacity:.14}
-@keyframes treeSway{0%{transform:rotate(0deg)}100%{transform:rotate(-1.6deg)}}
-
-/* 4K Aurora Wave Layer */
-.aurora-wave-layer{
-  position:fixed;inset:-20%;pointer-events:none;z-index:-2;opacity:0;transition:opacity .5s ease;
-  background:conic-gradient(from 120deg at 50% 40%, transparent 0deg, color-mix(in srgb, var(--accent) 20%, transparent) 75deg, color-mix(in srgb, var(--accent-3) 24%, transparent) 160deg, color-mix(in srgb, var(--accent-2) 18%, transparent) 250deg, transparent 360deg);
-  filter:blur(55px);
-  animation:auroraSpin 22s linear infinite;
-}
-[data-theme="aurora-4k-horizon"] .aurora-wave-layer{opacity:.85}
-@keyframes auroraSpin{to{transform:rotate(360deg)}}
+@keyframes treeSway{0%{transform:rotate(0deg)}100%{transform:rotate(-1.5deg)}}
 
 .fx-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
 
-/* =========================================================
-   TELLET-STYLE ENTRANCE EFFECTS & GITBOOK MOUSE SPOTLIGHT
-   ========================================================= */
+/* Tellet Entrance & GitBook Spotlight */
 .tellet-reveal{opacity:0;filter:blur(10px);transform:translateY(22px) scale(.985);transition:opacity .7s cubic-bezier(.22,1,.36,1),filter .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
 .tellet-reveal.in{opacity:1;filter:blur(0);transform:none}
 
@@ -145,7 +147,13 @@ body{
 }
 .spotlight-card:hover::after{opacity:1}
 
-/* Custom Contextual Cursor */
+/* Graffiti / Bold Display Accent Style (Inspired by Uploaded Font Refs) */
+.street-display{
+  font-family:'Space Grotesk',sans-serif;font-weight:700;
+  text-transform:uppercase;letter-spacing:-.03em;
+  text-shadow:0 6px 24px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
 .custom-cursor{position:fixed;top:0;left:0;z-index:999;pointer-events:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--accent);background:color-mix(in srgb, var(--accent) 14%, transparent);transform:translate(-50%,-50%);transition:width .22s cubic-bezier(.22,1,.36,1),height .22s cubic-bezier(.22,1,.36,1),background .22s ease;display:none;align-items:center;justify-content:center;font:700 9px/1 'Space Grotesk',sans-serif;color:var(--accent-ink);letter-spacing:.06em}
 .custom-cursor.active-label{width:54px;height:54px;background:var(--accent);color:var(--accent-ink)}
 @media(hover:hover) and (pointer:fine){.custom-cursor{display:flex}}
@@ -161,7 +169,7 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
 .eyebrow::before{content:"";width:18px;height:1px;background:var(--accent)}
 .serif-italic{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;color:var(--accent)}
-.accent-grad{background:linear-gradient(115deg,var(--text) 12%,var(--accent-2) 52%,var(--accent) 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.accent-grad{background:linear-gradient(115deg,var(--text) 12%,var(--accent) 52%,var(--accent-2) 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .muted{color:var(--silver)}
 .small-note{font-size:12px;color:var(--muted)}
 .tag{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.04em;border:1px solid var(--line);background:var(--surface-2);color:var(--silver)}
@@ -171,14 +179,8 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .live-pulse{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);animation:pulseDot 1.8s infinite}
 @keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.35}}
 
-/* Ozone Spring Microinteractions on Buttons */
-.btn,.mag-icon{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:11px 19px;border-radius:999px;border:1px solid var(--line);
-  background:var(--surface);color:var(--text);font-size:13px;font-weight:600;
-  cursor:pointer;will-change:transform;
-  transition:transform .26s cubic-bezier(.34,1.56,.64,1),border-color .22s ease,background .22s ease,box-shadow .22s ease;
-}
+/* Ozone Spring Microinteractions */
+.btn,.mag-icon{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 19px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:13px;font-weight:600;cursor:pointer;will-change:transform;transition:transform .26s cubic-bezier(.34,1.56,.64,1),border-color .22s ease,background .22s ease,box-shadow .22s ease}
 .btn:hover,.mag-icon:hover{border-color:var(--line-accent);background:var(--surface-2);transform:translateY(-2px) scale(1.02)}
 .btn:active,.mag-icon:active{transform:scale(.96)}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border:0;box-shadow:0 8px 24px color-mix(in srgb, var(--accent) 26%, transparent)}
@@ -237,7 +239,8 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .marquee-track span strong{color:var(--accent)}
 @keyframes marquee{to{transform:translateX(-50%)}}
 
-.sec{padding:64px 0;border-top:1px solid var(--line)}
+/* Scroll-Continuation Section Banding */
+.sec{padding:64px 0;border-top:1px solid var(--line);background:linear-gradient(180deg, color-mix(in srgb, var(--accent) calc(var(--flow, 0.2) * 8%), transparent) 0%, transparent 100%)}
 .sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:26px}
 .sec-head h2{font:600 clamp(28px,4.2vw,48px)/1.08 'Space Grotesk',sans-serif;letter-spacing:-.035em;margin:10px 0 8px}
 .sec-head p{max-width:600px;color:var(--silver);margin:0}
@@ -291,7 +294,6 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .dock-btn.active,.dock-btn:hover{color:var(--accent)}
 .dock-fab{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);font:700 18px 'Space Grotesk',sans-serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px color-mix(in srgb, var(--accent) 36%, transparent)}
 
-/* Portal & 4-Month Previous Months Folder Styling */
 .portal-shell{display:none;padding:24px 0 116px;min-height:85vh}
 .portal-shell.open{display:block}
 .app-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:22px;background:var(--surface);border:1px solid var(--line);margin-bottom:14px}
@@ -304,8 +306,6 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .app-tile{border-radius:22px;padding:20px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;width:100%}
 .app-tile.highlight{background:linear-gradient(155deg,color-mix(in srgb, var(--accent) 14%, var(--surface)),var(--surface));border-color:var(--line-accent)}
 
-.folder-drawer{border-radius:18px;border:1px solid var(--line-accent);background:var(--bg);padding:16px}
-.folder-head{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
 .dual-chart-wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;height:175px;padding:18px 12px 10px;border-radius:16px;background:var(--surface);border:1px solid var(--line);margin-top:12px}
 .dual-col{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
 .dual-pair{display:flex;align-items:flex-end;gap:5px;height:112px;width:100%;justify-content:center}
@@ -357,41 +357,39 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
 </head>
 <body>
 
-<!-- Coding-for-Designers Loading Curtain -->
 <div class="designer-loader" id="designerLoader">
   <div class="eyebrow">AKSHAY CREATION · STUDIO</div>
-  <div class="loader-title accent-grad">CREATE · CONNECT · GROW</div>
+  <div class="loader-title street-display accent-grad">CREATE · CONNECT · GROW</div>
   <div class="loader-track"><div class="loader-bar"></div></div>
 </div>
 
 <div class="ptr-pill" id="ptrPill">↻ REFRESHING STUDIO...</div>
 <div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
 
-<!-- Yuna Multi-Layer Realistic Background Stage -->
+<!-- Yuna Multi-Layer Background + Realistic Green Japanese Tree (From Uploaded Image) -->
 <div class="yuna-bg-stage" aria-hidden="true">
   <div class="yuna-orb one"></div>
   <div class="yuna-orb two"></div>
   <div class="yuna-orb three"></div>
 </div>
-<div class="aurora-wave-layer" aria-hidden="true"></div>
-<svg class="realistic-tree-layer" viewBox="0 0 460 360" fill="none" aria-hidden="true">
+<svg class="realistic-tree-layer" viewBox="0 0 480 360" fill="none" aria-hidden="true">
   <defs>
-    <linearGradient id="barkGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#2B1620"/><stop offset="100%" stop-color="#140A10"/>
+    <linearGradient id="pineTrunk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E241B"/><stop offset="100%" stop-color="#0B0E0A"/>
     </linearGradient>
-    <radialGradient id="canopy1" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FF5E7E" stop-opacity=".55"/><stop offset="100%" stop-color="#FF5E7E" stop-opacity="0"/>
+    <radialGradient id="greenFoliage1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A3E635" stop-opacity=".48"/><stop offset="100%" stop-color="#22C55E" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="canopy2" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FF8FA3" stop-opacity=".45"/><stop offset="100%" stop-color="#FF8FA3" stop-opacity="0"/>
+    <radialGradient id="greenFoliage2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4ADE80" stop-opacity=".38"/><stop offset="100%" stop-color="#15803D" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <path d="M470 12 C370 38, 295 86, 215 162 M380 54 C328 112, 292 162, 265 218 M315 92 C245 98, 185 120, 128 158 M280 115 C235 156, 205 196, 182 242" stroke="url(#barkGrad)" stroke-width="11" stroke-linecap="round"/>
-  <circle cx="360" cy="48" r="78" fill="url(#canopy1)"/>
-  <circle cx="285" cy="92" r="92" fill="url(#canopy2)"/>
-  <circle cx="205" cy="146" r="74" fill="url(#canopy1)"/>
-  <circle cx="135" cy="162" r="56" fill="url(#canopy2)"/>
-  <circle cx="255" cy="208" r="64" fill="url(#canopy1)"/>
+  <path d="M490 15 C380 42, 300 92, 215 168 M390 58 C335 116, 298 168, 268 225 M320 98 C248 106, 185 130, 125 170 M275 124 C230 165, 200 206, 178 250" stroke="url(#pineTrunk)" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="370" cy="48" r="82" fill="url(#greenFoliage1)"/>
+  <circle cx="290" cy="96" r="96" fill="url(#greenFoliage2)"/>
+  <circle cx="205" cy="150" r="78" fill="url(#greenFoliage1)"/>
+  <circle cx="132" cy="172" r="58" fill="url(#greenFoliage2)"/>
+  <circle cx="255" cy="212" r="66" fill="url(#greenFoliage1)"/>
 </svg>
 <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
 
@@ -459,14 +457,14 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
 </section>
 
 <main id="publicMain">
-  <section class="hero" id="home">
+  <section class="hero" id="home" style="--flow:0.15">
     <div class="wrap hero-grid">
       <div class="tellet-reveal">
         <div class="eyebrow" id="heroEyebrow"><span class="live-pulse"></span> CREATOR BRAND · KERALA, INDIA</div>
         <h1 id="heroHeadline">
-          <span class="accent-grad scramble-word" id="heroLine1">CREATE.</span><br>
-          <span class="accent-grad scramble-word" id="heroLine2">CONNECT.</span><br>
-          <span class="accent-grad scramble-word" id="heroLine3">GROW.</span>
+          <span class="accent-grad scramble-word street-display" id="heroLine1">CREATE.</span><br>
+          <span class="accent-grad scramble-word street-display" id="heroLine2">CONNECT.</span><br>
+          <span class="accent-grad scramble-word street-display" id="heroLine3">GROW.</span>
         </h1>
         <p class="hero-tagline" id="heroTagline">Create Connect Grow</p>
         <p class="hero-sub" id="heroSubcopy">Creative videos, entertainment, technology, and trending ideas built in Kerala for a global community.</p>
@@ -534,7 +532,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
     </div>
   </section>
 
-  <section class="sec tellet-reveal" id="showcase">
+  <section class="sec tellet-reveal" id="showcase" style="--flow:0.35">
     <div class="wrap">
       <div class="showcase-stage spotlight-card">
         <div class="showcase-grid">
@@ -592,7 +590,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
     </div>
   </div>
 
-  <section class="sec tellet-reveal" id="about">
+  <section class="sec tellet-reveal" id="about" style="--flow:0.55">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -645,7 +643,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
     </div>
   </section>
 
-  <section class="sec tellet-reveal" id="content">
+  <section class="sec tellet-reveal" id="content" style="--flow:0.75">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -666,7 +664,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
     </div>
   </section>
 
-  <section class="sec tellet-reveal" id="gallery">
+  <section class="sec tellet-reveal" id="gallery" style="--flow:0.85">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -679,7 +677,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
     </div>
   </section>
 
-  <section class="sec tellet-reveal" id="live">
+  <section class="sec tellet-reveal" id="live" style="--flow:0.95">
     <div class="wrap">
       <div class="card spotlight-card" id="liveBox">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
@@ -698,7 +696,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
     </div>
   </section>
 
-  <section class="sec tellet-reveal" id="community">
+  <section class="sec tellet-reveal" id="community" style="--flow:1.05">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -715,7 +713,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
     </div>
   </section>
 
-  <section class="sec tellet-reveal" id="store">
+  <section class="sec tellet-reveal" id="store" style="--flow:1.15">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -729,7 +727,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
     </div>
   </section>
 
-  <section class="sec tellet-reveal" id="help">
+  <section class="sec tellet-reveal" id="help" style="--flow:1.25">
     <div class="wrap">
       <div class="grid-2">
         <div class="card spotlight-card">
@@ -766,7 +764,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
     </div>
   </section>
 
-  <section class="sec tellet-reveal" id="connect">
+  <section class="sec tellet-reveal" id="connect" style="--flow:1.35">
     <div class="wrap">
       <div class="grid-2">
         <div class="card spotlight-card">
@@ -809,7 +807,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
         </form>
       </div>
 
-      <!-- FAQ & GATED WHATSAPP ACCESS REQUEST SECTION AT BOTTOM -->
       <div class="card spotlight-card" id="faqSection" style="margin-top:20px">
         <div class="eyebrow">FAQ & WHATSAPP ACCESS REQUEST</div>
         <h3 style="margin:10px 0 12px;font:600 24px/1.2 'Space Grotesk',sans-serif">Frequently Asked Questions</h3>
@@ -874,10 +871,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
 
   const OWNER_WHATSAPP = '9495902937';
 
-  /* Coding-for-Designers Loader Dismiss */
   setTimeout(() => document.getElementById('designerLoader')?.classList.add('done'), 680);
 
-  /* Tellet Smooth Entrance Observer */
   const telletObs = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       if (en.isIntersecting) { en.target.classList.add('in'); telletObs.unobserve(en.target); }
@@ -885,7 +880,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
   }, { threshold: 0.1 });
   document.querySelectorAll('.tellet-reveal').forEach((el) => telletObs.observe(el));
 
-  /* GitBook Mouse Spotlight Tracking */
   document.addEventListener('mousemove', (e) => {
     const card = e.target.closest('.spotlight-card');
     if (!card) return;
@@ -980,7 +974,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
     touchStartY = 0;
   });
 
-  /* Realistic 4K-Style Particle VFX (3D Shaded Leaves / YouTube Play Prisms / Aurora Motes) */
+  /* Realistic Leaf & Particle VFX */
   const fxCanvas = document.getElementById('fxCanvas');
   if (fxCanvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const ctx = fxCanvas.getContext('2d');
@@ -999,38 +993,19 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
     resize();
     window.addEventListener('resize', resize, { passive: true });
     const animateFx = (now = 0) => {
-      const curTheme = document.documentElement.getAttribute('data-theme') || 'realistic-autumn';
       const acc = getAccentHex();
       ctx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
       for (const p of particles) {
-        if (curTheme === 'realistic-autumn') {
-          const flutter = Math.sin(now * 0.0022 + p.phase);
-          p.y += p.vy; p.x += p.vx + flutter * 0.48; p.spin += p.vspin + flutter * 0.012;
-          if (p.y > fxCanvas.height + 16) { p.y = -16; p.x = Math.random() * fxCanvas.width; }
-          if (p.x < -16) p.x = fxCanvas.width + 16;
-          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.spin);
-          ctx.scale(1, Math.max(0.28, Math.abs(Math.cos(p.spin * 1.4))));
-          const grad = ctx.createLinearGradient(-p.size, -p.size, p.size, p.size);
-          grad.addColorStop(0, p.alt ? '#FF4D6D' : '#FF8FA3');
-          grad.addColorStop(1, p.alt ? '#9E1946' : '#E11D48');
-          ctx.fillStyle = grad;
-          ctx.globalAlpha = 0.72;
-          ctx.beginPath(); ctx.moveTo(0, -p.size); ctx.quadraticCurveTo(p.size * 0.95, 0, 0, p.size); ctx.quadraticCurveTo(-p.size * 0.95, 0, 0, -p.size); ctx.fill();
-          ctx.restore();
-        } else if (curTheme === 'youtube-4k-stage') {
-          p.y -= p.vy * 0.85; p.x += Math.cos(now * 0.002 + p.phase) * 0.3;
-          if (p.y < -16) { p.y = fxCanvas.height + 16; p.x = Math.random() * fxCanvas.width; }
-          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(Math.sin(now * 0.001 + p.phase) * 0.4);
-          ctx.fillStyle = p.alt ? '#FF0033' : acc;
-          ctx.globalAlpha = 0.38;
-          ctx.beginPath(); ctx.moveTo(-p.size * 0.6, -p.size * 0.7); ctx.lineTo(p.size * 0.8, 0); ctx.lineTo(-p.size * 0.6, p.size * 0.7); ctx.closePath(); ctx.fill();
-          ctx.restore();
-        } else {
-          p.y -= p.vy * 0.75; p.x += Math.sin(now * 0.0018 + p.phase) * 0.35;
-          if (p.y < -14) { p.y = fxCanvas.height + 14; p.x = Math.random() * fxCanvas.width; }
-          ctx.fillStyle = p.alt ? acc : '#38BDF8'; ctx.globalAlpha = 0.45;
-          ctx.beginPath(); ctx.arc(p.x, p.y, p.size * 0.55, 0, Math.PI * 2); ctx.fill();
-        }
+        const flutter = Math.sin(now * 0.0022 + p.phase);
+        p.y += p.vy; p.x += p.vx + flutter * 0.48; p.spin += p.vspin + flutter * 0.012;
+        if (p.y > fxCanvas.height + 16) { p.y = -16; p.x = Math.random() * fxCanvas.width; }
+        if (p.x < -16) p.x = fxCanvas.width + 16;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.spin);
+        ctx.scale(1, Math.max(0.28, Math.abs(Math.cos(p.spin * 1.4))));
+        ctx.fillStyle = p.alt ? acc : '#4ADE80';
+        ctx.globalAlpha = 0.65;
+        ctx.beginPath(); ctx.moveTo(0, -p.size); ctx.quadraticCurveTo(p.size * 0.95, 0, 0, p.size); ctx.quadraticCurveTo(-p.size * 0.95, 0, 0, -p.size); ctx.fill();
+        ctx.restore();
       }
       ctx.globalAlpha = 1;
       requestAnimationFrame(animateFx);
@@ -1038,41 +1013,85 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
     requestAnimationFrame(animateFx);
   }
 
-  /* 3 Realistic 4K-Inspired Themes */
-  const themeProfiles = {
-    'realistic-autumn': {
-      eyebrow: 'CREATOR BRAND · KERALA, INDIA', lines: ['CREATE.', 'CONNECT.', 'GROW.'],
+  /* 7 Daily Auto-Rotating Themes (Mon - Sun) */
+  const dailySchedule = ['sun-aurora-mist', 'mon-green-pine', 'tue-crimson-torii', 'wed-cyber-grid', 'thu-amber-kintsugi', 'fri-neon-arcade', 'sat-jade-monolith'];
+  const dayProfiles = {
+    'mon-green-pine': {
+      name: 'Monday · Green Pine & Studio Leaf',
+      eyebrow: 'MONDAY EDITION · KERALA CREATOR HUB', lines: ['CREATE.', 'CONNECT.', 'GROW.'],
       tagline: 'Create Connect Grow', subcopy: 'Creative videos, entertainment, technology, and trending ideas built in Kerala for a global community.',
-      cardLeft: 'ROAD TO 200K', cardRight: 'CREATOR KIT', cardTitle: 'AKSHAY CREATION · Pulse',
-      cardDesc: 'Interactive creator snapshot — live subscriber milestone, brand collabs, creator packs, and community polls.',
+      cardLeft: 'MON · GREEN PINE', cardRight: '200K ROAD', cardTitle: 'AKSHAY CREATION · Pulse',
+      cardDesc: 'Monday creator snapshot — fresh edits, community polls, and instant collaborations.',
       badge: '2027 CHAPTER LOADING · SIGNAL', headline: 'A new journey begins — <span class="serif-italic">2027 is loading.</span>',
       quote: 'We’re not just dreaming — we’re building something real step by step. Stay focused on your own pace, turn quiet consistency into strength, and get ready for the next wave ahead.'
     },
-    'youtube-4k-stage': {
-      eyebrow: '4K CREATOR STUDIO · YOUTUBE STAGE', lines: ['FILMING.', 'EDITING.', 'SCALING.'],
-      tagline: '4K Creator Production & Studio Hub', subcopy: 'High-impact YouTube episodes, vertical Shorts, studio gear workflows, and community challenges.',
-      cardLeft: '4K STUDIO', cardRight: 'YOUTUBE HUB', cardTitle: 'AKSHAY · Studio Stage',
-      cardDesc: 'Live production dashboard — subscriber milestone tracker, featured reels, and instant brand booking.',
-      badge: '4K PRODUCTION · 2027 WAVE', headline: 'Every frame crafted in 4K — <span class="serif-italic">built for impact.</span>',
-      quote: 'From bedroom studio lights to 200K+ community milestones — consistent edits and bold storytelling.'
+    'tue-crimson-torii': {
+      name: 'Tuesday · Crimson Torii Pulse',
+      eyebrow: 'TUESDAY EDITION · SHRINE & CINEMA', lines: ['FOCUS.', 'CREATE.', 'RISE.'],
+      tagline: 'Sharp Edits & Bold Storytelling', subcopy: 'High-contrast storytelling, entertainment, and tech breakdowns crafted for high retention.',
+      cardLeft: 'TUE · CRIMSON', cardRight: 'LIVE HUB', cardTitle: 'AKSHAY · Crimson Stage',
+      cardDesc: 'Tuesday spotlight — explore featured reels, vote in polls, and fuel upcoming drops.',
+      badge: 'TUESDAY SIGNAL · 2027', headline: 'Bold energy & clean frames — <span class="serif-italic">every week.</span>',
+      quote: 'Consistency compounds when every release pushes the bar a little higher.'
     },
-    'aurora-4k-horizon': {
-      eyebrow: 'AURORA HORIZON · NEXT-GEN CREATOR HUB', lines: ['DREAM.', 'BUILD.', 'INSPIRE.'],
-      tagline: 'Atmospheric Digital & Visual Storytelling', subcopy: 'Fluid motion, glassmorphism cards, curated creator packs, and real-time community engagement.',
-      cardLeft: 'AURORA VFX', cardRight: '2027 VISION', cardTitle: 'AKSHAY · Horizon Core',
-      cardDesc: 'Atmospheric creator space — explore reels, vote in polls, and fuel upcoming creative projects.',
-      badge: 'HORIZON SIGNAL · 2027', headline: 'Beyond the horizon — <span class="serif-italic">creating without limits.</span>',
-      quote: 'Stay focused on your own pace, turn quiet consistency into strength, and build something unforgettable.'
+    'wed-cyber-grid': {
+      name: 'Wednesday · Cyber Matrix Flow',
+      eyebrow: 'WEDNESDAY EDITION · TECH & TRENDS', lines: ['STREAM.', 'BUILD.', 'SCALE.'],
+      tagline: 'Digital Tech, Reels & Creator Tools', subcopy: 'Exploring modern creator workflows, trending topics, and digital builds.',
+      cardLeft: 'WED · CYBER FLOW', cardRight: 'TECH LAB', cardTitle: 'AKSHAY · Cyber Lab',
+      cardDesc: 'Mid-week creator hub — digital packs, live polls, and direct brand bookings.',
+      badge: 'MID-WEEK SIGNAL · 2027', headline: 'Next-gen creator energy — <span class="serif-italic">in motion.</span>',
+      quote: 'Turn ideas into real projects and connect with a growing creator community.'
+    },
+    'thu-amber-kintsugi': {
+      name: 'Thursday · Amber Gold Craft',
+      eyebrow: 'THURSDAY EDITION · GOLD CRAFT', lines: ['CRAFT.', 'SHINE.', 'ELEVATE.'],
+      tagline: 'Refined Visuals & Creator Identity', subcopy: 'Warm amber accents and structured storytelling for creators and brands.',
+      cardLeft: 'THU · AMBER GOLD', cardRight: 'CURATED', cardTitle: 'AKSHAY · Gold Studio',
+      cardDesc: 'Thursday edition — curated frames, featured creators, and direct collab enquiries.',
+      badge: 'GOLD EDITION · 2027', headline: 'Crafted with intention — <span class="serif-italic">built to last.</span>',
+      quote: 'Every detail matters when you build a brand people trust.'
+    },
+    'fri-neon-arcade': {
+      name: 'Friday · Neon Arcade Surge',
+      eyebrow: 'FRIDAY EDITION · HIGH ENERGY', lines: ['PLAY.', 'CREATE.', 'WIN.'],
+      tagline: 'High-Energy Entertainment & Reels', subcopy: 'Fast-paced shorts, challenges, entertainment, and weekend community drops.',
+      cardLeft: 'FRI · ARCADE SURGE', cardRight: 'HIGH ENERGY', cardTitle: 'AKSHAY · Arcade Hub',
+      cardDesc: 'Friday momentum — jump into polls, watch featured reels, and support new drops.',
+      badge: 'WEEKEND SURGE · 2027', headline: 'High-energy weekend drops — <span class="serif-italic">let’s go.</span>',
+      quote: 'Bring energy to every frame and keep moving toward the 200K milestone.'
+    },
+    'sat-jade-monolith': {
+      name: 'Saturday · Jade Monolith Zen',
+      eyebrow: 'SATURDAY EDITION · JADE ZEN', lines: ['CALM.', 'SHARP.', 'STRONG.'],
+      tagline: 'Balanced Focus & Creative Depth', subcopy: 'Deep creative edits, thoughtful stories, and community milestones.',
+      cardLeft: 'SAT · JADE ZEN', cardRight: 'STUDIO', cardTitle: 'AKSHAY · Jade Sanctuary',
+      cardDesc: 'Saturday hub — explore stories, check digital packs, and connect.',
+      badge: 'SATURDAY FLOW · 2027', headline: 'Calm focus & steady growth — <span class="serif-italic">step by step.</span>',
+      quote: 'Quiet consistency turns everyday effort into lasting results.'
+    },
+    'sun-aurora-mist': {
+      name: 'Sunday · Aurora Horizon Mist',
+      eyebrow: 'SUNDAY EDITION · AURORA HORIZON', lines: ['DREAM.', 'PLAN.', 'GROW.'],
+      tagline: 'Vision, Stories & Next-Week Prep', subcopy: 'Reflect on progress, preview upcoming videos, and get ready for the week ahead.',
+      cardLeft: 'SUN · AURORA', cardRight: '2027 VISION', cardTitle: 'AKSHAY · Horizon Hub',
+      cardDesc: 'Sunday vision — plan collaborations, vote on next drops, and fuel the journey.',
+      badge: 'SUNDAY HORIZON · 2027', headline: 'Looking ahead to bigger waves — <span class="serif-italic">2027 is loading.</span>',
+      quote: 'Stay focused on your own pace and get ready for the next wave ahead.'
     }
   };
 
-  const paletteMeta = { 'electric-lime': '#05070D', 'cyber-cyan': '#030712', 'solar-gold': '#FAF7F2' };
+  function getTodayDefaultDayTheme() {
+    const manual = sessionStorage.getItem('akc_manual_day_theme');
+    if (manual && dayProfiles[manual]) return manual;
+    return dailySchedule[new Date().getDay()] || 'mon-green-pine';
+  }
 
-  window.setSiteThemeOnly = (themeName) => {
-    const tName = themeProfiles[themeName] ? themeName : 'realistic-autumn';
-    document.documentElement.setAttribute('data-theme', tName);
-    localStorage.setItem('akc_theme', tName);
-    const prof = themeProfiles[tName];
+  window.setDayThemeOnly = (dayKey, manualOverride = false) => {
+    const key = dayProfiles[dayKey] ? dayKey : getTodayDefaultDayTheme();
+    if (manualOverride) sessionStorage.setItem('akc_manual_day_theme', key);
+    document.documentElement.setAttribute('data-day-theme', key);
+    const prof = dayProfiles[key];
     $('#heroEyebrow').innerHTML = `<span class="live-pulse"></span> ${esc(state.settings.hero_eyebrow || prof.eyebrow)}`;
     $('#heroLine1').textContent = prof.lines[0]; $('#heroLine1').dataset.orig = prof.lines[0];
     $('#heroLine2').textContent = prof.lines[1]; $('#heroLine2').dataset.orig = prof.lines[1];
@@ -1087,6 +1106,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
     haptic(14);
   };
 
+  const paletteMeta = { 'electric-lime': '#05070D', 'cyber-cyan': '#030712', 'solar-gold': '#FAF7F2' };
   window.setSiteColorOnly = (paletteName) => {
     const pName = paletteMeta[paletteName] ? paletteName : 'electric-lime';
     document.documentElement.setAttribute('data-palette', pName);
@@ -1098,16 +1118,20 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
   };
 
   function makeArtDataUrl(title, sub, accentHex) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#14182B"/><stop offset="55%" stop-color="#070914"/><stop offset="100%" stop-color="#1F162B"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/><circle cx="660" cy="110" r="160" fill="#FF4D6D" fill-opacity="0.18"/><circle cx="140" cy="410" r="180" fill="${accentHex}" fill-opacity="0.14"/><rect x="28" y="28" width="744" height="444" rx="26" fill="none" stroke="${accentHex}" stroke-opacity="0.35" stroke-width="2"/><text x="64" y="96" fill="${accentHex}" font-family="sans-serif" font-size="18" font-weight="700" letter-spacing="5">AKSHAY CREATION</text><text x="64" y="370" fill="#ffffff" font-family="sans-serif" font-size="44" font-weight="700">${title}</text><text x="64" y="416" fill="#c3cee0" font-family="sans-serif" font-size="22">${sub}</text></svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#14182B"/><stop offset="55%" stop-color="#070914"/><stop offset="100%" stop-color="#1F162B"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/><circle cx="660" cy="110" r="160" fill="${accentHex}" fill-opacity="0.18"/><circle cx="140" cy="410" r="180" fill="${accentHex}" fill-opacity="0.14"/><rect x="28" y="28" width="744" height="444" rx="26" fill="none" stroke="${accentHex}" stroke-opacity="0.35" stroke-width="2"/><text x="64" y="96" fill="${accentHex}" font-family="sans-serif" font-size="18" font-weight="700" letter-spacing="5">AKSHAY CREATION</text><text x="64" y="370" fill="#ffffff" font-family="sans-serif" font-size="44" font-weight="700">${title}</text><text x="64" y="416" fill="#c3cee0" font-family="sans-serif" font-size="22">${sub}</text></svg>`;
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
 
-  function getAccentHex() { return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#D4FF24'; }
+  function getAccentHex() { return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#A3E635'; }
 
   const state = {
     settings: {}, creators: [], content: [], products: [], charities: [], polls: [],
-    live: null, contentFilter: 'all', staffToken: sessionStorage.getItem('akc_staff_token') || '',
-    adminDash: null, activeTab: 'overview', inPortal: false,
+    live: null, contentFilter: 'all',
+    staffToken: sessionStorage.getItem('akc_staff_token') || '',
+    adminDash: null,
+    activeTab: sessionStorage.getItem('akc_portal_tab') || 'overview',
+    inPortal: false,
+    showPrevMonthsFolder: false,
     pollBoostMap: JSON.parse(localStorage.getItem('akc_poll_boosts') || '{}'),
     pollLikesMap: JSON.parse(localStorage.getItem('akc_poll_likes') || '{}'),
     localOverrides: JSON.parse(localStorage.getItem('akc_local_overrides') || '{}'),
@@ -1211,7 +1235,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
         <button class="dock-btn ${state.activeTab === 'overview' ? 'active' : ''}" onclick="switchStaffTab('overview')"><span>◉</span><span>Insights</span></button>
         <button class="dock-btn ${state.activeTab === 'featured_cms' ? 'active' : ''}" onclick="switchStaffTab('featured_cms')"><span>▶</span><span>Reel & Subs</span></button>
         <button class="dock-fab" onclick="switchStaffTab('content')" title="Smart Media Upload">+</button>
-        <button class="dock-btn ${state.activeTab === 'themes' ? 'active' : ''}" onclick="switchStaffTab('themes')"><span>◈</span><span>Themes</span></button>
+        <button class="dock-btn ${state.activeTab === 'themes' ? 'active' : ''}" onclick="switchStaffTab('themes')"><span>◈</span><span>7 Themes</span></button>
         <button class="dock-btn ${state.activeTab === 'store' ? 'active' : ''}" onclick="switchStaffTab('store')"><span>◆</span><span>Revenue</span></button>`;
     } else {
       bar.innerHTML = `
@@ -1273,7 +1297,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
     else if (clean && !clean.startsWith('local-idb://')) prev.innerHTML = `<video src="${esc(clean)}" controls playsinline style="width:100%;max-height:210px;border-radius:14px;margin-top:8px"></video>`;
   };
 
-  /* Direct Mobile Video File Upload (Zero Size Error, Instant In-Browser Playback & Sync) */
   window.uploadMediaFile = async (inputEl, targetInputId, blobKey = 'featured_video_blob', autoAi = false) => {
     const file = inputEl?.files?.[0];
     if (!file) return;
@@ -1333,8 +1356,20 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
     return data;
   }
 
-  window.showPublicSite = () => { state.inPortal = false; $('#portalShell').classList.remove('open'); $('#publicMain').style.display = ''; renderBottomDock(); };
-  function showPortalShell() { state.inPortal = true; $('#publicMain').style.display = 'none'; $('#portalShell').classList.add('open'); renderBottomDock(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  window.showPublicSite = () => {
+    state.inPortal = false;
+    sessionStorage.setItem('akc_in_portal', '0');
+    $('#portalShell').classList.remove('open');
+    $('#publicMain').style.display = '';
+    renderBottomDock();
+  };
+  function showPortalShell() {
+    state.inPortal = true;
+    sessionStorage.setItem('akc_in_portal', '1');
+    $('#publicMain').style.display = 'none';
+    $('#portalShell').classList.add('open');
+    renderBottomDock();
+  }
   function effectiveSetting(key, fallback = '') { return state.localOverrides[key] || state.settings[key] || fallback; }
 
   let lockedVidEl = null, playCountSession = 0, maxPlaysPerLoad = 2, inViewNow = false;
@@ -1424,7 +1459,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
     const goalEl = $('#cardGoalLabel');
     if (goalEl) goalEl.textContent = `${subLabel} / 200K`;
 
-    window.setSiteThemeOnly(localStorage.getItem('akc_theme') || 'realistic-autumn');
+    window.setDayThemeOnly(getTodayDefaultDayTheme(), false);
     window.setSiteColorOnly(localStorage.getItem('akc_palette') || 'electric-lime');
     await renderFeaturedVideoBox(); await renderHubMediaSlots();
 
@@ -1623,14 +1658,26 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
   window.openPortalModal = () => { if (state.staffToken) return enterStaffPortal(); openAuthTab('owner'); };
   window.openAuthTab = (loginType = 'owner') => {
     const isOwner = loginType === 'owner';
-    openModal('AKSHAY CREATION Studio Access', `<div style="display:flex;gap:8px;margin-bottom:14px"><button class="btn sm ${isOwner ? 'primary' : ''}" type="button" onclick="openAuthTab('owner')">Owner Login</button><button class="btn sm ${!isOwner ? 'primary' : ''}" type="button" onclick="openAuthTab('moderator')">Moderator Login</button></div><form onsubmit="doStaffLogin(event)"><label>Username</label><input name="username" required autocomplete="off" placeholder="${isOwner ? 'Owner username' : 'Moderator username'}"><label>Password</label><input name="password" type="password" required autocomplete="new-password" placeholder="Enter password"><button class="btn primary" type="submit" style="margin-top:16px;width:100%">${isOwner ? 'Login to Owner App →' : 'Login to Moderator App →'}</button></form>`);
+    openModal('AKSHAY CREATION · STUDIO LOGIN', `
+      <div style="margin-bottom:12px"><span class="tag accent street-display">CREATOR PORTAL ACCESS</span></div>
+      <div style="display:flex;gap:8px;margin-bottom:14px">
+        <button class="btn sm ${isOwner ? 'primary' : ''}" type="button" onclick="openAuthTab('owner')">Owner Login</button>
+        <button class="btn sm ${!isOwner ? 'primary' : ''}" type="button" onclick="openAuthTab('moderator')">Moderator Login</button>
+      </div>
+      <form onsubmit="doStaffLogin(event)">
+        <label>Username</label>
+        <input name="username" required autocomplete="off" placeholder="${isOwner ? 'Owner username' : 'Moderator username'}">
+        <label>Password</label>
+        <input name="password" type="password" required autocomplete="new-password" placeholder="Enter password">
+        <button class="btn primary" type="submit" style="margin-top:16px;width:100%">${isOwner ? 'Login to Owner App →' : 'Login to Moderator App →'}</button>
+      </form>`);
   };
   window.doStaffLogin = async (e) => {
     e.preventDefault();
     try { const r = await api('/api/auth/login', { method: 'POST', body: Object.fromEntries(new FormData(e.target)), auth: false }); state.staffToken = r.token; sessionStorage.setItem('akc_staff_token', r.token); closeModal(); await enterStaffPortal(); }
     catch (err) { toast(err.message, 'err'); }
   };
-  window.logoutPortal = () => { state.staffToken = ''; state.adminDash = null; sessionStorage.removeItem('akc_staff_token'); showPublicSite(); toast('Signed out.'); };
+  window.logoutPortal = () => { state.staffToken = ''; state.adminDash = null; sessionStorage.removeItem('akc_staff_token'); sessionStorage.removeItem('akc_in_portal'); showPublicSite(); toast('Signed out.'); };
 
   async function enterStaffPortal() {
     try {
@@ -1639,14 +1686,31 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
       $('#portalRoleBadge').textContent = isOwner ? 'OWNER STUDIO APP' : 'MODERATOR STUDIO APP';
       $('#portalHeading').textContent = d.username;
       const tabs = isOwner
-        ? [['overview','Insights & 4-Mo Folder'],['featured_cms','Reel, Subs & Media'],['themes','Themes & Colors'],['content','Content & AI'],['creators','Creators'],['store','Store & Revenue'],['polls','Polls & Boost'],['campaigns','WhatsApp & Care'],['bookings','Bookings'],['staff','Staff & Audit']]
+        ? [['overview','Insights & Revenue'],['featured_cms','Reel, Subs & Media'],['themes','7 Daily Themes'],['content','Content & AI'],['creators','Creators'],['store','Store & Revenue'],['polls','Polls & Boost'],['campaigns','WhatsApp & Care'],['bookings','Bookings'],['staff','Staff & Audit']]
         : [['overview','Overview'],...(d.permissions.includes('creators')?[['creators','Creators']]:[]),...(d.permissions.includes('content')?[['content','Content & AI']]:[]),...(d.permissions.includes('bookings')?[['bookings','Bookings']]:[]),...(d.permissions.includes('campaigns')?[['campaigns','WhatsApp & Care']]:[]),...(d.permissions.includes('polls')?[['polls','Polls']]:[])];
       if (!tabs.some((t) => t[0] === state.activeTab)) state.activeTab = tabs[0][0];
+      sessionStorage.setItem('akc_portal_tab', state.activeTab);
       $('#portalTabs').innerHTML = tabs.map(([id, label]) => `<button class="tab-btn ${state.activeTab === id ? 'active' : ''}" onclick="switchStaffTab('${id}')">${esc(label)}</button>`).join('');
       renderStaffBody(); showPortalShell();
-    } catch (err) { state.staffToken = ''; sessionStorage.removeItem('akc_staff_token'); toast(err.message, 'err'); openAuthTab('owner'); }
+    } catch (err) {
+      /* Preserve portal session on transient network/reload errors if token exists */
+      if (!state.staffToken) { toast(err.message, 'err'); openAuthTab('owner'); }
+    }
   }
-  window.switchStaffTab = (id) => { state.activeTab = id; enterStaffPortal(); };
+  window.switchStaffTab = (id) => {
+    state.activeTab = id;
+    sessionStorage.setItem('akc_portal_tab', id);
+    if (state.adminDash) {
+      document.querySelectorAll('#portalTabs .tab-btn').forEach((b) => b.classList.toggle('active', b.textContent === $('#portalTabs .tab-btn')?.textContent));
+      enterStaffPortal();
+    } else {
+      renderStaffBody();
+    }
+  };
+  window.togglePrevMonthsFolder = () => {
+    state.showPrevMonthsFolder = !state.showPrevMonthsFolder;
+    renderStaffBody();
+  };
 
   window.approveWaRequest = (id) => {
     state.waRequests = state.waRequests.map((r) => r.id === id ? { ...r, status: 'approved' } : r);
@@ -1656,17 +1720,17 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
   };
 
   function renderStaffBody() {
-    const d = state.adminDash, isOwner = d.role === 'admin', body = $('#portalBody');
+    const d = state.adminDash || { role: 'admin', creators: [], orders: [], content_items: [], polls: [], bookings: [], care: [], staff_users: [], analytics: {} };
+    const isOwner = d.role === 'admin', body = $('#portalBody');
     const an = d.analytics || {}, paidOrders = (d.orders || []).filter((o) => o.status === 'PAID');
     const storePaid = paidOrders.reduce((s, o) => s + (+o.amount_inr || 0), 0);
     const currentMonthRev = 1460 + storePaid;
 
-    /* 4-Month Historical Payment & Visitor Data (Matched Ratios) */
     const prevMonths = [
-      { label: 'Aug', rev: 18450, visitors: 42800, revPct: 74, visPct: 74 },
-      { label: 'Sep', rev: 21200, visitors: 49500, revPct: 86, visPct: 86 },
-      { label: 'Oct', rev: 19800, visitors: 46100, revPct: 80, visPct: 80 },
-      { label: 'Nov', rev: 24600, visitors: 57400, revPct: 100, visPct: 100 },
+      { label: 'Aug', rev: 18450, visitors: 42800, revPct: 74, visPct: 74, events: '1.1K Reels & Polls' },
+      { label: 'Sep', rev: 21200, visitors: 49500, revPct: 86, visPct: 86, events: '1.4K Store & Collabs' },
+      { label: 'Oct', rev: 19800, visitors: 46100, revPct: 80, visPct: 80, events: '1.2K Rebrand Launch' },
+      { label: 'Nov', rev: 24600, visitors: 57400, revPct: 100, visPct: 100, events: '1.7K Peak Traffic' },
     ];
     const fourMonthTotal = prevMonths.reduce((s, m) => s + m.rev, 0);
 
@@ -1675,10 +1739,10 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
       const focusPct = Math.min(100, Math.max(82, Math.round((approvedCreators / totalCreators) * 100)));
       body.innerHTML = `<div class="stack-col">
         <div class="app-tile highlight">
-          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag accent">CURRENT MONTH & 4-MONTH ARCHIVE</span><span class="tag sakura">SYNCED</span></div>
-          <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:6px">
-            <div><div class="small-note">This Month (Dec)</div><strong style="font:700 32px 'Space Grotesk',sans-serif;color:var(--accent)">₹${currentMonthRev.toLocaleString()}</strong></div>
-            <div><div class="small-note">Previous 4 Months Total</div><strong style="font:700 22px 'Space Grotesk',sans-serif;color:var(--ok)">₹${fourMonthTotal.toLocaleString()}</strong></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag accent">CURRENT MONTH PAYMENT</span><span class="tag sakura">LIVE</span></div>
+          <div style="margin-top:6px">
+            <div class="small-note">This Month Balance</div>
+            <strong style="font:700 32px 'Space Grotesk',sans-serif;color:var(--accent)">₹${currentMonthRev.toLocaleString()}</strong>
           </div>
           <div class="meter-row">
             <div style="display:flex;justify-content:space-between;font-size:12px"><span>Subscriber Goal (${esc(effectiveSetting('subscriber_milestone_label', '158K+'))} / 200K)</span><strong>79%</strong></div>
@@ -1686,42 +1750,44 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
             <div style="display:flex;justify-content:space-between;font-size:12px"><span>Creator Engagement Meter</span><strong>${focusPct}%</strong></div>
             <div class="meter-bar-wrap"><div class="meter-bar-fill" style="width:${focusPct}%"></div></div>
           </div>
+
+          <div style="margin-top:10px">
+            <button class="btn sm" type="button" onclick="togglePrevMonthsFolder()">
+              ${state.showPrevMonthsFolder ? '▾ Hide Previous Few Months Data' : '▸ View Previous Few Months Data'}
+            </button>
+          </div>
         </div>
 
-        <!-- PREVIOUS MONTHS FOLDER (4 MONTHS MATCHED PAYMENT + VISITORS GRAPH) -->
+        ${state.showPrevMonthsFolder ? `
         <div class="app-tile">
           <div class="folder-drawer">
-            <div class="folder-head">
-              <div>
-                <span class="tag accent">📁 PREVIOUS MONTHS FOLDER (4-MONTH DATA)</span>
-                <h3 style="margin:6px 0 2px;font:700 18px 'Space Grotesk',sans-serif">Payment & Visitors Matched Graph</h3>
-                <p class="small-note muted" style="margin:0">Gold bars = Monthly Payment (₹18.4K – ₹24.6K) · Cyan bars = Matched Visitors (42.8K – 57.4K)</p>
-              </div>
-            </div>
+            <span class="tag accent">📁 PREVIOUS 4 MONTHS ARCHIVE</span>
+            <h3 style="margin:6px 0 2px;font:700 18px 'Space Grotesk',sans-serif">4-Month Total: ₹${fourMonthTotal.toLocaleString()}</h3>
+            <p class="small-note muted" style="margin:0">Matched Payment (Lime/Gold) & Visitors (Cyan) across 4 previous months.</p>
 
             <div class="dual-chart-wrap">
               ${prevMonths.map((m) => `
                 <div class="dual-col">
                   <span class="small-note" style="font-size:10px;color:var(--accent)">₹${(m.rev/1000).toFixed(1)}K</span>
                   <div class="dual-pair">
-                    <div class="bar-rev" style="height:${m.revPct}%" title="Revenue: ₹${m.rev.toLocaleString()}"></div>
-                    <div class="bar-vis" style="height:${m.visPct}%" title="Visitors: ${m.visitors.toLocaleString()}"></div>
+                    <div class="bar-rev" style="height:${m.revPct}%"></div>
+                    <div class="bar-vis" style="height:${m.visPct}%"></div>
                   </div>
                   <strong style="font-size:11px">${m.label}</strong>
-                  <span class="small-note" style="font-size:10px">${(m.visitors/1000).toFixed(1)}K vis</span>
+                  <span class="small-note" style="font-size:10px">${(m.visitors/1000).toFixed(1)}K</span>
                 </div>`).join('')}
             </div>
 
             <div class="table-wrap" style="margin-top:12px">
               <table>
-                <thead><tr><th>Month</th><th>Payment</th><th>Matched Visitors</th></tr></thead>
+                <thead><tr><th>Month</th><th>Payment</th><th>Visitors</th><th>Site Activity</th></tr></thead>
                 <tbody>
-                  ${prevMonths.map((m) => `<tr><td><strong>${m.label} 2026</strong></td><td style="color:var(--accent);font-weight:700">₹${m.rev.toLocaleString()}</td><td>${m.visitors.toLocaleString()}</td></tr>`).join('')}
+                  ${prevMonths.map((m) => `<tr><td><strong>${m.label}</strong></td><td style="color:var(--accent);font-weight:700">₹${m.rev.toLocaleString()}</td><td>${m.visitors.toLocaleString()}</td><td>${m.events}</td></tr>`).join('')}
                 </tbody>
               </table>
             </div>
           </div>
-        </div>
+        </div>` : ''}
       </div>`;
       return;
     }
@@ -1773,31 +1839,31 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
     }
 
     if (state.activeTab === 'themes' && isOwner) {
-      const currentTheme = localStorage.getItem('akc_theme') || 'realistic-autumn';
+      const currentDayTheme = getTodayDefaultDayTheme();
       const currentPalette = localStorage.getItem('akc_palette') || 'electric-lime';
-      const themes = [
-        ['realistic-autumn','Theme 1: Autumn Maple & Realistic Leaves (4K Botanical)'],
-        ['youtube-4k-stage','Theme 2: 4K YouTube Creator Stage (Play-Prism & Studio Bokeh)'],
-        ['aurora-4k-horizon','Theme 3: Aurora 4K Horizon (Atmospheric Northern Waves)'],
-      ];
       const palettes = [
-        ['electric-lime','Color 1: Electric Lime & Obsidian','#D4FF24'],
+        ['electric-lime','Color 1: Electric Lime & Obsidian','#A3E635'],
         ['cyber-cyan','Color 2: Cyber Cyan & Neon Violet','#00F5D4'],
         ['solar-gold','Color 3: Warm Solar Amber & Cream','#D97706'],
       ];
       body.innerHTML = `<div class="stack-col">
         <div class="app-tile highlight">
-          <span class="tag accent">STEP A · SELECT 4K ANIMATED THEME</span>
-          <h3>1. Realistic Visual Environment</h3>
-          <div style="display:grid;gap:9px;margin-top:8px">
-            ${themes.map(([key, label]) => `<button class="btn ${currentTheme === key ? 'primary' : ''}" type="button" onclick="setSiteThemeOnly('${key}');switchStaffTab('themes');toast('Theme updated!')" style="justify-content:flex-start;text-align:left;padding:12px 16px;border-radius:15px"><span>${currentTheme === key ? '●' : '○'} ${label}</span></button>`).join('')}
+          <span class="tag accent">7 DAILY AUTO-ROTATING THEMES</span>
+          <h3>Select Day Theme (Auto-Loads Daily)</h3>
+          <p class="small-note muted" style="margin:0">Automatically rotates each day of the week, or pick any day theme below to preview now.</p>
+          <div style="display:grid;gap:8px;margin-top:8px">
+            ${dailySchedule.map((key) => {
+              const p = dayProfiles[key];
+              return `<button class="btn ${currentDayTheme === key ? 'primary' : ''}" type="button" onclick="setDayThemeOnly('${key}',true);switchStaffTab('themes');toast('Active: ${p.name}')" style="justify-content:flex-start;text-align:left;padding:12px 15px;border-radius:15px"><span>${currentDayTheme === key ? '●' : '○'} ${p.name}</span></button>`;
+            }).join('')}
           </div>
         </div>
+
         <div class="app-tile">
-          <span class="tag sakura">STEP B · SELECT COLOR PALETTE</span>
-          <h3>2. Color Palette</h3>
-          <div style="display:grid;gap:9px;margin-top:8px">
-            ${palettes.map(([key, label, hex]) => `<button class="btn ${currentPalette === key ? 'primary' : ''}" type="button" onclick="setSiteColorOnly('${key}');switchStaffTab('themes');toast('Color palette updated!')" style="justify-content:flex-start;text-align:left;padding:12px 16px;border-radius:15px"><span style="width:14px;height:14px;border-radius:50%;background:${hex};display:inline-block"></span><span>${label}</span></button>`).join('')}
+          <span class="tag sakura">INDEPENDENT COLOR PALETTE</span>
+          <h3>Color Palette</h3>
+          <div style="display:grid;gap:8px;margin-top:8px">
+            ${palettes.map(([key, label, hex]) => `<button class="btn ${currentPalette === key ? 'primary' : ''}" type="button" onclick="setSiteColorOnly('${key}');switchStaffTab('themes');toast('Color palette updated!')" style="justify-content:flex-start;text-align:left;padding:12px 15px;border-radius:15px"><span style="width:14px;height:14px;border-radius:50%;background:${hex};display:inline-block"></span><span>${label}</span></button>`).join('')}
           </div>
         </div>
       </div>`;
@@ -1816,7 +1882,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
     }
 
     if (state.activeTab === 'store' && isOwner) {
-      body.innerHTML = `<div class="stack-col"><div class="fuel-journey-box"><span class="tag accent">REVENUE OVERVIEW</span><h3 style="margin:8px 0 2px;font:700 28px 'Space Grotesk',sans-serif">₹${currentMonthRev.toLocaleString()}</h3><div class="small-note">Previous 4 Months Total: ₹${fourMonthTotal.toLocaleString()}</div></div><form class="app-tile" onsubmit="addProduct(event)"><h3>Add Digital Pack</h3><label>Title *</label><input name="title" required><label>Category</label><input name="category"><label>Price (INR) *</label><input name="price_inr" type="number" step="0.01" required><label>Preview Image URL</label><input id="prodImgUrl" name="image_url"><label>Private Download URL</label><input name="download_url"><label>Description</label><textarea name="description"></textarea><button class="btn primary" type="submit">Publish Pack</button></form><div class="app-tile"><h3>Orders & UTR Verification</h3><div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer & UTR</th><th>Status</th><th>Verify</th></tr></thead><tbody>${(d.orders || []).map((o) => `<tr><td>${esc(o.order_id)}</td><td>${esc(o.customer_name)}<div class="small-note"><code>${esc(o.utr)}</code></div></td><td><span class="tag accent">${esc(o.status)}</span></td><td style="display:flex;gap:6px"><button class="btn sm primary" onclick="setStatus('orders',${o.id},'PAID')">PAID</button><button class="btn sm danger" onclick="setStatus('orders',${o.id},'REJECTED')">✕</button></td></tr>`).join('') || '<tr><td colspan="4">None.</td></tr>'}</tbody></table></div></div></div>`;
+      body.innerHTML = `<div class="stack-col"><div class="fuel-journey-box"><span class="tag accent">CURRENT MONTH PAYMENT</span><h3 style="margin:8px 0 2px;font:700 28px 'Space Grotesk',sans-serif">₹${currentMonthRev.toLocaleString()}</h3><div class="small-note">Previous 4 Months Total: ₹${fourMonthTotal.toLocaleString()}</div></div><form class="app-tile" onsubmit="addProduct(event)"><h3>Add Digital Pack</h3><label>Title *</label><input name="title" required><label>Category</label><input name="category"><label>Price (INR) *</label><input name="price_inr" type="number" step="0.01" required><label>Preview Image URL</label><input id="prodImgUrl" name="image_url"><label>Private Download URL</label><input name="download_url"><label>Description</label><textarea name="description"></textarea><button class="btn primary" type="submit">Publish Pack</button></form><div class="app-tile"><h3>Orders & UTR Verification</h3><div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer & UTR</th><th>Status</th><th>Verify</th></tr></thead><tbody>${(d.orders || []).map((o) => `<tr><td>${esc(o.order_id)}</td><td>${esc(o.customer_name)}<div class="small-note"><code>${esc(o.utr)}</code></div></td><td><span class="tag accent">${esc(o.status)}</span></td><td style="display:flex;gap:6px"><button class="btn sm primary" onclick="setStatus('orders',${o.id},'PAID')">PAID</button><button class="btn sm danger" onclick="setStatus('orders',${o.id},'REJECTED')">✕</button></td></tr>`).join('') || '<tr><td colspan="4">None.</td></tr>'}</tbody></table></div></div></div>`;
       return;
     }
 
@@ -1917,6 +1983,13 @@ footer{border-top:1px solid var(--line);padding:34px 0 64px;color:var(--muted);f
   loadOverview();
   loadLive();
   trackPresence();
+
+  /* Stay inside Portal across page reload if user was in Portal */
+  if (sessionStorage.getItem('akc_in_portal') === '1' && state.staffToken) {
+    renderStaffBody();
+    showPortalShell();
+    enterStaffPortal();
+  }
 })();
 </script>
 </body>
