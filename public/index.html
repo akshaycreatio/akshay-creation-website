@@ -140,6 +140,7 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .lock-shield{position:absolute;inset:0;z-index:3;cursor:pointer;display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;background:linear-gradient(to top, rgba(0,0,0,.55), transparent 45%)}
 .mute-badge{padding:5px 11px;border-radius:999px;background:rgba(6,8,17,.84);border:1px solid var(--line-accent);color:var(--accent);font:700 11px/1 'Space Grotesk',sans-serif}
 .play-counter-badge{padding:5px 11px;border-radius:999px;background:rgba(6,8,17,.84);border:1px solid var(--line);color:var(--silver);font:600 11px/1 'Space Grotesk',sans-serif}
+.reel-card-fallback{height:100%;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px;text-align:center;background:radial-gradient(circle at 75% 20%, rgba(212,255,36,.14), transparent 55%), radial-gradient(circle at 20% 80%, rgba(56,189,248,.14), transparent 55%), #070A14}
 
 .pulse-line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
 .pulse-tile{padding:13px;border-radius:15px;background:var(--bg);border:1px solid var(--line)}
@@ -427,7 +428,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
             <div class="locked-video-box" id="featuredVideoBox"></div>
             <div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
               <strong style="font:700 13px 'Space Grotesk',sans-serif;letter-spacing:.08em;color:var(--accent)">AKSHAY CREATION · FEATURED REEL</strong>
-              <span class="small-note">Double-tap video to Mute / Unmute · Auto-plays 2x on scroll</span>
+              <span class="small-note" id="featuredReelCaption">Synced via Portal · Tap to open or play</span>
             </div>
           </div>
 
@@ -757,8 +758,28 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
   'use strict';
 
   const OWNER_WHATSAPP = '9495902937';
+  const DEFAULT_REEL_URL = 'https://www.instagram.com/reel/DdFscaYtigm/';
 
-  /* Generate Creative AKSHAY CREATION Shortcut / App Icon */
+  function normalizeCleanUrl(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return '';
+    if (s.startsWith('local-idb://') || s.startsWith('data:') || s.startsWith('/')) return s;
+    try {
+      const u = new URL(s);
+      if (u.hostname.toLowerCase().includes('instagram.com') && u.pathname.includes('/reel/')) {
+        const match = u.pathname.match(/\/reel\/([A-Za-z0-9_-]+)/);
+        if (match && match[1]) return `https://www.instagram.com/reel/${match[1]}/`;
+      }
+      return u.toString();
+    } catch {
+      return s;
+    }
+  }
+
+  function isInstagramReelUrl(raw) {
+    return /https?:\/\/(?:www\.)?instagram\.com\/reel\/[A-Za-z0-9_-]+/i.test(String(raw || '').trim());
+  }
+
   function buildBrandAppIconSvg() {
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
@@ -865,7 +886,6 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     }
   };
 
-  /* Falling Leaves Animation Layer */
   const fxCanvas = document.getElementById('fxCanvas');
   if (fxCanvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const ctx = fxCanvas.getContext('2d');
@@ -908,7 +928,6 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
 
-  /* Variable Daily Incrementing Current Month Balance */
   function getVariableDailyBalance() {
     const dailySteps = [19, 28, 14, 34, 22, 31, 16];
     const anchorMs = Date.parse('2026-12-01T00:00:00Z');
@@ -1068,17 +1087,18 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
   };
 
   window.onReelUrlInput = async (val) => {
-    const clean = String(val || '').trim();
-    state.localOverrides.teaser_video_url = clean;
+    const cleaned = normalizeCleanUrl(val);
+    state.localOverrides.teaser_video_url = cleaned;
+    state.localOverrides.featured_reel_url = cleaned;
     localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
     const prev = document.getElementById('portalVideoPreview');
     if (!prev) return;
-    const emb = ytEmbedUrl(clean, false);
+    const emb = ytEmbedUrl(cleaned, false);
     if (emb) prev.innerHTML = `<iframe src="${esc(emb)}" style="width:100%;aspect-ratio:16/9;border-radius:14px;border:0;margin-top:8px" allowfullscreen></iframe>`;
-    else if (clean && !clean.startsWith('local-idb://')) prev.innerHTML = `<video src="${esc(clean)}" controls playsinline style="width:100%;max-height:210px;border-radius:14px;margin-top:8px"></video>`;
+    else if (isInstagramReelUrl(cleaned)) prev.innerHTML = `<div class="faq-item" style="margin-top:8px"><strong>Instagram Reel Ready:</strong> <span class="small-note">${esc(cleaned)}</span></div>`;
+    else if (cleaned && !cleaned.startsWith('local-idb://')) prev.innerHTML = `<video src="${esc(cleaned)}" controls playsinline style="width:100%;max-height:210px;border-radius:14px;margin-top:8px"></video>`;
   };
 
-  /* Upload to Cloudflare Backend First so All Devices See It, with Local Fallback */
   window.uploadMediaFile = async (inputEl, targetInputId, blobKey = 'featured_video_blob', autoAi = false) => {
     const file = inputEl?.files?.[0];
     if (!file) return;
@@ -1095,6 +1115,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
           if (target) target.value = publicUrl;
           const overrideKey = targetInputId === 'ytHubInput' ? 'youtube_media_url' : targetInputId === 'igHubInput' ? 'instagram_media_url' : 'teaser_video_url';
           state.localOverrides[overrideKey] = publicUrl;
+          if (overrideKey === 'teaser_video_url') state.localOverrides.featured_reel_url = publicUrl;
           localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
           await renderFeaturedVideoBox();
           await renderHubMediaSlots();
@@ -1112,7 +1133,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
             state.localOverrides[overrideKey] = tag;
             localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
             await renderFeaturedVideoBox();
-            toast('Saved on this device only. For other devices, paste a direct MP4/YouTube URL and tap Save.', 'err');
+            toast('Saved on this device only. For other devices, paste a direct MP4/YouTube/Reel URL and tap Save.', 'err');
           } catch { toast('Could not save video; paste a direct URL.', 'err'); }
         } else if (target && String(reader.result).length < 480000) {
           target.value = reader.result;
@@ -1165,13 +1186,20 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     renderBottomDock();
   }
 
-  /* Backend/Server Settings Take Priority Across All Devices Over Local-Only Overrides */
   function effectiveSetting(key, fallback = '') {
     const serverVal = state.settings?.[key];
-    if (serverVal && !String(serverVal).startsWith('local-idb://')) return serverVal;
+    if (serverVal && !String(serverVal).startsWith('local-idb://')) return normalizeCleanUrl(serverVal);
     const localVal = state.localOverrides?.[key];
-    if (localVal) return localVal;
-    return serverVal || fallback;
+    if (localVal) return normalizeCleanUrl(localVal);
+    return normalizeCleanUrl(serverVal || fallback);
+  }
+
+  function getActiveFeaturedReelUrl() {
+    const fromFeatured = effectiveSetting('featured_reel_url', '');
+    if (fromFeatured) return fromFeatured;
+    const fromTeaser = effectiveSetting('teaser_video_url', '');
+    if (fromTeaser) return fromTeaser;
+    return DEFAULT_REEL_URL;
   }
 
   let lockedVidEl = null, playCountSession = 0, maxPlaysPerLoad = 2, inViewNow = false;
@@ -1186,7 +1214,15 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
 
   async function renderFeaturedVideoBox() {
     const box = $('#featuredVideoBox'); if (!box) return;
-    const rawUrl = effectiveSetting('teaser_video_url', ''); playCountSession = 0;
+    const rawUrl = getActiveFeaturedReelUrl();
+    const cap = $('#featuredReelCaption');
+    playCountSession = 0;
+
+    if (cap) {
+      cap.textContent = isInstagramReelUrl(rawUrl)
+        ? `Instagram Reel synced (${rawUrl})`
+        : 'Synced via Portal · Tap to open or play';
+    }
 
     if (rawUrl && rawUrl.startsWith('local-idb://')) {
       const blob = await idb.get(rawUrl.replace('local-idb://', '')).catch(() => null);
@@ -1194,6 +1230,21 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
         box.innerHTML = `<video id="lockedReelVideo" src="${URL.createObjectURL(blob)}" playsinline muted preload="auto" disablePictureInPicture></video><div class="lock-shield" ondblclick="toggleReelMuteDoubleTap(event)"><span class="play-counter-badge" id="reelPlayBadge">AUTOPLAY 1/2</span><span class="mute-badge" id="reelMuteBadge">MUTED (2x TAP)</span></div>`;
         bindLockedVideoEvents(); return;
       }
+    }
+
+    if (isInstagramReelUrl(rawUrl)) {
+      const embedSrc = `${rawUrl.replace(/\/?$/, '/')}embed/captioned/`;
+      box.innerHTML = `
+        <div class="reel-card-fallback">
+          <span class="tag accent">INSTAGRAM REEL · LIVE LINK</span>
+          <strong style="font:700 18px/1.25 'Space Grotesk',sans-serif;max-width:360px">Featured Reel on AKSHAY CREATION</strong>
+          <span class="small-note" style="word-break:break-all;max-width:380px">${esc(rawUrl)}</span>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px">
+            <a class="btn sm primary" href="${esc(rawUrl)}" target="_blank" rel="noopener">Watch Reel on Instagram ↗</a>
+            <button class="btn sm" type="button" onclick="openReelEmbedPreview('${esc(embedSrc)}','${esc(rawUrl)}')">Preview Frame</button>
+          </div>
+        </div>`;
+      return;
     }
 
     const ytEmb = ytEmbedUrl(rawUrl, true);
@@ -1207,8 +1258,17 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
       bindLockedVideoEvents(); return;
     }
 
-    box.innerHTML = `<div style="height:100%;display:grid;place-items:center;padding:24px;text-align:center"><div><span class="tag accent">FEATURED REEL SLOT</span><p class="muted small-note" style="margin:10px 0 0">Paste a direct video / YouTube link in <strong>Portal → Reel & Subs</strong> so every device can play it.</p></div></div>`;
+    box.innerHTML = `<div style="height:100%;display:grid;place-items:center;padding:24px;text-align:center"><div><span class="tag accent">FEATURED REEL SLOT</span><p class="muted small-note" style="margin:10px 0 0">Paste a direct video / YouTube / Instagram Reel link in <strong>Portal → Reel & Subs</strong>.</p></div></div>`;
   }
+
+  window.openReelEmbedPreview = (embedSrc, reelUrl) => {
+    openModal('Instagram Reel Preview', `
+      <iframe src="${esc(embedSrc)}" style="width:100%;min-height:380px;border-radius:14px;border:1px solid var(--line)" allowfullscreen></iframe>
+      <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="small-note">${esc(reelUrl)}</span>
+        <a class="btn sm primary" href="${esc(reelUrl)}" target="_blank" rel="noopener">Open in Instagram ↗</a>
+      </div>`);
+  };
 
   function bindLockedVideoEvents() {
     lockedVidEl = document.getElementById('lockedReelVideo'); if (!lockedVidEl) return;
@@ -1658,9 +1718,9 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
 
         <form class="app-tile highlight" onsubmit="saveFeaturedVideoOnly(event)">
           <span class="tag accent">FEATURED REEL · CROSS-DEVICE SYNC</span>
-          <h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">Featured Video Clip</h3>
-          <label>Upload Clip or Paste Direct Video / YouTube URL (Recommended for All Devices)</label>
-          <input id="cmsTeaserUrl" name="teaser_video_url" value="${esc(effectiveSetting('teaser_video_url', ''))}" placeholder="https://youtube.com/shorts/... or https://.../clip.mp4" oninput="onReelUrlInput(this.value)">
+          <h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">Featured Video Clip / Instagram Reel</h3>
+          <label>Paste Instagram Reel / YouTube / Direct MP4 URL (Syncs Across All Devices)</label>
+          <input id="cmsTeaserUrl" name="teaser_video_url" value="${esc(getActiveFeaturedReelUrl())}" placeholder="https://www.instagram.com/reel/DdFscaYtigm/" oninput="onReelUrlInput(this.value)">
           <input type="file" accept="video/mp4,video/*" onchange="uploadMediaFile(this,'cmsTeaserUrl','featured_video_blob',false)">
           <div id="portalVideoPreview"></div>
           <button class="btn primary" type="submit">Save & Sync to All Devices</button>
@@ -1792,15 +1852,28 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
 
   window.saveFeaturedVideoOnly = async (e) => {
     e.preventDefault();
-    const val = String(new FormData(e.target).get('teaser_video_url') || '').trim();
-    const cleanUrl = val.startsWith('local-idb://') ? '' : val;
-    state.localOverrides.teaser_video_url = val;
+    const rawVal = String(new FormData(e.target).get('teaser_video_url') || '').trim();
+    const cleaned = normalizeCleanUrl(rawVal);
+    const cleanUrl = cleaned.startsWith('local-idb://') ? '' : cleaned;
+    state.localOverrides.teaser_video_url = cleaned;
+    state.localOverrides.featured_reel_url = cleaned;
     localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
     try {
-      await api('/api/admin/settings', { method: 'POST', body: { action: 'update', data: { ...state.settings, teaser_video_url: cleanUrl } } });
+      await api('/api/admin/settings', {
+        method: 'POST',
+        body: {
+          action: 'update',
+          data: {
+            ...state.settings,
+            featured_reel_url: cleanUrl || DEFAULT_REEL_URL,
+            teaser_video_url: cleanUrl || DEFAULT_REEL_URL
+          }
+        }
+      });
       await loadOverview();
-      toast(cleanUrl ? 'Featured reel saved & synced to all devices!' : 'Saved! Paste a direct video/YouTube URL so other devices can load it.');
+      toast('Featured reel saved & synced to all devices!');
     } catch {
+      await loadOverview();
       toast('Saved locally; check server connection for other devices.', 'err');
     }
   };
