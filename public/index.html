@@ -17,18 +17,18 @@
 <style>
 :root{
   --bg:#05070D;
-  --surface:#0B101D;
-  --surface-2:#121B2F;
+  --surface:#0C111E;
+  --surface-2:#131C31;
   --text:#FFFFFF;
-  --silver:#CFD9EC;
-  --muted:#8B9BB8;
+  --silver:#D2DDF0;
+  --muted:#8E9EBC;
   --accent:#D4FF24;
   --accent-2:#A3E635;
   --accent-3:#38BDF8;
   --accent-ink:#050802;
   --line:rgba(255,255,255,.10);
-  --line-soft:rgba(255,255,255,.16);
-  --line-accent:rgba(212,255,36,.44);
+  --line-soft:rgba(255,255,255,.17);
+  --line-accent:rgba(212,255,36,.46);
   --ok:#34D399;
   --warn:#FBBF24;
   --err:#F87171;
@@ -45,7 +45,7 @@ body{
     radial-gradient(60% 45% at 15% 88%, rgba(56,189,248,.07), transparent 65%),
     var(--bg);
   color:var(--text);
-  font:400 15px/1.68 'Plus Jakarta Sans',sans-serif;
+  font:400 15.5px/1.7 'Plus Jakarta Sans',sans-serif;
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
   padding-bottom:84px;
@@ -62,38 +62,47 @@ body{
   position:fixed;inset:0;z-index:850;display:none;align-items:center;justify-content:center;
   background:rgba(5,7,13,.9);backdrop-filter:blur(18px);
 }
-.studio-unlock-overlay.show{display:flex;animation:fadeFast .25s ease}
+.studio-unlock-overlay.show{display:flex;animation:fadeFast .26s ease}
 @keyframes fadeFast{from{opacity:0}to{opacity:1}}
 .unlock-card{
   text-align:center;padding:30px 26px;border-radius:26px;max-width:390px;width:90%;
-  background:linear-gradient(155deg, rgba(18,27,47,.97), rgba(7,11,20,.99));
+  background:linear-gradient(155deg, rgba(19,28,49,.97), rgba(7,11,20,.99));
   border:1px solid var(--line-accent);
-  box-shadow:0 28px 80px rgba(0,0,0,.78), 0 0 42px rgba(212,255,36,.12);
-  animation:popIn .34s cubic-bezier(.22,1,.36,1);
+  box-shadow:0 28px 80px rgba(0,0,0,.78), 0 0 42px rgba(212,255,36,.14);
+  animation:cardOpen .38s cubic-bezier(.16,1,.3,1);
 }
-@keyframes popIn{0%{transform:scale(.94) translateY(10px);opacity:0}100%{transform:none;opacity:1}}
-@keyframes floatSlow{0%,100%{transform:translateY(0px)}50%{transform:translateY(-5px)}}
-@keyframes motiveKenBurns{
-  0%{transform:scale(1) translate3d(0,0,0)}
-  50%{transform:scale(1.06) translate3d(-1.2%,-1%,0)}
-  100%{transform:scale(1) translate3d(0,0,0)}
+@keyframes cardOpen{
+  0%{opacity:0;transform:translateY(18px) scale(.95)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes floatSlow{
+  0%,100%{transform:translateY(0px)}
+  50%{transform:translateY(-5px)}
 }
 
-.reveal-block{opacity:0;transform:translateY(16px);transition:opacity .52s cubic-bezier(.22,1,.36,1),transform .52s cubic-bezier(.22,1,.36,1)}
-.reveal-block.in{opacity:1;transform:none}
+.reveal-block{
+  opacity:0;
+  transform:translateY(20px) scale(.985);
+  transition:opacity .62s cubic-bezier(.16,1,.3,1),transform .62s cubic-bezier(.16,1,.3,1);
+}
+.reveal-block.in{opacity:1;transform:translateY(0) scale(1)}
 
 a{color:inherit;text-decoration:none}
 img,video,iframe{max-width:100%;display:block}
 button,input,select,textarea{font:inherit;color:var(--text)}
 .wrap{width:min(var(--max),calc(100% - 36px));margin:0 auto}
 
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 11px/1 'Space Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
-.eyebrow::before{content:"";width:16px;height:1px;background:var(--accent)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 11px/1 'Space Grotesk',sans-serif;letter-spacing:.21em;text-transform:uppercase;color:var(--accent)}
+.eyebrow::before{content:"";width:18px;height:1.5px;background:var(--accent)}
 .serif-italic{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;color:var(--accent)}
 .muted{color:var(--silver)}
 .small-note{font-size:12px;color:var(--muted)}
-.tag{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid var(--line-soft);background:rgba(18,27,47,.85);color:var(--silver)}
-.tag.accent{border-color:var(--line-accent);background:rgba(212,255,36,.12);color:var(--accent)}
+.tag{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
+  font-size:11px;font-weight:600;letter-spacing:.03em;
+  border:1px solid var(--line-soft);background:rgba(19,28,49,.86);color:var(--silver);
+}
+.tag.accent{border-color:var(--line-accent);background:rgba(212,255,36,.13);color:var(--accent)}
 .tag.live{border-color:rgba(52,211,153,.42);background:rgba(52,211,153,.14);color:var(--ok)}
 .live-pulse{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulseDot 1.8s infinite}
 @keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.35}}
@@ -101,136 +110,158 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .btn,.mag-icon{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   padding:10px 18px;border-radius:999px;border:1px solid var(--line-soft);
-  background:linear-gradient(180deg, rgba(20,30,52,.92), rgba(10,15,27,.96));
-  color:var(--text);font-size:13px;font-weight:600;
-  cursor:pointer;transition:transform .2s cubic-bezier(.22,1,.36,1),border-color .2s ease,background .2s ease,box-shadow .2s ease;
+  background:linear-gradient(180deg, rgba(22,32,56,.94), rgba(10,15,27,.98));
+  color:var(--text);font-size:13px;font-weight:600;letter-spacing:.01em;
+  cursor:pointer;transition:transform .22s cubic-bezier(.16,1,.3,1),border-color .22s ease,background .22s ease,box-shadow .22s ease;
 }
-.btn:hover,.mag-icon:hover{border-color:var(--line-accent);background:var(--surface-2);transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.38)}
+.btn:hover,.mag-icon:hover{
+  border-color:var(--line-accent);background:var(--surface-2);
+  transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.4),0 0 18px rgba(212,255,36,.09);
+}
 .btn:active,.mag-icon:active{transform:scale(.97)}
-.btn.primary{background:linear-gradient(135deg, var(--accent), var(--accent-2));color:var(--accent-ink);border:0;box-shadow:0 8px 24px rgba(212,255,36,.22)}
-.btn.sm{padding:7px 13px;font-size:12px}
+.btn.primary{
+  background:linear-gradient(135deg, var(--accent), var(--accent-2));
+  color:var(--accent-ink);border:0;box-shadow:0 8px 26px rgba(212,255,36,.24);
+}
+.btn.sm{padding:7px 14px;font-size:12px}
 .btn.danger{border-color:rgba(248,113,113,.45);color:var(--err)}
 .mag-icon{width:36px;height:36px;padding:0;font-size:13px}
 
 .announcement{display:none;background:rgba(212,255,36,.1);border-bottom:1px solid var(--line-accent);padding:8px 16px;text-align:center;font-size:12px;font-weight:600;color:var(--accent)}
 .announcement.show{display:block}
 
-.nav{position:sticky;top:0;z-index:120;background:rgba(5,7,13,.84);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:120;background:rgba(5,7,13,.85);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
 .nav-in{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.brand{display:flex;align-items:center;gap:10px;font:700 15px/1 'Space Grotesk',sans-serif;letter-spacing:.08em;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:10px;font:700 15.5px/1 'Space Grotesk',sans-serif;letter-spacing:.08em;white-space:nowrap}
 .brand-logo{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-accent)}
-.nav-links{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:500;color:var(--silver);flex-wrap:wrap}
+.nav-links{display:flex;align-items:center;gap:14px;font-size:12.5px;font-weight:500;color:var(--silver);flex-wrap:wrap}
+.nav-links a{transition:color .18s ease}
 .nav-links a:hover{color:var(--accent)}
 .nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .kbd-hint{padding:3px 7px;border-radius:6px;border:1px solid var(--line);font-size:10px;color:var(--muted)}
 .burger{display:none;width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:var(--surface);font-size:18px;cursor:pointer}
 .drawer{display:none;padding:16px 20px 22px;background:var(--surface);border-bottom:1px solid var(--line)}
-.drawer.open{display:grid;gap:10px}
+.drawer.open{display:grid;gap:10px;animation:cardOpen .25s cubic-bezier(.16,1,.3,1)}
 
 .hero{padding:44px 0 56px}
 .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
-.hero h1{font:700 clamp(36px,5.6vw,64px)/1.02 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:12px 0 10px}
-.hero-tagline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(22px,2.6vw,30px);color:var(--accent);margin:0 0 10px}
-.hero-sub{max-width:540px;color:var(--silver);font-size:15px;margin:0}
+.hero h1{font:700 clamp(38px,5.8vw,66px)/1.01 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:12px 0 10px}
+.hero-tagline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(23px,2.7vw,32px);color:var(--accent);margin:0 0 10px}
+.hero-sub{max-width:540px;color:var(--silver);font-size:15.5px;margin:0}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .hero-socials{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;font-size:12px;color:var(--silver)}
 .hero-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px;max-width:540px}
 .kpi-box{
-  padding:13px;border-radius:16px;
-  background:linear-gradient(160deg, rgba(19,28,49,.84), rgba(9,13,24,.96));
-  border:1px solid var(--line-soft);transition:border-color .2s ease,transform .2s ease;
+  padding:14px;border-radius:17px;
+  background:linear-gradient(160deg, rgba(20,30,52,.86), rgba(9,13,24,.97));
+  border:1px solid var(--line-soft);transition:border-color .22s ease,transform .22s cubic-bezier(.16,1,.3,1);
 }
-.kpi-box:hover{border-color:var(--line-accent);transform:translateY(-2px)}
-.kpi-box b{display:block;font:700 19px/1.1 'Space Grotesk',sans-serif}
+.kpi-box:hover{border-color:var(--line-accent);transform:translateY(-3px)}
+.kpi-box b{display:block;font:700 20px/1.1 'Space Grotesk',sans-serif;letter-spacing:-.02em}
 .kpi-box span{display:block;font-size:11px;color:var(--muted);margin-top:4px}
 
 .studio-card{
-  border-radius:26px;padding:22px;
-  background:radial-gradient(circle at 85% 10%, rgba(212,255,36,.13), transparent 55%), linear-gradient(165deg, rgba(16,24,42,.95), rgba(8,12,22,.98));
-  border:1px solid var(--line-accent);box-shadow:0 24px 60px rgba(0,0,0,.5);
+  border-radius:26px;padding:24px;
+  background:radial-gradient(circle at 85% 10%, rgba(212,255,36,.14), transparent 55%), linear-gradient(165deg, rgba(17,25,44,.96), rgba(8,12,22,.99));
+  border:1px solid var(--line-accent);box-shadow:0 24px 64px rgba(0,0,0,.52);
   animation:floatSlow 6s ease-in-out infinite;
 }
-.studio-mini-bars{display:flex;align-items:flex-end;gap:8px;height:62px;padding:10px;border-radius:13px;background:var(--bg);border:1px solid var(--line);margin:14px 0}
+.studio-mini-bars{display:flex;align-items:flex-end;gap:8px;height:62px;padding:10px;border-radius:14px;background:var(--bg);border:1px solid var(--line);margin:14px 0}
 .studio-mini-bars span{flex:1;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--accent),var(--accent-3))}
 
-/* Creator Motive Reel Player & Milestone Journey */
-.motive-stage{
-  border-radius:26px;padding:22px;
-  background:radial-gradient(circle at 18% 15%, rgba(212,255,36,.11), transparent 55%), radial-gradient(circle at 85% 85%, rgba(56,189,248,.10), transparent 55%), linear-gradient(160deg, rgba(14,21,37,.96), rgba(7,11,20,.99));
-  border:1px solid var(--line-accent);box-shadow:0 24px 65px rgba(0,0,0,.5);
-}
-.motive-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center}
-.motive-reel-screen{
-  position:relative;aspect-ratio:4/5;max-height:430px;width:100%;margin:0 auto;
-  border-radius:20px;overflow:hidden;border:1px solid var(--line-accent);background:#05070D;
-}
-.motive-reel-img{
-  width:100%;height:100%;object-fit:cover;
-  animation:motiveKenBurns 8s ease-in-out infinite;
-}
-.motive-overlay{
-  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px;
-  background:linear-gradient(to top, rgba(4,6,12,.92) 0%, rgba(4,6,12,.25) 52%, rgba(4,6,12,.68) 100%);
-}
-.motive-progress-bars{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
-.motive-seg{height:3px;border-radius:999px;background:rgba(255,255,255,.22);overflow:hidden}
-.motive-seg > i{display:block;height:100%;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
-.motive-seg.done > i{transform:scaleX(1)}
-.motive-seg.active > i{transform:scaleX(1);background:linear-gradient(90deg,var(--accent),var(--accent-3))}
-
-.journey-steps{display:grid;gap:10px;margin-top:14px}
-.journey-step-card{
-  padding:12px 14px;border-radius:16px;background:rgba(8,12,22,.85);
-  border:1px solid var(--line-soft);display:flex;align-items:flex-start;gap:12px;
-}
-.journey-step-card.peak{border-color:var(--line-accent);background:rgba(212,255,36,.06)}
-
 .showcase-stage{
-  border-radius:26px;padding:22px;
-  background:linear-gradient(160deg, rgba(15,22,38,.95), rgba(9,13,24,.98));
-  border:1px solid var(--line-soft);box-shadow:0 20px 55px rgba(0,0,0,.42);
+  border-radius:26px;padding:24px;
+  background:radial-gradient(circle at 18% 12%, rgba(212,255,36,.08), transparent 55%), linear-gradient(160deg, rgba(16,24,42,.95), rgba(8,12,22,.98));
+  border:1px solid var(--line-soft);box-shadow:0 22px 58px rgba(0,0,0,.46);
 }
 .showcase-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center}
 .locked-video-box{
   border-radius:18px;overflow:hidden;border:1px solid var(--line-accent);
   background:radial-gradient(circle at 70% 25%, rgba(212,255,36,.12), transparent 55%), #060913;
   aspect-ratio:16/9;position:relative;user-select:none;
+  -webkit-user-select:none;-webkit-touch-callout:none;
 }
 .locked-video-box video,.locked-video-box iframe{width:100%;height:100%;object-fit:cover;border:0}
+.locked-video-box video{pointer-events:none}
+.locked-video-box video::-webkit-media-controls{display:none !important}
+.locked-video-box video::-webkit-media-controls-enclosure{display:none !important}
+
+.reel-crop-wrap{position:absolute;inset:0;overflow:hidden;background:#05070D}
+.reel-crop-wrap iframe{position:absolute;top:-74px;left:-4%;width:108%;height:calc(100% + 188px);border:0;pointer-events:none}
+
+.lock-shield{
+  position:absolute;inset:0;z-index:4;cursor:pointer;
+  display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;
+  background:transparent;
+}
+.loop-pill{
+  padding:5px 11px;border-radius:999px;background:rgba(6,8,17,.84);
+  border:1px solid var(--line);color:var(--silver);
+  font:700 11px/1 'Space Grotesk',sans-serif;pointer-events:none;
+}
+.loop-pill.ready{border-color:var(--ok);color:var(--ok)}
+.mute-badge{
+  padding:5px 11px;border-radius:999px;background:rgba(6,8,17,.84);
+  border:1px solid var(--line-accent);color:var(--accent);
+  font:700 11px/1 'Space Grotesk',sans-serif;pointer-events:none;
+}
+
+.sub-unlock-card{
+  margin-top:16px;padding:15px;border-radius:18px;
+  background:radial-gradient(circle at 90% 15%, rgba(56,189,248,.12), transparent 60%), var(--bg);
+  border:1px solid var(--line-accent);
+}
+.unlock-perks-box{
+  display:none;margin-top:12px;padding:12px 14px;border-radius:14px;
+  background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.38);
+}
+.unlock-perks-box.show{display:block;animation:cardOpen .3s cubic-bezier(.16,1,.3,1)}
 
 .pulse-line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
-.pulse-tile{padding:13px;border-radius:15px;background:var(--bg);border:1px solid var(--line)}
+.pulse-tile{padding:14px;border-radius:16px;background:rgba(6,9,17,.85);border:1px solid var(--line);transition:border-color .2s ease}
+.pulse-tile:hover{border-color:var(--line-accent)}
 
 .marquee-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface);overflow:hidden;padding:12px 0}
 .marquee-track{display:flex;gap:32px;white-space:nowrap;width:max-content;animation:marquee 24s linear infinite;font:600 12px/1 'Space Grotesk',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--silver)}
 .marquee-track span strong{color:var(--accent)}
 @keyframes marquee{to{transform:translateX(-50%)}}
 
-.sec{padding:58px 0;border-top:1px solid var(--line)}
+.sec{padding:60px 0;border-top:1px solid var(--line)}
 .sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}
-.sec-head h2{font:700 clamp(26px,3.8vw,42px)/1.1 'Space Grotesk',sans-serif;letter-spacing:-.03em;margin:8px 0 6px}
+.sec-head h2{font:700 clamp(28px,4vw,44px)/1.08 'Space Grotesk',sans-serif;letter-spacing:-.035em;margin:8px 0 6px}
 .sec-head p{max-width:580px;color:var(--silver);margin:0}
 
-.gear-map{border-radius:20px;padding:18px;background:var(--surface);border:1px solid var(--line);display:grid;gap:12px}
+.gear-map{border-radius:22px;padding:20px;background:linear-gradient(160deg, rgba(16,24,42,.92), rgba(8,12,22,.98));border:1px solid var(--line-soft);display:grid;gap:12px}
 .hotspot-row{display:flex;flex-wrap:wrap;gap:8px}
-.hotspot-pin{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:12px;font-weight:600;cursor:pointer}
+.hotspot-pin{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:12px;font-weight:600;cursor:pointer;transition:.2s ease}
 .hotspot-pin.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.hotspot-detail{padding:13px 15px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.hotspot-detail{padding:14px 16px;border-radius:15px;background:var(--bg);border:1px solid var(--line)}
 
 .h-gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:none}
 .h-gallery::-webkit-scrollbar{display:none}
-.h-slide{flex:0 0 min(310px,82vw);scroll-snap-align:start;background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius);padding:15px}
+.h-slide{
+  flex:0 0 min(310px,82vw);scroll-snap-align:start;
+  background:linear-gradient(165deg, rgba(17,25,44,.94), rgba(9,13,24,.98));
+  border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px;
+  transition:transform .24s cubic-bezier(.16,1,.3,1),border-color .24s ease;
+}
+.h-slide:hover{transform:translateY(-3px);border-color:var(--line-accent)}
 
 .card{
-  background:linear-gradient(165deg, rgba(16,24,42,.92), rgba(9,13,24,.97));
-  border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px;
-  transition:transform .24s cubic-bezier(.22,1,.36,1),border-color .24s ease,box-shadow .24s ease;
+  background:linear-gradient(165deg, rgba(17,25,44,.93), rgba(9,13,24,.98));
+  border:1px solid var(--line-soft);border-radius:var(--radius);padding:20px;
+  box-shadow:0 12px 32px rgba(0,0,0,.28);
+  transition:transform .26s cubic-bezier(.16,1,.3,1),border-color .26s ease,box-shadow .26s ease;
 }
-.card:hover{transform:translateY(-3px);border-color:rgba(212,255,36,.32);box-shadow:0 18px 42px rgba(0,0,0,.4)}
+.card:hover{
+  transform:translateY(-4px);border-color:rgba(212,255,36,.35);
+  box-shadow:0 20px 46px rgba(0,0,0,.44),0 0 24px rgba(212,255,36,.07);
+}
+.card h3{letter-spacing:-.02em}
 .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 
-.media-thumb{border-radius:14px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line);margin-bottom:12px;position:relative}
+.media-thumb{border-radius:15px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line);margin-bottom:12px;position:relative}
 .media-thumb.ratio-16-9{aspect-ratio:16/9}
 .media-thumb.ratio-9-16{aspect-ratio:9/16;max-height:360px;margin-inline:auto}
 .media-thumb.ratio-1-1{aspect-ratio:1/1}
@@ -243,7 +274,7 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .poll-like-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:12px;font-weight:700;cursor:pointer}
 .poll-like-btn.liked{background:rgba(212,255,36,.15);border-color:var(--line-accent);color:var(--accent)}
 
-.poll-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:10px 13px;margin-top:8px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;text-align:left}
+.poll-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:10px 13px;margin-top:8px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;text-align:left;transition:.18s ease}
 .poll-opt:hover{border-color:var(--line-accent);background:var(--surface-2)}
 .bar-track{height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-top:6px}
 .bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-3));border-radius:999px;transition:width .45s ease}
@@ -261,7 +292,7 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .dock-fab{width:42px;height:42px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);font:700 18px 'Space Grotesk',sans-serif;display:grid;place-items:center;cursor:pointer}
 
 .portal-shell{display:none;padding:24px 0 116px;min-height:85vh}
-.portal-shell.open{display:block}
+.portal-shell.open{display:block;animation:cardOpen .3s cubic-bezier(.16,1,.3,1)}
 .app-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:20px;background:var(--surface);border:1px solid var(--line);margin-bottom:14px}
 .app-pill-strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:18px;scrollbar-width:none}
 .app-pill-strip::-webkit-scrollbar{display:none}
@@ -276,18 +307,15 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .stack-col{display:grid;grid-template-columns:1fr;gap:16px}
 .app-tile{
   border-radius:22px;padding:18px;
-  background:linear-gradient(165deg, rgba(16,24,42,.92), rgba(9,13,24,.97));
-  border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;width:100%;
+  background:linear-gradient(165deg, rgba(17,25,44,.93), rgba(9,13,24,.98));
+  border:1px solid var(--line-soft);display:flex;flex-direction:column;gap:10px;width:100%;
+  animation:cardOpen .32s cubic-bezier(.16,1,.3,1);
 }
 .app-tile.highlight{border-color:var(--line-accent)}
 
 .gauge-cluster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
 @media(max-width:720px){.gauge-cluster{grid-template-columns:1fr}}
-.speedo-card{
-  padding:14px;border-radius:18px;
-  background:radial-gradient(circle at 50% 0%, rgba(212,255,36,.14), transparent 65%), #070B16;
-  border:1px solid rgba(255,255,255,.14);text-align:center;
-}
+.speedo-card{padding:14px;border-radius:18px;background:radial-gradient(circle at 50% 0%, rgba(212,255,36,.14), transparent 65%), #070B16;border:1px solid rgba(255,255,255,.14);text-align:center}
 .speedo-svg{width:100%;max-width:196px;margin:0 auto}
 
 .sync-pipeline{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
@@ -304,10 +332,7 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 
 .health-pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
 @media(max-width:640px){.health-pills{grid-template-columns:repeat(2,1fr)}}
-.health-pill{
-  padding:10px;border-radius:13px;background:var(--bg);border:1px solid rgba(52,211,153,.35);
-  display:flex;align-items:center;justify-content:space-between;font-size:11.5px;
-}
+.health-pill{padding:10px;border-radius:13px;background:var(--bg);border:1px solid rgba(52,211,153,.35);display:flex;align-items:center;justify-content:space-between;font-size:11.5px}
 
 .folder-drawer{border-radius:16px;border:1px solid var(--line-accent);background:var(--bg);padding:15px}
 .dual-chart-wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;height:168px;padding:16px 12px 10px;border-radius:14px;background:var(--surface);border:1px solid var(--line);margin-top:10px}
@@ -327,21 +352,20 @@ th{color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:.0
 
 label{display:block;font-size:12px;font-weight:600;color:var(--silver);margin:12px 0 6px}
 label:first-child{margin-top:0}
-input,select,textarea{width:100%;padding:10px 13px;border-radius:12px;border:1px solid var(--line-soft);background:rgba(5,7,13,.88);color:var(--text);outline:none}
+input,select,textarea{width:100%;padding:10px 13px;border-radius:12px;border:1px solid var(--line-soft);background:rgba(5,7,13,.88);color:var(--text);outline:none;transition:border-color .18s ease}
 input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 textarea{min-height:88px;resize:vertical}
 .check-row{display:flex;align-items:flex-start;gap:10px;margin-top:12px;font-size:12px;color:var(--silver)}
 .check-row input{width:auto;margin-top:3px}
 
 .modal-backdrop{position:fixed;inset:0;z-index:220;background:rgba(2,4,9,.82);backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;padding:18px}
-.modal-backdrop.open{display:flex}
+.modal-backdrop.open{display:flex;animation:fadeFast .2s ease}
 .modal-box{
   width:min(470px,100%);max-height:88vh;overflow-y:auto;
-  background:radial-gradient(circle at 80% 0%, rgba(212,255,36,.13), transparent 55%), linear-gradient(165deg, rgba(16,24,42,.98), rgba(7,11,20,.99));
+  background:radial-gradient(circle at 80% 0%, rgba(212,255,36,.14), transparent 55%), linear-gradient(165deg, rgba(17,25,44,.98), rgba(7,11,20,.99));
   border:1px solid var(--line-accent);border-radius:26px;padding:24px;
-  box-shadow:0 30px 90px rgba(0,0,0,.8);animation:modalUp .22s cubic-bezier(.22,1,.36,1);
+  box-shadow:0 30px 90px rgba(0,0,0,.8);animation:cardOpen .28s cubic-bezier(.16,1,.3,1);
 }
-@keyframes modalUp{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
 .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .modal-head h3{margin:0;font:700 19px/1.2 'Space Grotesk',sans-serif}
 
@@ -352,7 +376,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
 .foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
 
 @media(max-width:900px){
-  .hero-grid,.showcase-grid,.motive-grid,.grid-2,.grid-3,.pulse-line{grid-template-columns:1fr}
+  .hero-grid,.showcase-grid,.grid-2,.grid-3,.pulse-line{grid-template-columns:1fr}
   .studio-card{max-width:100%}
   .nav-links,.kbd-hint,.nav-actions .hide-sm{display:none}
   .burger{display:grid;place-items:center}
@@ -402,10 +426,10 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     </a>
 
     <nav class="nav-links" aria-label="Primary navigation">
-      <a href="#motive" onclick="showPublicSite()">Creator Motive</a>
+      <a href="#showcase" onclick="showPublicSite()">Featured Reel</a>
       <a href="#about" onclick="showPublicSite()">Channels</a>
       <a href="#content" onclick="showPublicSite()">Videos</a>
-      <a href="#gallery" onclick="showPublicSite()">Stories</a>
+      <a href="#gallery" onclick="showPublicSite()">Highlights</a>
       <a href="#community" onclick="showPublicSite()">Community</a>
       <a href="#store" onclick="showPublicSite()">Store</a>
       <a href="#help" onclick="showPublicSite()">Polls & Support</a>
@@ -421,10 +445,10 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
   </div>
 
   <div class="drawer" id="mobileDrawer">
-    <a href="#motive" onclick="closeDrawer();showPublicSite()">Creator Motive (0 → 150K+)</a>
+    <a href="#showcase" onclick="closeDrawer();showPublicSite()">Featured Reel</a>
     <a href="#about" onclick="closeDrawer();showPublicSite()">YouTube & Instagram</a>
     <a href="#content" onclick="closeDrawer();showPublicSite()">Videos Showcase</a>
-    <a href="#gallery" onclick="closeDrawer();showPublicSite()">Swipeable Stories</a>
+    <a href="#gallery" onclick="closeDrawer();showPublicSite()">Swipeable Highlights</a>
     <a href="#community" onclick="closeDrawer();showPublicSite()">Creator Community</a>
     <a href="#store" onclick="closeDrawer();showPublicSite()">Digital Store</a>
     <a href="#help" onclick="closeDrawer();showPublicSite()">Polls & Support</a>
@@ -462,7 +486,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
         <div class="hero-cta">
           <a class="btn primary" id="heroYtBtn" href="https://youtube.com/@akshaycreationshorts" target="_blank" rel="noopener">YouTube Channel ↗</a>
           <a class="btn" id="heroIgBtn" href="https://www.instagram.com/akshaycreation_offl" target="_blank" rel="noopener">Instagram Hub ↗</a>
-          <a class="btn" href="#motive">Watch Motive Reel</a>
+          <a class="btn" href="#showcase">Watch Reel</a>
         </div>
 
         <div class="hero-socials">
@@ -494,7 +518,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
           <span class="tag">CREATOR HUB</span>
         </div>
         <h3 style="margin:12px 0 4px;font:700 21px/1.2 'Space Grotesk',sans-serif">AKSHAY CREATION · Pulse</h3>
-        <p class="small-note muted" style="margin:0">From 0 to 150K+ milestones — built through quiet discipline, bold visuals, and community support.</p>
+        <p class="small-note muted" style="margin:0">Interactive creator snapshot — live subscriber milestone, featured reel, community polls, and collaborations.</p>
 
         <div class="studio-mini-bars" aria-hidden="true">
           <span style="height:44%"></span>
@@ -518,63 +542,33 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     </div>
   </section>
 
-  <!-- Dedicated Creator Motive & 0 -> 150K+ Journey Section -->
-  <section class="sec reveal-block" id="motive">
+  <section class="sec reveal-block" id="showcase">
     <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <div class="eyebrow">CREATOR MOTIVE · 0 → 150K+ JOURNEY</div>
-          <h2>From Zero Doubts to <span class="serif-italic">150K+ Milestones.</span></h2>
-          <p>An animated visual motive reel celebrating every struggle, late-night edit, milestone happiness, and the road ahead.</p>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn sm" type="button" onclick="prevMotiveSlide()">← Prev</button>
-          <button class="btn sm primary" type="button" id="motiveToggleBtn" onclick="toggleMotivePlay()">Pause Reel</button>
-          <button class="btn sm" type="button" onclick="nextMotiveSlide()">Next →</button>
-        </div>
-      </div>
-
-      <div class="motive-stage">
-        <div class="motive-grid">
+      <div class="showcase-stage">
+        <div class="showcase-grid">
           <div>
-            <div class="motive-reel-screen" id="motiveScreen"></div>
+            <div class="locked-video-box" id="featuredVideoBox" oncontextmenu="return false"></div>
+            <div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+              <strong style="font:700 13px 'Space Grotesk',sans-serif;letter-spacing:.08em;color:var(--accent)">AKSHAY CREATION · FEATURED REEL</strong>
+              <span class="small-note">5x repeat lock · Double-tap audio mute</span>
+            </div>
           </div>
 
           <div>
-            <span class="tag accent">AKSHAY · CREATOR STORYLINE</span>
-            <h3 style="margin:10px 0 8px;font:700 24px/1.15 'Space Grotesk',sans-serif">Every Negative Comment Fuelled the Next Cut</h3>
-            <p class="muted" style="margin:0">Starting from 0 subscribers meant silent rooms, slow growth, and doubts. Crossing every milestone brought real happiness — and reaching 150K+ is only the warm-up for what comes next.</p>
-
-            <div class="journey-steps">
-              <div class="journey-step-card">
-                <span class="tag">0 SUBS</span>
-                <div>
-                  <strong style="font-size:13.5px;display:block">The Quiet Start & Doubts</strong>
-                  <span class="small-note">No shortcuts — learning edits, handling negativity, and showing up anyway.</span>
-                </div>
-              </div>
-              <div class="journey-step-card">
-                <span class="tag accent">MILESTONES</span>
-                <div>
-                  <strong style="font-size:13.5px;display:block">Every Milestone Hit = Pure Joy</strong>
-                  <span class="small-note">Each new number unlocked fresh energy, sharper storytelling, and bigger ambition.</span>
-                </div>
-              </div>
-              <div class="journey-step-card peak">
-                <span class="tag live">150K+ & BEYOND</span>
-                <div>
-                  <strong style="font-size:13.5px;display:block;color:var(--accent)">150K+ Achieved · Next Chapter Loading</strong>
-                  <span class="small-note">Built in Kerala for creators chasing their own breakthrough.</span>
-                </div>
-              </div>
-            </div>
+            <div class="eyebrow" id="chapterBadge">2027 CHAPTER · SIGNAL</div>
+            <h2 style="font:700 clamp(26px,3.4vw,38px)/1.12 'Space Grotesk',sans-serif;margin:10px 0 10px" id="chapterHeadline">
+              A new journey begins — <span class="serif-italic">2027 is loading.</span>
+            </h2>
+            <p class="muted" style="margin:0" id="chapterQuote">
+              We’re not just dreaming — we’re building something real step by step. Stay focused on your own pace, turn quiet consistency into strength, and get ready for the next wave ahead.
+            </p>
 
             <div class="sub-unlock-card">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
                 <span class="tag accent">MEMBER UNLOCK · YT + INSTA</span>
                 <span class="small-note" id="subUnlockProgress">0 / 2 Completed</span>
               </div>
-              <p class="small-note muted" style="margin:6px 0 10px">Subscribe on YouTube and follow on Instagram to unlock community perks.</p>
+              <p class="small-note muted" style="margin:6px 0 10px">Subscribe to our YouTube channel and follow our Instagram page to unlock bonus creator perks & direct passes.</p>
               <div style="display:flex;gap:8px;flex-wrap:wrap">
                 <button class="btn sm primary" type="button" id="ytSubActionBtn" onclick="handleSocialUnlock('yt')">▶ Subscribe YouTube</button>
                 <button class="btn sm" type="button" id="igSubActionBtn" onclick="handleSocialUnlock('ig')">◎ Follow Instagram</button>
@@ -582,6 +576,24 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
               <div class="unlock-perks-box" id="socialUnlockPerksBox">
                 <strong style="color:var(--ok);font-size:13px">✓ Creator Community Access Unlocked!</strong>
                 <p class="small-note muted" style="margin:4px 0 0">Early access to 2027 drops, community poll priority, and direct collab pass enabled.</p>
+              </div>
+            </div>
+
+            <div class="pulse-line">
+              <div class="pulse-tile">
+                <span class="tag accent">01 / MINDSET</span>
+                <h3 style="margin:8px 0 4px;font:600 15px 'Space Grotesk',sans-serif">Quiet Momentum</h3>
+                <p class="muted small-note" style="margin:0">Show up consistently and let progress compound.</p>
+              </div>
+              <div class="pulse-tile">
+                <span class="tag">02 / 2027 SIGNAL</span>
+                <h3 style="margin:8px 0 4px;font:600 15px 'Space Grotesk',sans-serif">The Story Starts Soon</h3>
+                <p class="muted small-note" style="margin:0">Fresh stories, sharper edits, and bigger milestones.</p>
+              </div>
+              <div class="pulse-tile">
+                <span class="tag">03 / ENERGY</span>
+                <h3 style="margin:8px 0 4px;font:600 15px 'Space Grotesk',sans-serif">Keep Moving</h3>
+                <p class="muted small-note" style="margin:0">Stay sharp, stay original, and build forward.</p>
               </div>
             </div>
           </div>
@@ -592,15 +604,15 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
 
   <div class="marquee-band" aria-hidden="true">
     <div class="marquee-track">
-      <span><strong>01</strong> LET SUCCESS BE THE ANSWER</span>
-      <span><strong>02</strong> FOCUS ON YOU</span>
-      <span><strong>03</strong> EVERYDAY IS A SECOND CHANCE</span>
-      <span><strong>04</strong> 0 → 150K+ CREATOR JOURNEY</span>
+      <span><strong>01</strong> CONTENT CREATOR</span>
+      <span><strong>02</strong> SOCIAL MEDIA INFLUENCER</span>
+      <span><strong>03</strong> STORYTELLER</span>
+      <span><strong>04</strong> VISUAL ARTIST</span>
       <span><strong>05</strong> CREATE · CONNECT · GROW</span>
-      <span><strong>01</strong> LET SUCCESS BE THE ANSWER</span>
-      <span><strong>02</strong> FOCUS ON YOU</span>
-      <span><strong>03</strong> EVERYDAY IS A SECOND CHANCE</span>
-      <span><strong>04</strong> 0 → 150K+ CREATOR JOURNEY</span>
+      <span><strong>01</strong> CONTENT CREATOR</span>
+      <span><strong>02</strong> SOCIAL MEDIA INFLUENCER</span>
+      <span><strong>03</strong> STORYTELLER</span>
+      <span><strong>04</strong> VISUAL ARTIST</span>
       <span><strong>05</strong> CREATE · CONNECT · GROW</span>
     </div>
   </div>
@@ -664,7 +676,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
         <div>
           <div class="eyebrow">VIDEOS & CONTENT SHOWCASE</div>
           <h2>Featured formats & <span class="serif-italic">releases.</span></h2>
-          <p>Playable videos play directly on tap without unexpected profile redirects or fake play count jumps.</p>
+          <p>Playable videos play directly on tap without unexpected profile redirects.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap" id="contentFilters">
           <button class="btn sm primary" onclick="filterContent('all',this)">All</button>
@@ -683,9 +695,9 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="eyebrow">SWIPEABLE MOTIVE & STORY FRAMES</div>
+          <div class="eyebrow">SWIPEABLE HIGHLIGHTS CAROUSEL</div>
           <h2>Visual frames & <span class="serif-italic">highlights.</span></h2>
-          <p>Swipe across motivational character frames, creator highlights, and visual cards.</p>
+          <p>Swipe or scroll horizontally across featured highlights and visual frames.</p>
         </div>
       </div>
       <div class="h-gallery" id="horizontalGallery"></div>
@@ -861,7 +873,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
       <button class="btn sm primary" type="button" onclick="triggerInstallApp()">⬇ Add to Home Screen</button>
-      <a href="#motive" onclick="showPublicSite()">Creator Motive</a>
+      <a href="#showcase" onclick="showPublicSite()">Featured Reel</a>
       <a href="#store" onclick="showPublicSite()">Digital Store</a>
       <button class="btn sm" onclick="openPortalModal()">Portal Login</button>
     </div>
@@ -885,130 +897,27 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
   'use strict';
 
   const OWNER_WHATSAPP = '9495902937';
+  const DEFAULT_REEL_URL = 'https://www.instagram.com/reel/DdFscaYtigm/';
 
-  function makePosterArt(badge, headline, subline, c1 = '#D4FF24', c2 = '#38BDF8') {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="900" viewBox="0 0 720 900">
-      <defs>
-        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#111A2E"/>
-          <stop offset="55%" stop-color="#060811"/>
-          <stop offset="100%" stop-color="#131126"/>
-        </linearGradient>
-        <radialGradient id="glowA" cx="72%" cy="24%" r="48%">
-          <stop offset="0%" stop-color="${c1}" stop-opacity="0.28"/>
-          <stop offset="100%" stop-color="${c1}" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="glowB" cx="22%" cy="78%" r="45%">
-          <stop offset="0%" stop-color="${c2}" stop-opacity="0.22"/>
-          <stop offset="100%" stop-color="${c2}" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <rect width="720" height="900" fill="url(#bg)"/>
-      <rect width="720" height="900" fill="url(#glowA)"/>
-      <rect width="720" height="900" fill="url(#glowB)"/>
-      <rect x="26" y="26" width="668" height="848" rx="34" fill="none" stroke="${c1}" stroke-opacity="0.26" stroke-width="2"/>
-      <text x="58" y="88" fill="${c1}" font-family="sans-serif" font-size="18" font-weight="700" letter-spacing="5">${badge}</text>
-      <circle cx="585" cy="175" r="92" fill="none" stroke="${c1}" stroke-opacity="0.22" stroke-width="2"/>
-      <circle cx="585" cy="175" r="54" fill="${c2}" fill-opacity="0.14"/>
-      <line x1="58" y1="535" x2="210" y2="535" stroke="${c1}" stroke-width="4" stroke-linecap="round"/>
-      <text x="58" y="600" fill="#FFFFFF" font-family="sans-serif" font-size="48" font-weight="800">${headline}</text>
-      <text x="58" y="654" fill="#CFD9EC" font-family="sans-serif" font-size="23">${subline}</text>
-      <text x="58" y="828" fill="#8B9BB8" font-family="sans-serif" font-size="16" letter-spacing="4">AKSHAY CREATION · 0 → 150K+ MOTIVE</text>
-    </svg>`;
-    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-  }
-
-  const motiveScenes = [
-    {
-      stage: '0 → 1K · THE START',
-      title: 'LET SUCCESS BE THE ANSWER',
-      quote: 'When doubts speak loud at 0 subscribers, let quiet consistency and finished work answer.',
-      img: makePosterArt('0 SUBSCRIBERS · DAY 1', 'LET SUCCESS', 'BE THE ANSWER.', '#D4FF24', '#38BDF8')
-    },
-    {
-      stage: '1K → 10K · SILENT GRIND',
-      title: 'FOCUS ON YOU',
-      quote: 'Stay locked into your craft until the spotlight naturally turns to your work.',
-      img: makePosterArt('10K MILESTONE · FOCUS', 'FOCUS ON YOU', 'UNTIL IT IS ON YOU.', '#F87171', '#D4FF24')
-    },
-    {
-      stage: '10K → 50K · RESILIENCE',
-      title: 'EVERYDAY IS A SECOND CHANCE',
-      quote: 'A rough upload or slow week never ends the story — every new day is another shot.',
-      img: makePosterArt('50K MILESTONE · COMEBACK', 'SECOND CHANCE', 'EVERY SINGLE DAY.', '#38BDF8', '#D4FF24')
-    },
-    {
-      stage: '50K → 100K · OBSESSION',
-      title: 'MENTALITY & DISCIPLINE',
-      quote: 'High standards aren’t accidental — they are built when nobody is clapping.',
-      img: makePosterArt('100K MILESTONE · 100K CLUB', 'MENTALITY', 'OBSESSED WITH CRAFT.', '#D4FF24', '#C084FC')
-    },
-    {
-      stage: '100K → 150K+ · BREAKTHROUGH',
-      title: 'NOTHING IS IMPOSSIBLE',
-      quote: 'From small beginnings in Kerala to 150K+ milestones — real patience compounds.',
-      img: makePosterArt('150K+ ACHIEVED · RISE', 'NOTHING IS', 'IMPOSSIBLE.', '#34D399', '#D4FF24')
-    },
-    {
-      stage: '150K+ → 200K · NEXT WAVE',
-      title: 'GOOD THINGS TAKE TIME',
-      quote: 'Stay calm, keep building momentum, and get ready for the next big leap forward.',
-      img: makePosterArt('ROAD TO 200K · NEXT WAVE', 'GOOD THINGS', 'TAKE TIME.', '#38BDF8', '#34D399')
+  function normalizeCleanUrl(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return '';
+    if (s.startsWith('local-idb://') || s.startsWith('data:') || s.startsWith('/')) return s;
+    try {
+      const u = new URL(s);
+      if (u.hostname.toLowerCase().includes('instagram.com') && u.pathname.includes('/reel/')) {
+        const match = u.pathname.match(/\/reel\/([A-Za-z0-9_-]+)/);
+        if (match && match[1]) return `https://www.instagram.com/reel/${match[1]}/`;
+      }
+      return u.toString();
+    } catch {
+      return s;
     }
-  ];
-
-  let motiveIdx = 0;
-  let motivePlaying = true;
-  let motiveTimer = null;
-
-  function renderMotiveReel() {
-    const screen = $('#motiveScreen');
-    if (!screen) return;
-    const sc = motiveScenes[motiveIdx] || motiveScenes[0];
-    screen.innerHTML = `
-      <img class="motive-reel-img" src="${sc.img}" alt="${esc(sc.title)}">
-      <div class="motive-overlay">
-        <div>
-          <div class="motive-progress-bars">
-            ${motiveScenes.map((_, i) => `<div class="motive-seg ${i < motiveIdx ? 'done' : i === motiveIdx ? 'active' : ''}"><i></i></div>`).join('')}
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px">
-            <span class="tag accent">${esc(sc.stage)}</span>
-            <span class="tag">${motiveIdx + 1} / ${motiveScenes.length}</span>
-          </div>
-        </div>
-        <div>
-          <h3 style="margin:0 0 6px;font:700 clamp(22px,3.2vw,30px)/1.08 'Space Grotesk',sans-serif;color:var(--accent)">${esc(sc.title)}</h3>
-          <p class="muted" style="margin:0;font-size:13.5px">${esc(sc.quote)}</p>
-        </div>
-      </div>`;
   }
 
-  function startMotiveAutoplay() {
-    clearInterval(motiveTimer);
-    if (!motivePlaying) return;
-    motiveTimer = setInterval(() => {
-      motiveIdx = (motiveIdx + 1) % motiveScenes.length;
-      renderMotiveReel();
-    }, 4200);
+  function isInstagramReelUrl(raw) {
+    return /https?:\/\/(?:www\.)?instagram\.com\/reel\/[A-Za-z0-9_-]+/i.test(String(raw || '').trim());
   }
-
-  window.toggleMotivePlay = () => {
-    motivePlaying = !motivePlaying;
-    const btn = $('#motiveToggleBtn');
-    if (btn) btn.textContent = motivePlaying ? 'Pause Reel' : 'Play Reel';
-    startMotiveAutoplay();
-  };
-  window.nextMotiveSlide = () => {
-    motiveIdx = (motiveIdx + 1) % motiveScenes.length;
-    renderMotiveReel();
-    startMotiveAutoplay();
-  };
-  window.prevMotiveSlide = () => {
-    motiveIdx = (motiveIdx - 1 + motiveScenes.length) % motiveScenes.length;
-    renderMotiveReel();
-    startMotiveAutoplay();
-  };
 
   function buildBrandAppIconSvg() {
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
@@ -1310,14 +1219,14 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     if (state.inPortal) {
       bar.innerHTML = `
         <button class="dock-btn ${state.activeTab === 'overview' ? 'active' : ''}" onclick="switchStaffTab('overview')"><span>◉</span><span>Meters</span></button>
-        <button class="dock-btn ${state.activeTab === 'featured_cms' ? 'active' : ''}" onclick="switchStaffTab('featured_cms')"><span>▶</span><span>Media</span></button>
+        <button class="dock-btn ${state.activeTab === 'featured_cms' ? 'active' : ''}" onclick="switchStaffTab('featured_cms')"><span>▶</span><span>Reel & Subs</span></button>
         <button class="dock-fab" onclick="switchStaffTab('content')" title="Media & Ads">+</button>
         <button class="dock-btn ${state.activeTab === 'bookings' ? 'active' : ''}" onclick="switchStaffTab('bookings')"><span>◈</span><span>Bookings</span></button>
         <button class="dock-btn ${state.activeTab === 'store' ? 'active' : ''}" onclick="switchStaffTab('store')"><span>◆</span><span>Revenue</span></button>`;
     } else {
       bar.innerHTML = `
         <a class="dock-btn" href="#home" onclick="showPublicSite()"><span>⌂</span><span>Home</span></a>
-        <a class="dock-btn" href="#motive" onclick="showPublicSite()"><span>✦</span><span>Motive</span></a>
+        <a class="dock-btn" href="#showcase" onclick="showPublicSite()"><span>▶</span><span>Reel</span></a>
         <a class="dock-fab" href="#connect" onclick="showPublicSite()" title="Collaborate">+</a>
         <a class="dock-btn" href="#store" onclick="showPublicSite()"><span>◆</span><span>Store</span></a>
         <button class="dock-btn" type="button" onclick="openPortalModal()"><span>⚙</span><span>Portal</span></button>`;
@@ -1328,9 +1237,10 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     openModal('Quick Search & Commands (Ctrl+K)', `
       <input id="cmdSearchInput" placeholder="Type section or action..." oninput="filterCmdList(this.value)" autofocus>
       <div id="cmdList" style="display:grid;gap:8px;margin-top:12px">
-        <button class="btn sm" style="justify-content:flex-start" onclick="closeModal();location.hash='#motive'">✦ Jump to Creator Motive (0 → 150K+)</button>
-        <button class="btn sm" style="justify-content:flex-start" onclick="closeModal();location.hash='#content'">▶ Jump to Videos Showcase</button>
+        <button class="btn sm" style="justify-content:flex-start" onclick="closeModal();location.hash='#showcase'">▶ Jump to Featured Reel</button>
         <button class="btn sm" style="justify-content:flex-start" onclick="closeModal();location.hash='#store'">◆ Open Digital Store</button>
+        <button class="btn sm" style="justify-content:flex-start" onclick="closeModal();location.hash='#help'">◈ Polls & Support</button>
+        <button class="btn sm" style="justify-content:flex-start" onclick="closeModal();triggerInstallApp()">⬇ Add to Home Screen</button>
         <button class="btn sm primary" style="justify-content:flex-start" onclick="closeModal();openPortalModal()">⚙ Open Owner / Moderator Portal</button>
       </div>`);
   };
@@ -1378,16 +1288,30 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
           if (target) target.value = publicUrl;
           const overrideKey = targetInputId === 'ytHubInput' ? 'youtube_media_url' : targetInputId === 'igHubInput' ? 'instagram_media_url' : 'teaser_video_url';
           state.localOverrides[overrideKey] = publicUrl;
+          if (overrideKey === 'teaser_video_url') state.localOverrides.featured_reel_url = publicUrl;
           localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
+          await renderFeaturedVideoBox();
           await renderHubMediaSlots();
           toast('Uploaded for all devices!');
           return;
         }
         throw new Error('Local fallback');
       } catch {
-        if (target && String(reader.result).length < 480000) {
+        if (file.type.startsWith('video/')) {
+          try {
+            await idb.put(blobKey, file);
+            const tag = `local-idb://${blobKey}`;
+            if (target) target.value = tag;
+            const overrideKey = targetInputId === 'ytHubInput' ? 'youtube_media_url' : targetInputId === 'igHubInput' ? 'instagram_media_url' : 'teaser_video_url';
+            state.localOverrides[overrideKey] = tag;
+            if (overrideKey === 'teaser_video_url') state.localOverrides.featured_reel_url = tag;
+            localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
+            await renderFeaturedVideoBox();
+            toast('Video loaded!');
+          } catch {}
+        } else if (target && String(reader.result).length < 480000) {
           target.value = reader.result;
-          toast('Media attached.');
+          toast('Image attached.');
         }
       }
     };
@@ -1406,7 +1330,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
       let id = '';
       if (h === 'youtu.be') id = u.pathname.slice(1).split('/')[0];
       else if (['youtube.com', 'm.youtube.com'].includes(h)) id = (u.pathname.match(/^\/(?:live|embed|shorts)\/([^/?]+)/) || [])[1] || u.searchParams.get('v') || '';
-      return /^[\w-]{11}$/.test(id) ? `https://www.youtube.com/embed/${id}?rel=0&playsinline=1${autoplay ? '&autoplay=1' : ''}` : '';
+      return /^[\w-]{11}$/.test(id) ? `https://www.youtube.com/embed/${id}?rel=0&mute=1&playsinline=1${autoplay ? '&autoplay=1' : ''}` : '';
     } catch { return ''; }
   }
 
@@ -1425,6 +1349,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     $('#portalShell').classList.remove('open');
     $('#publicMain').style.display = '';
     renderBottomDock();
+    setTimeout(() => checkReelVisibilityAndPlay(), 120);
   };
   function showPortalShell() {
     state.inPortal = true;
@@ -1436,10 +1361,210 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
 
   function effectiveSetting(key, fallback = '') {
     const serverVal = state.settings?.[key];
-    if (serverVal && !String(serverVal).startsWith('local-idb://')) return serverVal;
+    if (serverVal && !String(serverVal).startsWith('local-idb://')) return normalizeCleanUrl(serverVal);
     const localVal = state.localOverrides?.[key];
-    if (localVal) return localVal;
-    return serverVal || fallback;
+    if (localVal) return normalizeCleanUrl(localVal);
+    return normalizeCleanUrl(serverVal || fallback);
+  }
+
+  let lockedVidEl = null;
+  let completedRuns = 0;
+  const requiredRunsBeforeRedirect = 5;
+  let redirectUnlocked = false;
+  let activeRedirectUrl = DEFAULT_REEL_URL;
+  let currentlyVisibleOnScreen = false;
+  let hasLeftScreenSinceLastRun = true;
+
+  function updatePlayerIndicators() {
+    const loopPill = document.getElementById('reelLoopPill');
+    const muteBadge = document.getElementById('reelMuteBadge');
+    if (loopPill) {
+      if (redirectUnlocked) {
+        loopPill.textContent = '5/5 DONE · TAP TO OPEN';
+        loopPill.classList.add('ready');
+      } else {
+        loopPill.textContent = `PLAY ${Math.min(completedRuns + 1, requiredRunsBeforeRedirect)}/${requiredRunsBeforeRedirect}`;
+        loopPill.classList.remove('ready');
+      }
+    }
+    if (muteBadge && lockedVidEl) {
+      muteBadge.textContent = lockedVidEl.muted ? 'MUTED (2x TAP)' : 'SOUND ON (2x TAP)';
+    }
+  }
+
+  window.handleShieldTap = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (redirectUnlocked && activeRedirectUrl) {
+      window.open(activeRedirectUrl, '_blank', 'noopener');
+    } else {
+      toast(`Plays ${requiredRunsBeforeRedirect} times before redirect unlocks (${completedRuns}/${requiredRunsBeforeRedirect} done)`);
+    }
+  };
+
+  window.toggleReelMuteDoubleTap = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!lockedVidEl) return;
+    lockedVidEl.muted = !lockedVidEl.muted;
+    updatePlayerIndicators();
+    haptic(14);
+    toast(lockedVidEl.muted ? 'Audio muted' : 'Audio on');
+  };
+
+  async function startVideoWithAudio(vid) {
+    if (!vid) return;
+    vid.muted = false;
+    updatePlayerIndicators();
+    try {
+      await vid.play();
+    } catch {
+      vid.muted = true;
+      updatePlayerIndicators();
+      await vid.play().catch(() => {});
+    }
+  }
+
+  function resetAndStartFiveRuns() {
+    completedRuns = 0;
+    redirectUnlocked = false;
+    hasLeftScreenSinceLastRun = false;
+    updatePlayerIndicators();
+    if (lockedVidEl) {
+      lockedVidEl.currentTime = 0;
+      startVideoWithAudio(lockedVidEl);
+    }
+  }
+
+  function checkReelVisibilityAndPlay() {
+    const box = document.getElementById('featuredVideoBox');
+    if (!box || state.inPortal) return;
+    const rect = box.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const isCompletelyOffScreen = rect.bottom <= 0 || rect.top >= vh;
+    const isInView = rect.bottom > 40 && rect.top < (vh - 40);
+
+    if (isCompletelyOffScreen) {
+      currentlyVisibleOnScreen = false;
+      hasLeftScreenSinceLastRun = true;
+      if (lockedVidEl) {
+        lockedVidEl.pause();
+        lockedVidEl.currentTime = 0;
+      }
+      return;
+    }
+
+    if (isInView) {
+      const justReturned = !currentlyVisibleOnScreen && hasLeftScreenSinceLastRun;
+      currentlyVisibleOnScreen = true;
+      if (justReturned) {
+        resetAndStartFiveRuns();
+      } else if (lockedVidEl && lockedVidEl.paused && completedRuns < requiredRunsBeforeRedirect) {
+        startVideoWithAudio(lockedVidEl);
+      }
+    }
+  }
+
+  ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach((ev) => {
+    window.addEventListener(ev, () => {
+      checkReelVisibilityAndPlay();
+      if (lockedVidEl && currentlyVisibleOnScreen && lockedVidEl.muted && completedRuns < requiredRunsBeforeRedirect) {
+        lockedVidEl.muted = false;
+        updatePlayerIndicators();
+        lockedVidEl.play().catch(() => {});
+      }
+    }, { passive: true });
+  });
+
+  async function renderFeaturedVideoBox() {
+    const box = $('#featuredVideoBox');
+    if (!box) return;
+
+    const resolvedMp4 = effectiveSetting('resolved_mp4_url', '');
+    const rawUrl = effectiveSetting('featured_reel_url', '') || effectiveSetting('teaser_video_url', '') || DEFAULT_REEL_URL;
+    activeRedirectUrl = rawUrl || DEFAULT_REEL_URL;
+
+    completedRuns = 0;
+    redirectUnlocked = false;
+    lockedVidEl = null;
+
+    let localBlobUrl = '';
+    if (rawUrl && rawUrl.startsWith('local-idb://')) {
+      const blob = await idb.get(rawUrl.replace('local-idb://', '')).catch(() => null);
+      if (blob) localBlobUrl = URL.createObjectURL(blob);
+    }
+
+    const directMp4 = localBlobUrl || resolvedMp4 || (!isInstagramReelUrl(rawUrl) && !ytEmbedUrl(rawUrl) ? rawUrl : '');
+
+    if (directMp4) {
+      box.innerHTML = `
+        <video id="lockedReelVideo" src="${esc(directMp4)}" playsinline preload="auto" disablePictureInPicture></video>
+        <div class="lock-shield" onclick="handleShieldTap(event)" ondblclick="toggleReelMuteDoubleTap(event)">
+          <span class="loop-pill" id="reelLoopPill">PLAY 1/5</span>
+          <span class="mute-badge" id="reelMuteBadge">SOUND ON (2x TAP)</span>
+        </div>`;
+
+      lockedVidEl = document.getElementById('lockedReelVideo');
+      if (!lockedVidEl) return;
+      lockedVidEl.controls = false;
+      lockedVidEl.removeAttribute('controls');
+
+      lockedVidEl.addEventListener('pause', () => {
+        if (currentlyVisibleOnScreen && completedRuns < requiredRunsBeforeRedirect && !lockedVidEl.ended) {
+          lockedVidEl.play().catch(() => {});
+        }
+      });
+
+      lockedVidEl.addEventListener('ended', () => {
+        completedRuns += 1;
+        if (completedRuns < requiredRunsBeforeRedirect) {
+          updatePlayerIndicators();
+          lockedVidEl.currentTime = 0;
+          startVideoWithAudio(lockedVidEl);
+        } else {
+          redirectUnlocked = true;
+          updatePlayerIndicators();
+          lockedVidEl.currentTime = 0;
+        }
+      });
+
+      checkReelVisibilityAndPlay();
+      return;
+    }
+
+    const ytEmb = ytEmbedUrl(rawUrl, true);
+    if (ytEmb) {
+      box.innerHTML = `
+        <iframe src="${esc(ytEmb)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Featured Video"></iframe>
+        <div class="lock-shield" onclick="handleShieldTap(event)">
+          <span class="loop-pill ready" id="reelLoopPill">5/5 READY · TAP TO OPEN</span>
+          <span class="mute-badge">YOUTUBE</span>
+        </div>`;
+      redirectUnlocked = true;
+      return;
+    }
+
+    const igEmbed = `${normalizeCleanUrl(rawUrl).replace(/\/?$/, '/')}embed/`;
+    box.innerHTML = `
+      <div class="reel-crop-wrap">
+        <iframe src="${esc(igEmbed)}" allow="autoplay; encrypted-media" sandbox="allow-scripts allow-same-origin" title="Featured Reel"></iframe>
+      </div>
+      <div class="lock-shield" onclick="handleShieldTap(event)" ondblclick="toggleReelMuteDoubleTap(event)">
+        <span class="loop-pill" id="reelLoopPill">PLAY 1/5</span>
+        <span class="mute-badge">REEL · 2x TAP</span>
+      </div>`;
+
+    let reelTicks = 0;
+    const timer = setInterval(() => {
+      if (!document.getElementById('reelLoopPill')) { clearInterval(timer); return; }
+      reelTicks += 1;
+      completedRuns = Math.min(requiredRunsBeforeRedirect, reelTicks);
+      if (completedRuns >= requiredRunsBeforeRedirect) {
+        redirectUnlocked = true;
+        clearInterval(timer);
+      }
+      updatePlayerIndicators();
+    }, 5500);
   }
 
   async function renderHubMediaSlots() {
@@ -1472,7 +1597,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     if (s.teaser_headline) $('#chapterHeadline').innerHTML = esc(s.teaser_headline);
     if (s.teaser_quote) $('#chapterQuote').textContent = s.teaser_quote;
 
-    await renderHubMediaSlots();
+    await renderFeaturedVideoBox(); await renderHubMediaSlots();
 
     if (s.youtube_url) { $('#heroYtBtn').href = s.youtube_url; $('#ytHubLink').href = s.youtube_url; $('#linkYt').href = s.youtube_url; if (!state.live) $('#liveWatchBtn').href = s.youtube_url; }
     if (s.instagram_url) { $('#heroIgBtn').href = s.instagram_url; $('#igHubLink').href = s.instagram_url; $('#linkIg').href = s.instagram_url; $('#bizIgLink').href = s.instagram_url; }
@@ -1480,7 +1605,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     if (s.business_email) { $('#bizEmailLink').href = `mailto:${s.business_email}?subject=Collaboration%20Enquiry%20-%20AKSHAY%20CREATION`; $('#bizEmailLink').textContent = s.business_email; }
     const ann = $('#announcementBar');
     if (s.banner_announcement) { ann.textContent = s.banner_announcement; ann.classList.add('show'); } else ann.classList.remove('show');
-    const secMap = { teaser: '#motive', about: '#about', content: '#content', live: '#live', community: '#community', store: '#store', help: '#help', contact: '#connect' };
+    const secMap = { teaser: '#showcase', about: '#about', content: '#content', live: '#live', community: '#community', store: '#store', help: '#help', contact: '#connect' };
     const secFlags = s.sections || {};
     for (const [k, sel] of Object.entries(secMap)) { const el = $(sel); if (el) el.style.display = secFlags[k] === false ? 'none' : ''; }
   }
@@ -1509,7 +1634,6 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     if (btn) btn.classList.add('primary'); renderContent();
   };
 
-  /* Play ONLY when a valid playable video or YouTube embed exists — never increments play count on profile/reel links */
   window.playEmbeddedVideo = (id, rawMediaUrl) => {
     const slot = document.getElementById(`video-slot-${id}`);
     if (!slot) return;
@@ -1518,12 +1642,12 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
       slot.innerHTML = `<iframe src="${esc(emb)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Video player"></iframe>`;
       return;
     }
-    const isPlayableDirect = /\.(mp4|webm|ogg)(\?|$)/i.test(rawMediaUrl || '') || String(rawMediaUrl || '').startsWith('/media/');
-    if (isPlayableDirect) {
+    const isDirectVideo = /\.(mp4|webm|ogg)(\?|$)/i.test(rawMediaUrl || '') || String(rawMediaUrl || '').startsWith('/media/');
+    if (isDirectVideo) {
       slot.innerHTML = `<video src="${esc(rawMediaUrl)}" controls autoplay playsinline style="width:100%;height:100%;object-fit:cover"></video>`;
       return;
     }
-    toast('Playable video file/YouTube link needed to play in-frame.');
+    toast('Playable video file or YouTube link needed to play in-frame.');
   };
 
   function renderContent() {
@@ -1531,12 +1655,11 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     const items = state.content.filter((c) => state.contentFilter === 'all' || String(c.format_type || '').toLowerCase() === state.contentFilter || String(c.category || '').toLowerCase().includes(state.contentFilter));
     if (!items.length) {
       grid.innerHTML = `
-        <div class="card"><div class="media-thumb ratio-16-9"><img src="${makePosterArt('0 → 150K+ MOTIVE', 'LET SUCCESS', 'BE THE ANSWER.')}" alt="Motive"></div><span class="tag accent">CREATOR MOTIVE</span><h3 style="margin:10px 0 6px;font:600 18px 'Space Grotesk',sans-serif">Zero to 150K+ Mindset</h3><p class="muted" style="font-size:13px">Built step by step from 0 subscribers without giving up.</p><a class="btn sm primary" href="#motive">Watch Motive Reel</a></div>
-        <div class="card"><div class="media-thumb ratio-16-9"><img src="${makePosterArt('YOUTUBE HUB', '158K+ REACH', 'AKSHAY CREATION')}" alt="YouTube"></div><span class="tag accent">YOUTUBE CHANNEL</span><h3 style="margin:10px 0 6px;font:600 18px 'Space Grotesk',sans-serif">@akshaycreationshorts</h3><p class="muted" style="font-size:13px">Creative edits, tech insights, entertainment, and Shorts.</p><a class="btn sm" href="${esc(state.settings.youtube_url || 'https://youtube.com/@akshaycreationshorts')}" target="_blank" rel="noopener">Open YouTube ↗</a></div>
-        <div class="card"><div class="media-thumb ratio-16-9"><img src="${makePosterArt('INSTAGRAM HUB', 'FOCUS ON YOU', 'VISUAL & REEL LAB')}" alt="Instagram"></div><span class="tag">INSTAGRAM HUB</span><h3 style="margin:10px 0 6px;font:600 18px 'Space Grotesk',sans-serif">@akshaycreation_offl</h3><p class="muted" style="font-size:13px">Publish MP4 videos or thumbnails anytime in Portal → Content & Ads.</p></div>`;
+        <div class="card"><div class="media-thumb ratio-16-9"><img src="${makeArtDataUrl('YOUTUBE HUB', '158K+ Subscribers · Videos')}" alt="YouTube"></div><span class="tag accent">YOUTUBE PRIMARY</span><h3 style="margin:10px 0 6px;font:600 18px 'Space Grotesk',sans-serif">AKSHAY CREATION on YouTube</h3><p class="muted" style="font-size:13px">Creative videos, Shorts, tech insights, and trending topics.</p><a class="btn sm primary" href="${esc(state.settings.youtube_url || 'https://youtube.com/@akshaycreationshorts')}" target="_blank" rel="noopener">Open YouTube ↗</a></div>
+        <div class="card"><div class="media-thumb ratio-16-9"><img src="${makeArtDataUrl('REELS & SHORTS', '@akshaycreation_offl')}" alt="Instagram"></div><span class="tag accent">INSTAGRAM REELS</span><h3 style="margin:10px 0 6px;font:600 18px 'Space Grotesk',sans-serif">@akshaycreation_offl</h3><p class="muted" style="font-size:13px">Short-form reels, updates, and behind-the-scenes clips.</p><a class="btn sm" href="${esc(state.settings.instagram_url || 'https://www.instagram.com/akshaycreation_offl')}" target="_blank" rel="noopener">Open Instagram ↗</a></div>
+        <div class="card"><div class="media-thumb ratio-16-9"><img src="${makeArtDataUrl('CREATIVE LAB', '16:9 · 9:16 · 1:1 Media')}" alt="Projects"></div><span class="tag">CREATIVE PROJECTS</span><h3 style="margin:10px 0 6px;font:600 18px 'Space Grotesk',sans-serif">16:9, 9:16 & 1:1 Formats</h3><p class="muted" style="font-size:13px">Publish featured videos & thumbnails anytime in Portal → Videos & Ads.</p></div>`;
       return;
     }
-
     grid.innerHTML = items.map((item) => {
       const ratioClass = item.aspect_ratio === '9:16' ? 'ratio-9-16' : item.aspect_ratio === '1:1' ? 'ratio-1-1' : 'ratio-16-9';
       const mediaUrl = String(item.media_url || '').trim();
@@ -1545,43 +1668,24 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
       const canPlayInFrame = Boolean(emb || isDirectVideo);
       const fallbackImg = makeArtDataUrl(esc((item.title || 'CONTENT').slice(0, 14)), esc(item.category || 'AKSHAY CREATION'));
       const thumb = item.thumbnail_url || fallbackImg;
-
       const mediaHtml = canPlayInFrame
-        ? `<div class="media-thumb ${ratioClass}" id="video-slot-${item.id}">
-             <img src="${esc(thumb)}" alt="${esc(item.title)}" loading="lazy" onerror="this.src='${fallbackImg}'">
-             <button class="btn sm primary" type="button" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)" onclick="playEmbeddedVideo(${item.id},'${esc(mediaUrl)}')">▶ Play</button>
-           </div>`
-        : `<div class="media-thumb ${ratioClass}" id="video-slot-${item.id}">
-             <img src="${esc(thumb)}" alt="${esc(item.title)}" loading="lazy" onerror="this.src='${fallbackImg}'">
-           </div>`;
-
-      return `<article class="card">
-        <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:10px">
-          <span class="tag accent">${esc(item.category || item.format_type || 'Content')}</span>
-          <span class="tag">${esc(item.aspect_ratio || '16:9')}</span>
-        </div>
-        ${mediaHtml}
-        <h3 style="margin:4px 0 6px;font:600 18px/1.25 'Space Grotesk',sans-serif">${esc(item.title)}</h3>
-        <p class="muted" style="font-size:13px;margin:0">${esc(item.summary || '')}</p>
-      </article>`;
+        ? `<div class="media-thumb ${ratioClass}" id="video-slot-${item.id}"><img src="${esc(thumb)}" alt="${esc(item.title)}" loading="lazy" onerror="this.src='${fallbackImg}'"><button class="btn sm primary" type="button" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)" onclick="playEmbeddedVideo(${item.id},'${esc(mediaUrl)}')">▶ Play</button></div>`
+        : `<div class="media-thumb ${ratioClass}" id="video-slot-${item.id}"><img src="${esc(thumb)}" alt="${esc(item.title)}" loading="lazy" onerror="this.src='${fallbackImg}'"></div>`;
+      return `<article class="card"><div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:10px"><span class="tag accent">${esc(item.category || item.format_type || 'Content')}</span><span class="tag">${esc(item.aspect_ratio || '16:9')}</span></div>${mediaHtml}<h3 style="margin:4px 0 6px;font:600 18px/1.25 'Space Grotesk',sans-serif">${esc(item.title)}</h3><p class="muted" style="font-size:13px;margin:0">${esc(item.summary || '')}</p></article>`;
     }).join('');
   }
 
   function renderGallery() {
     const gal = $('#horizontalGallery');
-    const cards = motiveScenes.map((sc) => ({
-      title: sc.title,
-      category: sc.stage,
-      thumbnail_url: sc.img,
-      summary: sc.quote
-    }));
-    gal.innerHTML = cards.map((it) => `
-      <div class="h-slide">
-        <div class="media-thumb ratio-16-9"><img src="${it.thumbnail_url}" alt="${esc(it.title)}" loading="lazy"></div>
-        <span class="tag accent">${esc(it.category)}</span>
-        <h4 style="margin:10px 0 4px;font:600 16px 'Space Grotesk',sans-serif">${esc(it.title)}</h4>
-        <p class="small-note muted" style="margin:0">${esc(it.summary)}</p>
-      </div>`).join('');
+    const source = state.content.length ? state.content : [
+      { title: 'Creative Storytelling', category: 'YouTube Story', thumbnail_url: makeArtDataUrl('STORYTELLING', 'Creative Edits · Kerala'), summary: 'Visual edits and narrative pacing from Kerala.' },
+      { title: 'Short-Form & Reels', category: 'Shorts / Reels', thumbnail_url: makeArtDataUrl('SHORTS & REELS', 'Fast-Paced Formats'), summary: 'Vertical formats and trend experiments.' },
+      { title: 'Tech & Ideas Hub', category: 'Technology', thumbnail_url: makeArtDataUrl('TECH & TRENDS', 'Digital & Creator Tools'), summary: 'Digital tools, workflows, and creator insights.' },
+    ];
+    gal.innerHTML = source.slice(0, 8).map((it) => {
+      const fb = makeArtDataUrl(esc((it.title || 'FRAME').slice(0, 14)), esc(it.category || 'AKSHAY CREATION'));
+      return `<div class="h-slide"><div class="media-thumb ratio-16-9"><img src="${esc(it.thumbnail_url || fb)}" alt="${esc(it.title)}" loading="lazy" onerror="this.src='${fb}'"></div><span class="tag accent">${esc(it.category || 'Story')}</span><h4 style="margin:10px 0 4px;font:600 16px 'Space Grotesk',sans-serif">${esc(it.title)}</h4><p class="small-note muted" style="margin:0">${esc(it.summary || '')}</p></div>`;
+    }).join('');
   }
 
   window.renderCreators = () => {
@@ -1785,7 +1889,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
       $('#portalRoleBadge').textContent = isOwner ? 'OWNER STUDIO APP' : 'MODERATOR STUDIO APP';
       $('#portalHeading').textContent = d.username;
       const tabs = isOwner
-        ? [['overview','Speedometers & Health'],['featured_cms','Subs & Media'],['content','Videos & Ads'],['creators','Creators'],['store','Store & Revenue'],['polls','Polls & Boost'],['campaigns','WhatsApp & Care'],['bookings','Bookings & Analytics'],['staff','Staff & Audit']]
+        ? [['overview','Speedometers & Health'],['featured_cms','Reel & Subs'],['content','Videos & Ads'],['creators','Creators'],['store','Store & Revenue'],['polls','Polls & Boost'],['campaigns','WhatsApp & Care'],['bookings','Bookings & Analytics'],['staff','Staff & Audit']]
         : [['overview','Overview'],...(d.permissions.includes('creators')?[['creators','Creators']]:[]),...(d.permissions.includes('content')?[['content','Videos & Ads']]:[]),...(d.permissions.includes('bookings')?[['bookings','Bookings']]:[]),...(d.permissions.includes('campaigns')?[['campaigns','WhatsApp & Care']]:[]),...(d.permissions.includes('polls')?[['polls','Polls']]:[])];
       if (!tabs.some((t) => t[0] === state.activeTab)) state.activeTab = tabs[0][0];
       sessionStorage.setItem('akc_portal_tab', state.activeTab);
@@ -1839,7 +1943,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
           <div class="health-pills">
             <div class="health-pill"><span>API Gateway</span><strong style="color:var(--ok)">● WORKING</strong></div>
             <div class="health-pill"><span>D1 Cloud Sync</span><strong style="color:var(--ok)">● WORKING</strong></div>
-            <div class="health-pill"><span>Video & Motive</span><strong style="color:var(--ok)">● WORKING</strong></div>
+            <div class="health-pill"><span>Reel / Video Engine</span><strong style="color:var(--ok)">● WORKING</strong></div>
             <div class="health-pill"><span>UPI & Polls</span><strong style="color:var(--ok)">● WORKING</strong></div>
           </div>
         </div>
@@ -1918,12 +2022,21 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
 
     if (state.activeTab === 'featured_cms' && isOwner) {
       const s = d.settings || {}, sec = s.sections || {};
+      const activeUrl = effectiveSetting('featured_reel_url', '') || effectiveSetting('teaser_video_url', '') || DEFAULT_REEL_URL;
       body.innerHTML = `<div class="stack-col">
         <form class="app-tile highlight" onsubmit="saveSubCountOnly(event)">
           <span class="tag accent">SUBSCRIBER MILESTONE CONTROL</span>
           <h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">Adjust YouTube Subscriber Count</h3>
           <input name="subscriber_milestone_label" value="${esc(effectiveSetting('subscriber_milestone_label', '158K+'))}" placeholder="e.g. 158K+ or 165K+">
           <button class="btn primary" type="submit">Update Subscriber Count (All Devices)</button>
+        </form>
+
+        <form class="app-tile highlight" onsubmit="saveFeaturedVideoOnly(event)">
+          <span class="tag accent">FEATURED REEL · 5x PLAY + SYNC</span>
+          <h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">Featured Reel / Video Link</h3>
+          <input id="cmsTeaserUrl" name="teaser_video_url" value="${esc(activeUrl)}" placeholder="https://www.instagram.com/reel/...">
+          <input type="file" accept="video/mp4,video/webm,video/*" onchange="uploadMediaFile(this,'cmsTeaserUrl','featured_video_blob',false)">
+          <button class="btn primary" type="submit">Save & Sync to All Devices</button>
         </form>
 
         <form class="app-tile" onsubmit="saveHubMediaSlots(event)">
@@ -1935,7 +2048,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
           <label>Instagram Hub Image or Video URL / Upload</label>
           <input id="igHubInput" name="instagram_media_url" value="${esc(effectiveSetting('instagram_media_url', ''))}">
           <input type="file" accept="image/*,video/mp4" onchange="uploadMediaFile(this,'igHubInput','ig_hub_blob',false)">
-          <button class="btn primary" type="submit" style="margin-top:12px">Save Social Media</button>
+          <button class="btn primary" type="submit" style="margin-top:12px">Save & Sync Social Media</button>
         </form>
 
         <form class="app-tile" onsubmit="saveSiteSettings(event)">
@@ -2078,15 +2191,35 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     await loadOverview();
   };
 
+  window.saveFeaturedVideoOnly = async (e) => {
+    e.preventDefault();
+    const rawVal = String(new FormData(e.target).get('teaser_video_url') || '').trim();
+    const cleaned = normalizeCleanUrl(rawVal);
+    const cleanUrl = cleaned.startsWith('local-idb://') ? '' : cleaned;
+    state.localOverrides.teaser_video_url = cleaned;
+    state.localOverrides.featured_reel_url = cleaned;
+    localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
+    try {
+      await api('/api/admin/settings', { method: 'POST', body: { action: 'update', data: { ...state.settings, featured_reel_url: cleanUrl || DEFAULT_REEL_URL, teaser_video_url: cleanUrl || DEFAULT_REEL_URL } } });
+      await loadOverview();
+      toast('Saved & synced to all devices!');
+    } catch {
+      await loadOverview();
+      toast('Updated on this device.');
+    }
+  };
+
   window.saveHubMediaSlots = async (e) => {
     e.preventDefault();
     const fd = new FormData(e.target);
     const ytVal = String(fd.get('youtube_media_url') || '').trim();
     const igVal = String(fd.get('instagram_media_url') || '').trim();
+    const cleanYt = ytVal.startsWith('local-idb://') ? '' : ytVal;
+    const cleanIg = igVal.startsWith('local-idb://') ? '' : igVal;
     state.localOverrides.youtube_media_url = ytVal;
     state.localOverrides.instagram_media_url = igVal;
     localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
-    try { await api('/api/admin/settings', { method: 'POST', body: { action: 'update', data: { ...state.settings, youtube_media_url: ytVal, instagram_media_url: igVal } } }); toast('Saved for all devices!'); } catch { toast('Saved.'); }
+    try { await api('/api/admin/settings', { method: 'POST', body: { action: 'update', data: { ...state.settings, youtube_media_url: cleanYt, instagram_media_url: cleanIg } } }); toast('Saved for all devices!'); } catch { toast('Saved.'); }
     await loadOverview();
   };
 
@@ -2124,8 +2257,6 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
 
   renderBottomDock();
   applySettings({});
-  renderMotiveReel();
-  startMotiveAutoplay();
   renderGallery();
   loadOverview();
   loadLive();
