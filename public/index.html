@@ -149,7 +149,6 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .studio-mini-bars{display:flex;align-items:flex-end;gap:8px;height:62px;padding:10px;border-radius:13px;background:var(--bg);border:1px solid var(--line);margin:14px 0}
 .studio-mini-bars span{flex:1;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--accent),var(--accent-3))}
 
-/* Multi-Platform Video & Reel Stage */
 .showcase-stage{
   border-radius:26px;padding:22px;
   background:linear-gradient(160deg, rgba(15,22,38,.95), rgba(9,13,24,.98));
@@ -169,32 +168,32 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .locked-video-box video::-webkit-media-controls{display:none !important}
 .locked-video-box video::-webkit-media-controls-enclosure{display:none !important}
 
+/* Fully crops top profile header AND bottom "on Instagram" footer */
 .reel-crop-wrap{
   position:absolute;inset:0;overflow:hidden;background:#05070D;
 }
 .reel-crop-wrap iframe{
-  position:absolute;top:-66px;left:0;width:100%;height:calc(100% + 142px);
+  position:absolute;top:-74px;left:-4%;width:108%;height:calc(100% + 188px);
   border:0;pointer-events:none;
 }
 
 .lock-shield{
   position:absolute;inset:0;z-index:4;cursor:pointer;
   display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;
-  background:linear-gradient(to top, rgba(4,6,12,.55), transparent 45%);
+  background:transparent;
 }
 .loop-pill{
-  padding:5px 11px;border-radius:999px;background:rgba(6,8,17,.82);
+  padding:5px 11px;border-radius:999px;background:rgba(6,8,17,.84);
   border:1px solid var(--line);color:var(--silver);
   font:700 11px/1 'Space Grotesk',sans-serif;pointer-events:none;
 }
 .loop-pill.ready{border-color:var(--ok);color:var(--ok)}
 .mute-badge{
-  padding:5px 11px;border-radius:999px;background:rgba(6,8,17,.82);
+  padding:5px 11px;border-radius:999px;background:rgba(6,8,17,.84);
   border:1px solid var(--line-accent);color:var(--accent);
   font:700 11px/1 'Space Grotesk',sans-serif;pointer-events:none;
 }
 
-/* Subscribe & Follow Unlock Strip */
 .sub-unlock-card{
   margin-top:16px;padding:15px;border-radius:18px;
   background:radial-gradient(circle at 90% 15%, rgba(56,189,248,.12), transparent 60%), var(--bg);
@@ -289,7 +288,6 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 }
 .app-tile.highlight{border-color:var(--line-accent)}
 
-/* Realistic Speedometer & Telemetry Gauges */
 .gauge-cluster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
 @media(max-width:720px){.gauge-cluster{grid-template-columns:1fr}}
 .speedo-card{
@@ -300,7 +298,6 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 }
 .speedo-svg{width:100%;max-width:196px;margin:0 auto}
 
-/* Sync Pipeline Tracker: Pending -> Progress -> Confirmed */
 .sync-pipeline{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .sync-step{
   padding:10px 8px;border-radius:14px;border:1px solid var(--line);
@@ -553,7 +550,6 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
               We’re not just dreaming — we’re building something real step by step. Stay focused on your own pace, turn quiet consistency into strength, and get ready for the next wave ahead.
             </p>
 
-            <!-- Subscribe YouTube & Follow Instagram Unlock Box -->
             <div class="sub-unlock-card">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
                 <span class="tag accent">MEMBER UNLOCK · YT + INSTA</span>
@@ -1405,7 +1401,6 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     return serverVal || fallback;
   }
 
-  /* 5-Repeat Cycle + Post-5-Run Redirect Gate */
   let lockedVidEl = null;
   let completedRuns = 0;
   const requiredRunsBeforeRedirect = 5;
@@ -1595,7 +1590,6 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
       return;
     }
 
-    /* Instagram Reel: cropped clean frame without top/bottom profile chrome; unlocks redirect after 5 cycle ticks */
     const igEmbed = `${normalizeCleanUrl(rawUrl).replace(/\/?$/, '/')}embed/`;
     box.innerHTML = `
       <div class="reel-crop-wrap">
@@ -1721,9 +1715,9 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
   function renderGallery() {
     const gal = $('#horizontalGallery');
     const source = state.content.length ? state.content : [
-      { title: 'Creative Storytelling', category: 'YouTube Story', thumbnail_url: makeArtDataUrl('STORYTELLING', 'Creative Edits · Kerala'), summary: 'Visual edits and narrative pacing from Kerala.' },
-      { title: 'Short-Form & Reels', category: 'Shorts / Reels', thumbnail_url: makeArtDataUrl('SHORTS & REELS', 'Fast-Paced Formats'), summary: 'Vertical formats and trend experiments.' },
-      { title: 'Tech & Ideas Hub', category: 'Technology', thumbnail_url: makeArtDataUrl('TECH & TRENDS', 'Digital & Creator Tools'), summary: 'Digital tools, workflows, and creator insights.' },
+      { title: 'Discipline & Control', category: 'Mindset Frame', thumbnail_url: makeArtDataUrl('DISCIPLINE', 'Be a man with Control'), summary: 'Focused execution and quiet consistency.' },
+      { title: 'Self Control & Growth', category: 'Creator Frame', thumbnail_url: makeArtDataUrl('SELF CONTROL', 'Control Yourself · Grow'), summary: 'Mastering habits before chasing noise.' },
+      { title: 'Dream & Action', category: '2027 Vision', thumbnail_url: makeArtDataUrl('DREAM & ACTION', 'Dreams Into Reality'), summary: 'Building every step toward the next milestone.' },
     ];
     gal.innerHTML = source.slice(0, 8).map((it) => {
       const fb = makeArtDataUrl(esc((it.title || 'FRAME').slice(0, 14)), esc(it.category || 'AKSHAY CREATION'));
@@ -2077,7 +2071,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
         <form class="app-tile highlight" onsubmit="saveFeaturedVideoOnly(event)">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
             <span class="tag accent">FEATURED REEL · 5x PLAY + SYNC</span>
-            <span class="tag live">ALL PLATFORMS SUPPORTED</span>
+            <span class="tag live">PROFILE-FREE LOCK ACTIVE</span>
           </div>
           <h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">Featured Reel / Video / YouTube / Facebook Link</h3>
           <label>Paste Instagram Reel, YouTube, Facebook, or Direct Video URL</label>
