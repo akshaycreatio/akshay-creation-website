@@ -18,7 +18,7 @@
 :root{
   --bg:#05070D;
   --surface:#0B101E;
-  --surface-2:#131D34;
+  --surface-2:#131C33;
   --text:#FFFFFF;
   --silver:#D4DFF2;
   --muted:#8C9CBA;
@@ -27,31 +27,41 @@
   --accent-3:#38BDF8;
   --accent-4:#C084FC;
   --accent-ink:#050802;
-  --line:rgba(255,255,255,.10);
-  --line-soft:rgba(255,255,255,.17);
-  --line-accent:rgba(212,255,36,.46);
+  --line:rgba(255,255,255,.09);
+  --line-soft:rgba(255,255,255,.16);
+  --line-accent:rgba(212,255,36,.45);
   --ok:#34D399;
   --warn:#FBBF24;
   --err:#F87171;
-  --max:1200px;
+  --max:1220px;
   --radius:24px;
   --scroll-p:0;
+  --mx:50%;
+  --my:25%;
 }
 
-body[data-combo="cyber"]{
+body[data-combo="cyan"]{
   --accent:#22D3EE;
   --accent-2:#38BDF8;
-  --accent-3:#C084FC;
+  --accent-3:#A855F7;
   --accent-ink:#031018;
   --line-accent:rgba(34,211,238,.48);
 }
 
-body[data-combo="sunset"]{
+body[data-combo="crimson"]{
   --accent:#FACC15;
   --accent-2:#F59E0B;
-  --accent-3:#FB7185;
-  --accent-ink:#140B02;
-  --line-accent:rgba(250,204,21,.48);
+  --accent-3:#F43F5E;
+  --accent-ink:#140905;
+  --line-accent:rgba(244,63,94,.48);
+}
+
+body[data-combo="emerald"]{
+  --accent:#34D399;
+  --accent-2:#10B981;
+  --accent-3:#22D3EE;
+  --accent-ink:#03140E;
+  --line-accent:rgba(52,211,153,.48);
 }
 
 *{box-sizing:border-box}
@@ -59,8 +69,8 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{
   margin:0;
   background:
-    radial-gradient(68% 48% at 84% 6%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 65%),
-    radial-gradient(62% 48% at 14% 88%, color-mix(in srgb, var(--accent-3) 10%, transparent), transparent 65%),
+    radial-gradient(65% 45% at var(--mx) var(--my), color-mix(in srgb, var(--accent) 13%, transparent), transparent 62%),
+    radial-gradient(60% 48% at 15% 88%, color-mix(in srgb, var(--accent-3) 10%, transparent), transparent 65%),
     var(--bg);
   color:var(--text);
   font:400 15.5px/1.7 'Plus Jakarta Sans',sans-serif;
@@ -77,10 +87,54 @@ body{
   pointer-events:none;
 }
 
+/* Cinematic Opening Name Reveal */
+.cinema-intro{
+  position:fixed;inset:0;z-index:950;display:flex;align-items:center;justify-content:center;
+  background:
+    radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 58%),
+    #03050A;
+  transition:opacity .65s cubic-bezier(.16,1,.3,1), visibility .65s ease;
+}
+.cinema-intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.cinema-box{text-align:center;padding:24px;max-width:680px}
+.cinema-kicker{
+  font:700 11px/1 'Space Grotesk',sans-serif;letter-spacing:.36em;text-transform:uppercase;
+  color:var(--accent-3);opacity:0;transform:translateY(10px);
+  animation:cinemaFadeUp .7s cubic-bezier(.16,1,.3,1) .15s forwards;
+}
+.cinema-title{
+  margin:14px 0 10px;
+  font:700 clamp(32px,7.2vw,74px)/1.02 'Space Grotesk',sans-serif;
+  letter-spacing:.14em;text-transform:uppercase;
+  background:linear-gradient(95deg, #FFFFFF 0%, var(--accent) 52%, var(--accent-3) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  opacity:0;transform:scale(.92) translateY(14px);
+  animation:cinemaTitleIn .95s cubic-bezier(.16,1,.3,1) .32s forwards;
+}
+.cinema-sub{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(20px,3.2vw,32px);color:var(--silver);
+  opacity:0;transform:translateY(10px);
+  animation:cinemaFadeUp .8s cubic-bezier(.16,1,.3,1) .65s forwards;
+}
+.cinema-line{
+  width:0;height:2px;margin:18px auto 0;
+  background:linear-gradient(90deg, transparent, var(--accent), var(--accent-3), transparent);
+  animation:cinemaLineGrow .9s cubic-bezier(.16,1,.3,1) .5s forwards;
+}
+.cinema-skip{
+  margin-top:22px;padding:6px 14px;border-radius:999px;
+  border:1px solid var(--line-soft);background:rgba(255,255,255,.04);
+  color:var(--muted);font-size:11.5px;cursor:pointer;
+}
+@keyframes cinemaFadeUp{to{opacity:1;transform:translateY(0)}}
+@keyframes cinemaTitleIn{to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes cinemaLineGrow{to{width:min(260px,65vw)}}
+
 .tree-backdrop{
   position:fixed;top:64px;right:-24px;width:min(460px,74vw);height:auto;
-  pointer-events:none;z-index:-2;opacity:.35;
-  transform:translate3d(calc(var(--scroll-p, 0) * -28px), calc(var(--scroll-p, 0) * -52px), 0) scale(calc(1 + var(--scroll-p, 0) * .06));
+  pointer-events:none;z-index:-2;opacity:.34;
+  transform:translate3d(calc(var(--scroll-p, 0) * -24px), calc(var(--scroll-p, 0) * -48px), 0);
 }
 .fx-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
 
@@ -103,13 +157,13 @@ body{
 }
 @keyframes floatSlow{
   0%,100%{transform:translateY(0px)}
-  50%{transform:translateY(-6px)}
+  50%{transform:translateY(-5px)}
 }
 
 .reveal-block{
   opacity:0;
-  transform:translateY(24px) scale(.98);
-  transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1);
+  transform:translateY(22px) scale(.985);
+  transition:opacity .62s cubic-bezier(.16,1,.3,1),transform .62s cubic-bezier(.16,1,.3,1);
 }
 .reveal-block.in{opacity:1;transform:translateY(0) scale(1)}
 
@@ -154,7 +208,7 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .mag-icon{width:36px;height:36px;padding:0;font-size:13px}
 
 .combo-switcher{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line-soft)}
-.combo-dot{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.35);cursor:pointer;padding:0;transition:transform .18s ease}
+.combo-dot{width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.35);cursor:pointer;padding:0;transition:transform .18s ease}
 .combo-dot.active{transform:scale(1.18);border-color:#FFFFFF}
 
 .announcement{display:none;background:color-mix(in srgb, var(--accent) 12%, transparent);border-bottom:1px solid var(--line-accent);padding:8px 16px;text-align:center;font-size:12px;font-weight:600;color:var(--accent)}
@@ -173,14 +227,14 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .drawer{display:none;padding:16px 20px 22px;background:var(--surface);border-bottom:1px solid var(--line)}
 .drawer.open{display:grid;gap:10px;animation:cardOpen .25s cubic-bezier(.16,1,.3,1)}
 
-.hero{padding:44px 0 56px}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
-.hero h1{font:700 clamp(38px,5.8vw,66px)/1.01 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:12px 0 10px}
-.hero-tagline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(23px,2.7vw,32px);color:var(--accent);margin:0 0 10px}
-.hero-sub{max-width:540px;color:var(--silver);font-size:15.5px;margin:0}
+.hero{padding:46px 0 58px}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:34px;align-items:center}
+.hero h1{font:700 clamp(38px,5.8vw,68px)/1.01 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:12px 0 10px}
+.hero-tagline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(24px,2.8vw,34px);color:var(--accent);margin:0 0 10px}
+.hero-sub{max-width:550px;color:var(--silver);font-size:15.5px;margin:0}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .hero-socials{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;font-size:12px;color:var(--silver)}
-.hero-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px;max-width:540px}
+.hero-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px;max-width:550px}
 .kpi-box{
   padding:14px;border-radius:17px;
   background:linear-gradient(160deg, rgba(20,31,55,.86), rgba(9,13,24,.97));
@@ -198,8 +252,10 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 }
 .studio-mini-bars{display:flex;align-items:flex-end;gap:8px;height:62px;padding:10px;border-radius:14px;background:var(--bg);border:1px solid var(--line);margin:14px 0}
 .studio-mini-bars span{flex:1;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--accent),var(--accent-3))}
+.goal-progress-wrap{height:8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin:8px 0 14px}
+.goal-progress-fill{height:100%;width:79%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-3))}
 
-/* Working Video / Reel Showcase Stage */
+/* Featured Video Stage */
 .showcase-stage{
   border-radius:26px;padding:24px;
   background:radial-gradient(circle at 18% 12%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 55%), linear-gradient(160deg, rgba(16,24,42,.95), rgba(8,12,22,.98));
@@ -353,22 +409,37 @@ textarea{min-height:88px;resize:vertical}
 footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);font-size:12.5px}
 .foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
 
+/* Mobile Tuning */
 @media(max-width:900px){
-  .hero-grid,.showcase-grid,.grid-2,.grid-3,.pulse-line{grid-template-columns:1fr}
-  .studio-card{max-width:100%}
-  .nav-links,.kbd-hint,.nav-actions .hide-sm{display:none}
+  .hero-grid,.showcase-grid,.grid-2,.grid-3,.pulse-line{grid-template-columns:1fr;gap:20px}
+  .hero{padding:28px 0 38px}
+  .sec{padding:42px 0}
+  .studio-card,.showcase-stage,.card{padding:16px;border-radius:20px}
+  .studio-card{max-width:100%;animation:none}
+  .nav-links,.kbd-hint,.nav-actions .hide-sm,.combo-switcher{display:none}
   .burger{display:grid;place-items:center}
   .hero-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:100%}
-  .kpi-box{padding:10px}
+  .kpi-box{padding:10px;border-radius:14px}
   .kpi-box b{font-size:16px}
   .modal-backdrop{align-items:flex-end;padding:0}
-  .modal-box{width:100%;border-radius:24px 24px 0 0;border-bottom:0;padding-bottom:30px}
+  .modal-box{width:100%;border-radius:24px 24px 0 0;border-bottom:0;padding:20px 18px 28px}
 }
 </style>
 </head>
 <body data-combo="lime">
 
 <div class="scroll-progress-bar" aria-hidden="true"></div>
+
+<!-- Cinematic Name Reveal Overlay -->
+<div class="cinema-intro" id="cinemaIntro" role="dialog" aria-label="AKSHAY CREATION intro">
+  <div class="cinema-box">
+    <div class="cinema-kicker">KERALA · CREATOR STUDIO</div>
+    <h1 class="cinema-title">AKSHAY CREATION</h1>
+    <div class="cinema-line"></div>
+    <p class="cinema-sub">Create · Connect · Grow</p>
+    <button class="cinema-skip" type="button" onclick="dismissCinemaIntro()">Enter Hub →</button>
+  </div>
+</div>
 
 <div class="studio-unlock-overlay" id="studioUnlockOverlay">
   <div class="unlock-card">
@@ -418,9 +489,10 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
 
     <div class="nav-actions">
       <div class="combo-switcher" title="Color Combos">
-        <button class="combo-dot active" data-combo-btn="lime" style="background:#D4FF24" onclick="setColorCombo('lime')" aria-label="Midnight Lime"></button>
-        <button class="combo-dot" data-combo-btn="cyber" style="background:#22D3EE" onclick="setColorCombo('cyber')" aria-label="Cyber Cyan"></button>
-        <button class="combo-dot" data-combo-btn="sunset" style="background:#FACC15" onclick="setColorCombo('sunset')" aria-label="Sunset Gold"></button>
+        <button class="combo-dot active" data-combo-btn="lime" style="background:#D4FF24" onclick="setColorCombo('lime')" aria-label="Lime"></button>
+        <button class="combo-dot" data-combo-btn="cyan" style="background:#22D3EE" onclick="setColorCombo('cyan')" aria-label="Cyan"></button>
+        <button class="combo-dot" data-combo-btn="crimson" style="background:#FACC15" onclick="setColorCombo('crimson')" aria-label="Crimson Gold"></button>
+        <button class="combo-dot" data-combo-btn="emerald" style="background:#34D399" onclick="setColorCombo('emerald')" aria-label="Emerald"></button>
       </div>
       <button class="btn sm" onclick="openCommandPalette()" title="Quick Search">Search <span class="kbd-hint">Ctrl+K</span></button>
       <button class="btn sm" id="portalNavBtn" onclick="openPortalModal()">Portal</button>
@@ -438,6 +510,13 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     <a href="#store" onclick="closeDrawer();showPublicSite()">Digital Store</a>
     <a href="#help" onclick="closeDrawer();showPublicSite()">Polls & Support</a>
     <a href="#connect" onclick="closeDrawer();showPublicSite()">Collaborations & FAQ</a>
+    <div style="display:flex;gap:8px;align-items:center;padding-top:4px">
+      <span class="small-note">Theme:</span>
+      <button class="combo-dot active" data-combo-btn="lime" style="background:#D4FF24" onclick="setColorCombo('lime')" aria-label="Lime"></button>
+      <button class="combo-dot" data-combo-btn="cyan" style="background:#22D3EE" onclick="setColorCombo('cyan')" aria-label="Cyan"></button>
+      <button class="combo-dot" data-combo-btn="crimson" style="background:#FACC15" onclick="setColorCombo('crimson')" aria-label="Crimson Gold"></button>
+      <button class="combo-dot" data-combo-btn="emerald" style="background:#34D399" onclick="setColorCombo('emerald')" aria-label="Emerald"></button>
+    </div>
     <button class="btn sm primary" onclick="closeDrawer();openPortalModal()">Owner / Moderator Portal</button>
   </div>
 </header>
@@ -471,7 +550,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
         <div class="hero-cta">
           <a class="btn primary" id="heroYtBtn" href="https://youtube.com/@akshaycreationshorts" target="_blank" rel="noopener">YouTube Channel ↗</a>
           <a class="btn" id="heroIgBtn" href="https://www.instagram.com/akshaycreation_offl" target="_blank" rel="noopener">Instagram Hub ↗</a>
-          <a class="btn" href="#showcase">Watch Video</a>
+          <button class="btn" type="button" onclick="shareCreatorHub()">Share Hub ↗</button>
         </div>
 
         <div class="hero-socials">
@@ -500,7 +579,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
       <div class="studio-card" style="max-width:440px;width:100%;margin:0 auto">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
           <span class="tag accent">ROAD TO 200K</span>
-          <span class="tag">CREATOR HUB</span>
+          <span class="tag">79% REACHED</span>
         </div>
         <h3 style="margin:12px 0 4px;font:700 21px/1.2 'Space Grotesk',sans-serif">AKSHAY CREATION · Pulse</h3>
         <p class="small-note muted" style="margin:0">Interactive creator snapshot — live subscriber milestone, featured video, community polls, and collaborations.</p>
@@ -514,9 +593,12 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
           <span style="height:96%"></span>
         </div>
 
-        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px">
           <span class="muted">200K Goal Tracker</span>
           <strong style="color:var(--accent)" id="cardGoalLabel">158K+ / 200K</strong>
+        </div>
+        <div class="goal-progress-wrap" aria-hidden="true">
+          <div class="goal-progress-fill"></div>
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
@@ -527,7 +609,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     </div>
   </section>
 
-  <!-- Working Featured Video Stage -->
+  <!-- Featured Video Showcase -->
   <section class="sec reveal-block" id="showcase">
     <div class="wrap">
       <div class="showcase-stage">
@@ -537,8 +619,8 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
             <div class="video-controls-bar">
               <strong style="font:700 13px 'Space Grotesk',sans-serif;letter-spacing:.08em;color:var(--accent)">AKSHAY CREATION · FEATURED VIDEO</strong>
               <div style="display:flex;gap:8px;align-items:center">
-                <button class="btn sm" type="button" id="featuredPlayBtn" onclick="toggleFeaturedPlay()">Play / Pause</button>
-                <button class="btn sm" type="button" id="featuredMuteBtn" onclick="toggleFeaturedMute()">Mute / Unmute</button>
+                <button class="btn sm" type="button" onclick="toggleFeaturedPlay()">Play / Pause</button>
+                <button class="btn sm" type="button" onclick="toggleFeaturedMute()">Mute / Unmute</button>
               </div>
             </div>
           </div>
@@ -870,9 +952,23 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
 
   const OWNER_WHATSAPP = '9495902937';
 
+  /* Cinematic Name Reveal Controller */
+  window.dismissCinemaIntro = () => {
+    const el = document.getElementById('cinemaIntro');
+    if (!el) return;
+    el.classList.add('hide');
+    sessionStorage.setItem('akc_intro_seen', '1');
+  };
+  if (sessionStorage.getItem('akc_intro_seen') === '1') {
+    const intro = document.getElementById('cinemaIntro');
+    if (intro) intro.classList.add('hide');
+  } else {
+    setTimeout(() => window.dismissCinemaIntro(), 2500);
+  }
+
   /* Theme Color Combos */
   window.setColorCombo = (combo) => {
-    const chosen = ['lime', 'cyber', 'sunset'].includes(combo) ? combo : 'lime';
+    const chosen = ['lime', 'cyan', 'crimson', 'emerald'].includes(combo) ? combo : 'lime';
     document.body.dataset.combo = chosen;
     localStorage.setItem('akc_color_combo', chosen);
     document.querySelectorAll('[data-combo-btn]').forEach((b) => {
@@ -880,6 +976,25 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     });
   };
   setColorCombo(localStorage.getItem('akc_color_combo') || 'lime');
+
+  /* Desktop Pointer Glow */
+  if (window.matchMedia('(pointer:fine)').matches) {
+    window.addEventListener('pointermove', (e) => {
+      const xPct = Math.round((e.clientX / Math.max(1, window.innerWidth)) * 100);
+      const yPct = Math.round((e.clientY / Math.max(1, window.innerHeight)) * 100);
+      document.documentElement.style.setProperty('--mx', `${xPct}%`);
+      document.documentElement.style.setProperty('--my', `${yPct}%`);
+    }, { passive: true });
+  }
+
+  window.shareCreatorHub = async () => {
+    const url = location.href;
+    if (navigator.share) {
+      try { await navigator.share({ title: 'AKSHAY CREATION', text: 'Create · Connect · Grow — AKSHAY CREATION', url }); return; } catch {}
+    }
+    navigator.clipboard?.writeText(url).catch(() => {});
+    toast('Creator hub link copied!');
+  };
 
   function buildBrandAppIconSvg() {
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
@@ -1286,7 +1401,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
     return serverVal || fallback;
   }
 
-  /* Working Video / Reel Stage Controls */
+  /* Featured Video Stage Controls */
   let featuredVidEl = null;
 
   window.toggleFeaturedPlay = () => {
@@ -1339,8 +1454,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
       return;
     }
 
-    box.innerHTML = `
-      <img src="${makeArtDataUrl('FEATURED VIDEO READY', 'Add MP4 / YouTube in Portal')}" alt="Featured Video" style="width:100%;height:100%;object-fit:cover">`;
+    box.innerHTML = `<img src="${makeArtDataUrl('FEATURED VIDEO READY', 'Add MP4 / YouTube in Portal')}" alt="Featured Video" style="width:100%;height:100%;object-fit:cover">`;
   }
 
   async function renderHubMediaSlots() {
@@ -1686,7 +1800,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
   };
 
   function renderStaffBody() {
-    const d = state.adminDash || { role: 'admin', creators: [], orders: [], content_items: [], polls: [], bookings: [], care: [], staff_users: [], analytics: {} };
+    const d = state.adminDash || { role: 'admin', creators: [], orders: [], content_items: [], ads: [], polls: [], bookings: [], care: [], staff_users: [], analytics: {} };
     const isOwner = d.role === 'admin', body = $('#portalBody');
     const paidOrders = (d.orders || []).filter((o) => o.status === 'PAID');
     const storePaid = paidOrders.reduce((s, o) => s + (+o.amount_inr || 0), 0);
@@ -1819,42 +1933,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
 
     if (state.activeTab === 'content') {
       const live = state.live || {};
-      body.innerHTML = `<div class="stack-col">
-        <form class="app-tile highlight" onsubmit="addContentItem(event)">
-          <span class="tag accent">AI AUTO-RECOGNIZE · PLAYABLE VIDEOS</span>
-          <h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">Smart Media & Video Upload</h3>
-          <label>Upload Image / Video</label>
-          <input type="file" accept="image/*,video/mp4" onchange="uploadMediaFile(this,'cntMediaUrl','cnt_item_blob',true)">
-          <label>Playable Video (.mp4 / YouTube) URL *</label>
-          <input id="cntMediaUrl" name="media_url" required>
-          <label>Thumbnail URL</label>
-          <input id="cntThumbUrl" name="thumbnail_url">
-          <label>Title *</label>
-          <input id="cntTitleInput" name="title" required>
-          <label>Format</label>
-          <select name="format_type"><option value="video">Video</option><option value="short">Short</option><option value="reel">Reel</option><option value="tech">Tech</option><option value="project">Project</option></select>
-          <label>Aspect Ratio</label>
-          <select name="aspect_ratio"><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option></select>
-          <label>Category</label>
-          <input id="cntCatInput" name="category">
-          <label>Description</label>
-          <textarea id="cntSumInput" name="summary"></textarea>
-          <button class="btn primary" type="submit">Publish to Showcase</button>
-        </form>
-
-        <form class="app-tile" onsubmit="saveLiveStream(event)">
-          <h3 style="margin:0;font:700 18px 'Space Grotesk',sans-serif">Live Broadcast Control</h3>
-          <label>Stream Title</label><input name="title" value="${esc(live.title || '')}">
-          <label>YouTube Live URL</label><input name="youtube_url" value="${esc(live.youtube_url || '')}">
-          <label class="check-row"><input type="checkbox" name="active" ${live.active ? 'checked' : ''}><span>Stream Active</span></label>
-          <button class="btn primary" type="submit" style="margin-top:10px">Update Live</button>
-        </form>
-
-        <div class="app-tile">
-          <strong>Published Content (${(d.content_items || []).length})</strong>
-          <div class="table-wrap"><table><thead><tr><th>Title</th><th>Format</th><th></th></tr></thead><tbody>${(d.content_items || []).map((it) => `<tr><td>${esc(it.title)}</td><td>${esc(it.format_type)}</td><td><button class="btn sm danger" onclick="delRes('content',${it.id})">✕</button></td></tr>`).join('') || '<tr><td colspan="3">None.</td></tr>'}</tbody></table></div>
-        </div>
-      </div>`;
+      body.innerHTML = `<div class="stack-col"><form class="app-tile highlight" onsubmit="addContentItem(event)"><span class="tag accent">AI AUTO-RECOGNIZE</span><h3 style="margin:2px 0;font:700 18px 'Space Grotesk',sans-serif">Smart Media Upload</h3><label>Upload Image / Video</label><input type="file" accept="image/*,video/mp4" onchange="uploadMediaFile(this,'cntThumbUrl','cnt_item_blob',true)"><label>Playable Video (.mp4 / YouTube) URL *</label><input id="cntMediaUrl" name="media_url" required><label>Thumbnail URL</label><input id="cntThumbUrl" name="thumbnail_url"><label>Title *</label><input id="cntTitleInput" name="title" required><label>Format</label><select name="format_type"><option value="video">Video</option><option value="short">Short</option><option value="reel">Reel</option><option value="tech">Tech</option><option value="project">Project</option></select><label>Aspect Ratio</label><select name="aspect_ratio"><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option></select><label>Category</label><input id="cntCatInput" name="category"><label>Description</label><textarea id="cntSumInput" name="summary"></textarea><button class="btn primary" type="submit">Publish to Showcase</button></form><form class="app-tile" onsubmit="saveLiveStream(event)"><h3 style="margin:0;font:700 18px 'Space Grotesk',sans-serif">Live Broadcast Control</h3><label>Stream Title</label><input name="title" value="${esc(live.title || '')}"><label>YouTube Live URL</label><input name="youtube_url" value="${esc(live.youtube_url || '')}"><label class="check-row"><input type="checkbox" name="active" ${live.active ? 'checked' : ''}><span>Stream Active</span></label><button class="btn primary" type="submit" style="margin-top:10px">Update Live</button></form><div class="app-tile"><strong>Content Items (${(d.content_items || []).length})</strong><div class="table-wrap"><table><thead><tr><th>Title</th><th>Format</th><th></th></tr></thead><tbody>${(d.content_items || []).map((it) => `<tr><td>${esc(it.title)}</td><td>${esc(it.format_type)}</td><td><button class="btn sm danger" onclick="delRes('content',${it.id})">✕</button></td></tr>`).join('') || '<tr><td colspan="3">None.</td></tr>'}</tbody></table></div></div></div>`;
       return;
     }
 
@@ -1954,10 +2033,9 @@ footer{border-top:1px solid var(--line);padding:32px 0 84px;color:var(--muted);f
   window.saveFeaturedVideoOnly = async (e) => {
     e.preventDefault();
     const rawVal = String(new FormData(e.target).get('teaser_video_url') || '').trim();
-    const cleaned = normalizeCleanUrl(rawVal);
-    const cleanUrl = cleaned.startsWith('local-idb://') ? '' : cleaned;
-    state.localOverrides.teaser_video_url = cleaned;
-    state.localOverrides.featured_reel_url = cleaned;
+    const cleanUrl = rawVal.startsWith('local-idb://') ? '' : rawVal;
+    state.localOverrides.teaser_video_url = rawVal;
+    state.localOverrides.featured_reel_url = rawVal;
     localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
     try {
       await api('/api/admin/settings', { method: 'POST', body: { action: 'update', data: { ...state.settings, featured_reel_url: cleanUrl, teaser_video_url: cleanUrl } } });
