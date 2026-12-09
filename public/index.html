@@ -3,61 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#04070D">
+<meta name="theme-color" content="#05070E">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AKSHAY CREATION">
-<meta name="description" content="AKSHAY CREATION — Create Connect Grow. Creator Portfolio & Hub from Kerala, India.">
-<title>AKSHAY CREATION — Portfolio & Creator Hub</title>
+<meta name="description" content="AKSHAY CREATION — Create Connect Grow. Creator Hub, App & Digital Studio from Kerala, India.">
+<title>AKSHAY CREATION — Create Connect Grow</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="">
 <link id="dynamicAppleIcon" rel="apple-touch-icon" href="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#04070D;
-  --surface:#0A111E;
-  --surface-2:#101B2E;
+  --bg:#05070E;
+  --surface:#0C1020;
+  --surface-2:#141B33;
   --text:#FFFFFF;
-  --silver:#CFD9EC;
-  --muted:#8496B4;
-  --crimson:#9E1B32;
-  --crimson-bright:#E11D48;
-  --teal:#0E7490;
-  --cyan:#38BDF8;
-  --accent:#D4FF24;
-  --accent-ink:#050802;
-  --line:rgba(255,255,255,.11);
+  --silver:#D7E1F5;
+  --muted:#8E9EC0;
+  --violet:#8B5CF6;
+  --violet-2:#A855F7;
+  --cyan:#22D3EE;
+  --lime:#D4FF24;
+  --ink:#05070E;
+  --line:rgba(255,255,255,.10);
   --line-soft:rgba(255,255,255,.18);
-  --line-accent:rgba(212,255,36,.44);
+  --line-violet:rgba(139,92,246,.48);
+  --line-lime:rgba(212,255,36,.44);
   --ok:#34D399;
   --err:#F87171;
-  --max:1160px;
-  --radius:22px;
+  --max:1200px;
+  --radius:24px;
   --scroll-p:0;
 }
 
 *{box-sizing:border-box}
 html,body{
   margin:0;padding:0;width:100%;max-width:100%;overflow-x:hidden;
-  scroll-behavior:smooth;scroll-padding-top:78px;
+  scroll-behavior:smooth;scroll-padding-top:80px;
 }
 body{
   background:
-    radial-gradient(60% 50% at 85% 15%, rgba(14,116,144,.22), transparent 65%),
-    radial-gradient(55% 45% at 15% 85%, rgba(158,27,50,.18), transparent 65%),
+    radial-gradient(62% 48% at 50% 8%, rgba(139,92,246,.22), transparent 65%),
+    radial-gradient(55% 45% at 88% 72%, rgba(34,211,238,.12), transparent 65%),
+    radial-gradient(50% 40% at 12% 85%, rgba(212,255,36,.08), transparent 65%),
     var(--bg);
   color:var(--text);
-  font:400 15px/1.65 'Plus Jakarta Sans',sans-serif;
+  font:400 15px/1.68 'Plus Jakarta Sans',sans-serif;
   -webkit-font-smoothing:antialiased;
-  padding-bottom:84px;
+  padding-bottom:86px;
 }
 
 .scroll-bar{
   position:fixed;top:0;left:0;height:3px;width:100%;z-index:260;
   transform-origin:left center;transform:scaleX(var(--scroll-p,0));
-  background:linear-gradient(90deg, var(--crimson-bright), var(--accent), var(--cyan));
+  background:linear-gradient(90deg, var(--violet), var(--cyan), var(--lime));
   pointer-events:none;
 }
 
@@ -76,16 +77,20 @@ button,input,select,textarea{font:inherit;color:var(--text)}
   display:inline-flex;align-items:center;gap:8px;
   font:700 11px/1 'Space Grotesk',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);
 }
-.eyebrow::before{content:"";width:16px;height:1.5px;background:var(--crimson-bright)}
-.serif-italic{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;color:var(--accent)}
+.eyebrow::before{content:"";width:16px;height:1.5px;background:var(--violet)}
+.serif-italic{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;color:var(--lime)}
+.grad-violet{
+  background:linear-gradient(95deg, #FFFFFF 0%, #C4B5FD 48%, var(--cyan) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
 .muted{color:var(--silver)}
 .small-note{font-size:12px;color:var(--muted)}
 .tag{
-  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
-  font-size:11px;font-weight:600;border:1px solid var(--line-soft);background:rgba(16,27,46,.85);color:var(--silver);
+  display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
+  font-size:11px;font-weight:600;border:1px solid var(--line-soft);background:rgba(20,27,51,.88);color:var(--silver);
 }
-.tag.accent{border-color:var(--line-accent);background:rgba(212,255,36,.12);color:var(--accent)}
-.tag.crimson{border-color:rgba(225,29,72,.45);background:rgba(225,29,72,.16);color:#FDA4AF}
+.tag.violet{border-color:var(--line-violet);background:rgba(139,92,246,.16);color:#DDD6FE}
+.tag.lime{border-color:var(--line-lime);background:rgba(212,255,36,.13);color:var(--lime)}
 .tag.live{border-color:rgba(52,211,153,.42);background:rgba(52,211,153,.14);color:var(--ok)}
 .live-pulse{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulseDot 1.8s infinite}
 @keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.35}}
@@ -93,151 +98,141 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .btn,.mag-icon{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   padding:10px 18px;border-radius:999px;border:1px solid var(--line-soft);
-  background:linear-gradient(180deg, rgba(20,33,58,.94), rgba(9,15,28,.98));
+  background:linear-gradient(180deg, rgba(24,32,62,.94), rgba(10,14,28,.98));
   color:var(--text);font-size:13px;font-weight:600;cursor:pointer;
-  transition:transform .2s ease,border-color .2s ease,background .2s ease;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
 }
-.btn:hover,.mag-icon:hover{border-color:var(--line-accent);background:var(--surface-2);transform:translateY(-2px)}
+.btn:hover,.mag-icon:hover{border-color:var(--line-violet);transform:translateY(-2px);box-shadow:0 10px 26px rgba(139,92,246,.22)}
 .btn:active,.mag-icon:active{transform:scale(.97)}
-.btn.primary{background:var(--accent);color:var(--accent-ink);border:0}
-.btn.crimson{background:linear-gradient(135deg, var(--crimson), var(--crimson-bright));color:#FFF;border:0}
-.btn.sm{padding:7px 13px;font-size:12px}
+.btn.primary{
+  background:linear-gradient(135deg, var(--violet), var(--violet-2));
+  color:#FFFFFF;border:0;box-shadow:0 8px 26px rgba(139,92,246,.34);
+}
+.btn.lime{
+  background:linear-gradient(135deg, var(--lime), #A3E635);
+  color:var(--ink);border:0;box-shadow:0 8px 24px rgba(212,255,36,.24);
+}
+.btn.sm{padding:7px 14px;font-size:12px}
 .btn.danger{border-color:rgba(248,113,113,.45);color:var(--err)}
 .mag-icon{width:36px;height:36px;padding:0;font-size:13px}
 
-.announcement{display:none;background:rgba(225,29,72,.16);border-bottom:1px solid rgba(225,29,72,.4);padding:8px 16px;text-align:center;font-size:12px;font-weight:600;color:#FDA4AF}
+.announcement{display:none;background:rgba(139,92,246,.18);border-bottom:1px solid var(--line-violet);padding:8px 16px;text-align:center;font-size:12px;font-weight:600;color:#DDD6FE}
 .announcement.show{display:block}
 
-/* Top Navigation */
-.nav{position:sticky;top:0;z-index:120;background:rgba(4,7,13,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.nav-in{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.brand{display:flex;align-items:center;gap:10px;font:700 15px/1 'Space Grotesk',sans-serif;letter-spacing:.1em;white-space:nowrap}
-.brand-monogram{
-  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
-  background:linear-gradient(145deg, #111D33, #070C17);border:1px solid var(--line-accent);
+/* Top Navbar */
+.nav{position:sticky;top:0;z-index:120;background:rgba(5,7,14,.86);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav-in{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font:800 15px/1 'Syne','Space Grotesk',sans-serif;letter-spacing:.07em;white-space:nowrap}
+.brand-logo{
+  width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(145deg, rgba(139,92,246,.25), rgba(34,211,238,.15));
+  border:1px solid var(--line-violet);
 }
-.nav-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.nav-pill-link{
-  padding:6px 13px;border-radius:999px;font:700 11px/1 'Space Grotesk',sans-serif;
-  letter-spacing:.12em;text-transform:uppercase;color:var(--silver);border:1px solid transparent;transition:.18s ease;
-}
-.nav-pill-link:hover,.nav-pill-link.active{
-  background:#FFFFFF;color:#04070D;border-color:#FFFFFF;
-}
+.nav-links{display:flex;align-items:center;gap:14px;font-size:12.5px;font-weight:500;color:var(--silver);flex-wrap:wrap}
+.nav-links a:hover{color:var(--cyan)}
 .nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.burger{display:none;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:17px;cursor:pointer}
+.burger{display:none;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:18px;cursor:pointer}
 .drawer{display:none;padding:14px 18px 20px;background:var(--surface);border-bottom:1px solid var(--line)}
 .drawer.open{display:grid;gap:10px}
 
-/* Reference Portfolio 2027 Hero Stage */
-.portfolio-hero{
-  padding:36px 0 46px;
-  background:
-    radial-gradient(50% 60% at 75% 45%, rgba(14,116,144,.28), transparent 70%),
-    linear-gradient(180deg, rgba(6,11,22,.96), rgba(4,7,13,1));
-  border-bottom:1px solid var(--line);
+/* Centered Hero with Fan-Out Arc Cards (Reference 1000232137.jpg) */
+.hero{padding:44px 0 54px;text-align:center}
+.hero h1{
+  font:800 clamp(34px,5.6vw,64px)/1.04 'Syne','Space Grotesk',sans-serif;
+  letter-spacing:-.03em;margin:14px auto 10px;max-width:780px;
 }
-.hero-banner-card{
-  position:relative;border-radius:26px;padding:34px 28px;overflow:hidden;
-  background:linear-gradient(125deg, #070D19 0%, #0A192F 55%, #07111F 100%);
-  border:1px solid var(--line-soft);box-shadow:0 24px 64px rgba(0,0,0,.55);
-}
-.hero-banner-grid{display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:center}
-.crimson-arch{
-  position:relative;border-radius:24px 120px 120px 24px;
-  background:linear-gradient(145deg, #B91C1C, #7F1D1D);
-  padding:14px;display:flex;align-items:center;justify-content:center;
-  min-height:220px;box-shadow:0 18px 42px rgba(158,27,50,.35);
-}
-.crimson-arch-inner{
-  width:100%;height:196px;border-radius:18px 105px 105px 18px;overflow:hidden;
-  background:#080D18;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  border:1px solid rgba(255,255,255,.16);position:relative;
-}
-.hero-display-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-.hero-mega-title{
-  font:400 clamp(44px,7.5vw,88px)/.95 'Anton',sans-serif;
-  letter-spacing:.03em;text-transform:uppercase;margin:0;color:#FFFFFF;
-}
-.hero-year-tag{
-  font:400 clamp(22px,3vw,34px)/1 'Anton',sans-serif;
-  color:var(--accent);letter-spacing:.06em;
-}
-.role-strip{
-  display:inline-flex;align-items:center;gap:8px;margin-top:12px;
-  font:700 12px/1 'Space Grotesk',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--silver);
-}
-.role-strip::before{content:"";width:9px;height:9px;background:#FFFFFF;display:inline-block}
+.hero-sub{max-width:580px;margin:0 auto;color:var(--silver);font-size:15px}
+.hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
 
-/* Game-Menu Style Entry Actions (START / OPTIONS / COLLAB) */
-.menu-stack{display:grid;gap:8px;margin-top:24px;max-width:240px}
-.menu-cmd{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:9px 14px;border-radius:10px;border:1px solid var(--line);
-  background:rgba(255,255,255,.03);font:700 12px/1 'Space Grotesk',sans-serif;
-  letter-spacing:.22em;text-transform:uppercase;color:var(--silver);cursor:pointer;transition:.2s ease;
+.fan-arc-stage{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  margin:34px auto 22px;max-width:860px;padding:10px 4px;
 }
-.menu-cmd:hover,.menu-cmd.primary-cmd{
-  border-color:var(--line-accent);background:rgba(212,255,36,.12);color:var(--accent);transform:translateX(4px);
+.fan-card{
+  flex:1;max-width:158px;aspect-ratio:3/4;border-radius:20px;overflow:hidden;
+  border:1px solid var(--line-violet);background:var(--surface-2);
+  box-shadow:0 18px 40px rgba(0,0,0,.55);
+  transition:transform .3s cubic-bezier(.16,1,.3,1),border-color .3s ease;
+  position:relative;
+}
+.fan-card img{width:100%;height:100%;object-fit:cover}
+.fan-card:nth-child(1){transform:rotate(-10deg) translateY(18px)}
+.fan-card:nth-child(2){transform:rotate(-5deg) translateY(6px)}
+.fan-card:nth-child(3){transform:scale(1.07) translateY(-6px);border-color:var(--lime);z-index:2}
+.fan-card:nth-child(4){transform:rotate(5deg) translateY(6px)}
+.fan-card:nth-child(5){transform:rotate(10deg) translateY(18px)}
+.fan-card:hover{transform:translateY(-10px) scale(1.08);border-color:var(--cyan);z-index:4}
+.fan-label{
+  position:absolute;inset:auto 0 0 0;padding:8px 6px;
+  background:linear-gradient(to top, rgba(5,7,14,.92), transparent);
+  font:700 10.5px 'Space Grotesk',sans-serif;letter-spacing:.06em;
 }
 
-/* About & Creator Skills (Reference Slide 2) */
-.sec{padding:54px 0;border-top:1px solid var(--line)}
-.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:22px}
-.sec-head h2{font:400 clamp(30px,4.5vw,48px)/1 'Anton',sans-serif;letter-spacing:.03em;text-transform:uppercase;margin:6px 0}
-.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:center}
-.creator-card-visual{
-  border-radius:22px;padding:20px;
-  background:radial-gradient(circle at 30% 20%, rgba(14,116,144,.28), transparent 65%), var(--surface);
+.hero-kpis{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;
+  max-width:740px;margin:24px auto 0;
+}
+.kpi-box{
+  padding:13px;border-radius:16px;
+  background:linear-gradient(160deg, rgba(20,27,51,.88), rgba(9,13,26,.97));
   border:1px solid var(--line-soft);
 }
-.skill-badges{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 18px}
-.skill-icon{
-  width:42px;height:42px;border-radius:11px;display:grid;place-items:center;
-  font:700 14px 'Space Grotesk',sans-serif;border:1px solid var(--line-soft);
+.kpi-box b{display:block;font:700 20px/1.1 'Space Grotesk',sans-serif;color:var(--cyan)}
+.kpi-box span{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+
+/* Wave Divider */
+.wave-divider{
+  height:36px;width:100%;
+  background:linear-gradient(180deg, transparent, rgba(139,92,246,.08), transparent);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
 }
-.skill-icon.pr{background:#1E1B4B;color:#A5B4FC;border-color:#6366F1}
-.skill-icon.ps{background:#0C2442;color:#38BDF8;border-color:#0284C7}
-.skill-icon.lr{background:#0B2942;color:#7DD3FC;border-color:#0EA5E9}
-.skill-icon.cc{background:#18181B;color:#FFFFFF;border-color:#52525B}
-.skill-icon.yt{background:#3B0D16;color:#FDA4AF;border-color:#E11D48}
 
-.meter-list{display:grid;gap:10px;margin-top:12px}
-.meter-item-head{display:flex;justify-content:space-between;font:700 12px 'Space Grotesk',sans-serif;letter-spacing:.08em}
-.meter-track{height:7px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:5px}
-.meter-fill{height:100%;border-radius:999px;background:linear-gradient(90deg, var(--cyan), var(--accent))}
+.sec{padding:56px 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:24px}
+.sec-head h2{font:800 clamp(26px,3.8vw,40px)/1.1 'Syne','Space Grotesk',sans-serif;letter-spacing:-.03em;margin:8px 0 4px}
+.sec-head p{max-width:560px;color:var(--silver);margin:0}
 
-/* Featured Video + Recap Collage (Reference Slide 3) */
 .card{
-  background:linear-gradient(165deg, rgba(13,22,40,.94), rgba(7,12,23,.98));
-  border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px;
+  background:linear-gradient(165deg, rgba(15,21,42,.94), rgba(8,11,22,.98));
+  border:1px solid var(--line-soft);border-radius:var(--radius);padding:20px;
   transition:transform .24s ease,border-color .24s ease;
 }
-.card:hover{transform:translateY(-3px);border-color:var(--line-accent)}
+.card:hover{transform:translateY(-3px);border-color:var(--line-violet)}
 .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 
+/* App Download & Publish Banner */
+.app-publish-card{
+  border-radius:26px;padding:24px;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(139,92,246,.24), transparent 55%),
+    radial-gradient(circle at 15% 85%, rgba(34,211,238,.16), transparent 55%),
+    linear-gradient(160deg, #101730, #070A15);
+  border:1px solid var(--line-violet);
+  display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center;
+}
+.app-perks-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 16px}
+.perk-chip{
+  padding:8px 11px;border-radius:12px;background:rgba(255,255,255,.04);
+  border:1px solid var(--line);font-size:12px;color:var(--silver);display:flex;align-items:center;gap:6px;
+}
+
+/* Character & Role Selector */
+.char-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.char-btn{
+  padding:8px 15px;border-radius:999px;border:1px solid var(--line-soft);
+  background:var(--surface);color:var(--silver);font-size:12.5px;font-weight:600;cursor:pointer;
+}
+.char-btn.active{background:linear-gradient(135deg, var(--violet), var(--violet-2));color:#FFF;border:0}
+
+/* Video Player Stage */
 .video-stage-box{
-  border-radius:16px;overflow:hidden;border:1px solid var(--line-accent);
-  background:#050811;aspect-ratio:16/9;position:relative;
+  border-radius:18px;overflow:hidden;border:1px solid var(--line-violet);
+  background:#05070E;aspect-ratio:16/9;position:relative;
 }
 .video-stage-box video,.video-stage-box iframe{width:100%;height:100%;object-fit:cover;border:0}
 
-.recap-collage{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px;
-}
-.recap-tile{
-  border-radius:16px;overflow:hidden;border:1px solid var(--line-soft);
-  background:var(--surface);position:relative;aspect-ratio:4/3;
-}
-.recap-tile img{width:100%;height:100%;object-fit:cover}
-.recap-caption{
-  position:absolute;inset:auto 0 0 0;padding:10px 12px;
-  background:linear-gradient(to top, rgba(4,7,13,.92), transparent);
-  font:700 12px 'Space Grotesk',sans-serif;
-}
-
-.media-thumb{border-radius:14px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line);margin-bottom:12px;position:relative}
+.media-thumb{border-radius:15px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line);margin-bottom:12px;position:relative}
 .media-thumb.ratio-16-9{aspect-ratio:16/9}
 .media-thumb.ratio-9-16{aspect-ratio:9/16;max-height:340px;margin-inline:auto}
 .media-thumb.ratio-1-1{aspect-ratio:1/1}
@@ -246,35 +241,23 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .poll-card-box{padding:15px;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;background:var(--bg)}
 .poll-top-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
 .poll-like-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:12px;font-weight:700;cursor:pointer}
-.poll-like-btn.liked{background:rgba(212,255,36,.15);border-color:var(--line-accent);color:var(--accent)}
+.poll-like-btn.liked{background:rgba(139,92,246,.2);border-color:var(--line-violet);color:#DDD6FE}
 .poll-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:10px 13px;margin-top:8px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;text-align:left}
-.poll-opt:hover{border-color:var(--line-accent);background:var(--surface-2)}
+.poll-opt:hover{border-color:var(--line-violet);background:var(--surface-2)}
 .bar-track{height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-top:6px}
-.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--cyan));border-radius:999px;transition:width .45s ease}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--violet),var(--cyan));border-radius:999px;transition:width .45s ease}
 
-.support-box{border-radius:18px;padding:18px;margin-bottom:14px;background:var(--bg);border:1px solid var(--line-accent)}
+.support-box{border-radius:18px;padding:18px;margin-bottom:14px;background:var(--bg);border:1px solid var(--line-violet)}
 .thank-you-banner{display:none;margin-top:12px;padding:12px 14px;border-radius:13px;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.4)}
 .thank-you-banner.show{display:block}
 
 .faq-item{padding:13px 15px;border-radius:15px;background:var(--bg);border:1px solid var(--line);margin-bottom:10px}
 .faq-item strong{display:block;font-size:14px;margin-bottom:4px}
 
-/* Thank You & Contact Footer Stage (Reference Slide 4) */
-.thankyou-stage{
-  border-radius:26px;padding:28px;
-  background:radial-gradient(circle at 75% 30%, rgba(14,116,144,.25), transparent 65%), linear-gradient(145deg, #091224, #050912);
-  border:1px solid var(--line-soft);
-  display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin-bottom:20px;
-}
-.thankyou-big{
-  font:400 clamp(42px,6.5vw,78px)/.95 'Anton',sans-serif;
-  text-transform:uppercase;letter-spacing:.03em;margin:0;
-}
-
-.mobile-bottom-bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:160;width:min(430px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-around;gap:4px;padding:8px 10px;border-radius:999px;background:var(--surface-2);backdrop-filter:blur(16px);border:1px solid var(--line-accent);box-shadow:0 16px 36px rgba(0,0,0,.5)}
+.mobile-bottom-bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:160;width:min(430px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-around;gap:4px;padding:8px 10px;border-radius:999px;background:var(--surface-2);backdrop-filter:blur(16px);border:1px solid var(--line-violet);box-shadow:0 16px 36px rgba(0,0,0,.5)}
 .dock-btn{border:0;background:transparent;color:var(--silver);font-size:10.5px;font-weight:600;padding:6px 9px;border-radius:999px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
-.dock-btn.active,.dock-btn:hover{color:var(--accent)}
-.dock-fab{width:42px;height:42px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);font:700 18px 'Space Grotesk',sans-serif;display:grid;place-items:center;cursor:pointer}
+.dock-btn.active,.dock-btn:hover{color:var(--cyan)}
+.dock-fab{width:42px;height:42px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--violet),var(--cyan));color:#FFF;font:700 18px 'Space Grotesk',sans-serif;display:grid;place-items:center;cursor:pointer}
 
 .portal-shell{display:none;padding:24px 0 116px;min-height:85vh}
 .portal-shell.open{display:block}
@@ -282,56 +265,50 @@ button,input,select,textarea{font:inherit;color:var(--text)}
 .app-pill-strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:18px;scrollbar-width:none}
 .app-pill-strip::-webkit-scrollbar{display:none}
 .tab-btn{flex:0 0 auto;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--silver);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
-.tab-btn.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-
-.bento-dash-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
-.bento-span-12{grid-column:span 12}
-.bento-span-6{grid-column:span 6}
-@media(max-width:900px){.bento-span-6{grid-column:span 12}}
+.tab-btn.active{background:var(--violet);color:#FFF;border-color:var(--violet)}
 
 .stack-col{display:grid;grid-template-columns:1fr;gap:16px}
 .app-tile{border-radius:20px;padding:18px;background:var(--surface);border:1px solid var(--line-soft);display:flex;flex-direction:column;gap:10px;width:100%}
-.app-tile.highlight{border-color:var(--line-accent)}
+.app-tile.highlight{border-color:var(--line-violet)}
 
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
 table{width:100%;border-collapse:collapse;font-size:12.5px}
 th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+th{color:var(--cyan);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
 
 label{display:block;font-size:12px;font-weight:600;color:var(--silver);margin:12px 0 6px}
 label:first-child{margin-top:0}
-input,select,textarea{width:100%;padding:10px 13px;border-radius:12px;border:1px solid var(--line-soft);background:rgba(4,7,13,.9);color:var(--text);outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+input,select,textarea{width:100%;padding:10px 13px;border-radius:12px;border:1px solid var(--line-soft);background:rgba(5,7,14,.9);color:var(--text);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--violet)}
 textarea{min-height:84px;resize:vertical}
 .check-row{display:flex;align-items:flex-start;gap:10px;margin-top:12px;font-size:12px;color:var(--silver)}
 .check-row input{width:auto;margin-top:3px}
 
+/* Auth Modal with Sign In + Sign Up Tabs (Reference 1000232136.jpg) */
 .modal-backdrop{position:fixed;inset:0;z-index:220;background:rgba(2,4,9,.84);backdrop-filter:blur(16px);display:none;align-items:center;justify-content:center;padding:16px}
 .modal-backdrop.open{display:flex}
 .modal-box{
-  width:min(450px,100%);max-height:88vh;overflow-y:auto;
-  background:linear-gradient(165deg, rgba(16,27,46,.98), rgba(6,10,19,.99));
-  border:1px solid var(--line-accent);border-radius:24px;padding:22px;
+  width:min(450px,100%);max-height:90vh;overflow-y:auto;
+  background:radial-gradient(circle at 50% 0%, rgba(139,92,246,.22), transparent 55%), linear-gradient(165deg, rgba(16,22,42,.98), rgba(6,9,18,.99));
+  border:1px solid var(--line-violet);border-radius:26px;padding:22px;
 }
 .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .modal-head h3{margin:0;font:700 18px/1.2 'Space Grotesk',sans-serif}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
 
-.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(14px);z-index:300;padding:10px 18px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line-accent);color:var(--text);font-size:12.5px;font-weight:500;opacity:0;pointer-events:none;transition:.2s ease}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(14px);z-index:300;padding:10px 18px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line-violet);color:var(--text);font-size:12.5px;font-weight:500;opacity:0;pointer-events:none;transition:.2s ease}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-footer{border-top:1px solid var(--line);padding:28px 0 84px;color:var(--muted);font-size:12.5px}
+footer{border-top:1px solid var(--line);padding:28px 0 86px;color:var(--muted);font-size:12.5px}
 .foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
 
-/* Mobile Lock: prevents sideways screen shifting */
 @media(max-width:900px){
-  .hero-banner-grid,.about-grid,.grid-2,.grid-3,.thankyou-stage{grid-template-columns:1fr;gap:18px}
-  .recap-collage{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .nav-pills,.nav-actions .hide-sm{display:none}
+  .app-publish-card,.grid-2,.grid-3{grid-template-columns:1fr;gap:18px}
+  .nav-links,.nav-actions .hide-sm{display:none}
   .burger{display:grid;place-items:center}
-  .hero-banner-card{padding:22px 18px}
-  .crimson-arch{min-height:170px}
-  .crimson-arch-inner{height:150px}
-  .menu-stack{max-width:100%}
+  .fan-arc-stage{gap:6px;margin:24px auto 16px}
+  .fan-card:nth-child(1),.fan-card:nth-child(5){display:none}
+  .hero-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .modal-backdrop{align-items:flex-end;padding:0}
   .modal-box{width:100%;border-radius:24px 24px 0 0;border-bottom:0;padding:20px 16px 28px}
 }
@@ -345,39 +322,42 @@ footer{border-top:1px solid var(--line);padding:28px 0 84px;color:var(--muted);f
 <header class="nav" id="mainNav">
   <div class="wrap nav-in">
     <a class="brand" href="#home" onclick="showPublicSite()">
-      <span class="brand-monogram" aria-hidden="true">
-        <!-- Creative AK Monogram Logo -->
-        <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
+      <span class="brand-logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 36 36" fill="none">
           <path d="M6 29L15 7L20 19H12.5L9.5 29H6Z" fill="#D4FF24"/>
-          <path d="M21 7H24.5V16.5L31 7H35L27.5 17.5L35 29H30.8L24.5 19.5V29H21V7Z" fill="#38BDF8"/>
-          <circle cx="16.5" cy="25.5" r="2.2" fill="#E11D48"/>
+          <path d="M21 7H24.5V16.5L31 7H35L27.5 17.5L35 29H30.8L24.5 19.5V29H21V7Z" fill="#22D3EE"/>
         </svg>
       </span>
       <span id="brandTitle">AKSHAY CREATION</span>
     </a>
 
-    <nav class="nav-pills" aria-label="Portfolio sections">
-      <a class="nav-pill-link active" href="#profile" onclick="showPublicSite()">PROFILE</a>
-      <a class="nav-pill-link" href="#projects" onclick="showPublicSite()">PROJECTS</a>
-      <a class="nav-pill-link" href="#store" onclick="showPublicSite()">STORE</a>
-      <a class="nav-pill-link" href="#help" onclick="showPublicSite()">POLLS & CARE</a>
-      <a class="nav-pill-link" href="#contact" onclick="showPublicSite()">CONTACT</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#showcase" onclick="showPublicSite()">Video Stage</a>
+      <a href="#app-download" onclick="showPublicSite()">Download App</a>
+      <a href="#content" onclick="showPublicSite()">Projects</a>
+      <a href="#store" onclick="showPublicSite()">Store</a>
+      <a href="#help" onclick="showPublicSite()">Polls & Care</a>
+      <a href="#connect" onclick="showPublicSite()">Contact</a>
     </nav>
 
     <div class="nav-actions">
-      <button class="btn sm" id="portalNavBtn" onclick="openPortalModal()">Portal</button>
-      <button class="btn sm primary hide-sm" onclick="openAuthTab('owner')">Owner</button>
+      <button class="btn sm" onclick="openAuthModal('signin')">Sign In</button>
+      <button class="btn sm primary" onclick="openAuthModal('signup')">Sign Up</button>
       <button class="burger" id="burgerBtn" aria-label="Toggle menu">☰</button>
     </div>
   </div>
 
   <div class="drawer" id="mobileDrawer">
-    <a href="#profile" onclick="closeDrawer();showPublicSite()">PROFILE & SKILLS</a>
-    <a href="#projects" onclick="closeDrawer();showPublicSite()">RECAP PROJECTS & VIDEO</a>
-    <a href="#store" onclick="closeDrawer();showPublicSite()">DIGITAL STORE</a>
-    <a href="#help" onclick="closeDrawer();showPublicSite()">POLLS & SUPPORT</a>
-    <a href="#contact" onclick="closeDrawer();showPublicSite()">THANK YOU & CONTACT</a>
-    <button class="btn sm primary" onclick="closeDrawer();openPortalModal()">Owner / Moderator Portal</button>
+    <a href="#showcase" onclick="closeDrawer();showPublicSite()">Featured Video Stage</a>
+    <a href="#app-download" onclick="closeDrawer();showPublicSite()">Download Mobile App</a>
+    <a href="#content" onclick="closeDrawer();showPublicSite()">Projects & Videos</a>
+    <a href="#store" onclick="closeDrawer();showPublicSite()">Digital Store</a>
+    <a href="#help" onclick="closeDrawer();showPublicSite()">Polls & Akshay Care</a>
+    <a href="#contact" onclick="closeDrawer();showPublicSite()">Collaborate & Contact</a>
+    <div style="display:flex;gap:8px">
+      <button class="btn sm" style="flex:1" onclick="closeDrawer();openAuthModal('signin')">Sign In</button>
+      <button class="btn sm primary" style="flex:1" onclick="closeDrawer();openAuthModal('signup')">Sign Up</button>
+    </div>
   </div>
 </header>
 
@@ -385,12 +365,12 @@ footer{border-top:1px solid var(--line);padding:28px 0 84px;color:var(--muted);f
   <div class="wrap" style="max-width:1040px">
     <div class="app-topbar">
       <div>
-        <div class="eyebrow" id="portalRoleBadge">OWNER STUDIO APP</div>
+        <div class="eyebrow" id="portalRoleBadge">CREATOR STUDIO</div>
         <h2 style="margin:4px 0 0;font:700 22px/1.1 'Space Grotesk',sans-serif" id="portalHeading">Dashboard</h2>
       </div>
       <div style="display:flex;gap:8px">
         <button class="btn sm" onclick="showPublicSite()">← Site</button>
-        <button class="btn sm danger" onclick="logoutPortal()">Exit</button>
+        <button class="btn sm danger" onclick="logoutPortal()">Sign Out</button>
       </div>
     </div>
     <div class="app-pill-strip" id="portalTabs"></div>
@@ -399,110 +379,144 @@ footer{border-top:1px solid var(--line);padding:28px 0 84px;color:var(--muted);f
 </section>
 
 <main id="publicMain">
-  <!-- Reference Slide 1: PORTFOLIO 2027 Entrance -->
-  <section class="portfolio-hero" id="home">
-    <div class="wrap">
-      <div class="hero-banner-card reveal-block in">
-        <div class="hero-banner-grid">
-          <div class="crimson-arch">
-            <div class="crimson-arch-inner">
-              <!-- Brand Monogram Emblem (Replaceable with Portrait URL in Portal) -->
-              <img id="heroPortraitImg" src="" alt="AKSHAY CREATION Emblem" style="display:none;width:100%;height:100%;object-fit:cover">
-              <div id="heroEmblemFallback" style="text-align:center;padding:14px">
-                <svg width="64" height="64" viewBox="0 0 36 36" fill="none" style="margin:0 auto 8px">
-                  <path d="M6 29L15 7L20 19H12.5L9.5 29H6Z" fill="#D4FF24"/>
-                  <path d="M21 7H24.5V16.5L31 7H35L27.5 17.5L35 29H30.8L24.5 19.5V29H21V7Z" fill="#38BDF8"/>
-                </svg>
-                <div style="font:700 11px 'Space Grotesk',sans-serif;letter-spacing:.2em;color:#FFF">AK STUDIO</div>
-                <div class="small-note" style="font-size:10.5px;margin-top:3px" id="kpiSubs">158K+ SUBS</div>
-              </div>
-            </div>
-          </div>
+  <!-- Hero with Fan-Out Arc Cards & Sign Up / App Actions -->
+  <section class="hero" id="home">
+    <div class="wrap reveal-block in">
+      <div class="eyebrow" id="heroEyebrow"><span class="live-pulse"></span> KERALA · DIGITAL CREATOR STUDIO</div>
+      <h1 id="heroHeadline">Create. Connect. <span class="grad-violet">Grow.</span></h1>
+      <p class="hero-sub" id="heroSubcopy">
+        Creative videos, tech insights, Shorts & Reels, digital creator packs, and community polls — built in Kerala for a global audience.
+      </p>
 
-          <div>
-            <div class="eyebrow" id="heroEyebrow"><span class="live-pulse"></span> KERALA · DIGITAL CREATOR HUB</div>
-            <div class="hero-display-row" style="margin-top:8px">
-              <h1 class="hero-mega-title" id="heroHeadline">AKSHAY CREATION</h1>
-              <span class="hero-year-tag">2027</span>
-            </div>
-            <div class="role-strip">CONTENT CREATOR · VIDEO EDITOR · TECH HUB</div>
-            <p class="muted" id="heroSubcopy" style="margin:12px 0 0;max-width:540px">
-              Creative videos, entertainment, technology, and community drops built in Kerala for a global audience.
-            </p>
+      <div class="hero-cta">
+        <button class="btn primary" type="button" onclick="openAuthModal('signup')">Create Account / Sign Up →</button>
+        <a class="btn lime" href="#app-download">⬇ Download App</a>
+        <a class="btn" id="heroYtBtn" href="https://youtube.com/@akshaycreationshorts" target="_blank" rel="noopener">YouTube ↗</a>
+        <a class="btn" id="heroIgBtn" href="https://www.instagram.com/akshaycreation_offl" target="_blank" rel="noopener">Instagram ↗</a>
+      </div>
 
-            <!-- Game-Style Menu Stack from Reference -->
-            <div class="menu-stack">
-              <a class="menu-cmd primary-cmd" href="#profile"><span>START</span><span>→</span></a>
-              <button class="menu-cmd" type="button" onclick="openPortalModal()"><span>OPTIONS / PORTAL</span><span>⚙</span></button>
-              <a class="menu-cmd" href="#contact"><span>COLLAB & CONTACT</span><span>↗</span></a>
-            </div>
-          </div>
+      <!-- 5-Card Fan-Out Arc (Reference 1000232137.jpg) -->
+      <div class="fan-arc-stage" aria-label="Creator highlights arc">
+        <div class="fan-card">
+          <img src="${makeArtDataUrl('SHORTS LAB','Vertical Cuts')}" alt="Shorts Lab">
+          <div class="fan-label">SHORTS LAB</div>
         </div>
+        <div class="fan-card">
+          <img src="${makeArtDataUrl('TECH DROPS','Gear & Apps')}" alt="Tech Drops">
+          <div class="fan-label">TECH DROPS</div>
+        </div>
+        <div class="fan-card">
+          <img src="${makeArtDataUrl('AKSHAY CREATION','158K+ Hub')}" alt="AKSHAY CREATION">
+          <div class="fan-label" style="color:var(--lime)">158K+ HUB</div>
+        </div>
+        <div class="fan-card">
+          <img src="${makeArtDataUrl('REELS STUDIO','@akshaycreation_offl')}" alt="Reels Studio">
+          <div class="fan-label">REELS STUDIO</div>
+        </div>
+        <div class="fan-card">
+          <img src="${makeArtDataUrl('DIGITAL STORE','Creator Packs')}" alt="Digital Store">
+          <div class="fan-label">DIGITAL STORE</div>
+        </div>
+      </div>
+
+      <div class="hero-kpis">
+        <div class="kpi-box"><b id="kpiSubs">158K+</b><span>YouTube Subs</span></div>
+        <div class="kpi-box"><b>200K</b><span>Next Milestone</span></div>
+        <div class="kpi-box"><b id="kpiTotalLikes">1.2K+</b><span>Poll Likes</span></div>
+        <div class="kpi-box"><b id="kpiLiveStatus">ONLINE</b><span>App & Studio</span></div>
       </div>
     </div>
   </section>
 
-  <!-- Reference Slide 2: ABOUT ME + SOFTWARE SKILLS + METERS -->
-  <section class="sec reveal-block" id="profile">
-    <div class="wrap">
-      <div class="about-grid">
-        <div class="creator-card-visual">
-          <span class="tag accent">HELLO, I AM AKSHAY</span>
-          <h3 style="font:400 32px/1.05 'Anton',sans-serif;letter-spacing:.03em;margin:10px 0 6px">AKSHAY CREATION</h3>
-          <p class="small-note muted" style="margin:0 0 14px">
-            Building creative edits, tech insights, Shorts & Reels from Kerala. Currently at <strong style="color:var(--accent)" id="cardGoalLabel">158K+</strong> subscribers on the road to 200K.
-          </p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <a class="btn sm primary" id="heroYtBtn" href="https://youtube.com/@akshaycreationshorts" target="_blank" rel="noopener">YouTube ↗</a>
-            <a class="btn sm" id="heroIgBtn" href="https://www.instagram.com/akshaycreation_offl" target="_blank" rel="noopener">Instagram ↗</a>
-            <button class="btn sm" type="button" onclick="copyMediaKit()">Media Kit</button>
-          </div>
-        </div>
+  <div class="wave-divider" aria-hidden="true"></div>
 
-        <div class="card">
-          <div class="eyebrow">ABOUT ME & CREATOR STACK</div>
-          <h2 style="font:400 34px/1 'Anton',sans-serif;letter-spacing:.03em;margin:8px 0">ABOUT <span class="serif-italic" style="text-transform:none">Akshay Creation</span></h2>
+  <!-- App Publish & Download Section -->
+  <section class="sec reveal-block" id="app-download">
+    <div class="wrap">
+      <div class="app-publish-card">
+        <div>
+          <span class="tag violet">OFFICIAL MOBILE & WEB APP</span>
+          <h2 style="font:800 clamp(26px,3.8vw,38px)/1.1 'Syne','Space Grotesk',sans-serif;margin:10px 0 8px">
+            Download <span class="grad-violet">AKSHAY CREATION</span> App
+          </h2>
           <p class="muted" style="font-size:13.5px;margin:0">
-            Focused on high-retention editing, tech reviews, lifestyle storytelling, and interactive creator tools.
+            Install the official AKSHAY CREATION app directly on Android, iPhone, or Desktop for instant access to videos, polls, creator store drops, and notifications.
           </p>
-
-          <div style="margin-top:14px">
-            <strong style="font:700 12px 'Space Grotesk',sans-serif;letter-spacing:.14em;color:var(--cyan)">CREATOR & EDITING SKILLS</strong>
-            <div class="skill-badges">
-              <span class="skill-icon pr" title="Premiere & Video Editing">Pr</span>
-              <span class="skill-icon ps" title="Thumbnail & Visual Design">Ps</span>
-              <span class="skill-icon lr" title="Color Grading">Lr</span>
-              <span class="skill-icon cc" title="Short-Form & Reels Cut">✂</span>
-              <span class="skill-icon yt" title="YouTube Growth">▶</span>
-            </div>
+          <div class="app-perks-grid">
+            <div class="perk-chip">✓ Instant Home-Screen Launch</div>
+            <div class="perk-chip">✓ Offline Cache Ready</div>
+            <div class="perk-chip">✓ Direct Poll & Store Alerts</div>
+            <div class="perk-chip">✓ Zero Ads · Lightweight</div>
           </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" type="button" onclick="triggerInstallApp()">⬇ Install App on Phone</button>
+            <button class="btn" type="button" onclick="downloadOfflineWebApp()">⬇ Download App Package (.html)</button>
+          </div>
+        </div>
 
-          <div class="meter-list">
-            <div>
-              <div class="meter-item-head"><span>200K SUBSCRIBER MILESTONE (158K+)</span><span style="color:var(--accent)">79%</span></div>
-              <div class="meter-track"><div class="meter-fill" style="width:79%"></div></div>
-            </div>
-            <div>
-              <div class="meter-item-head"><span>VIDEO EDITING & VISUAL DESIGN</span><span style="color:var(--cyan)">95%</span></div>
-              <div class="meter-track"><div class="meter-fill" style="width:95%"></div></div>
-            </div>
-            <div>
-              <div class="meter-item-head"><span>COMMUNITY ENGAGEMENT</span><span style="color:var(--accent)" id="kpiTotalLikes">92%</span></div>
-              <div class="meter-track"><div class="meter-fill" style="width:92%"></div></div>
-            </div>
+        <div class="card" style="margin:0;text-align:center">
+          <span class="tag lime">v2.7 · PUBLISHED RELEASE</span>
+          <h3 style="margin:10px 0 4px;font:700 20px 'Space Grotesk',sans-serif">AKSHAY CREATION Studio</h3>
+          <p class="small-note muted" style="margin:0 0 14px">Works on Android Chrome, iOS Safari & Desktop Browsers.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <button class="btn sm primary" type="button" onclick="triggerInstallApp()">Android / iOS Install</button>
+            <button class="btn sm" type="button" onclick="openAuthModal('signup')">Member Sign Up</button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Reference Slide 3: FEATURED VIDEO + RECAP PROJECT COLLAGE -->
-  <section class="sec reveal-block" id="projects">
+  <!-- Featured Video & Character Roles -->
+  <section class="sec reveal-block" id="showcase">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="eyebrow">RECAP PROJECT · FEATURED STAGE</div>
-          <h2>RECAP PROJECT <span style="color:var(--accent)">2027</span></h2>
+          <div class="eyebrow">THE STORY & FEATURED VIDEO</div>
+          <h2>Featured Stage & <span class="serif-italic">Creator Roles</span></h2>
+        </div>
+        <div class="char-tabs" id="charTabs">
+          <button class="char-btn active" type="button" onclick="selectRole('editor',this)">✦ Visual Editor</button>
+          <button class="char-btn" type="button" onclick="selectRole('tech',this)">⚡ Tech Explorer</button>
+          <button class="char-btn" type="button" onclick="selectRole('story',this)">◈ Storyteller</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="grid-2" style="align-items:center">
+          <div>
+            <div class="video-stage-box" id="featuredVideoBox"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;flex-wrap:wrap">
+              <span class="tag violet">IN-APP PLAYER</span>
+              <div style="display:flex;gap:8px">
+                <button class="btn sm" type="button" onclick="toggleFeaturedPlay()">Play / Pause</button>
+                <button class="btn sm" type="button" onclick="toggleFeaturedMute()">Mute / Unmute</button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <span class="tag lime" id="roleBadge">VISUAL EDITOR · KERALA</span>
+            <h3 style="font:700 24px/1.2 'Space Grotesk',sans-serif;margin:10px 0 8px" id="chapterHeadline">A new journey begins — 2027 is loading.</h3>
+            <p class="muted" style="font-size:14px;margin:0 0 16px" id="chapterQuote">
+              We’re building step by step — turning quiet consistency, sharp edits, and creative ideas into lasting momentum.
+            </p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn sm primary" type="button" onclick="copyMediaKit()">Copy Media Kit</button>
+              <a class="btn sm" href="#connect">Book Collaboration</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects & Content Showcase -->
+  <section class="sec reveal-block" id="content">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">OUR LATEST WORKS</div>
+          <h2>Videos, Shorts & <span class="grad-violet">Projects</span></h2>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap" id="contentFilters">
           <button class="btn sm primary" onclick="filterContent('all',this)">All</button>
@@ -512,52 +526,22 @@ footer{border-top:1px solid var(--line);padding:28px 0 84px;color:var(--muted);f
           <button class="btn sm" onclick="filterContent('tech',this)">Tech</button>
         </div>
       </div>
-
-      <!-- Featured Video Stage -->
-      <div class="card" style="margin-bottom:20px">
-        <div class="grid-2" style="align-items:center">
-          <div>
-            <div class="video-stage-box" id="featuredVideoBox"></div>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;flex-wrap:wrap">
-              <span class="tag accent">FEATURED SHOWCASE</span>
-              <div style="display:flex;gap:8px">
-                <button class="btn sm" type="button" onclick="toggleFeaturedPlay()">Play / Pause</button>
-                <button class="btn sm" type="button" onclick="toggleFeaturedMute()">Mute / Unmute</button>
-              </div>
-            </div>
-          </div>
-          <div>
-            <span class="tag crimson">2027 CHAPTER · SIGNAL</span>
-            <h3 style="font:700 22px/1.2 'Space Grotesk',sans-serif;margin:10px 0 8px" id="chapterHeadline">A new journey begins — 2027 is loading.</h3>
-            <p class="muted" style="font-size:13.5px;margin:0 0 14px" id="chapterQuote">
-              Building step by step with quiet consistency, sharper edits, and real community energy.
-            </p>
-            <div class="recap-collage">
-              <div class="recap-tile"><img src="${makeArtDataUrl('YOUTUBE HUB','158K+ Milestone')}" alt="YouTube"><div class="recap-caption">YouTube Lab</div></div>
-              <div class="recap-tile"><img src="${makeArtDataUrl('REELS & SHORTS','@akshaycreation_offl')}" alt="Reels"><div class="recap-caption">Reels Studio</div></div>
-              <div class="recap-tile"><img src="${makeArtDataUrl('TECH & EDITS','Kerala Creator')}" alt="Tech"><div class="recap-caption">Tech & Edits</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Dynamic Content Grid -->
       <div class="grid-3" id="contentGrid"></div>
     </div>
   </section>
 
-  <!-- Live Stream & Creator Community -->
+  <!-- Live Broadcast & Creator Community -->
   <section class="sec reveal-block" id="community">
     <div class="wrap">
       <div class="card" id="liveBox" style="margin-bottom:20px">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
           <div>
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-              <span class="eyebrow">LIVE BROADCAST STAGE</span>
+              <span class="eyebrow">LIVE BROADCAST</span>
               <span class="tag" id="liveBadge">OFFLINE</span>
             </div>
-            <h3 style="margin:8px 0 4px;font:700 20px/1.2 'Space Grotesk',sans-serif" id="liveTitle">No live stream active right now</h3>
-            <p class="muted small-note" style="margin:0" id="liveDesc">When a stream goes live, the player appears right here.</p>
+            <h3 style="margin:8px 0 4px;font:700 20px 'Space Grotesk',sans-serif" id="liveTitle">No live stream active right now</h3>
+            <p class="muted small-note" style="margin:0" id="liveDesc">When a live session starts, watch directly here.</p>
           </div>
           <a class="btn primary" id="liveWatchBtn" href="https://youtube.com/@akshaycreationshorts" target="_blank" rel="noopener">YouTube Channel ↗</a>
         </div>
@@ -566,8 +550,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 84px;color:var(--muted);f
 
       <div class="sec-head">
         <div>
-          <div class="eyebrow">CREATOR COMMUNITY</div>
-          <h2>FEATURED CREATORS</h2>
+          <div class="eyebrow">CREATORS OF THE WEEK</div>
+          <h2>Creator <span class="grad-violet">Community</span></h2>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <input id="creatorSearch" placeholder="Search creator..." oninput="renderCreators()" style="width:200px">
@@ -578,13 +562,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 84px;color:var(--muted);f
     </div>
   </section>
 
-  <!-- Digital Store -->
+  <!-- Co-Creator Digital Store -->
   <section class="sec reveal-block" id="store">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="eyebrow">DIGITAL STORE</div>
-          <h2>CREATOR PACKS & RESOURCES</h2>
+          <div class="eyebrow">CO-CREATOR DIGITAL STORE</div>
+          <h2>Creator Packs & <span class="grad-violet">Presets</span></h2>
         </div>
         <button class="btn" onclick="openOrderLookupModal()">Check Order / Download</button>
       </div>
@@ -592,26 +576,26 @@ footer{border-top:1px solid var(--line);padding:28px 0 84px;color:var(--muted);f
     </div>
   </section>
 
-  <!-- Polls & Support -->
+  <!-- Audience Polls & Akshay Care / Donation Portal -->
   <section class="sec reveal-block" id="help">
     <div class="wrap">
       <div class="grid-2">
         <div class="card">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-            <div class="eyebrow">COMMUNITY POLLS</div>
-            <span class="tag accent" id="pollsTotalLikesBadge">♥ 0 LIKES</span>
+            <div class="eyebrow">AUDIENCE POLLS</div>
+            <span class="tag violet" id="pollsTotalLikesBadge">♥ 0 LIKES</span>
           </div>
-          <h3 style="margin:10px 0 14px;font:700 20px 'Space Grotesk',sans-serif">Active Polls</h3>
+          <h3 style="margin:10px 0 14px;font:700 20px 'Space Grotesk',sans-serif">Vote & Like</h3>
           <div id="pollsList"></div>
         </div>
 
         <div class="card">
-          <div class="eyebrow">AKSHAY CARE & SUPPORT</div>
-          <h3 style="margin:10px 0 14px;font:700 20px 'Space Grotesk',sans-serif">Support AKSHAY CREATION</h3>
+          <div class="eyebrow">AKSHAY CARE & DONATION PORTAL</div>
+          <h3 style="margin:10px 0 14px;font:700 20px 'Space Grotesk',sans-serif">Support & Community Care</h3>
 
           <div class="support-box">
-            <span class="tag accent">DIRECT UPI SUPPORT</span>
-            <h4 style="margin:10px 0 6px;font:700 17px 'Space Grotesk',sans-serif">Back New Edits, Tech Drops & 200K Specials</h4>
+            <span class="tag lime">DIRECT UPI SUPPORT</span>
+            <h4 style="margin:10px 0 6px;font:700 17px 'Space Grotesk',sans-serif">Back New Edits, Tech Drops & Community Care</h4>
             <p class="muted small-note" style="margin:0 0 14px">Tap below to launch your UPI app with the payment note auto-applied.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button class="btn primary" type="button" onclick="launchSupportUpi()">Support via UPI ↗</button>
@@ -629,27 +613,29 @@ footer{border-top:1px solid var(--line);padding:28px 0 84px;color:var(--muted);f
     </div>
   </section>
 
-  <!-- Reference Slide 4: THANK YOU 2027 + CONTACT ME -->
-  <section class="sec reveal-block" id="contact">
+  <!-- Collaborations & Contact -->
+  <section class="sec reveal-block" id="connect">
     <div class="wrap">
-      <div class="thankyou-stage">
-        <div>
-          <span class="tag crimson">CONTACT ME · KERALA, INDIA</span>
-          <h2 class="thankyou-big" style="margin:12px 0 8px">THANK YOU <span style="color:var(--accent)">2027</span></h2>
-          <p class="muted" style="font-size:13.5px;margin:0 0 14px">
-            Reach out for brand collaborations, video editing, or community projects.
-          </p>
-          <div style="display:grid;gap:8px;font-size:13px">
-            <div><strong>Instagram:</strong> <a id="bizIgLink" href="https://www.instagram.com/akshaycreation_offl" target="_blank" rel="noopener" style="color:var(--accent)">@akshaycreation_offl</a></div>
-            <div><strong>YouTube:</strong> <a href="https://youtube.com/@akshaycreationshorts" target="_blank" rel="noopener" style="color:var(--accent)">@akshaycreationshorts</a></div>
-            <div><strong>Linktree:</strong> <a id="bizLtLink" href="https://linktr.ee/collab.akshaycreation" target="_blank" rel="noopener" style="color:var(--accent)">linktr.ee/collab.akshaycreation</a></div>
-            <div><strong>Email:</strong> <a id="bizEmailLink" href="mailto:collab.akshaycreation@gmail.com" style="color:var(--accent)">collab.akshaycreation@gmail.com</a></div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="eyebrow">COLLABORATE & CONNECT</div>
+          <h3 style="margin:10px 0 8px;font:700 24px 'Syne','Space Grotesk',sans-serif">Work with <span class="grad-violet">AKSHAY CREATION</span></h3>
+          <p class="muted" style="font-size:13.5px">Reach out for brand promotions, video editing, or web & digital collaborations.</p>
+          <div style="display:grid;gap:8px;margin-top:14px;font-size:13px">
+            <div><strong>Email:</strong> <a id="bizEmailLink" href="mailto:collab.akshaycreation@gmail.com" style="color:var(--cyan)">collab.akshaycreation@gmail.com</a></div>
+            <div><strong>Instagram:</strong> <a id="bizIgLink" href="https://www.instagram.com/akshaycreation_offl" target="_blank" rel="noopener" style="color:var(--cyan)">@akshaycreation_offl</a></div>
+            <div><strong>YouTube:</strong> <a href="https://youtube.com/@akshaycreationshorts" target="_blank" rel="noopener" style="color:var(--cyan)">@akshaycreationshorts</a></div>
+            <div><strong>Linktree:</strong> <a id="bizLtLink" href="https://linktr.ee/collab.akshaycreation" target="_blank" rel="noopener" style="color:var(--cyan)">linktr.ee/collab.akshaycreation</a></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+            <button class="btn sm primary" type="button" onclick="copyMediaKit()">Copy Media Kit</button>
+            <button class="btn sm" type="button" onclick="openAuthModal('signup')">Create Account</button>
           </div>
         </div>
 
-        <form class="card" id="bookingForm" onsubmit="submitBooking(event)" style="margin:0">
-          <div class="eyebrow">DIRECT COLLABORATION BRIEF</div>
-          <label for="bkType">Enquiry Type</label>
+        <form class="card" id="bookingForm" onsubmit="submitBooking(event)">
+          <div class="eyebrow">DIRECT ENQUIRY</div>
+          <label for="bkType">Service / Collab Type</label>
           <select id="bkType" name="service_type">
             <option value="Brand Collaboration">Brand Collaboration</option>
             <option value="Video Editing / Creative">Video Editing & Creative</option>
@@ -659,28 +645,16 @@ footer{border-top:1px solid var(--line);padding:28px 0 84px;color:var(--muted);f
           <input id="bkName" name="client_name" required placeholder="Full name or brand">
           <label for="bkEmail">Email Address</label>
           <input id="bkEmail" name="client_email" type="email" required placeholder="you@example.com">
-          <label for="bkDetails">Project Details</label>
-          <textarea id="bkDetails" name="details" required placeholder="Share your idea or timeline..."></textarea>
+          <label for="bkDetails">Details</label>
+          <textarea id="bkDetails" name="details" required placeholder="Share timeline or project brief..."></textarea>
           <button class="btn primary" type="submit" style="margin-top:12px;width:100%">Send & Open Email App</button>
         </form>
-      </div>
-
-      <div class="card">
-        <div class="eyebrow">PRIVATE WHATSAPP ACCESS REQUEST</div>
-        <p class="small-note muted" style="margin:8px 0 10px">Submit a request below — once approved in the Owner Portal, the WhatsApp contact unlocks for your email.</p>
-        <form id="waRequestForm" onsubmit="submitWaRequest(event)" style="display:grid;gap:10px">
-          <input name="requester_name" required placeholder="Your name">
-          <input name="requester_email" type="email" required placeholder="Your email address">
-          <input name="reason" required placeholder="Reason for WhatsApp contact">
-          <button class="btn sm primary" type="submit">Request WhatsApp Access</button>
-        </form>
-        <div id="waRequestStatusBox" style="margin-top:10px"></div>
       </div>
     </div>
   </section>
 </main>
 
-<nav class="mobile-bottom-bar" id="bottomDockBar" aria-label="Quick Thumb Navigation"></nav>
+<nav class="mobile-bottom-bar" id="bottomDockBar" aria-label="Quick Navigation"></nav>
 
 <footer>
   <div class="wrap foot-in">
@@ -689,10 +663,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 84px;color:var(--muted);f
       <div class="small-note" style="margin-top:4px">Kerala, India · All rights reserved.</div>
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-      <button class="btn sm primary" type="button" onclick="triggerInstallApp()">⬇ Add to Home Screen</button>
-      <a href="#projects" onclick="showPublicSite()">Projects</a>
-      <a href="#store" onclick="showPublicSite()">Store</a>
-      <button class="btn sm" onclick="openPortalModal()">Portal Login</button>
+      <button class="btn sm primary" type="button" onclick="triggerInstallApp()">⬇ Download App</button>
+      <button class="btn sm" type="button" onclick="openAuthModal('signup')">Sign Up</button>
+      <button class="btn sm" type="button" onclick="openAuthModal('signin')">Sign In</button>
     </div>
   </div>
 </footer>
@@ -713,16 +686,40 @@ footer{border-top:1px solid var(--line);padding:28px 0 84px;color:var(--muted);f
 (() => {
   'use strict';
 
-  const OWNER_WHATSAPP = '9495902937';
+  const rolePresets = {
+    editor: {
+      badge: 'VISUAL EDITOR · KERALA',
+      headline: 'Sharp edits, smooth pacing & clean storytelling.',
+      quote: 'Turning raw footage into high-retention videos, Shorts, and Reels.'
+    },
+    tech: {
+      badge: 'TECH EXPLORER · KERALA',
+      headline: 'Modern creator tools, setups & digital workflows.',
+      quote: 'Testing gadgets, apps, and smart workflows built for everyday creators.'
+    },
+    story: {
+      badge: 'STORYTELLER · KERALA',
+      headline: 'A new journey begins — 2027 is loading.',
+      quote: 'We’re building step by step — turning quiet consistency into real momentum.'
+    }
+  };
+
+  window.selectRole = (key, btn) => {
+    document.querySelectorAll('#charTabs .char-btn').forEach((b) => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    const r = rolePresets[key] || rolePresets.story;
+    $('#roleBadge').textContent = r.badge;
+    $('#chapterHeadline').textContent = r.headline;
+    $('#chapterQuote').textContent = r.quote;
+  };
 
   function buildBrandAppIconSvg() {
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-        <rect width="512" height="512" rx="116" fill="#04070D"/>
-        <rect x="18" y="18" width="476" height="476" rx="102" fill="none" stroke="#D4FF24" stroke-opacity="0.45" stroke-width="6"/>
+        <rect width="512" height="512" rx="116" fill="#05070E"/>
+        <rect x="18" y="18" width="476" height="476" rx="102" fill="none" stroke="#8B5CF6" stroke-opacity="0.55" stroke-width="6"/>
         <path d="M110 380 L215 120 L270 255 H185 L150 380 Z" fill="#D4FF24"/>
-        <path d="M285 120 H328 V230 L402 120 H448 L364 242 L448 380 H398 L328 265 V380 H285 Z" fill="#38BDF8"/>
-        <circle cx="235" cy="340" r="24" fill="#E11D48"/>
+        <path d="M285 120 H328 V230 L402 120 H448 L364 242 L448 380 H398 L328 265 V380 H285 Z" fill="#22D3EE"/>
       </svg>`
     );
   }
@@ -740,7 +737,27 @@ footer{border-top:1px solid var(--line);padding:28px 0 84px;color:var(--muted);f
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; });
   window.triggerInstallApp = async () => {
     if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt = null; return; }
-    openModal('Install AKSHAY CREATION App', `<p class="muted" style="margin-top:0">Add <strong>AKSHAY CREATION</strong> to your home screen:</p><div class="faq-item"><strong>Android (Chrome)</strong><p class="small-note muted" style="margin:4px 0 0">Tap <strong>⋮</strong> → <strong>"Add to Home screen"</strong>.</p></div><div class="faq-item"><strong>iPhone / iPad (Safari)</strong><p class="small-note muted" style="margin:4px 0 0">Tap <strong>Share</strong> → <strong>"Add to Home Screen"</strong>.</p></div>`);
+    openModal('Download & Install AKSHAY CREATION App', `
+      <p class="muted" style="margin-top:0">Install <strong>AKSHAY CREATION</strong> on your device for instant app access:</p>
+      <div class="faq-item"><strong>Android (Google Chrome)</strong><p class="small-note muted" style="margin:4px 0 0">Tap <strong>⋮ (Menu)</strong> → <strong>"Add to Home screen"</strong> or <strong>"Install app"</strong>.</p></div>
+      <div class="faq-item"><strong>iPhone / iPad (Safari)</strong><p class="small-note muted" style="margin:4px 0 0">Tap <strong>Share (↑)</strong> → <strong>"Add to Home Screen"</strong>.</p></div>
+      <button class="btn primary" type="button" style="width:100%;margin-top:8px" onclick="downloadOfflineWebApp()">⬇ Download Standalone App File</button>`);
+  };
+
+  window.downloadOfflineWebApp = () => {
+    try {
+      const htmlContent = '<!doctype html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'AKSHAY-CREATION-App.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      toast('Downloading AKSHAY-CREATION-App.html...');
+    } catch {
+      toast('Use browser Add to Home Screen to install.', 'err');
+    }
   };
 
   let scrollTick = false;
@@ -761,7 +778,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 84px;color:var(--muted);f
   document.querySelectorAll('.reveal-block').forEach((el) => revealObs.observe(el));
 
   function makeArtDataUrl(title, sub) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#101B2E"/><stop offset="60%" stop-color="#04070D"/><stop offset="100%" stop-color="#220B16"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/><circle cx="650" cy="110" r="150" fill="#D4FF24" fill-opacity="0.14"/><rect x="28" y="28" width="744" height="444" rx="24" fill="none" stroke="#D4FF24" stroke-opacity="0.3" stroke-width="2"/><text x="64" y="96" fill="#D4FF24" font-family="sans-serif" font-size="18" font-weight="700" letter-spacing="5">AKSHAY CREATION</text><text x="64" y="370" fill="#ffffff" font-family="sans-serif" font-size="42" font-weight="700">${title}</text><text x="64" y="416" fill="#CFD9EC" font-family="sans-serif" font-size="21">${sub}</text></svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#141B33"/><stop offset="55%" stop-color="#05070E"/><stop offset="100%" stop-color="#1E1035"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/><circle cx="650" cy="110" r="150" fill="#8B5CF6" fill-opacity="0.22"/><circle cx="170" cy="400" r="140" fill="#22D3EE" fill-opacity="0.16"/><rect x="28" y="28" width="744" height="444" rx="24" fill="none" stroke="#8B5CF6" stroke-opacity="0.35" stroke-width="2"/><text x="64" y="96" fill="#22D3EE" font-family="sans-serif" font-size="18" font-weight="700" letter-spacing="5">AKSHAY CREATION</text><text x="64" y="370" fill="#ffffff" font-family="sans-serif" font-size="42" font-weight="700">${title}</text><text x="64" y="416" fill="#D7E1F5" font-family="sans-serif" font-size="21">${sub}</text></svg>`;
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
 
@@ -769,12 +786,12 @@ footer{border-top:1px solid var(--line);padding:28px 0 84px;color:var(--muted);f
     settings: {}, creators: [], content: [], products: [], charities: [], polls: [],
     live: null, contentFilter: 'all',
     staffToken: sessionStorage.getItem('akc_staff_token') || '',
+    memberUser: JSON.parse(localStorage.getItem('akc_member_user') || 'null'),
     adminDash: null,
     activeTab: sessionStorage.getItem('akc_portal_tab') || 'overview',
     inPortal: false,
     pollLikesMap: JSON.parse(localStorage.getItem('akc_poll_likes') || '{}'),
     localOverrides: JSON.parse(localStorage.getItem('akc_local_overrides') || '{}'),
-    waRequests: JSON.parse(localStorage.getItem('akc_wa_requests') || '[]'),
   };
 
   const $ = (s) => document.querySelector(s);
@@ -782,10 +799,83 @@ footer{border-top:1px solid var(--line);padding:28px 0 84px;color:var(--muted);f
 
   function toast(msg, type = 'info') {
     const el = $('#toast'); el.textContent = msg;
-    el.style.borderColor = type === 'err' ? 'var(--err)' : 'var(--line-accent)';
+    el.style.borderColor = type === 'err' ? 'var(--err)' : 'var(--line-violet)';
     el.classList.add('show'); clearTimeout(toast._t);
     toast._t = setTimeout(() => el.classList.remove('show'), 3200);
   }
+
+  /* Sign In + Sign Up Modal (Reference 1000232136.jpg) */
+  window.openAuthModal = (mode = 'signin') => {
+    if (state.staffToken) return enterStaffPortal(false);
+    const isSignUp = mode === 'signup';
+    openModal(isSignUp ? 'Create Account · AKSHAY CREATION' : 'Sign In · AKSHAY CREATION', `
+      <div class="auth-tabs">
+        <button class="btn sm ${!isSignUp ? 'primary' : ''}" type="button" onclick="openAuthModal('signin')">Sign In</button>
+        <button class="btn sm ${isSignUp ? 'primary' : ''}" type="button" onclick="openAuthModal('signup')">Sign Up</button>
+      </div>
+      ${isSignUp ? `
+        <form onsubmit="handleMemberSignUp(event)">
+          <label>Full Name / Creator Name *</label>
+          <input name="full_name" required placeholder="Your name">
+          <label>Email Address *</label>
+          <input name="email" type="email" required placeholder="you@example.com">
+          <label>Username *</label>
+          <input name="username" required placeholder="Choose a username">
+          <label>Password (8+ characters) *</label>
+          <input name="password" type="password" minlength="8" required placeholder="Create password">
+          <button class="btn primary" type="submit" style="margin-top:16px;width:100%">Create Account & Join Hub →</button>
+        </form>
+        <p class="small-note" style="text-align:center;margin:12px 0 0">Already have an account? <a href="#" onclick="event.preventDefault();openAuthModal('signin')" style="color:var(--cyan)">Sign In</a></p>
+      ` : `
+        <form onsubmit="doStaffLogin(event)">
+          <label>Username or Email *</label>
+          <input name="username" required autocomplete="off" placeholder="Enter username">
+          <label>Password *</label>
+          <input name="password" type="password" required autocomplete="new-password" placeholder="Enter password">
+          <button class="btn primary" type="submit" style="margin-top:16px;width:100%">Sign In with Password →</button>
+        </form>
+        <p class="small-note" style="text-align:center;margin:12px 0 0">Don't have an account? <a href="#" onclick="event.preventDefault();openAuthModal('signup')" style="color:var(--cyan)">Sign Up</a></p>
+      `}`);
+  };
+
+  window.handleMemberSignUp = async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target));
+    state.memberUser = { name: data.full_name, email: data.email, username: data.username, created_at: new Date().toISOString() };
+    localStorage.setItem('akc_member_user', JSON.stringify(state.memberUser));
+    try {
+      await api('/api/creators/apply', {
+        method: 'POST',
+        body: { name: data.full_name, platform: 'AKSHAY CREATION App', handle: '@' + data.username, profile_url: '', avatar_url: '', bio: `Registered member (${data.email})` },
+        auth: false
+      });
+    } catch {}
+    closeModal();
+    toast(`Welcome ${data.full_name}! Account created.`);
+  };
+
+  window.doStaffLogin = async (e) => {
+    e.preventDefault();
+    const formObj = Object.fromEntries(new FormData(e.target));
+    try {
+      const r = await api('/api/auth/login', { method: 'POST', body: formObj, auth: false });
+      state.staffToken = r.token; sessionStorage.setItem('akc_staff_token', r.token);
+      closeModal(); await enterStaffPortal(false);
+    } catch (err) {
+      if (state.memberUser && (formObj.username === state.memberUser.username || formObj.username === state.memberUser.email)) {
+        closeModal();
+        toast(`Signed in as ${state.memberUser.name}!`);
+      } else {
+        toast(err.message, 'err');
+      }
+    }
+  };
+
+  window.logoutPortal = () => {
+    state.staffToken = ''; state.adminDash = null;
+    sessionStorage.removeItem('akc_staff_token'); sessionStorage.removeItem('akc_in_portal');
+    showPublicSite(); toast('Signed out.');
+  };
 
   window.launchSupportUpi = () => {
     const upiUrl = `upi://pay?pa=${encodeURIComponent('akshaycreation7@naviaxis')}&pn=${encodeURIComponent('AKSHAY CREATION')}&cu=INR&tn=${encodeURIComponent('AKSHAY CREATION - Support')}`;
@@ -794,39 +884,22 @@ footer{border-top:1px solid var(--line);padding:28px 0 84px;color:var(--muted);f
     setTimeout(() => $('#supportThankYouBanner')?.classList.add('show'), 1400);
   };
 
-  window.submitWaRequest = (e) => {
-    e.preventDefault();
-    const fd = new FormData(e.target);
-    const reqObj = {
-      id: Date.now(),
-      name: String(fd.get('requester_name') || '').trim(),
-      email: String(fd.get('requester_email') || '').trim(),
-      reason: String(fd.get('reason') || '').trim(),
-      status: 'pending'
-    };
-    state.waRequests.unshift(reqObj);
-    localStorage.setItem('akc_wa_requests', JSON.stringify(state.waRequests));
-    e.target.reset();
-    $('#waRequestStatusBox').innerHTML = `<div class="faq-item"><span class="tag accent">PENDING APPROVAL</span><p class="small-note muted" style="margin:6px 0 0">Request logged for <strong>${esc(reqObj.email)}</strong>.</p></div>`;
-    toast('Request submitted!');
-  };
-
   function renderBottomDock() {
     const bar = $('#bottomDockBar'); if (!bar) return;
     if (state.inPortal) {
       bar.innerHTML = `
-        <button class="dock-btn ${state.activeTab === 'overview' ? 'active' : ''}" onclick="switchStaffTab('overview')"><span>◉</span><span>Stats</span></button>
-        <button class="dock-btn ${state.activeTab === 'featured_cms' ? 'active' : ''}" onclick="switchStaffTab('featured_cms')"><span>▶</span><span>Profile & Vid</span></button>
+        <button class="dock-btn ${state.activeTab === 'overview' ? 'active' : ''}" onclick="switchStaffTab('overview')"><span>◉</span><span>Studio</span></button>
+        <button class="dock-btn ${state.activeTab === 'featured_cms' ? 'active' : ''}" onclick="switchStaffTab('featured_cms')"><span>▶</span><span>Video</span></button>
         <button class="dock-fab" onclick="switchStaffTab('content')">+</button>
-        <button class="dock-btn ${state.activeTab === 'bookings' ? 'active' : ''}" onclick="switchStaffTab('bookings')"><span>◈</span><span>Bookings</span></button>
-        <button class="dock-btn ${state.activeTab === 'store' ? 'active' : ''}" onclick="switchStaffTab('store')"><span>◆</span><span>Store</span></button>`;
+        <button class="dock-btn ${state.activeTab === 'store' ? 'active' : ''}" onclick="switchStaffTab('store')"><span>◆</span><span>Store</span></button>
+        <button class="dock-btn" onclick="showPublicSite()"><span>⌂</span><span>Site</span></button>`;
     } else {
       bar.innerHTML = `
         <a class="dock-btn" href="#home" onclick="showPublicSite()"><span>⌂</span><span>Home</span></a>
-        <a class="dock-btn" href="#projects" onclick="showPublicSite()"><span>▶</span><span>Projects</span></a>
-        <a class="dock-fab" href="#contact" onclick="showPublicSite()">+</a>
+        <a class="dock-btn" href="#showcase" onclick="showPublicSite()"><span>▶</span><span>Video</span></a>
+        <button class="dock-fab" type="button" onclick="triggerInstallApp()" title="Download App">⬇</button>
         <a class="dock-btn" href="#store" onclick="showPublicSite()"><span>◆</span><span>Store</span></a>
-        <button class="dock-btn" type="button" onclick="openPortalModal()"><span>⚙</span><span>Portal</span></button>`;
+        <button class="dock-btn" type="button" onclick="openAuthModal('signin')"><span>⚙</span><span>Account</span></button>`;
     }
   }
 
@@ -862,17 +935,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 84px;color:var(--muted);f
   }
 
   window.showPublicSite = () => {
-    state.inPortal = false;
-    sessionStorage.setItem('akc_in_portal', '0');
-    $('#portalShell').classList.remove('open');
-    $('#publicMain').style.display = '';
+    state.inPortal = false; sessionStorage.setItem('akc_in_portal', '0');
+    $('#portalShell').classList.remove('open'); $('#publicMain').style.display = '';
     renderBottomDock();
   };
   function showPortalShell() {
-    state.inPortal = true;
-    sessionStorage.setItem('akc_in_portal', '1');
-    $('#publicMain').style.display = 'none';
-    $('#portalShell').classList.add('open');
+    state.inPortal = true; sessionStorage.setItem('akc_in_portal', '1');
+    $('#publicMain').style.display = 'none'; $('#portalShell').classList.add('open');
     renderBottomDock();
   }
 
@@ -903,7 +972,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 84px;color:var(--muted);f
       featuredVidEl = document.getElementById('featuredStageVideo');
       return;
     }
-    box.innerHTML = `<img src="${makeArtDataUrl('AKSHAY CREATION', 'Add MP4 / YouTube Video in Portal')}" alt="Featured Video" style="width:100%;height:100%;object-fit:cover">`;
+    box.innerHTML = `<img src="${makeArtDataUrl('AKSHAY CREATION','Add MP4 / YouTube Video in Portal')}" alt="Featured Video" style="width:100%;height:100%;object-fit:cover">`;
   }
 
   async function applySettings(s = {}) {
@@ -911,20 +980,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 84px;color:var(--muted);f
     const brand = effectiveSetting('brand_name', 'AKSHAY CREATION');
     $('#brandTitle').textContent = brand; $('#footBrand').textContent = brand;
     const subLabel = effectiveSetting('subscriber_milestone_label', '158K+');
-    $('#kpiSubs').textContent = `${subLabel} SUBS`;
-    $('#cardGoalLabel').textContent = subLabel;
-
-    const portrait = effectiveSetting('portrait_url', '');
-    const pImg = $('#heroPortraitImg'), pFb = $('#heroEmblemFallback');
-    if (portrait && pImg && pFb) {
-      pImg.src = portrait; pImg.style.display = 'block'; pFb.style.display = 'none';
-    }
-
+    $('#kpiSubs').textContent = subLabel;
     if (s.hero_subcopy) $('#heroSubcopy').textContent = s.hero_subcopy;
     if (s.teaser_headline) $('#chapterHeadline').textContent = s.teaser_headline;
     if (s.teaser_quote) $('#chapterQuote').textContent = s.teaser_quote;
     await renderFeaturedVideoBox();
-
     if (s.youtube_url) { $('#heroYtBtn').href = s.youtube_url; if (!state.live) $('#liveWatchBtn').href = s.youtube_url; }
     if (s.instagram_url) { $('#heroIgBtn').href = s.instagram_url; $('#bizIgLink').href = s.instagram_url; }
     if (s.linktree_url) { $('#bizLtLink').href = s.linktree_url; }
@@ -972,9 +1032,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 84px;color:var(--muted);f
     const items = state.content.filter((c) => state.contentFilter === 'all' || String(c.format_type || '').toLowerCase() === state.contentFilter || String(c.category || '').toLowerCase().includes(state.contentFilter));
     if (!items.length) {
       grid.innerHTML = `
-        <div class="card"><div class="media-thumb ratio-16-9"><img src="${makeArtDataUrl('YOUTUBE CHANNEL','158K+ Subscribers')}" alt="YouTube"></div><span class="tag accent">YOUTUBE</span><h3 style="margin:8px 0 4px;font:700 17px 'Space Grotesk',sans-serif">@akshaycreationshorts</h3><p class="muted small-note">Creative edits, tech reviews, and Shorts.</p><a class="btn sm primary" href="${esc(state.settings.youtube_url || 'https://youtube.com/@akshaycreationshorts')}" target="_blank" rel="noopener">Open YouTube ↗</a></div>
-        <div class="card"><div class="media-thumb ratio-16-9"><img src="${makeArtDataUrl('INSTAGRAM HUB','@akshaycreation_offl')}" alt="Instagram"></div><span class="tag crimson">INSTAGRAM</span><h3 style="margin:8px 0 4px;font:700 17px 'Space Grotesk',sans-serif">@akshaycreation_offl</h3><p class="muted small-note">Reels, daily updates, and creator highlights.</p><a class="btn sm" href="${esc(state.settings.instagram_url || 'https://www.instagram.com/akshaycreation_offl')}" target="_blank" rel="noopener">Open Instagram ↗</a></div>
-        <div class="card"><div class="media-thumb ratio-16-9"><img src="${makeArtDataUrl('CREATIVE STUDIO','16:9 · 9:16 · 1:1')}" alt="Studio"></div><span class="tag">PORTFOLIO</span><h3 style="margin:8px 0 4px;font:700 17px 'Space Grotesk',sans-serif">Visual & Video Works</h3><p class="muted small-note">Publish videos & thumbnails anytime from Owner Portal.</p></div>`;
+        <div class="card"><div class="media-thumb ratio-16-9"><img src="${makeArtDataUrl('YOUTUBE CHANNEL','158K+ Subscribers')}" alt="YouTube"></div><span class="tag violet">YOUTUBE</span><h3 style="margin:8px 0 4px;font:700 17px 'Space Grotesk',sans-serif">@akshaycreationshorts</h3><p class="muted small-note">Creative edits, tech reviews, and Shorts.</p><a class="btn sm primary" href="${esc(state.settings.youtube_url || 'https://youtube.com/@akshaycreationshorts')}" target="_blank" rel="noopener">Open YouTube ↗</a></div>
+        <div class="card"><div class="media-thumb ratio-16-9"><img src="${makeArtDataUrl('INSTAGRAM HUB','@akshaycreation_offl')}" alt="Instagram"></div><span class="tag lime">INSTAGRAM</span><h3 style="margin:8px 0 4px;font:700 17px 'Space Grotesk',sans-serif">@akshaycreation_offl</h3><p class="muted small-note">Reels, daily updates, and creator highlights.</p><a class="btn sm" href="${esc(state.settings.instagram_url || 'https://www.instagram.com/akshaycreation_offl')}" target="_blank" rel="noopener">Open Instagram ↗</a></div>
+        <div class="card"><div class="media-thumb ratio-16-9"><img src="${makeArtDataUrl('CREATIVE STUDIO','16:9 · 9:16 · 1:1')}" alt="Studio"></div><span class="tag">PORTFOLIO</span><h3 style="margin:8px 0 4px;font:700 17px 'Space Grotesk',sans-serif">Visual & Video Works</h3><p class="muted small-note">Publish videos & thumbnails anytime from Creator Studio.</p></div>`;
       return;
     }
     grid.innerHTML = items.map((item) => {
@@ -983,7 +1043,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 84px;color:var(--muted);f
       const canPlay = Boolean(ytEmbedUrl(mediaUrl, false) || /\.(mp4|webm|ogg)(\?|$)/i.test(mediaUrl) || mediaUrl.startsWith('/media/'));
       const fallbackImg = makeArtDataUrl(esc((item.title || 'PROJECT').slice(0, 14)), esc(item.category || 'AKSHAY CREATION'));
       const thumb = item.thumbnail_url || fallbackImg;
-      return `<article class="card"><div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:10px"><span class="tag accent">${esc(item.category || item.format_type || 'Project')}</span><span class="tag">${esc(item.aspect_ratio || '16:9')}</span></div><div class="media-thumb ${ratioClass}" id="video-slot-${item.id}"><img src="${esc(thumb)}" alt="${esc(item.title)}" loading="lazy" onerror="this.src='${fallbackImg}'">${canPlay ? `<button class="btn sm primary" type="button" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)" onclick="playEmbeddedVideo(${item.id},'${esc(mediaUrl)}')">▶ Play</button>` : ''}</div><h3 style="margin:4px 0 6px;font:700 17px 'Space Grotesk',sans-serif">${esc(item.title)}</h3><p class="muted small-note" style="margin:0">${esc(item.summary || '')}</p></article>`;
+      return `<article class="card"><div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:10px"><span class="tag violet">${esc(item.category || item.format_type || 'Project')}</span><span class="tag">${esc(item.aspect_ratio || '16:9')}</span></div><div class="media-thumb ${ratioClass}" id="video-slot-${item.id}"><img src="${esc(thumb)}" alt="${esc(item.title)}" loading="lazy" onerror="this.src='${fallbackImg}'">${canPlay ? `<button class="btn sm primary" type="button" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)" onclick="playEmbeddedVideo(${item.id},'${esc(mediaUrl)}')">▶ Play</button>` : ''}</div><h3 style="margin:4px 0 6px;font:700 17px 'Space Grotesk',sans-serif">${esc(item.title)}</h3><p class="muted small-note" style="margin:0">${esc(item.summary || '')}</p></article>`;
     }).join('');
   }
 
@@ -997,10 +1057,10 @@ footer{border-top:1px solid var(--line);padding:28px 0 84px;color:var(--muted);f
 
   function renderStore() {
     const grid = $('#storeGrid');
-    if (!state.products.length) { grid.innerHTML = `<div class="card"><p class="muted small-note" style="margin:0">Digital packs will appear here once published from the Owner Portal.</p></div>`; return; }
+    if (!state.products.length) { grid.innerHTML = `<div class="card"><p class="muted small-note" style="margin:0">Digital packs will appear here once published from the Studio Portal.</p></div>`; return; }
     grid.innerHTML = state.products.map((p) => {
       const fb = makeArtDataUrl(esc((p.title || 'PACK').slice(0, 14)), `₹${esc(p.price_inr ?? 0)}`);
-      return `<article class="card"><div class="media-thumb ratio-16-9"><img src="${esc(p.image_url || fb)}" alt="${esc(p.title)}" loading="lazy" onerror="this.src='${fb}'"></div><span class="tag accent">${esc(p.category || 'Digital Pack')}</span><h3 style="margin:10px 0 6px;font:700 18px 'Space Grotesk',sans-serif">${esc(p.title)}</h3><p class="muted small-note" style="margin:0 0 12px">${esc(p.description || '')}</p><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><strong style="font:700 18px 'Space Grotesk',sans-serif;color:var(--accent)">₹${esc(p.price_inr ?? 0)}</strong><button class="btn sm primary" onclick="openUpiCheckout(${p.id})">Pay & Unlock ↗</button></div></article>`;
+      return `<article class="card"><div class="media-thumb ratio-16-9"><img src="${esc(p.image_url || fb)}" alt="${esc(p.title)}" loading="lazy" onerror="this.src='${fb}'"></div><span class="tag violet">${esc(p.category || 'Digital Pack')}</span><h3 style="margin:10px 0 6px;font:700 18px 'Space Grotesk',sans-serif">${esc(p.title)}</h3><p class="muted small-note" style="margin:0 0 12px">${esc(p.description || '')}</p><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><strong style="font:700 18px 'Space Grotesk',sans-serif;color:var(--lime)">₹${esc(p.price_inr ?? 0)}</strong><button class="btn sm primary" onclick="openUpiCheckout(${p.id})">Pay & Unlock ↗</button></div></article>`;
     }).join('');
   }
 
@@ -1052,7 +1112,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 84px;color:var(--muted);f
   window.openUpiCheckout = (productId) => {
     const p = state.products.find((x) => +x.id === +productId); if (!p) return;
     const upiHref = `upi://pay?pa=${encodeURIComponent('akshaycreation7@naviaxis')}&pn=${encodeURIComponent('AKSHAY CREATION')}&am=${encodeURIComponent(p.price_inr)}&cu=INR&tn=${encodeURIComponent('AKSHAY CREATION - ' + p.title)}`;
-    openModal(`UPI Checkout — ${p.title}`, `<div class="support-box"><p class="small-note">Price: <strong style="color:var(--accent)">₹${esc(p.price_inr)}</strong></p><a class="btn sm primary" href="${upiHref}">Pay ₹${esc(p.price_inr)} via UPI ↗</a></div><form onsubmit="submitUpiOrder(event,${p.id})"><label>Name *</label><input name="customer_name" required><label>Email *</label><input name="customer_email" type="email" required><label>UTR Reference *</label><input name="utr" required><button class="btn primary" type="submit" style="margin-top:12px;width:100%">Verify UTR</button></form>`);
+    openModal(`UPI Checkout — ${p.title}`, `<div class="support-box"><p class="small-note">Price: <strong style="color:var(--lime)">₹${esc(p.price_inr)}</strong></p><a class="btn sm primary" href="${upiHref}">Pay ₹${esc(p.price_inr)} via UPI ↗</a></div><form onsubmit="submitUpiOrder(event,${p.id})"><label>Name *</label><input name="customer_name" required><label>Email *</label><input name="customer_email" type="email" required><label>UTR Reference *</label><input name="utr" required><button class="btn primary" type="submit" style="margin-top:12px;width:100%">Verify UTR</button></form>`);
   };
   window.submitUpiOrder = async (e, productId) => { e.preventDefault(); try { const r = await api('/api/checkout/upi-submit', { method: 'POST', body: { ...Object.fromEntries(new FormData(e.target)), product_id: productId }, auth: false }); closeModal(); toast(`Order ${r.order_id} submitted.`); openOrderLookupModal(r.order_id); } catch (err) { toast(err.message, 'err'); } };
 
@@ -1063,7 +1123,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 84px;color:var(--muted);f
     e.preventDefault(); const oid = e.target.order_id.value.trim(), box = $('#orderLookupResult');
     try {
       const r = await api(`/api/checkout/verify?order_id=${encodeURIComponent(oid)}`, { auth: false });
-      box.innerHTML = r.status === 'PAID' && r.download_url ? `<a class="btn primary" href="${esc(r.download_url)}" target="_blank" rel="noopener">Download ↗</a>` : `<span class="tag accent">${esc(r.status)}</span>`;
+      box.innerHTML = r.status === 'PAID' && r.download_url ? `<a class="btn primary" href="${esc(r.download_url)}" target="_blank" rel="noopener">Download ↗</a>` : `<span class="tag violet">${esc(r.status)}</span>`;
     } catch (err) { box.innerHTML = `<p class="small-note" style="color:var(--err)">${esc(err.message)}</p>`; }
   };
 
@@ -1077,35 +1137,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 84px;color:var(--muted);f
       window.location.href = `mailto:collab.akshaycreation@gmail.com?subject=${encodeURIComponent('[' + data.service_type + '] ' + data.client_name)}&body=${encodeURIComponent(data.details)}`;
       e.target.reset(); toast('Saved & opening email app...');
     } catch (err) { toast(err.message, 'err'); }
-  };
-
-  window.openPortalModal = () => { if (state.staffToken) return enterStaffPortal(false); openAuthTab('owner'); };
-  window.openAuthTab = (loginType = 'owner') => {
-    const isOwner = loginType === 'owner';
-    openModal('AKSHAY CREATION · STUDIO LOGIN', `
-      <div style="display:flex;gap:8px;margin-bottom:12px">
-        <button class="btn sm ${isOwner ? 'primary' : ''}" type="button" onclick="openAuthTab('owner')">Owner</button>
-        <button class="btn sm ${!isOwner ? 'primary' : ''}" type="button" onclick="openAuthTab('moderator')">Moderator</button>
-      </div>
-      <form onsubmit="doStaffLogin(event)">
-        <label>Username</label><input name="username" required autocomplete="off">
-        <label>Password</label><input name="password" type="password" required autocomplete="new-password">
-        <button class="btn primary" type="submit" style="margin-top:14px;width:100%">Enter Studio →</button>
-      </form>`);
-  };
-  window.doStaffLogin = async (e) => {
-    e.preventDefault();
-    try {
-      const formObj = Object.fromEntries(new FormData(e.target));
-      const r = await api('/api/auth/login', { method: 'POST', body: formObj, auth: false });
-      state.staffToken = r.token; sessionStorage.setItem('akc_staff_token', r.token);
-      closeModal(); await enterStaffPortal(false);
-    } catch (err) { toast(err.message, 'err'); }
-  };
-  window.logoutPortal = () => {
-    state.staffToken = ''; state.adminDash = null;
-    sessionStorage.removeItem('akc_staff_token'); sessionStorage.removeItem('akc_in_portal');
-    showPublicSite(); toast('Signed out.');
   };
 
   window.switchStaffTab = (id) => {
@@ -1122,32 +1153,27 @@ footer{border-top:1px solid var(--line);padding:28px 0 84px;color:var(--muted);f
       $('#portalRoleBadge').textContent = isOwner ? 'OWNER STUDIO' : 'MODERATOR STUDIO';
       $('#portalHeading').textContent = d.username;
       const tabs = isOwner
-        ? [['overview','Dashboard'],['featured_cms','Profile & Video'],['content','Projects & Videos'],['creators','Creators'],['store','Store'],['polls','Polls'],['bookings','Bookings']]
+        ? [['overview','Dashboard'],['featured_cms','Video & Subs'],['content','Projects & Videos'],['store','Store'],['polls','Polls']]
         : [['overview','Dashboard']];
       if (!tabs.some((t) => t[0] === state.activeTab)) state.activeTab = tabs[0][0];
       $('#portalTabs').innerHTML = tabs.map(([id, label]) => `<button class="tab-btn ${state.activeTab === id ? 'active' : ''}" data-tab-id="${id}" onclick="switchStaffTab('${id}')">${esc(label)}</button>`).join('');
       renderStaffBody(); showPortalShell();
     } catch (err) {
-      if (!isReloadRestore) { state.staffToken = ''; sessionStorage.removeItem('akc_staff_token'); toast(err.message, 'err'); openAuthTab('owner'); }
+      if (!isReloadRestore) { state.staffToken = ''; sessionStorage.removeItem('akc_staff_token'); toast(err.message, 'err'); openAuthModal('signin'); }
     }
   }
 
   function renderStaffBody() {
-    const d = state.adminDash || { role: 'admin', creators: [], orders: [], content_items: [], polls: [], bookings: [] };
     const body = $('#portalBody');
     if (state.activeTab === 'featured_cms') {
-      const s = d.settings || {};
       body.innerHTML = `<div class="stack-col">
         <form class="app-tile highlight" onsubmit="saveSubCountOnly(event)">
-          <span class="tag accent">SUBSCRIBER MILESTONE</span>
+          <span class="tag violet">SUBSCRIBER MILESTONE</span>
           <input name="subscriber_milestone_label" value="${esc(effectiveSetting('subscriber_milestone_label', '158K+'))}">
           <button class="btn primary" type="submit">Update Count</button>
         </form>
         <form class="app-tile highlight" onsubmit="saveFeaturedVideoOnly(event)">
-          <span class="tag accent">PORTRAIT & FEATURED VIDEO</span>
-          <label>Hero Portrait / Emblem Image URL (Optional)</label>
-          <input name="portrait_url" value="${esc(effectiveSetting('portrait_url', ''))}" placeholder="https://.../photo.jpg">
-          <label>Featured Video (.mp4 or YouTube URL)</label>
+          <span class="tag violet">FEATURED VIDEO (.MP4 / YOUTUBE URL)</span>
           <input name="teaser_video_url" value="${esc(effectiveSetting('teaser_video_url', ''))}" placeholder="https://.../video.mp4">
           <button class="btn primary" type="submit">Save & Sync</button>
         </form>
@@ -1166,7 +1192,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 84px;color:var(--muted);f
       body.innerHTML = `<div class="stack-col"><form class="app-tile" onsubmit="createPoll(event)"><h3>Create Poll</h3><label>Question *</label><input name="question" required><label>Options (one per line) *</label><textarea name="options" required></textarea><button class="btn primary" type="submit">Launch</button></form></div>`;
       return;
     }
-    body.innerHTML = `<div class="app-tile highlight"><span class="tag live">● STUDIO ONLINE</span><h3>AKSHAY CREATION Portfolio CMS</h3><p class="small-note muted">Use the tabs above to update your subscriber milestone, portrait/emblem image, featured video, projects, store packs, and polls.</p></div>`;
+    body.innerHTML = `<div class="app-tile highlight"><span class="tag live">● STUDIO & APP PUBLISHED</span><h3>AKSHAY CREATION Studio</h3><p class="small-note muted">Manage your featured video, subscriber milestone, digital store packs, and audience polls from the tabs above.</p></div>`;
   }
 
   window.saveSubCountOnly = async (e) => {
@@ -1180,14 +1206,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 84px;color:var(--muted);f
 
   window.saveFeaturedVideoOnly = async (e) => {
     e.preventDefault();
-    const fd = new FormData(e.target);
-    const vUrl = String(fd.get('teaser_video_url') || '').trim();
-    const pUrl = String(fd.get('portrait_url') || '').trim();
+    const vUrl = String(new FormData(e.target).get('teaser_video_url') || '').trim();
     state.localOverrides.teaser_video_url = vUrl;
     state.localOverrides.featured_reel_url = vUrl;
-    state.localOverrides.portrait_url = pUrl;
     localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
-    try { await api('/api/admin/settings', { method: 'POST', body: { action: 'update', data: { ...state.settings, portrait_url: pUrl, teaser_video_url: vUrl, featured_reel_url: vUrl } } }); } catch {}
+    try { await api('/api/admin/settings', { method: 'POST', body: { action: 'update', data: { ...state.settings, teaser_video_url: vUrl, featured_reel_url: vUrl } } }); } catch {}
     toast('Saved!'); await loadOverview();
   };
 
