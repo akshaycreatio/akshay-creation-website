@@ -17,11 +17,11 @@
 <style>
 :root{
   --bg:#030305;
-  --surface:rgba(17,18,24,.82);
-  --surface-2:rgba(25,27,36,.92);
+  --surface:rgba(17,18,24,.84);
+  --surface-2:rgba(25,27,36,.94);
   --text:#F8FAFC;
   --silver:#E2E8F0;
-  --muted:#8E96A8;
+  --muted:#94A3B8;
   --gold:#F59E0B;
   --amber-dim:rgba(245,158,11,.18);
   --rec:#EF4444;
@@ -44,14 +44,14 @@
 *{box-sizing:border-box;min-width:0}
 html,body{
   margin:0;padding:0;width:100%;max-width:100%;overflow-x:clip;
-  scroll-behavior:smooth;scroll-padding-top:80px;
+  scroll-behavior:smooth;scroll-padding-top:84px;
 }
 body{
   background:var(--bg);
   color:var(--text);
   font:400 15px/1.68 'Plus Jakarta Sans',sans-serif;
   -webkit-font-smoothing:antialiased;
-  padding-bottom:104px;
+  padding-bottom:112px;
 }
 
 .mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
@@ -70,54 +70,54 @@ body{
 .studio-beams{
   position:absolute;inset:0;
   background:
-    radial-gradient(ellipse 65% 45% at 15% 12%, rgba(245,158,11,.16), transparent 65%),
-    radial-gradient(ellipse 55% 40% at 86% 22%, rgba(239,68,68,.12), transparent 65%),
+    radial-gradient(ellipse 65% 45% at 15% 12%, rgba(245,158,11,.18), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 86% 22%, rgba(239,68,68,.13), transparent 65%),
     linear-gradient(180deg, rgba(17,18,24,.35) 0%, rgba(3,3,5,.96) 100%);
   filter:blur(36px);
-  animation:beamSweep 14s ease-in-out infinite alternate;
+  animation:beamSweep 12s ease-in-out infinite alternate;
 }
 .viewfinder-grid{
   position:absolute;inset:0;
   background-image:
-    linear-gradient(to right, rgba(255,255,255,.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255,255,255,.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255,255,255,.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.032) 1px, transparent 1px);
   background-size:64px 64px;
   mask-image:radial-gradient(circle at 50% 45%, black 35%, transparent 85%);
   -webkit-mask-image:radial-gradient(circle at 50% 45%, black 35%, transparent 85%);
 }
 .viewfinder-corners{
-  position:fixed;inset:78px 16px 82px;z-index:-2;pointer-events:none;
+  position:fixed;inset:78px 14px 86px;z-index:-2;pointer-events:none;
   border:1px solid rgba(255,255,255,.04);border-radius:16px;
 }
 @keyframes beamSweep{
   0%{transform:scale(1) rotate(0deg)}
-  100%{transform:scale(1.06) rotate(1.5deg)}
+  100%{transform:scale(1.07) rotate(1.8deg)}
 }
 
 /* Cinematic Studio Boot Preloader (Shutter + Timecode) */
 .boot-preloader{
   position:fixed;inset:0;z-index:999;background:#030305;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-  transition:opacity .55s cubic-bezier(.16,1,.3,1), visibility .55s, transform .65s cubic-bezier(.16,1,.3,1);
+  transition:opacity .5s cubic-bezier(.16,1,.3,1), visibility .5s, transform .6s cubic-bezier(.16,1,.3,1);
 }
 .boot-preloader.hide{opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.04)}
 .shutter-frame{
   width:92px;height:92px;border-radius:22px;position:relative;display:grid;place-items:center;
   background:linear-gradient(145deg,#181922,#0A0B0F);
   border:1px solid var(--line-gold);
-  box-shadow:0 0 42px rgba(245,158,11,.22);
+  box-shadow:0 0 42px rgba(245,158,11,.24);
 }
 .shutter-blade{
   position:absolute;inset:0;border-radius:22px;
   border:2px solid transparent;border-top-color:var(--gold);border-right-color:var(--rec);
-  animation:shutterSpin 1.3s cubic-bezier(.4,0,.2,1) infinite;
+  animation:shutterSpin 1.2s cubic-bezier(.4,0,.2,1) infinite;
 }
 .timecode-readout{
   font:700 13px/1.2 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--gold);
   padding:6px 12px;border-radius:8px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);
 }
 .boot-bar{width:190px;height:3px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
-.boot-fill{height:100%;width:100%;background:linear-gradient(90deg,var(--rec),var(--gold));animation:loadSweep 1.05s cubic-bezier(.16,1,.3,1) forwards}
+.boot-fill{height:100%;width:100%;background:linear-gradient(90deg,var(--rec),var(--gold));animation:loadSweep 1s cubic-bezier(.16,1,.3,1) forwards}
 @keyframes shutterSpin{to{transform:rotate(360deg)}}
 @keyframes loadSweep{from{transform:translateX(-100%)}to{transform:translateX(0)}}
 
@@ -151,21 +151,25 @@ body{
 @keyframes popIn{0%{opacity:0;transform:translateY(12px) scale(.97)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes recPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.82)}}
+@keyframes eqBounce{0%,100%{height:4px}50%{height:15px}}
+@keyframes shineSweep{0%{background-position:-200% center}100%{background-position:200% center}}
 
 a{color:inherit;text-decoration:none}
-img,video,iframe{max-width:100%;display:block}
+img,video,iframe,svg{max-width:100%;display:block}
 button,input,select,textarea{font:inherit;color:var(--text);max-width:100%}
-.wrap{width:min(var(--max),calc(100% - 28px));margin:0 auto}
+.wrap{width:min(var(--max),calc(100% - 24px));margin:0 auto}
 
 .eyebrow{
   display:inline-flex;align-items:center;gap:8px;
-  font:700 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);
+  font:700 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);
 }
 .eyebrow::before{content:"";width:14px;height:2px;background:var(--gold);border-radius:2px}
 .cine-italic{font-family:'Syne',sans-serif;font-style:italic;font-weight:800;color:var(--gold)}
 .grad-title{
-  background:linear-gradient(95deg,#FFFFFF 0%,#F8FAFC 45%,var(--gold) 85%,#FBBF24 100%);
+  background:linear-gradient(95deg,#FFFFFF 0%,#F8FAFC 40%,var(--gold) 70%,#FDE68A 85%,#F59E0B 100%);
+  background-size:200% auto;
   -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shineSweep 6s linear infinite;
 }
 .muted{color:var(--silver)}
 .small-note{font-size:12px;color:var(--muted)}
@@ -178,7 +182,7 @@ button,input,select,textarea{font:inherit;color:var(--text);max-width:100%}
 .tag.mint{border-color:rgba(226,232,240,.32);background:rgba(226,232,240,.1);color:#F1F5F9}
 .tag.gold{border-color:var(--line-gold);background:var(--amber-dim);color:#FCD34D}
 .tag.live{border-color:var(--line-rec);background:var(--rec-dim);color:#FCA5A5}
-.rec-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);box-shadow:0 0 10px var(--rec);animation:recPulse 1.3s infinite}
+.rec-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);box-shadow:0 0 10px var(--rec);animation:recPulse 1.3s infinite;flex-shrink:0}
 
 .btn,.mag-icon{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
@@ -193,18 +197,18 @@ button,input,select,textarea{font:inherit;color:var(--text);max-width:100%}
 .btn.primary:hover{box-shadow:0 12px 30px rgba(245,158,11,.42)}
 .btn.mint{background:linear-gradient(135deg,#E2E8F0,#94A3B8);color:var(--ink);border:0;font-weight:700}
 .btn.rec-btn{background:linear-gradient(135deg,var(--rec),#B91C1C);color:#FFF;border:0;font-weight:700;box-shadow:0 8px 22px rgba(239,68,68,.3)}
-.btn.sm{padding:7px 14px;font-size:12px}
+.btn.sm{padding:7px 13px;font-size:12px}
 .btn.danger{border-color:rgba(239,68,68,.5);color:#FCA5A5}
 .mag-icon{width:38px;height:38px;padding:0;font-size:14px}
 
 .announcement{display:none;background:linear-gradient(90deg,rgba(239,68,68,.18),rgba(245,158,11,.2));border-bottom:1px solid var(--line-gold);padding:8px 14px;text-align:center;font-size:12px;font-weight:600;color:#FEF3C7}
 .announcement.show{display:block}
 
-.nav{position:sticky;top:0;z-index:120;width:100%;background:rgba(3,3,5,.86);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
-.nav-in{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.brand{display:flex;align-items:center;gap:11px;font:800 15px/1 'Syne',sans-serif;letter-spacing:.07em;white-space:nowrap}
+.nav{position:sticky;top:0;z-index:120;width:100%;background:rgba(3,3,5,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+.nav-in{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:9px;font:800 14.5px/1 'Syne',sans-serif;letter-spacing:.05em;white-space:nowrap}
 .brand-logo{
-  width:38px;height:38px;border-radius:11px;flex-shrink:0;display:grid;place-items:center;
+  width:34px;height:34px;border-radius:10px;flex-shrink:0;display:grid;place-items:center;
   background:linear-gradient(145deg,#1A1C24,#0B0C10);
   border:1px solid var(--line-gold);
   box-shadow:0 0 16px rgba(245,158,11,.2);
@@ -212,29 +216,29 @@ button,input,select,textarea{font:inherit;color:var(--text);max-width:100%}
 .nav-links{display:flex;align-items:center;gap:16px;font-size:13px;font-weight:500;color:var(--muted)}
 .nav-links a{position:relative;padding:4px 0;transition:color .2s}
 .nav-links a:hover{color:var(--gold)}
-.nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.burger{display:none;width:38px;height:38px;border-radius:11px;border:1px solid var(--line-soft);background:var(--surface);font-size:17px;cursor:pointer}
+.nav-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.burger{display:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line-soft);background:var(--surface);font-size:16px;cursor:pointer}
 .drawer{display:none;padding:14px 18px 20px;background:rgba(10,11,15,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
 .drawer.open{display:grid;gap:10px}
 
 /* Hero Bento & Studio Monitor Stage */
-.hero{padding:36px 0 54px}
+.hero{padding:28px 0 48px}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
 .hero h1{
   font:800 clamp(36px,5.6vw,62px)/1.03 'Syne','Plus Jakarta Sans',sans-serif;
   letter-spacing:-.025em;margin:12px 0 12px;
 }
 .hero-sub{max-width:560px;color:var(--silver);font-size:15.5px;margin:0}
-.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.hero-socials{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;font-size:12px;color:var(--muted)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.hero-socials{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;font-size:12px;color:var(--muted)}
 
 /* Studio Monitor Portrait Frame + Verified Creator ID Card */
 .studio-monitor-card{
-  border-radius:26px;padding:15px;position:relative;
+  border-radius:26px;padding:14px;position:relative;
   background:linear-gradient(165deg,#171922,#090A0E);
   border:1px solid var(--line-gold);
-  box-shadow:0 28px 65px rgba(0,0,0,.78),0 0 32px rgba(245,158,11,.12);
-  animation:floatSlow 6.5s ease-in-out infinite;
+  box-shadow:0 28px 65px rgba(0,0,0,.78),0 0 32px rgba(245,158,11,.14);
+  animation:floatSlow 6s ease-in-out infinite;
   transition:transform .2s ease-out,box-shadow .3s ease;
   transform-style:preserve-3d;
 }
@@ -246,35 +250,54 @@ button,input,select,textarea{font:inherit;color:var(--text);max-width:100%}
   display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
   background:var(--rec-dim);border:1px solid var(--line-rec);color:#FCA5A5;
 }
+.eq-bars{display:inline-flex;align-items:flex-end;gap:2.5px;height:15px}
+.eq-bars i{
+  display:block;width:3px;height:6px;border-radius:2px;background:var(--gold);
+  animation:eqBounce .85s ease-in-out infinite;
+}
+.eq-bars i:nth-child(2){animation-delay:.18s;background:#FBBF24}
+.eq-bars i:nth-child(3){animation-delay:.36s;background:var(--rec)}
+.eq-bars i:nth-child(4){animation-delay:.52s}
+
 .portrait-frame{
   border-radius:18px;overflow:hidden;border:1px solid var(--line-soft);
-  aspect-ratio:3/4;max-height:390px;margin:0 auto 12px;background:#07080B;position:relative;
+  aspect-ratio:4/5;max-height:410px;margin:0 auto 12px;background:#07080B;position:relative;
 }
 .portrait-frame img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .studio-monitor-card:hover .portrait-frame img{transform:scale(1.03)}
 
+/* Fallback / Studio Portrait Artwork when external jpg isn't present */
+.studio-art-fallback{
+  width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:
+    radial-gradient(circle at 50% 24%,rgba(245,158,11,.24),transparent 58%),
+    radial-gradient(circle at 80% 80%,rgba(239,68,68,.14),transparent 55%),
+    linear-gradient(170deg,#151721 0%,#07080C 100%);
+  padding:16px;text-align:center;position:relative;
+}
+
 .creator-id-strip{
   padding:11px 12px;border-radius:16px;
-  background:rgba(5,6,9,.88);border:1px solid var(--line);
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:rgba(5,6,9,.9);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
 }
-.creator-id-meta b{display:block;font:700 12px/1.2 'JetBrains Mono',monospace;color:var(--gold)}
+.creator-id-meta b{display:block;font:700 11.5px/1.25 'JetBrains Mono',monospace;color:var(--gold)}
 .creator-id-meta span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
 
 /* Bento KPI Strip */
-.hero-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px;max-width:560px}
+.hero-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px;max-width:560px}
 .kpi-box{
-  padding:14px;border-radius:18px;position:relative;overflow:hidden;
+  padding:13px 12px;border-radius:18px;position:relative;overflow:hidden;
   background:var(--surface);border:1px solid var(--line-soft);
   transition:transform .25s ease,border-color .25s ease;
 }
 .kpi-box:hover{transform:translateY(-3px);border-color:var(--gold)}
-.kpi-box b{display:block;font:700 20px/1.1 'JetBrains Mono',monospace;color:var(--gold)}
+.kpi-box b{display:block;font:700 19px/1.1 'JetBrains Mono',monospace;color:var(--gold)}
 .kpi-box span{display:block;font-size:11px;color:var(--muted);margin-top:4px}
 
-.sec{padding:54px 0;border-top:1px solid var(--line)}
-.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:24px}
-.sec-head h2{font:800 clamp(26px,3.8vw,40px)/1.08 'Syne','Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;margin:8px 0 4px}
+.sec{padding:48px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:22px}
+.sec-head h2{font:800 clamp(25px,3.8vw,40px)/1.08 'Syne','Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;margin:8px 0 4px}
 .sec-head p{max-width:580px;color:var(--silver);margin:0;font-size:14px}
 
 /* Spotlight Titanium Card */
@@ -327,13 +350,13 @@ button,input,select,textarea{font:inherit;color:var(--text);max-width:100%}
 
 /* Floating Studio Applause / Hype Clapperboard */
 .hype-clapper-btn{
-  position:fixed;left:18px;bottom:84px;z-index:156;
-  display:inline-flex;align-items:center;gap:8px;
-  padding:9px 14px;border-radius:999px;
+  position:fixed;left:14px;bottom:78px;z-index:156;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 12px;border-radius:999px;
   border:1px solid var(--line-gold);
   background:linear-gradient(145deg,#1B1D26,#0A0B0F);
-  color:#FEF3C7;font:700 11.5px/1 'JetBrains Mono',monospace;
-  box-shadow:0 12px 28px rgba(0,0,0,.65),0 0 18px rgba(245,158,11,.2);
+  color:#FEF3C7;font:700 11px/1 'JetBrains Mono',monospace;
+  box-shadow:0 12px 28px rgba(0,0,0,.7),0 0 18px rgba(245,158,11,.22);
   cursor:pointer;transition:transform .2s cubic-bezier(.16,1,.3,1),border-color .2s;
 }
 .hype-clapper-btn:hover{transform:translateY(-2px) scale(1.03);border-color:#FBBF24}
@@ -353,8 +376,8 @@ button,input,select,textarea{font:inherit;color:var(--text);max-width:100%}
 .mobile-bottom-bar{
   position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:160;
   width:min(430px,calc(100% - 20px));display:flex;align-items:center;justify-content:space-around;gap:2px;
-  padding:7px 10px;border-radius:999px;background:rgba(16,17,23,.92);backdrop-filter:blur(22px);
-  border:1px solid var(--line-gold);box-shadow:0 16px 40px rgba(0,0,0,.75),0 0 22px rgba(245,158,11,.15);
+  padding:7px 10px;border-radius:999px;background:rgba(16,17,23,.94);backdrop-filter:blur(22px);
+  border:1px solid var(--line-gold);box-shadow:0 16px 40px rgba(0,0,0,.78),0 0 22px rgba(245,158,11,.15);
 }
 .dock-btn{border:0;background:transparent;color:var(--muted);font-size:10px;font-weight:600;padding:5px 8px;border-radius:999px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:.2s}
 .dock-btn.active,.dock-btn:hover{color:var(--gold);transform:translateY(-2px)}
@@ -396,75 +419,81 @@ textarea{min-height:84px;resize:vertical}
 .toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%) translateY(14px);z-index:300;padding:10px 18px;border-radius:999px;background:rgba(18,20,27,.96);backdrop-filter:blur(14px);border:1px solid var(--gold);color:var(--text);font-size:12.5px;font-weight:600;opacity:0;pointer-events:none;transition:.22s ease;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.6)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);font-size:12px}
+footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);font-size:12px}
 .foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
-
-@media(max-width:900px){
-  .hero-grid,.story-grid,.grid-2,.grid-3{grid-template-columns:1fr;gap:14px}
-  .nav-links{display:none}
-  .burger{display:grid;place-items:center}
-  .brand{font-size:13.5px;letter-spacing:.05em}
-  .studio-monitor-card{max-width:100%;animation:none}
-  .modal-backdrop{align-items:flex-end;padding:0}
-  .modal-box{width:100%;border-radius:26px 26px 0 0;border-bottom:0;padding:22px 16px 30px}
-}
 
 /* Live Interactive 3D Creator Companion */
 .creator-3d-stage{
-  position:fixed;right:18px;bottom:84px;z-index:155;
-  display:flex;flex-direction:column;align-items:flex-end;gap:8px;
+  position:fixed;right:14px;bottom:78px;z-index:155;
+  display:flex;flex-direction:column;align-items:flex-end;gap:6px;
   pointer-events:none;
 }
 .avatar-bubble{
-  pointer-events:auto;max-width:210px;padding:9px 13px;border-radius:16px 16px 4px 16px;
+  pointer-events:auto;max-width:176px;padding:7px 11px;border-radius:14px 14px 4px 14px;
   background:rgba(17,18,24,.95);backdrop-filter:blur(16px);
-  border:1px solid var(--gold);color:#F8FAFC;font-size:11.5px;font-weight:600;
-  box-shadow:0 10px 28px rgba(0,0,0,.65),0 0 16px rgba(245,158,11,.2);
+  border:1px solid var(--gold);color:#F8FAFC;font-size:10.5px;line-height:1.35;font-weight:600;
+  box-shadow:0 10px 26px rgba(0,0,0,.7),0 0 16px rgba(245,158,11,.2);
   transform-origin:bottom right;animation:popIn .35s cubic-bezier(.16,1,.3,1);
   cursor:pointer;
 }
 .avatar-3d-pod{
-  pointer-events:auto;width:82px;height:96px;border-radius:24px;position:relative;
-  background:radial-gradient(circle at 50% 25%,rgba(245,158,11,.32),rgba(239,68,68,.14) 60%,rgba(5,5,8,.96));
+  pointer-events:auto;width:72px;height:82px;border-radius:20px;position:relative;
+  background:radial-gradient(circle at 50% 25%,rgba(245,158,11,.3),rgba(239,68,68,.12) 65%,rgba(5,5,8,.98));
   border:1.5px solid var(--line-gold);
-  box-shadow:0 16px 36px rgba(0,0,0,.72),0 0 22px rgba(245,158,11,.22);
+  box-shadow:0 14px 32px rgba(0,0,0,.78),0 0 20px rgba(245,158,11,.22);
   cursor:pointer;overflow:visible;
   transform-style:preserve-3d;
   animation:avatarWalkFloat 3.2s ease-in-out infinite;
   transition:transform .25s cubic-bezier(.16,1,.3,1);
 }
 .avatar-3d-pod:hover{transform:scale(1.08) rotateY(-12deg)}
-.avatar-3d-pod.wave-action{animation:avatarWaveJump .65s cubic-bezier(.16,1,.3,1)}
-.avatar-3d-img{
-  width:100%;height:100%;object-fit:cover;border-radius:22px;
+.avatar-3d-pod.wave-action{animation:avatarWaveJump .7s cubic-bezier(.16,1,.3,1)}
+.avatar-3d-media{
+  width:100%;height:100%;border-radius:18px;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.avatar-3d-media img{
+  width:100%;height:100%;object-fit:cover;
   filter:contrast(1.08) saturate(1.1);
 }
 .avatar-holo-ring{
-  position:absolute;inset:-5px;border-radius:27px;pointer-events:none;
+  position:absolute;inset:-4px;border-radius:23px;pointer-events:none;
   border:1.5px dashed rgba(245,158,11,.55);
   animation:spinSlow 10s linear infinite;
 }
 .avatar-status-dot{
-  position:absolute;top:-3px;right:-3px;width:14px;height:14px;border-radius:50%;
+  position:absolute;top:-3px;right:-3px;width:12px;height:12px;border-radius:50%;
   background:var(--rec);border:2px solid #030305;box-shadow:0 0 10px var(--rec);
 }
 @keyframes spinSlow{to{transform:rotate(360deg)}}
 @keyframes avatarWalkFloat{
   0%,100%{transform:translateY(0) rotateZ(-1.5deg)}
-  25%{transform:translateY(-6px) rotateZ(1.5deg)}
+  25%{transform:translateY(-5px) rotateZ(1.5deg)}
   50%{transform:translateY(0) rotateZ(-1deg)}
-  75%{transform:translateY(-5px) rotateZ(2deg)}
+  75%{transform:translateY(-4px) rotateZ(2deg)}
 }
 @keyframes avatarWaveJump{
   0%{transform:translateY(0) scale(1)}
-  35%{transform:translateY(-18px) rotateY(18deg) scale(1.1)}
+  35%{transform:translateY(-16px) rotateY(18deg) scale(1.1)}
   70%{transform:translateY(-6px) rotateY(-12deg) scale(1.04)}
   100%{transform:translateY(0) scale(1)}
 }
-@media(max-width:600px){
-  .creator-3d-stage{right:12px;bottom:78px}
-  .avatar-3d-pod{width:68px;height:80px}
-  .hype-clapper-btn{left:12px;bottom:78px;padding:8px 11px;font-size:10.5px}
+
+@media(max-width:900px){
+  .hero-grid,.story-grid,.grid-2,.grid-3{grid-template-columns:1fr;gap:14px}
+  .nav-links{display:none}
+  .burger{display:grid;place-items:center}
+  .brand{font-size:12.5px;letter-spacing:.03em;gap:7px}
+  .brand-logo{width:30px;height:30px;border-radius:9px}
+  .nav-actions .btn.sm{padding:6px 10px;font-size:11px}
+  .studio-monitor-card{max-width:100%;animation:none}
+  .modal-backdrop{align-items:flex-end;padding:0}
+  .modal-box{width:100%;border-radius:26px 26px 0 0;border-bottom:0;padding:22px 16px 30px}
+}
+@media(max-width:420px){
+  .brand{font-size:11.5px;letter-spacing:.02em}
+  .nav-actions .btn.sm{padding:6px 9px;font-size:10.5px}
+  .burger{width:32px;height:32px;font-size:15px}
 }
 </style>
 </head>
@@ -511,7 +540,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);f
   <div class="wrap nav-in">
     <a class="brand" href="#home" onclick="showPublicSite()">
       <span class="brand-logo" aria-hidden="true">
-        <svg width="21" height="21" viewBox="0 0 36 36" fill="none">
+        <svg width="19" height="19" viewBox="0 0 36 36" fill="none">
           <path d="M5 29L15 6L20.5 20H12.5L9 29H5Z" fill="#F59E0B"/>
           <path d="M21.5 6H25.2V16.6L32 6H36L28.2 17.6L36 29H31.5L25.2 19.5V29H21.5V6Z" fill="#EF4444"/>
         </svg>
@@ -595,10 +624,43 @@ footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);f
       <div class="studio-monitor-card" id="tiltHeroCard" style="max-width:410px;width:100%;margin:0 auto">
         <div class="monitor-top-bar">
           <span class="rec-pill"><span class="rec-dot"></span> REC ● <span id="monitorSubCount">155K+</span></span>
+          <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="mono">4K · 60FPS</span>
         </div>
-        <div class="portrait-frame">
-          <img id="heroPortraitImg" src="/akshay-portrait.jpg" onerror="this.onerror=null;this.src='image_generation_content/8495371979182140761'" alt="AKSHAY CREATION creator portrait in studio">
+        <div class="portrait-frame" id="portraitStageBox">
+          <img
+            id="heroPortraitImg"
+            src="/akshay-portrait.jpg"
+            alt="AKSHAY CREATION Studio Monitor"
+            onload="this.style.display='block';document.getElementById('studioPortraitFallback').style.display='none'"
+            onerror="this.style.display='none';document.getElementById('studioPortraitFallback').style.display='flex'"
+          >
+          <div class="studio-art-fallback" id="studioPortraitFallback">
+            <svg viewBox="0 0 240 270" width="210" height="236" aria-hidden="true">
+              <defs>
+                <linearGradient id="goldRim" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FBBF24"/>
+                  <stop offset="100%" stop-color="#D97706"/>
+                </linearGradient>
+                <linearGradient id="suitGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1E202C"/>
+                  <stop offset="100%" stop-color="#090A0E"/>
+                </linearGradient>
+              </defs>
+              <circle cx="120" cy="118" r="88" fill="none" stroke="url(#goldRim)" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.55"/>
+              <!-- Stylized Creator Silhouette & Studio Crest -->
+              <circle cx="120" cy="92" r="34" fill="#181A24" stroke="url(#goldRim)" stroke-width="2.2"/>
+              <path d="M95 85 C102 62, 138 62, 145 85 C135 76, 105 76, 95 85 Z" fill="#F59E0B"/>
+              <circle cx="108" cy="94" r="3.5" fill="#F8FAFC"/>
+              <circle cx="132" cy="94" r="3.5" fill="#F8FAFC"/>
+              <path d="M112 106 Q120 113 128 106" stroke="#F59E0B" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              <path d="M58 228 C62 162, 178 162, 182 228 Z" fill="url(#suitGrad)" stroke="url(#goldRim)" stroke-width="2"/>
+              <polygon points="120,174 104,228 136,228" fill="#111218" stroke="#F59E0B" stroke-width="1.4"/>
+              <rect x="64" y="236" width="112" height="24" rx="8" fill="rgba(245,158,11,0.14)" stroke="rgba(245,158,11,0.45)"/>
+              <text x="120" y="252" text-anchor="middle" fill="#FBBF24" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">AKSHAY CREATION · KL</text>
+            </svg>
+            <div class="small-note mono" style="margin-top:6px;color:#E2E8F0">CINEMA CAM A · STUDIO FEED</div>
+          </div>
         </div>
         <div class="creator-id-strip">
           <div class="creator-id-meta">
@@ -862,12 +924,39 @@ footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);f
 <!-- Interactive Live 3D Creator Companion -->
 <div class="creator-3d-stage" id="creator3dStage" aria-label="AKSHAY 3D Companion">
   <div class="avatar-bubble" id="avatarSpeechBubble" onclick="trigger3dAvatarAction()">
-    👋 Hey! Welcome to <strong>AKSHAY CREATION</strong> (155K+)
+    👋 Hey! Welcome to <strong>AKSHAY CREATION</strong>
   </div>
   <div class="avatar-3d-pod" id="avatar3dPod" onclick="trigger3dAvatarAction()" title="Tap Akshay 3D Avatar">
     <div class="avatar-holo-ring"></div>
     <span class="avatar-status-dot"></span>
-    <img class="avatar-3d-img" id="avatar3dImg" src="/akshay-3d.png" onerror="this.onerror=null;this.src='/akshay-portrait.jpg'" alt="Akshay 3D Creator Character">
+    <div class="avatar-3d-media">
+      <img
+        id="avatar3dImg"
+        src="/akshay-3d.png"
+        alt="Akshay 3D Avatar"
+        onload="this.style.display='block';document.getElementById('avatar3dSvgFallback').style.display='none'"
+        onerror="this.style.display='none';document.getElementById('avatar3dSvgFallback').style.display='block'"
+      >
+      <svg id="avatar3dSvgFallback" viewBox="0 0 96 112" width="68" height="78" aria-hidden="true">
+        <defs>
+          <linearGradient id="botGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FBBF24"/>
+            <stop offset="100%" stop-color="#D97706"/>
+          </linearGradient>
+        </defs>
+        <!-- 3D Creator Mascot Head -->
+        <rect x="20" y="16" width="56" height="46" rx="16" fill="#181A24" stroke="url(#botGold)" stroke-width="2.2"/>
+        <rect x="27" y="25" width="42" height="22" rx="9" fill="#07080B" stroke="rgba(245,158,11,0.35)"/>
+        <circle cx="38" cy="36" r="4.5" fill="#F59E0B"/>
+        <circle cx="58" cy="36" r="4.5" fill="#F59E0B"/>
+        <path d="M42 52 Q48 56 54 52" stroke="#FBBF24" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- 3D Creator Body & Waving Arm -->
+        <rect x="26" y="66" width="44" height="32" rx="12" fill="#13151D" stroke="url(#botGold)" stroke-width="2"/>
+        <text x="48" y="86" text-anchor="middle" fill="#F59E0B" font-family="Syne,sans-serif" font-size="12" font-weight="800">AK</text>
+        <path d="M70 74 L85 56" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="86" cy="54" r="5" fill="#EF4444"/>
+      </svg>
+    </div>
   </div>
 </div>
 
@@ -893,7 +982,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);f
       const pl = document.getElementById('sitePreloader');
       if (pl) pl.classList.add('hide');
       animateSubscriberCounter('155K+');
-    }, 680);
+    }, 620);
   });
 
   /* 2. Realistic 3D Studio Parallax Depth (Pointer & Scroll) */
@@ -954,7 +1043,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);f
     const suffix = (match[2] || '').toUpperCase();
     const plus = match[3] || '';
     const start = performance.now();
-    const duration = 900;
+    const duration = 850;
 
     function tick(now) {
       const t = Math.min(1, (now - start) / duration);
@@ -1484,11 +1573,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);f
 
   /* Live 3D Character Interactive Motion & Scroll Guide */
   const avatarLines = [
-    "👋 Hey! Welcome to AKSHAY CREATION!",
-    "🎬 Check out my Featured Video Stage!",
-    "🔥 155K+ Family — Road to 200K!",
-    "🗳️ Cast your vote in Community Polls!",
-    "🤝 Want a Brand Collab? Tap Contact!"
+    "👋 Hey! Welcome to <strong>AKSHAY CREATION</strong>",
+    "🎬 Watch my Featured Video Stage!",
+    "🔥 155K+ Family · Road to 200K!",
+    "🗳️ Cast your vote in Polls!",
+    "🤝 Want a Collab? Tap Contact!"
   ];
   let avatarMsgIdx = 0;
 
@@ -1513,10 +1602,10 @@ footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);f
     const y = window.scrollY;
     const walkTilt = Math.sin(y * 0.025) * 10;
     pod.style.transform = `perspective(500px) rotateY(${walkTilt}deg)`;
-    if (y > 400 && y < 1100) bubble.innerHTML = "📖 Exploring my Creator Story!";
-    else if (y >= 1100 && y < 1900) bubble.innerHTML = "🎥 Watch my latest edits & Shorts!";
-    else if (y >= 1900 && y < 2700) bubble.innerHTML = "🛍️ Check out Digital Creator Packs!";
-    else if (y >= 2700) bubble.innerHTML = "📩 Let's collaborate & create together!";
+    if (y > 400 && y < 1100) bubble.innerHTML = "📖 Exploring Creator Story!";
+    else if (y >= 1100 && y < 1900) bubble.innerHTML = "🎥 Latest edits & Shorts!";
+    else if (y >= 1900 && y < 2700) bubble.innerHTML = "🛍️ Creator Digital Packs!";
+    else if (y >= 2700) bubble.innerHTML = "📩 Let's collab together!";
   }, { passive: true });
 
   if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {})); }
