@@ -342,6 +342,62 @@ footer{border-top:1px solid var(--line);padding:28px 0 92px;color:var(--muted);f
   .modal-backdrop{align-items:flex-end;padding:0}
   .modal-box{width:100%;border-radius:26px 26px 0 0;border-bottom:0;padding:22px 16px 30px}
 }
+
+/* Live Interactive 3D Creator Companion */
+.creator-3d-stage{
+  position:fixed;right:18px;bottom:84px;z-index:155;
+  display:flex;flex-direction:column;align-items:flex-end;gap:8px;
+  pointer-events:none;
+}
+.avatar-bubble{
+  pointer-events:auto;max-width:210px;padding:9px 13px;border-radius:16px 16px 4px 16px;
+  background:rgba(15,18,38,.94);backdrop-filter:blur(16px);
+  border:1px solid var(--cyan);color:#F8FAFC;font-size:11.5px;font-weight:600;
+  box-shadow:0 10px 28px rgba(0,0,0,.55), 0 0 18px rgba(6,182,212,.25);
+  transform-origin:bottom right;animation:popIn .35s cubic-bezier(.16,1,.3,1);
+  cursor:pointer;
+}
+.avatar-3d-pod{
+  pointer-events:auto;width:82px;height:96px;border-radius:24px;position:relative;
+  background:radial-gradient(circle at 50% 25%, rgba(139,92,246,.45), rgba(6,182,212,.2) 60%, rgba(5,6,13,.95));
+  border:1.5px solid var(--line-glow);
+  box-shadow:0 16px 36px rgba(0,0,0,.65), 0 0 24px rgba(139,92,246,.35);
+  cursor:pointer;overflow:visible;
+  transform-style:preserve-3d;
+  animation:avatarWalkFloat 3.2s ease-in-out infinite;
+  transition:transform .25s cubic-bezier(.16,1,.3,1);
+}
+.avatar-3d-pod:hover{transform:scale(1.08) rotateY(-12deg)}
+.avatar-3d-pod.wave-action{animation:avatarWaveJump .65s cubic-bezier(.16,1,.3,1)}
+.avatar-3d-img{
+  width:100%;height:100%;object-fit:cover;border-radius:22px;
+  filter:contrast(1.08) saturate(1.15);
+}
+.avatar-holo-ring{
+  position:absolute;inset:-5px;border-radius:27px;pointer-events:none;
+  border:1.5px dashed rgba(6,182,212,.6);
+  animation:spinSlow 10s linear infinite;
+}
+.avatar-status-dot{
+  position:absolute;top:-3px;right:-3px;width:14px;height:14px;border-radius:50%;
+  background:var(--ok);border:2px solid #05060D;box-shadow:0 0 10px var(--ok);
+}
+@keyframes avatarWalkFloat{
+  0%,100%{transform:translateY(0) rotateZ(-1.5deg)}
+  25%{transform:translateY(-6px) rotateZ(1.5deg)}
+  50%{transform:translateY(0) rotateZ(-1deg)}
+  75%{transform:translateY(-5px) rotateZ(2deg)}
+}
+@keyframes avatarWaveJump{
+  0%{transform:translateY(0) scale(1)}
+  35%{transform:translateY(-18px) rotateY(18deg) scale(1.1)}
+  70%{transform:translateY(-6px) rotateY(-12deg) scale(1.04)}
+  100%{transform:translateY(0) scale(1)}
+}
+@media(max-width:600px){
+  .creator-3d-stage{right:12px;bottom:78px}
+  .avatar-3d-pod{width:68px;height:80px}
+}[span_3](start_span)[span_3](end_span)
 </style>
 </head>
 <body>
@@ -711,6 +767,18 @@ footer{border-top:1px solid var(--line);padding:28px 0 92px;color:var(--muted);f
     <div id="modalBody"></div>
   </div>
 </div>
+
+<!-- Interactive Live 3D Creator Companion -->
+<div class="creator-3d-stage" id="creator3dStage" aria-label="AKSHAY 3D Companion">
+  <div class="avatar-bubble" id="avatarSpeechBubble" onclick="trigger3dAvatarAction()">
+    👋 Hey! Welcome to <strong>AKSHAY CREATION</strong> (155K+)
+  </div>
+  <div class="avatar-3d-pod" id="avatar3dPod" onclick="trigger3dAvatarAction()" title="Tap Akshay 3D Avatar">
+    <div class="avatar-holo-ring"></div>
+    <span class="avatar-status-dot"></span>
+    <img class="avatar-3d-img" id="avatar3dImg" src="/akshay-3d.png" onerror="this.src='image_generation_content/8495371979182140761'" alt="Akshay 3D Creator Character">
+  </div>
+</div>[span_4](start_span)[span_4](end_span)
 
 <div class="toast" id="toast" role="status"></div>
 
@@ -1292,6 +1360,43 @@ footer{border-top:1px solid var(--line);padding:28px 0 92px;color:var(--muted);f
     renderContent(); renderCreators(); renderStore(); renderPolls(); renderCampaigns();
   }
   async function loadLive() { try { const d = await api('/api/public/live', { auth: false }); renderLive(d.live || null); } catch { renderLive(null); } }
+
+  /* Live 3D Character Interactive Motion & Scroll Guide */
+  const avatarLines = [
+    "👋 Hey! Welcome to AKSHAY CREATION!",
+    "🎬 Check out my Featured Video Stage!",
+    "🔥 155K+ Family — Road to 200K!",
+    "🗳️ Cast your vote in Community Polls!",
+    "🤝 Want a Brand Collab? Tap Contact!"
+  ];
+  let avatarMsgIdx = 0;
+
+  window.trigger3dAvatarAction = () => {
+    const pod = document.getElementById('avatar3dPod');
+    const bubble = document.getElementById('avatarSpeechBubble');
+    if (pod) {
+      pod.classList.remove('wave-action');
+      void pod.offsetWidth;
+      pod.classList.add('wave-action');
+    }
+    if (bubble) {
+      avatarMsgIdx = (avatarMsgIdx + 1) % avatarLines.length;
+      bubble.innerHTML = avatarLines[avatarMsgIdx];
+    }
+  };
+
+  window.addEventListener('scroll', () => {
+    const pod = document.getElementById('avatar3dPod');
+    const bubble = document.getElementById('avatarSpeechBubble');
+    if (!pod || !bubble) return;
+    const y = window.scrollY;
+    const walkTilt = Math.sin(y * 0.025) * 10;
+    pod.style.transform = `perspective(500px) rotateY(${walkTilt}deg)`;
+    if (y > 400 && y < 1100) bubble.innerHTML = "📖 Exploring my Creator Story!";
+    else if (y >= 1100 && y < 1900) bubble.innerHTML = "🎥 Watch my latest edits & Shorts!";
+    else if (y >= 1900 && y < 2700) bubble.innerHTML = "🛍️ Check out Digital Creator Packs!";
+    else if (y >= 2700) bubble.innerHTML = "📩 Let's collaborate & create together!";
+  }, { passive: true });[span_5](start_span)[span_5](end_span)
 
   if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {})); }
 
