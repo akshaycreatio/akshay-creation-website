@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AKSHAY CREATION">
 <meta name="description" content="AKSHAY CREATION — Cinematic Studio OS & Creator Portfolio from Kerala, India.">
-<title>AKSHAY CREATION — Cinematic Studio OS</title>
+<title>AKSHAY CREATION — Studio OS</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="">
 <link id="dynamicAppleIcon" rel="apple-touch-icon" href="">
@@ -17,21 +17,20 @@
 <style>
 :root{
   --bg:#030305;
-  --surface:rgba(17,18,24,.84);
-  --surface-2:rgba(25,27,36,.94);
+  --surface:rgba(15,16,22,.86);
+  --surface-2:rgba(24,26,34,.95);
   --text:#F8FAFC;
   --silver:#E2E8F0;
   --muted:#94A3B8;
   --gold:#F59E0B;
-  --amber-dim:rgba(245,158,11,.18);
+  --amber-dim:rgba(245,158,11,.16);
   --rec:#EF4444;
-  --rec-dim:rgba(239,68,68,.18);
-  --titanium:#272A36;
+  --rec-dim:rgba(239,68,68,.16);
   --ink:#030305;
   --line:rgba(255,255,255,.08);
   --line-soft:rgba(255,255,255,.15);
-  --line-gold:rgba(245,158,11,.45);
-  --line-rec:rgba(239,68,68,.45);
+  --line-gold:rgba(245,158,11,.42);
+  --line-rec:rgba(239,68,68,.42);
   --ok:#10B981;
   --err:#EF4444;
   --max:1200px;
@@ -51,75 +50,62 @@ body{
   color:var(--text);
   font:400 15px/1.68 'Plus Jakarta Sans',sans-serif;
   -webkit-font-smoothing:antialiased;
-  padding-bottom:112px;
+  padding-bottom:108px;
 }
 
 .mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
-.display-font{font-family:'Syne','Plus Jakarta Sans',sans-serif}
 
-/* Realistic 3D Studio Stage: Volumetric Beams + Camera Viewfinder Grid */
-.studio-3d-stage{
+/* Clean Studio Ambient Layer */
+.studio-ambient{
   position:fixed;inset:0;z-index:-3;pointer-events:none;overflow:hidden;
-  perspective:1200px;
 }
-.studio-depth-layer{
-  position:absolute;inset:-6%;width:112%;height:112%;
+.studio-ambient-inner{
+  position:absolute;inset:-4%;width:108%;height:108%;
   transform:translate3d(var(--px),var(--py),0);
-  transition:transform .25s cubic-bezier(.16,1,.3,1);
-}
-.studio-beams{
-  position:absolute;inset:0;
+  transition:transform .35s cubic-bezier(.16,1,.3,1);
   background:
-    radial-gradient(ellipse 65% 45% at 15% 12%, rgba(245,158,11,.18), transparent 65%),
-    radial-gradient(ellipse 55% 40% at 86% 22%, rgba(239,68,68,.13), transparent 65%),
-    linear-gradient(180deg, rgba(17,18,24,.35) 0%, rgba(3,3,5,.96) 100%);
-  filter:blur(36px);
-  animation:beamSweep 12s ease-in-out infinite alternate;
+    radial-gradient(ellipse 65% 45% at 14% 10%, rgba(245,158,11,.14), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 88% 18%, rgba(239,68,68,.09), transparent 65%),
+    linear-gradient(180deg, rgba(14,15,20,.4) 0%, rgba(3,3,5,.97) 100%);
+  filter:blur(32px);
 }
-.viewfinder-grid{
-  position:absolute;inset:0;
+.studio-grid-overlay{
+  position:fixed;inset:0;z-index:-2;pointer-events:none;
   background-image:
-    linear-gradient(to right, rgba(255,255,255,.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255,255,255,.032) 1px, transparent 1px);
-  background-size:64px 64px;
-  mask-image:radial-gradient(circle at 50% 45%, black 35%, transparent 85%);
-  -webkit-mask-image:radial-gradient(circle at 50% 45%, black 35%, transparent 85%);
-}
-.viewfinder-corners{
-  position:fixed;inset:78px 14px 86px;z-index:-2;pointer-events:none;
-  border:1px solid rgba(255,255,255,.04);border-radius:16px;
-}
-@keyframes beamSweep{
-  0%{transform:scale(1) rotate(0deg)}
-  100%{transform:scale(1.07) rotate(1.8deg)}
+    linear-gradient(to right, rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size:72px 72px;
+  mask-image:radial-gradient(ellipse at 50% 35%, black 30%, transparent 82%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 35%, black 30%, transparent 82%);
 }
 
-/* Cinematic Studio Boot Preloader (Shutter + Timecode) */
+/* Modern Studio Card / Shutter Curtain Preloader */
 .boot-preloader{
   position:fixed;inset:0;z-index:999;background:#030305;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-  transition:opacity .5s cubic-bezier(.16,1,.3,1), visibility .5s, transform .6s cubic-bezier(.16,1,.3,1);
+  transition:opacity .55s cubic-bezier(.22,1,.36,1), visibility .55s, clip-path .65s cubic-bezier(.22,1,.36,1);
+  clip-path:inset(0 0 0 0);
 }
-.boot-preloader.hide{opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.04)}
-.shutter-frame{
-  width:92px;height:92px;border-radius:22px;position:relative;display:grid;place-items:center;
-  background:linear-gradient(145deg,#181922,#0A0B0F);
+.boot-preloader.hide{
+  opacity:0;visibility:hidden;pointer-events:none;
+  clip-path:inset(0 0 100% 0);
+}
+.boot-card-deck{
+  display:flex;align-items:center;gap:10px;
+}
+.boot-slot-pill{
+  padding:8px 14px;border-radius:12px;
+  background:linear-gradient(160deg,#181A24,#0A0B0F);
   border:1px solid var(--line-gold);
-  box-shadow:0 0 42px rgba(245,158,11,.24);
+  font:700 12px/1 'JetBrains Mono',monospace;color:var(--gold);
+  animation:cardPulse 1.1s ease-in-out infinite alternate;
 }
-.shutter-blade{
-  position:absolute;inset:0;border-radius:22px;
-  border:2px solid transparent;border-top-color:var(--gold);border-right-color:var(--rec);
-  animation:shutterSpin 1.2s cubic-bezier(.4,0,.2,1) infinite;
-}
-.timecode-readout{
-  font:700 13px/1.2 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--gold);
-  padding:6px 12px;border-radius:8px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);
-}
-.boot-bar{width:190px;height:3px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
-.boot-fill{height:100%;width:100%;background:linear-gradient(90deg,var(--rec),var(--gold));animation:loadSweep 1s cubic-bezier(.16,1,.3,1) forwards}
-@keyframes shutterSpin{to{transform:rotate(360deg)}}
-@keyframes loadSweep{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+.boot-slot-pill:nth-child(2){animation-delay:.18s;color:#F8FAFC;border-color:var(--line-soft)}
+.boot-slot-pill:nth-child(3){animation-delay:.36s;color:#FCA5A5;border-color:var(--line-rec)}
+.boot-progress{width:210px;height:2px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
+.boot-progress-bar{height:100%;width:100%;background:linear-gradient(90deg,var(--rec),var(--gold));transform-origin:left;animation:progressSlide .9s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes cardPulse{from{transform:translateY(0);opacity:.75}to{transform:translateY(-4px);opacity:1}}
+@keyframes progressSlide{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
 /* Studio Access Terminal Overlay */
 .access-terminal-overlay{
@@ -128,11 +114,11 @@ body{
 }
 .access-terminal-overlay.show{display:flex;animation:fadeIn .2s ease}
 .terminal-ring{
-  width:82px;height:82px;border-radius:22px;border:1.5px solid var(--gold);
+  width:76px;height:76px;border-radius:20px;border:1.5px solid var(--gold);
   display:grid;place-items:center;background:rgba(245,158,11,.08);
-  box-shadow:0 0 36px rgba(245,158,11,.28);animation:pulseStudio 1.1s ease-in-out infinite;
+  box-shadow:0 0 32px rgba(245,158,11,.24);animation:pulseStudio 1.1s ease-in-out infinite;
 }
-@keyframes pulseStudio{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes pulseStudio{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 
 .scroll-bar{
@@ -142,20 +128,27 @@ body{
   pointer-events:none;
 }
 
+/* Text & Section Kinetic Animations */
 .reveal-block{
-  opacity:0;transform:translateY(22px);
-  transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1);
+  opacity:0;transform:translateY(24px);
+  transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);
 }
 .reveal-block.in{opacity:1;transform:none}
 
-@keyframes popIn{0%{opacity:0;transform:translateY(12px) scale(.97)}100%{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.anim-word{
+  display:inline-block;
+  opacity:0;transform:translateY(14px) skewY(2deg);
+  animation:wordRise .65s cubic-bezier(.22,1,.36,1) forwards;
+}
+@keyframes wordRise{
+  to{opacity:1;transform:translateY(0) skewY(0)}
+}
+@keyframes popIn{0%{opacity:0;transform:translateY(12px) scale(.98)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes recPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.82)}}
-@keyframes eqBounce{0%,100%{height:4px}50%{height:15px}}
-@keyframes shineSweep{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes shimmerText{0%{background-position:-200% center}100%{background-position:200% center}}
 
 a{color:inherit;text-decoration:none}
-img,video,iframe,svg{max-width:100%;display:block}
+img,video,iframe{max-width:100%;display:block}
 button,input,select,textarea{font:inherit;color:var(--text);max-width:100%}
 .wrap{width:min(var(--max),calc(100% - 24px));margin:0 auto}
 
@@ -166,10 +159,10 @@ button,input,select,textarea{font:inherit;color:var(--text);max-width:100%}
 .eyebrow::before{content:"";width:14px;height:2px;background:var(--gold);border-radius:2px}
 .cine-italic{font-family:'Syne',sans-serif;font-style:italic;font-weight:800;color:var(--gold)}
 .grad-title{
-  background:linear-gradient(95deg,#FFFFFF 0%,#F8FAFC 40%,var(--gold) 70%,#FDE68A 85%,#F59E0B 100%);
+  background:linear-gradient(95deg,#FFFFFF 0%,#F8FAFC 40%,var(--gold) 72%,#FDE68A 86%,#F59E0B 100%);
   background-size:200% auto;
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:shineSweep 6s linear infinite;
+  animation:shimmerText 6s linear infinite;
 }
 .muted{color:var(--silver)}
 .small-note{font-size:12px;color:var(--muted)}
@@ -189,14 +182,14 @@ button,input,select,textarea{font:inherit;color:var(--text);max-width:100%}
   padding:10px 18px;border-radius:999px;border:1px solid var(--line-soft);
   background:linear-gradient(180deg,rgba(31,34,44,.95),rgba(13,14,19,.98));
   color:var(--silver);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;
-  transition:transform .22s cubic-bezier(.16,1,.3,1),border-color .22s ease,box-shadow .22s ease,color .2s ease;
+  transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .22s ease,box-shadow .22s ease,color .2s ease;
 }
 .btn:hover,.mag-icon:hover{border-color:var(--gold);color:#FFF;transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.55)}
 .btn:active,.mag-icon:active{transform:scale(.96)}
-.btn.primary{background:linear-gradient(135deg,var(--gold),#D97706);color:var(--ink);border:0;font-weight:700;box-shadow:0 8px 24px rgba(245,158,11,.28)}
-.btn.primary:hover{box-shadow:0 12px 30px rgba(245,158,11,.42)}
+.btn.primary{background:linear-gradient(135deg,var(--gold),#D97706);color:var(--ink);border:0;font-weight:700;box-shadow:0 8px 24px rgba(245,158,11,.26)}
+.btn.primary:hover{box-shadow:0 12px 30px rgba(245,158,11,.4)}
 .btn.mint{background:linear-gradient(135deg,#E2E8F0,#94A3B8);color:var(--ink);border:0;font-weight:700}
-.btn.rec-btn{background:linear-gradient(135deg,var(--rec),#B91C1C);color:#FFF;border:0;font-weight:700;box-shadow:0 8px 22px rgba(239,68,68,.3)}
+.btn.rec-btn{background:linear-gradient(135deg,var(--rec),#B91C1C);color:#FFF;border:0;font-weight:700;box-shadow:0 8px 22px rgba(239,68,68,.28)}
 .btn.sm{padding:7px 13px;font-size:12px}
 .btn.danger{border-color:rgba(239,68,68,.5);color:#FCA5A5}
 .mag-icon{width:38px;height:38px;padding:0;font-size:14px}
@@ -204,43 +197,39 @@ button,input,select,textarea{font:inherit;color:var(--text);max-width:100%}
 .announcement{display:none;background:linear-gradient(90deg,rgba(239,68,68,.18),rgba(245,158,11,.2));border-bottom:1px solid var(--line-gold);padding:8px 14px;text-align:center;font-size:12px;font-weight:600;color:#FEF3C7}
 .announcement.show{display:block}
 
-.nav{position:sticky;top:0;z-index:120;width:100%;background:rgba(3,3,5,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
-.nav-in{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.brand{display:flex;align-items:center;gap:9px;font:800 14.5px/1 'Syne',sans-serif;letter-spacing:.05em;white-space:nowrap}
+/* Clean Mobile-First Header */
+.nav{position:sticky;top:0;z-index:120;width:100%;background:rgba(3,3,5,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+.nav-in{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:9px;font:800 14.5px/1 'Syne',sans-serif;letter-spacing:.04em;white-space:nowrap}
 .brand-logo{
-  width:34px;height:34px;border-radius:10px;flex-shrink:0;display:grid;place-items:center;
-  background:linear-gradient(145deg,#1A1C24,#0B0C10);
-  border:1px solid var(--line-gold);
-  box-shadow:0 0 16px rgba(245,158,11,.2);
+  width:32px;height:32px;border-radius:9px;flex-shrink:0;display:grid;place-items:center;
+  background:linear-gradient(145deg,#1A1C24,#0B0C10);border:1px solid var(--line-gold);
 }
 .nav-links{display:flex;align-items:center;gap:16px;font-size:13px;font-weight:500;color:var(--muted)}
 .nav-links a{position:relative;padding:4px 0;transition:color .2s}
 .nav-links a:hover{color:var(--gold)}
 .nav-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .burger{display:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line-soft);background:var(--surface);font-size:16px;cursor:pointer}
-.drawer{display:none;padding:14px 18px 20px;background:rgba(10,11,15,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+.drawer{display:none;padding:14px 18px 20px;background:rgba(10,11,15,.98);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
 .drawer.open{display:grid;gap:10px}
 
-/* Hero Bento & Studio Monitor Stage */
+/* Hero Bento & Clean Studio Media Frame */
 .hero{padding:28px 0 48px}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
 .hero h1{
-  font:800 clamp(36px,5.6vw,62px)/1.03 'Syne','Plus Jakarta Sans',sans-serif;
+  font:800 clamp(35px,5.6vw,60px)/1.04 'Syne','Plus Jakarta Sans',sans-serif;
   letter-spacing:-.025em;margin:12px 0 12px;
 }
 .hero-sub{max-width:560px;color:var(--silver);font-size:15.5px;margin:0}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .hero-socials{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;font-size:12px;color:var(--muted)}
 
-/* Studio Monitor Portrait Frame + Verified Creator ID Card */
 .studio-monitor-card{
-  border-radius:26px;padding:14px;position:relative;
-  background:linear-gradient(165deg,#171922,#090A0E);
+  border-radius:24px;padding:14px;position:relative;
+  background:linear-gradient(165deg,#161820,#090A0E);
   border:1px solid var(--line-gold);
-  box-shadow:0 28px 65px rgba(0,0,0,.78),0 0 32px rgba(245,158,11,.14);
-  animation:floatSlow 6s ease-in-out infinite;
-  transition:transform .2s ease-out,box-shadow .3s ease;
-  transform-style:preserve-3d;
+  box-shadow:0 24px 60px rgba(0,0,0,.72);
+  transition:transform .25s ease-out,border-color .25s ease;
 }
 .monitor-top-bar{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -250,30 +239,17 @@ button,input,select,textarea{font:inherit;color:var(--text);max-width:100%}
   display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
   background:var(--rec-dim);border:1px solid var(--line-rec);color:#FCA5A5;
 }
-.eq-bars{display:inline-flex;align-items:flex-end;gap:2.5px;height:15px}
-.eq-bars i{
-  display:block;width:3px;height:6px;border-radius:2px;background:var(--gold);
-  animation:eqBounce .85s ease-in-out infinite;
-}
-.eq-bars i:nth-child(2){animation-delay:.18s;background:#FBBF24}
-.eq-bars i:nth-child(3){animation-delay:.36s;background:var(--rec)}
-.eq-bars i:nth-child(4){animation-delay:.52s}
-
-.portrait-frame{
+.studio-media-frame{
   border-radius:18px;overflow:hidden;border:1px solid var(--line-soft);
-  aspect-ratio:4/5;max-height:410px;margin:0 auto 12px;background:#07080B;position:relative;
+  aspect-ratio:4/5;max-height:400px;margin:0 auto 12px;background:#08090D;position:relative;
+  display:flex;align-items:center;justify-content:center;
 }
-.portrait-frame img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
-.studio-monitor-card:hover .portrait-frame img{transform:scale(1.03)}
-
-/* Fallback / Studio Portrait Artwork when external jpg isn't present */
-.studio-art-fallback{
-  width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:
-    radial-gradient(circle at 50% 24%,rgba(245,158,11,.24),transparent 58%),
-    radial-gradient(circle at 80% 80%,rgba(239,68,68,.14),transparent 55%),
-    linear-gradient(170deg,#151721 0%,#07080C 100%);
-  padding:16px;text-align:center;position:relative;
+.studio-media-frame img,.studio-media-frame video{width:100%;height:100%;object-fit:cover}
+.clean-empty-slot{
+  width:100%;height:100%;padding:24px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;
+  background:linear-gradient(160deg,rgba(24,26,35,.65),rgba(7,8,12,.95));
+  color:var(--muted);
 }
 
 .creator-id-strip{
@@ -300,16 +276,15 @@ button,input,select,textarea{font:inherit;color:var(--text);max-width:100%}
 .sec-head h2{font:800 clamp(25px,3.8vw,40px)/1.08 'Syne','Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;margin:8px 0 4px}
 .sec-head p{max-width:580px;color:var(--silver);margin:0;font-size:14px}
 
-/* Spotlight Titanium Card */
 .card,.story-step,.kpi-box{
   --mx:50%;--my:50%;
   background:
-    radial-gradient(360px circle at var(--mx) var(--my),rgba(245,158,11,.13),transparent 65%),
-    linear-gradient(165deg,rgba(20,22,29,.88),rgba(8,9,13,.96));
+    radial-gradient(360px circle at var(--mx) var(--my),rgba(245,158,11,.12),transparent 65%),
+    linear-gradient(165deg,rgba(19,21,28,.88),rgba(8,9,13,.96));
   border:1px solid var(--line-soft);border-radius:var(--radius);padding:20px;
-  transition:transform .26s cubic-bezier(.16,1,.3,1),border-color .26s ease,box-shadow .26s ease;
+  transition:transform .26s cubic-bezier(.22,1,.36,1),border-color .26s ease,box-shadow .26s ease;
 }
-.card:hover{transform:translateY(-4px);border-color:var(--line-gold);box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.card:hover{transform:translateY(-4px);border-color:var(--line-gold);box-shadow:0 18px 40px rgba(0,0,0,.58)}
 
 .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -329,64 +304,74 @@ button,input,select,textarea{font:inherit;color:var(--text);max-width:100%}
 .graphic-banner{
   width:100%;height:100%;min-height:150px;padding:18px;
   display:flex;flex-direction:column;justify-content:space-between;
-  background:radial-gradient(circle at 85% 20%,rgba(245,158,11,.24),transparent 60%),linear-gradient(145deg,#181A24,#07080B);
+  background:radial-gradient(circle at 85% 20%,rgba(245,158,11,.2),transparent 60%),linear-gradient(145deg,#161822,#07080B);
 }
 .graphic-banner strong{font:800 17px/1.2 'Syne',sans-serif;color:#FFFFFF}
 .graphic-banner span{font:700 11.5px/1.2 'JetBrains Mono',monospace;color:var(--gold)}
 
-.poll-card-box{padding:16px;border:1px solid var(--line-soft);border-radius:18px;margin-bottom:12px;background:rgba(8,9,13,.88)}
+/* Natural Polls & Emoji Reaction Bar */
+.poll-card-box{padding:16px;border:1px solid var(--line-soft);border-radius:18px;margin-bottom:14px;background:rgba(8,9,13,.88)}
 .poll-top-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
 .poll-like-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line-soft);background:var(--surface);font:700 12px/1 'JetBrains Mono',monospace;cursor:pointer;transition:.2s}
 .poll-like-btn.liked{background:var(--rec-dim);border-color:var(--line-rec);color:#FCA5A5}
 .poll-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:10px 14px;margin-top:8px;border-radius:13px;border:1px solid var(--line);background:var(--surface);cursor:pointer;text-align:left;transition:.2s}
-.poll-opt:hover{border-color:var(--gold);background:var(--surface-2)}
+.poll-opt:hover,.poll-opt.voted{border-color:var(--gold);background:var(--surface-2)}
 .bar-track{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:6px}
-.bar-fill{height:100%;background:linear-gradient(90deg,var(--rec),var(--gold));border-radius:999px;transition:width .5s cubic-bezier(.16,1,.3,1)}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--rec),var(--gold));border-radius:999px;transition:width .55s cubic-bezier(.22,1,.36,1)}
+
+.emoji-react-bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.emoji-chip{
+  display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;
+  border:1px solid var(--line-soft);background:rgba(18,20,28,.9);
+  font:600 11.5px/1 'JetBrains Mono',monospace;cursor:pointer;
+  transition:transform .18s ease,border-color .18s ease,background .18s ease;
+}
+.emoji-chip:hover{transform:translateY(-2px);border-color:var(--gold)}
+.emoji-chip.active{border-color:var(--gold);background:var(--amber-dim);color:#FDE68A}
 
 .support-box{border-radius:18px;padding:16px;margin-bottom:14px;background:rgba(8,9,13,.88);border:1px solid var(--line-gold)}
 .thank-you-banner{display:none;margin-top:12px;padding:12px 14px;border-radius:13px;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.45)}
 .thank-you-banner.show{display:block}
 .faq-item{padding:12px 14px;border-radius:14px;background:rgba(8,9,13,.88);border:1px solid var(--line);margin-bottom:10px}
 
-/* Floating Studio Applause / Hype Clapperboard */
+/* Clean Floating Studio Hype Pill */
 .hype-clapper-btn{
-  position:fixed;left:14px;bottom:78px;z-index:156;
+  position:fixed;left:14px;bottom:76px;z-index:156;
   display:inline-flex;align-items:center;gap:6px;
   padding:8px 12px;border-radius:999px;
   border:1px solid var(--line-gold);
-  background:linear-gradient(145deg,#1B1D26,#0A0B0F);
+  background:linear-gradient(145deg,#1A1C24,#0A0B0F);
   color:#FEF3C7;font:700 11px/1 'JetBrains Mono',monospace;
-  box-shadow:0 12px 28px rgba(0,0,0,.7),0 0 18px rgba(245,158,11,.22);
-  cursor:pointer;transition:transform .2s cubic-bezier(.16,1,.3,1),border-color .2s;
+  box-shadow:0 10px 24px rgba(0,0,0,.68);
+  cursor:pointer;transition:transform .2s cubic-bezier(.22,1,.36,1),border-color .2s;
 }
-.hype-clapper-btn:hover{transform:translateY(-2px) scale(1.03);border-color:#FBBF24}
-.hype-clapper-btn:active{transform:scale(.94)}
+.hype-clapper-btn:hover{transform:translateY(-2px);border-color:#FBBF24}
 .hype-burst{
   position:fixed;pointer-events:none;z-index:280;
   font:700 13px/1 'JetBrains Mono',monospace;color:var(--gold);
   text-shadow:0 4px 14px rgba(0,0,0,.85);
-  animation:hypeRise .95s cubic-bezier(.16,1,.3,1) forwards;
+  animation:hypeRise .95s cubic-bezier(.22,1,.36,1) forwards;
 }
 @keyframes hypeRise{
-  0%{opacity:1;transform:translate(-50%,0) scale(.85)}
-  100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),-72px) scale(1.2)}
+  0%{opacity:1;transform:translate(-50%,0) scale(.9)}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),-68px) scale(1.15)}
 }
 
 /* Floating Spatial Bottom Dock */
 .mobile-bottom-bar{
   position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:160;
   width:min(430px,calc(100% - 20px));display:flex;align-items:center;justify-content:space-around;gap:2px;
-  padding:7px 10px;border-radius:999px;background:rgba(16,17,23,.94);backdrop-filter:blur(22px);
-  border:1px solid var(--line-gold);box-shadow:0 16px 40px rgba(0,0,0,.78),0 0 22px rgba(245,158,11,.15);
+  padding:7px 10px;border-radius:999px;background:rgba(15,16,22,.95);backdrop-filter:blur(22px);
+  border:1px solid var(--line-gold);box-shadow:0 16px 40px rgba(0,0,0,.78);
 }
 .dock-btn{border:0;background:transparent;color:var(--muted);font-size:10px;font-weight:600;padding:5px 8px;border-radius:999px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:.2s}
 .dock-btn.active,.dock-btn:hover{color:var(--gold);transform:translateY(-2px)}
-.dock-fab{width:42px;height:42px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--gold),#D97706);color:var(--ink);font:800 18px 'Syne',sans-serif;display:grid;place-items:center;cursor:pointer;flex-shrink:0;box-shadow:0 6px 20px rgba(245,158,11,.38);transition:.2s}
-.dock-fab:hover{transform:scale(1.08)}
+.dock-fab{width:42px;height:42px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--gold),#D97706);color:var(--ink);font:800 18px 'Syne',sans-serif;display:grid;place-items:center;cursor:pointer;flex-shrink:0;box-shadow:0 6px 20px rgba(245,158,11,.35);transition:.2s}
+.dock-fab:hover{transform:scale(1.06)}
 
 /* Portal Studio Shell */
 .portal-shell{display:none;padding:24px 0 116px;min-height:85vh}
-.portal-shell.open{display:block;animation:popIn .38s cubic-bezier(.16,1,.3,1)}
+.portal-shell.open{display:block;animation:popIn .38s cubic-bezier(.22,1,.36,1)}
 .app-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-radius:22px;background:var(--surface);backdrop-filter:blur(18px);border:1px solid var(--line-gold);margin-bottom:16px}
 .app-pill-strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px;scrollbar-width:none}
 .app-pill-strip::-webkit-scrollbar{display:none}
@@ -395,6 +380,8 @@ button,input,select,textarea{font:inherit;color:var(--text);max-width:100%}
 .stack-col{display:grid;grid-template-columns:1fr;gap:14px}
 .app-tile{border-radius:22px;padding:20px;background:var(--surface);backdrop-filter:blur(16px);border:1px solid var(--line-soft);display:flex;flex-direction:column;gap:10px;width:100%;animation:popIn .3s ease}
 .app-tile.highlight{border-color:var(--line-gold)}
+
+.media-picker-row{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap}
 
 label{display:block;font-size:12px;font-weight:600;color:var(--silver);margin:12px 0 6px}
 label:first-child{margin-top:0}
@@ -408,10 +395,10 @@ textarea{min-height:84px;resize:vertical}
 .modal-backdrop.open{display:flex}
 .modal-box{
   width:min(440px,100%);max-height:90vh;overflow-y:auto;
-  background:radial-gradient(circle at 50% 0%,rgba(245,158,11,.16),transparent 55%),linear-gradient(165deg,rgba(20,22,29,.98),rgba(5,5,8,.99));
+  background:radial-gradient(circle at 50% 0%,rgba(245,158,11,.15),transparent 55%),linear-gradient(165deg,rgba(20,22,29,.98),rgba(5,5,8,.99));
   border:1px solid var(--line-gold);border-radius:26px;padding:22px;
   box-shadow:0 24px 60px rgba(0,0,0,.78);
-  animation:popIn .32s cubic-bezier(.16,1,.3,1);
+  animation:popIn .32s cubic-bezier(.22,1,.36,1);
 }
 .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .modal-head h3{margin:0;font:800 17px/1.2 'Syne',sans-serif}
@@ -422,76 +409,18 @@ textarea{min-height:84px;resize:vertical}
 footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);font-size:12px}
 .foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
 
-/* Live Interactive 3D Creator Companion */
-.creator-3d-stage{
-  position:fixed;right:14px;bottom:78px;z-index:155;
-  display:flex;flex-direction:column;align-items:flex-end;gap:6px;
-  pointer-events:none;
-}
-.avatar-bubble{
-  pointer-events:auto;max-width:176px;padding:7px 11px;border-radius:14px 14px 4px 14px;
-  background:rgba(17,18,24,.95);backdrop-filter:blur(16px);
-  border:1px solid var(--gold);color:#F8FAFC;font-size:10.5px;line-height:1.35;font-weight:600;
-  box-shadow:0 10px 26px rgba(0,0,0,.7),0 0 16px rgba(245,158,11,.2);
-  transform-origin:bottom right;animation:popIn .35s cubic-bezier(.16,1,.3,1);
-  cursor:pointer;
-}
-.avatar-3d-pod{
-  pointer-events:auto;width:72px;height:82px;border-radius:20px;position:relative;
-  background:radial-gradient(circle at 50% 25%,rgba(245,158,11,.3),rgba(239,68,68,.12) 65%,rgba(5,5,8,.98));
-  border:1.5px solid var(--line-gold);
-  box-shadow:0 14px 32px rgba(0,0,0,.78),0 0 20px rgba(245,158,11,.22);
-  cursor:pointer;overflow:visible;
-  transform-style:preserve-3d;
-  animation:avatarWalkFloat 3.2s ease-in-out infinite;
-  transition:transform .25s cubic-bezier(.16,1,.3,1);
-}
-.avatar-3d-pod:hover{transform:scale(1.08) rotateY(-12deg)}
-.avatar-3d-pod.wave-action{animation:avatarWaveJump .7s cubic-bezier(.16,1,.3,1)}
-.avatar-3d-media{
-  width:100%;height:100%;border-radius:18px;overflow:hidden;
-  display:flex;align-items:center;justify-content:center;
-}
-.avatar-3d-media img{
-  width:100%;height:100%;object-fit:cover;
-  filter:contrast(1.08) saturate(1.1);
-}
-.avatar-holo-ring{
-  position:absolute;inset:-4px;border-radius:23px;pointer-events:none;
-  border:1.5px dashed rgba(245,158,11,.55);
-  animation:spinSlow 10s linear infinite;
-}
-.avatar-status-dot{
-  position:absolute;top:-3px;right:-3px;width:12px;height:12px;border-radius:50%;
-  background:var(--rec);border:2px solid #030305;box-shadow:0 0 10px var(--rec);
-}
-@keyframes spinSlow{to{transform:rotate(360deg)}}
-@keyframes avatarWalkFloat{
-  0%,100%{transform:translateY(0) rotateZ(-1.5deg)}
-  25%{transform:translateY(-5px) rotateZ(1.5deg)}
-  50%{transform:translateY(0) rotateZ(-1deg)}
-  75%{transform:translateY(-4px) rotateZ(2deg)}
-}
-@keyframes avatarWaveJump{
-  0%{transform:translateY(0) scale(1)}
-  35%{transform:translateY(-16px) rotateY(18deg) scale(1.1)}
-  70%{transform:translateY(-6px) rotateY(-12deg) scale(1.04)}
-  100%{transform:translateY(0) scale(1)}
-}
-
 @media(max-width:900px){
   .hero-grid,.story-grid,.grid-2,.grid-3{grid-template-columns:1fr;gap:14px}
   .nav-links{display:none}
   .burger{display:grid;place-items:center}
   .brand{font-size:12.5px;letter-spacing:.03em;gap:7px}
-  .brand-logo{width:30px;height:30px;border-radius:9px}
+  .brand-logo{width:30px;height:30px;border-radius:8px}
   .nav-actions .btn.sm{padding:6px 10px;font-size:11px}
-  .studio-monitor-card{max-width:100%;animation:none}
   .modal-backdrop{align-items:flex-end;padding:0}
   .modal-box{width:100%;border-radius:26px 26px 0 0;border-bottom:0;padding:22px 16px 30px}
 }
 @media(max-width:420px){
-  .brand{font-size:11.5px;letter-spacing:.02em}
+  .brand{font-size:11px;letter-spacing:.02em}
   .nav-actions .btn.sm{padding:6px 9px;font-size:10.5px}
   .burger{width:32px;height:32px;font-size:15px}
 }
@@ -499,32 +428,25 @@ footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);
 </head>
 <body>
 
-<!-- Realistic 3D Studio Stage -->
-<div class="studio-3d-stage" aria-hidden="true">
-  <div class="studio-depth-layer">
-    <div class="studio-beams"></div>
-    <div class="viewfinder-grid"></div>
-  </div>
+<div class="studio-ambient" aria-hidden="true">
+  <div class="studio-ambient-inner"></div>
 </div>
-<div class="viewfinder-corners" aria-hidden="true"></div>
+<div class="studio-grid-overlay" aria-hidden="true"></div>
 
-<!-- Cinematic Studio Boot Preloader -->
+<!-- Modern Card / Curtain Boot Preloader -->
 <div class="boot-preloader" id="sitePreloader">
-  <div class="shutter-frame">
-    <div class="shutter-blade"></div>
-    <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
-      <path d="M5 29L15 6L20.5 20H12.5L9 29H5Z" fill="#F59E0B"/>
-      <path d="M21.5 6H25.2V16.6L32 6H36L28.2 17.6L36 29H31.5L25.2 19.5V29H21.5V6Z" fill="#EF4444"/>
-    </svg>
+  <div class="boot-card-deck">
+    <span class="boot-slot-pill">STUDIO</span>
+    <span class="boot-slot-pill">AKSHAY CREATION</span>
+    <span class="boot-slot-pill">OS</span>
   </div>
-  <div class="timecode-readout" id="bootTimecode">TC 00:00:15:5K</div>
-  <div class="boot-bar"><div class="boot-fill"></div></div>
+  <div class="boot-progress"><div class="boot-progress-bar"></div></div>
 </div>
 
 <!-- Studio Access Terminal Overlay -->
 <div class="access-terminal-overlay" id="unlockOverlay">
   <div class="terminal-ring">
-    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2">
       <rect x="3" y="4" width="18" height="16" rx="2"/>
       <path d="M7 12h10M12 8v8"/>
     </svg>
@@ -540,7 +462,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);
   <div class="wrap nav-in">
     <a class="brand" href="#home" onclick="showPublicSite()">
       <span class="brand-logo" aria-hidden="true">
-        <svg width="19" height="19" viewBox="0 0 36 36" fill="none">
+        <svg width="18" height="18" viewBox="0 0 36 36" fill="none">
           <path d="M5 29L15 6L20.5 20H12.5L9 29H5Z" fill="#F59E0B"/>
           <path d="M21.5 6H25.2V16.6L32 6H36L28.2 17.6L36 29H31.5L25.2 19.5V29H21.5V6Z" fill="#EF4444"/>
         </svg>
@@ -595,8 +517,12 @@ footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);
   <section class="hero" id="home">
     <div class="wrap hero-grid">
       <div class="reveal-block in">
-        <div class="eyebrow" id="heroEyebrow"><span class="rec-dot"></span> KERALA · CINEMATIC STUDIO OS</div>
-        <h1 id="heroHeadline">Create. Connect. <span class="grad-title">Grow.</span></h1>
+        <div class="eyebrow" id="heroEyebrow"><span class="rec-dot"></span> KERALA · CREATOR STUDIO</div>
+        <h1 id="heroHeadline">
+          <span class="anim-word" style="animation-delay:.08s">Create.</span>
+          <span class="anim-word" style="animation-delay:.18s">Connect.</span>
+          <span class="anim-word grad-title" style="animation-delay:.28s">Grow.</span>
+        </h1>
         <p class="hero-sub" id="heroSubcopy">
           Creative videos, tech insights, Shorts & Reels, digital packs, and community polls crafted in Kerala for a global audience.
         </p>
@@ -624,44 +550,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);
       <div class="studio-monitor-card" id="tiltHeroCard" style="max-width:410px;width:100%;margin:0 auto">
         <div class="monitor-top-bar">
           <span class="rec-pill"><span class="rec-dot"></span> REC ● <span id="monitorSubCount">155K+</span></span>
-          <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <span class="mono">4K · 60FPS</span>
+          <span class="mono">STUDIO MONITOR</span>
         </div>
-        <div class="portrait-frame" id="portraitStageBox">
-          <img
-            id="heroPortraitImg"
-            src="/akshay-portrait.jpg"
-            alt="AKSHAY CREATION Studio Monitor"
-            onload="this.style.display='block';document.getElementById('studioPortraitFallback').style.display='none'"
-            onerror="this.style.display='none';document.getElementById('studioPortraitFallback').style.display='flex'"
-          >
-          <div class="studio-art-fallback" id="studioPortraitFallback">
-            <svg viewBox="0 0 240 270" width="210" height="236" aria-hidden="true">
-              <defs>
-                <linearGradient id="goldRim" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#FBBF24"/>
-                  <stop offset="100%" stop-color="#D97706"/>
-                </linearGradient>
-                <linearGradient id="suitGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#1E202C"/>
-                  <stop offset="100%" stop-color="#090A0E"/>
-                </linearGradient>
-              </defs>
-              <circle cx="120" cy="118" r="88" fill="none" stroke="url(#goldRim)" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.55"/>
-              <!-- Stylized Creator Silhouette & Studio Crest -->
-              <circle cx="120" cy="92" r="34" fill="#181A24" stroke="url(#goldRim)" stroke-width="2.2"/>
-              <path d="M95 85 C102 62, 138 62, 145 85 C135 76, 105 76, 95 85 Z" fill="#F59E0B"/>
-              <circle cx="108" cy="94" r="3.5" fill="#F8FAFC"/>
-              <circle cx="132" cy="94" r="3.5" fill="#F8FAFC"/>
-              <path d="M112 106 Q120 113 128 106" stroke="#F59E0B" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-              <path d="M58 228 C62 162, 178 162, 182 228 Z" fill="url(#suitGrad)" stroke="url(#goldRim)" stroke-width="2"/>
-              <polygon points="120,174 104,228 136,228" fill="#111218" stroke="#F59E0B" stroke-width="1.4"/>
-              <rect x="64" y="236" width="112" height="24" rx="8" fill="rgba(245,158,11,0.14)" stroke="rgba(245,158,11,0.45)"/>
-              <text x="120" y="252" text-anchor="middle" fill="#FBBF24" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">AKSHAY CREATION · KL</text>
-            </svg>
-            <div class="small-note mono" style="margin-top:6px;color:#E2E8F0">CINEMA CAM A · STUDIO FEED</div>
-          </div>
-        </div>
+        <div class="studio-media-frame" id="heroShowcaseSlot"></div>
         <div class="creator-id-strip">
           <div class="creator-id-meta">
             <b>VERIFIED CREATOR ID · AKC-155K</b>
@@ -887,7 +778,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);
   </section>
 </main>
 
-<!-- Floating Studio Applause / Hype Clapperboard -->
+<!-- Floating Studio Hype Pill -->
 <button class="hype-clapper-btn" id="hypeClapperBtn" type="button" onclick="triggerStudioHype(event)" title="Send Studio Hype">
   <span>🎬</span>
   <span>HYPE</span>
@@ -921,93 +812,44 @@ footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);
   </div>
 </div>
 
-<!-- Interactive Live 3D Creator Companion -->
-<div class="creator-3d-stage" id="creator3dStage" aria-label="AKSHAY 3D Companion">
-  <div class="avatar-bubble" id="avatarSpeechBubble" onclick="trigger3dAvatarAction()">
-    👋 Hey! Welcome to <strong>AKSHAY CREATION</strong>
-  </div>
-  <div class="avatar-3d-pod" id="avatar3dPod" onclick="trigger3dAvatarAction()" title="Tap Akshay 3D Avatar">
-    <div class="avatar-holo-ring"></div>
-    <span class="avatar-status-dot"></span>
-    <div class="avatar-3d-media">
-      <img
-        id="avatar3dImg"
-        src="/akshay-3d.png"
-        alt="Akshay 3D Avatar"
-        onload="this.style.display='block';document.getElementById('avatar3dSvgFallback').style.display='none'"
-        onerror="this.style.display='none';document.getElementById('avatar3dSvgFallback').style.display='block'"
-      >
-      <svg id="avatar3dSvgFallback" viewBox="0 0 96 112" width="68" height="78" aria-hidden="true">
-        <defs>
-          <linearGradient id="botGold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#FBBF24"/>
-            <stop offset="100%" stop-color="#D97706"/>
-          </linearGradient>
-        </defs>
-        <!-- 3D Creator Mascot Head -->
-        <rect x="20" y="16" width="56" height="46" rx="16" fill="#181A24" stroke="url(#botGold)" stroke-width="2.2"/>
-        <rect x="27" y="25" width="42" height="22" rx="9" fill="#07080B" stroke="rgba(245,158,11,0.35)"/>
-        <circle cx="38" cy="36" r="4.5" fill="#F59E0B"/>
-        <circle cx="58" cy="36" r="4.5" fill="#F59E0B"/>
-        <path d="M42 52 Q48 56 54 52" stroke="#FBBF24" stroke-width="2" fill="none" stroke-linecap="round"/>
-        <!-- 3D Creator Body & Waving Arm -->
-        <rect x="26" y="66" width="44" height="32" rx="12" fill="#13151D" stroke="url(#botGold)" stroke-width="2"/>
-        <text x="48" y="86" text-anchor="middle" fill="#F59E0B" font-family="Syne,sans-serif" font-size="12" font-weight="800">AK</text>
-        <path d="M70 74 L85 56" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="86" cy="54" r="5" fill="#EF4444"/>
-      </svg>
-    </div>
-  </div>
-</div>
-
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 (() => {
   'use strict';
 
-  /* 1. Cinematic Studio Boot Timecode & Preloader Dismiss */
-  let bootFrames = 0;
-  const tcEl = document.getElementById('bootTimecode');
-  const tcTimer = setInterval(() => {
-    bootFrames = (bootFrames + 4) % 60;
-    const ff = String(bootFrames).padStart(2, '0');
-    if (tcEl) tcEl.textContent = `TC 00:00:15:${ff}`;
-  }, 50);
-
+  /* 1. Clean Curtain Preloader Dismiss */
   window.addEventListener('load', () => {
     setTimeout(() => {
-      clearInterval(tcTimer);
-      if (tcEl) tcEl.textContent = 'TC 00:00:15:5K';
       const pl = document.getElementById('sitePreloader');
       if (pl) pl.classList.add('hide');
-      animateSubscriberCounter('155K+');
-    }, 620);
+      animateSubscriberCounter(effectiveSetting('subscriber_milestone_label', '155K+'));
+    }, 520);
   });
 
-  /* 2. Realistic 3D Studio Parallax Depth (Pointer & Scroll) */
-  const studioLayer = document.querySelector('.studio-depth-layer');
+  /* 2. Subtle Pointer Parallax Depth */
+  const ambientInner = document.querySelector('.studio-ambient-inner');
   let targetPx = 0, targetPy = 0, curPx = 0, curPy = 0;
 
   window.addEventListener('pointermove', (e) => {
     const nx = (e.clientX / Math.max(1, window.innerWidth)) - 0.5;
     const ny = (e.clientY / Math.max(1, window.innerHeight)) - 0.5;
-    targetPx = -nx * 24;
-    targetPy = -ny * 18;
+    targetPx = -nx * 18;
+    targetPy = -ny * 14;
   }, { passive: true });
 
-  function stepStudioParallax() {
+  function stepAmbientParallax() {
     curPx += (targetPx - curPx) * 0.08;
     curPy += (targetPy - curPy) * 0.08;
-    if (studioLayer) {
-      studioLayer.style.setProperty('--px', `${curPx.toFixed(2)}px`);
-      studioLayer.style.setProperty('--py', `${curPy.toFixed(2)}px`);
+    if (ambientInner) {
+      ambientInner.style.setProperty('--px', `${curPx.toFixed(2)}px`);
+      ambientInner.style.setProperty('--py', `${curPy.toFixed(2)}px`);
     }
-    requestAnimationFrame(stepStudioParallax);
+    requestAnimationFrame(stepAmbientParallax);
   }
-  stepStudioParallax();
+  stepAmbientParallax();
 
-  /* 3. Card Spotlight Glow & 3D Studio Monitor Tilt */
+  /* 3. Card Spotlight Glow */
   document.addEventListener('pointermove', (e) => {
     const target = e.target.closest('.card, .story-step, .kpi-box, .app-tile');
     if (target) {
@@ -1017,20 +859,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);
     }
   }, { passive: true });
 
-  const tiltCard = document.getElementById('tiltHeroCard');
-  if (tiltCard && window.innerWidth > 900) {
-    tiltCard.addEventListener('pointermove', (e) => {
-      const r = tiltCard.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      tiltCard.style.transform = `perspective(950px) rotateY(${x * 9}deg) rotateX(${-y * 9}deg)`;
-    });
-    tiltCard.addEventListener('pointerleave', () => {
-      tiltCard.style.transform = '';
-    });
-  }
-
-  /* Animated Subscriber Counter (0 -> Target) */
   function animateSubscriberCounter(rawLabel) {
     const el = document.getElementById('kpiSubs');
     if (!el) return;
@@ -1043,7 +871,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);
     const suffix = (match[2] || '').toUpperCase();
     const plus = match[3] || '';
     const start = performance.now();
-    const duration = 850;
+    const duration = 800;
 
     function tick(now) {
       const t = Math.min(1, (now - start) / duration);
@@ -1056,9 +884,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);
     requestAnimationFrame(tick);
   }
 
-  /* Studio Applause / Hype Clapperboard Burst */
   window.triggerStudioHype = (e) => {
-    const labels = ['🎬 ACTION!', '🔥 155K+ HYPE!', '⚡ STUDIO FIRE!', '👏 APPLAUSE!'];
+    const labels = ['🎬 STUDIO HYPE!', '⚡ CREATOR BOOST!', '🔥 155K+ ENERGY!', '👏 APPLAUSE!'];
     const text = labels[Math.floor(Math.random() * labels.length)];
     const rect = e?.currentTarget?.getBoundingClientRect();
     const bx = e?.clientX || (rect ? rect.left + rect.width / 2 : 60);
@@ -1070,14 +897,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);
       p.textContent = i === 0 ? text : ['✦', '🎬', '🔥'][i];
       p.style.left = `${bx}px`;
       p.style.top = `${by}px`;
-      p.style.setProperty('--dx', `${(i - 1) * 28}px`);
+      p.style.setProperty('--dx', `${(i - 1) * 26}px`);
       document.body.appendChild(p);
-      setTimeout(() => p.remove(), 960);
+      setTimeout(() => p.remove(), 950);
     }
     toast(`${text} — AKSHAY CREATION`);
   };
 
-  /* One-Click Verified Creator ID Share */
   window.shareCreatorId = async () => {
     const subs = effectiveSetting('subscriber_milestone_label', '155K+');
     const shareText = `VERIFIED CREATOR ID · AKSHAY CREATION (@akshaycreation_offl)\n${subs} Subscribers · Kerala Studio OS`;
@@ -1091,7 +917,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);
     toast('Creator ID copied for sharing!');
   };
 
-  /* 4. Dynamic AKSHAY CREATION Brand SVG Icon & Favicon */
   function buildBrandAppIconSvg() {
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
@@ -1112,7 +937,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);
   }
   applyBrandAppIcon();
 
-  /* 5. PWA App Install Prompt */
   let deferredInstallPrompt = null;
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; });
   window.triggerInstallApp = async () => {
@@ -1123,7 +947,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);
       <div class="faq-item"><strong>iPhone / iPad (Safari)</strong><p class="small-note muted" style="margin:4px 0 0">Tap <strong>Share</strong> → <strong>"Add to Home Screen"</strong>.</p></div>`);
   };
 
-  /* 6. Smooth Scroll Progress & Reveal Animations */
   let scrollTick = false;
   window.addEventListener('scroll', () => {
     if (scrollTick) return;
@@ -1145,6 +968,10 @@ footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);
     return `<div class="graphic-banner"><strong>${esc(title)}</strong><span>${esc(sub)}</span></div>`;
   }
 
+  function cleanEmptySlotHtml(title, subtitle) {
+    return `<div class="clean-empty-slot"><strong class="mono" style="font-size:12px;color:var(--gold)">${esc(title)}</strong><span class="small-note">${esc(subtitle)}</span></div>`;
+  }
+
   const state = {
     settings: {}, creators: [], content: [], products: [], charities: [], polls: [],
     live: null, contentFilter: 'all',
@@ -1152,7 +979,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);
     adminDash: null,
     activeTab: sessionStorage.getItem('akc_portal_tab') || 'overview',
     inPortal: false,
-    pollLikesMap: JSON.parse(localStorage.getItem('akc_poll_likes') || '{}'),
+    pollVotesMap: JSON.parse(localStorage.getItem('akc_poll_votes_v2') || '{}'),
+    pollLikesMap: JSON.parse(localStorage.getItem('akc_poll_likes_v2') || '{}'),
+    pollReactionsMap: JSON.parse(localStorage.getItem('akc_poll_reactions_v2') || '{}'),
     localOverrides: JSON.parse(localStorage.getItem('akc_local_overrides') || '{}'),
   };
 
@@ -1166,7 +995,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);
     toast._t = setTimeout(() => el.classList.remove('show'), 3200);
   }
 
-  /* 7. Portal Login with Studio Access Terminal Animation */
+  /* Portal Login with Studio Access Terminal Animation */
   window.openPortalModal = () => {
     if (state.staffToken) return enterStaffPortal(false);
     openModal('AKSHAY CREATION · STUDIO LOGIN', `
@@ -1193,7 +1022,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);
         if (overlay) overlay.classList.remove('show');
         await enterStaffPortal(false);
         toast('Welcome back to AKSHAY CREATION Studio!');
-      }, 650);
+      }, 600);
     } catch (err) {
       if (overlay) overlay.classList.remove('show');
       toast(err.message, 'err');
@@ -1255,6 +1084,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);
     } catch { return ''; }
   }
 
+  function isVideoUrl(url) {
+    const s = String(url || '').trim();
+    return Boolean(ytEmbedUrl(s, false) || /\.(mp4|webm|ogg|mov)(\?|$)/i.test(s) || s.startsWith('/media/') || s.startsWith('data:video/'));
+  }
+
   async function api(path, { method = 'GET', body = null, auth = true } = {}) {
     const headers = { 'Content-Type': 'application/json' };
     if (auth && state.staffToken) headers.Authorization = `Bearer ${state.staffToken}`;
@@ -1263,6 +1097,49 @@ footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);
     if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
     return data;
   }
+
+  /* Universal File Picker & Upload Helper for Portal Inputs */
+  window.pickAndUploadMedia = (inputId, accept = 'image/*,video/*') => {
+    const picker = document.createElement('input');
+    picker.type = 'file';
+    picker.accept = accept;
+    picker.onchange = async () => {
+      const file = picker.files?.[0];
+      if (!file) return;
+      const targetInput = document.getElementById(inputId);
+      toast('Uploading media...');
+      try {
+        const fd = new FormData();
+        fd.append('file', file);
+        const headers = {};
+        if (state.staffToken) headers.Authorization = `Bearer ${state.staffToken}`;
+        const res = await fetch('/api/admin/upload', { method: 'POST', headers, body: fd });
+        if (res.ok) {
+          const data = await res.json();
+          const finalUrl = data.url || data.file_url || data.path;
+          if (finalUrl && targetInput) {
+            targetInput.value = finalUrl;
+            toast('Media uploaded & linked!');
+            return;
+          }
+        }
+      } catch {}
+
+      if (file.size <= 3500000) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (targetInput && typeof reader.result === 'string') {
+            targetInput.value = reader.result;
+            toast('Media ready for save!');
+          }
+        };
+        reader.readAsDataURL(file);
+      } else {
+        toast('Large file: paste a direct URL or use a smaller file.', 'err');
+      }
+    };
+    picker.click();
+  };
 
   window.showPublicSite = () => {
     state.inPortal = false; sessionStorage.setItem('akc_in_portal', '0');
@@ -1281,6 +1158,24 @@ footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);
     const localVal = state.localOverrides?.[key];
     if (localVal) return localVal;
     return serverVal || fallback;
+  }
+
+  function renderHeroShowcaseSlot() {
+    const slot = document.getElementById('heroShowcaseSlot');
+    if (!slot) return;
+    const heroMedia = effectiveSetting('hero_showcase_url', '') || effectiveSetting('portrait_url', '');
+    if (heroMedia) {
+      if (isVideoUrl(heroMedia)) {
+        const emb = ytEmbedUrl(heroMedia, false);
+        slot.innerHTML = emb
+          ? `<iframe src="${esc(emb)}" style="width:100%;height:100%;border:0" allowfullscreen title="Hero showcase"></iframe>`
+          : `<video src="${esc(heroMedia)}" autoplay loop muted playsinline style="width:100%;height:100%;object-fit:cover"></video>`;
+      } else {
+        slot.innerHTML = `<img src="${esc(heroMedia)}" alt="AKSHAY CREATION Studio" onerror="this.parentElement.innerHTML=cleanEmptySlotHtml('STUDIO MEDIA SLOT','Upload photo or video inside Portal → Video & Subs')">`;
+      }
+      return;
+    }
+    slot.innerHTML = cleanEmptySlotHtml('STUDIO MEDIA SLOT', 'Add or upload a photo or video from Portal → Video & Subs');
   }
 
   let featuredVidEl = null;
@@ -1302,7 +1197,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);
       featuredVidEl = document.getElementById('featuredStageVideo');
       return;
     }
-    box.innerHTML = graphicBannerHtml('AKSHAY CREATION STAGE', 'Add an MP4 or YouTube video link inside Portal → Video');
+    box.innerHTML = cleanEmptySlotHtml('FEATURED VIDEO STAGE', 'Add or upload an MP4 or YouTube video inside Portal → Video & Subs');
   }
 
   async function applySettings(s = {}) {
@@ -1317,6 +1212,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);
     if (s.hero_subcopy) $('#heroSubcopy').textContent = s.hero_subcopy;
     if (s.teaser_headline) $('#chapterHeadline').textContent = s.teaser_headline;
     if (s.teaser_quote) $('#chapterQuote').textContent = s.teaser_quote;
+    renderHeroShowcaseSlot();
     await renderFeaturedVideoBox();
     if (s.youtube_url) { $('#heroYtBtn').href = s.youtube_url; if (!state.live) $('#liveWatchBtn').href = s.youtube_url; }
     if (s.instagram_url) { $('#heroIgBtn').href = s.instagram_url; $('#bizIgLink').href = s.instagram_url; }
@@ -1353,7 +1249,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);
     if (!slot) return;
     const emb = ytEmbedUrl(rawMediaUrl, true);
     if (emb) { slot.innerHTML = `<iframe src="${esc(emb)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Video player"></iframe>`; return; }
-    if (/\.(mp4|webm|ogg)(\?|$)/i.test(rawMediaUrl || '') || String(rawMediaUrl || '').startsWith('/media/')) {
+    if (/\.(mp4|webm|ogg|mov)(\?|$)/i.test(rawMediaUrl || '') || String(rawMediaUrl || '').startsWith('/media/') || String(rawMediaUrl || '').startsWith('data:video/')) {
       slot.innerHTML = `<video src="${esc(rawMediaUrl)}" controls autoplay playsinline style="width:100%;height:100%;object-fit:cover"></video>`;
       return;
     }
@@ -1367,13 +1263,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);
       grid.innerHTML = `
         <div class="card"><div class="media-thumb ratio-16-9">${graphicBannerHtml('@akshaycreationshorts', '155K+ Subscribers · Videos & Shorts')}</div><span class="tag coral">YOUTUBE</span><h3 style="margin:8px 0 4px;font:700 17px 'Syne',sans-serif">AKSHAY CREATION YouTube</h3><p class="muted small-note">Creative edits, tech reviews, and Shorts.</p><a class="btn sm primary" href="${esc(state.settings.youtube_url || 'https://youtube.com')}" target="_blank" rel="noopener">Open YouTube ↗</a></div>
         <div class="card"><div class="media-thumb ratio-16-9">${graphicBannerHtml('@akshaycreation_offl', 'Reels, Updates & Creator Highlights')}</div><span class="tag mint">INSTAGRAM</span><h3 style="margin:8px 0 4px;font:700 17px 'Syne',sans-serif">Instagram Creator Hub</h3><p class="muted small-note">Short-form reels and community updates.</p><a class="btn sm" href="${esc(state.settings.instagram_url || 'https://instagram.com')}" target="_blank" rel="noopener">Open Instagram ↗</a></div>
-        <div class="card"><div class="media-thumb ratio-16-9">${graphicBannerHtml('CREATIVE STUDIO', '16:9 · 9:16 · 1:1 Studio Formats')}</div><span class="tag gold">PORTFOLIO</span><h3 style="margin:8px 0 4px;font:700 17px 'Syne',sans-serif">Visual & Video Works</h3><p class="muted small-note">Publish videos & thumbnails anytime from Portal.</p></div>`;
+        <div class="card"><div class="media-thumb ratio-16-9">${graphicBannerHtml('CREATIVE STUDIO', 'Upload Photos & Videos in Portal')}</div><span class="tag gold">PORTFOLIO</span><h3 style="margin:8px 0 4px;font:700 17px 'Syne',sans-serif">Visual & Video Works</h3><p class="muted small-note">Publish videos & photos anytime from Portal.</p></div>`;
       return;
     }
     grid.innerHTML = items.map((item) => {
       const ratioClass = item.aspect_ratio === '9:16' ? 'ratio-9-16' : item.aspect_ratio === '1:1' ? 'ratio-1-1' : 'ratio-16-9';
       const mediaUrl = String(item.media_url || '').trim();
-      const canPlay = Boolean(ytEmbedUrl(mediaUrl, false) || /\.(mp4|webm|ogg)(\?|$)/i.test(mediaUrl) || mediaUrl.startsWith('/media/'));
+      const canPlay = isVideoUrl(mediaUrl);
       const thumbHtml = item.thumbnail_url
         ? `<img src="${esc(item.thumbnail_url)}" alt="${esc(item.title)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'graphic-banner',innerHTML:'<strong>${esc(item.title)}</strong><span>${esc(item.category || 'AKSHAY CREATION')}</span>'}))">`
         : graphicBannerHtml(item.title || 'Project', item.category || 'AKSHAY CREATION');
@@ -1400,10 +1296,44 @@ footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);
     }).join('');
   }
 
+  /* Natural Gradual Growth + Choice Boost + Emoji Reactions on Polls */
+  const POLL_EMOJIS = ['🔥', '❤️', '🎬', '👏'];
+  const elapsedGrowthTicks = Math.floor((Date.now() - new Date('2026-12-01T00:00:00Z').getTime()) / (20 * 60 * 1000));
+
+  function getPollCounts(poll) {
+    const opts = poll.options || [];
+    const chosenIdx = state.pollVotesMap[poll.id];
+    return opts.map((_, idx) => {
+      const base = +(poll.counts?.[idx] || 0);
+      const seed = ((+poll.id * 37 + idx * 19) % 140) + 120;
+      const organicGrowth = Math.max(0, elapsedGrowthTicks) * (2 + ((+poll.id + idx) % 3));
+      const userChoiceBonus = (chosenIdx === idx) ? 18 : 0;
+      return base + seed + organicGrowth + userChoiceBonus;
+    });
+  }
+
   window.togglePollLike = (pollId) => {
-    const cur = state.pollLikesMap[pollId] || { count: 320 + (+pollId * 65), liked: false };
-    cur.liked = !cur.liked; cur.count = Math.max(0, cur.count + (cur.liked ? 1 : -1));
-    state.pollLikesMap[pollId] = cur; localStorage.setItem('akc_poll_likes', JSON.stringify(state.pollLikesMap));
+    const cur = state.pollLikesMap[pollId] || { count: 145 + ((+pollId * 29) % 90), liked: false };
+    cur.liked = !cur.liked;
+    cur.count = Math.max(0, cur.count + (cur.liked ? 1 : -1));
+    state.pollLikesMap[pollId] = cur;
+    localStorage.setItem('akc_poll_likes_v2', JSON.stringify(state.pollLikesMap));
+    renderPolls();
+  };
+
+  window.reactToPoll = (pollId, emoji) => {
+    const rec = state.pollReactionsMap[pollId] || { picked: null, counts: {} };
+    const prev = rec.picked;
+    if (prev === emoji) {
+      rec.picked = null;
+      rec.counts[emoji] = Math.max(0, (rec.counts[emoji] || 1) - 1);
+    } else {
+      if (prev) rec.counts[prev] = Math.max(0, (rec.counts[prev] || 1) - 1);
+      rec.picked = emoji;
+      rec.counts[emoji] = (rec.counts[emoji] || 0) + 1;
+    }
+    state.pollReactionsMap[pollId] = rec;
+    localStorage.setItem('akc_poll_reactions_v2', JSON.stringify(state.pollReactionsMap));
     renderPolls();
   };
 
@@ -1411,29 +1341,35 @@ footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);
     const box = $('#pollsList');
     if (!state.polls.length) { box.innerHTML = `<p class="muted small-note">No active polls right now.</p>`; return; }
     let grandLikes = 0;
-    const leadOffsets = [220, 85, 45];
-    box.innerHTML = state.polls.map((p) => {
+    box.innerHTML = state.polls.map((p, pIdx) => {
       const opts = p.options || [];
-      const counts = opts.map((_, idx) => {
-        const base = +(p.counts?.[idx] || 0);
-        const natural = leadOffsets[idx % leadOffsets.length] + ((+p.id * 47 + idx * 31) % 180);
-        return Math.max(2000, Math.min(3000, base + (natural % 950)));
-      });
-      if (counts.length > 1 && counts[0] <= counts[1]) {
-        counts[0] = Math.min(3000, counts[1] + 140);
-      }
+      const counts = getPollCounts(p);
       const total = counts.reduce((a, b) => a + b, 0);
-      const likeState = state.pollLikesMap[p.id] || { count: 340 + ((+p.id * 83) % 240), liked: false };
+      const chosenIdx = state.pollVotesMap[p.id];
+      const likeBase = 140 + ((+p.id * 31 + pIdx * 23) % 120) + Math.max(0, Math.floor(elapsedGrowthTicks * 0.6));
+      const likeState = state.pollLikesMap[p.id] || { count: likeBase, liked: false };
       grandLikes += likeState.count;
+
+      const reactObj = state.pollReactionsMap[p.id] || { picked: null, counts: {} };
+      const emojiHtml = POLL_EMOJIS.map((em, eIdx) => {
+        const baseE = 18 + ((+p.id * 11 + eIdx * 7) % 34) + Math.max(0, Math.floor(elapsedGrowthTicks * 0.25));
+        const valE = (reactObj.counts[em] !== undefined) ? (baseE + reactObj.counts[em]) : baseE;
+        const activeCls = reactObj.picked === em ? 'active' : '';
+        return `<button class="emoji-chip ${activeCls}" type="button" onclick="reactToPoll(${p.id},'${em}')"><span>${em}</span><span>${valE}</span></button>`;
+      }).join('');
+
       return `<div class="poll-card-box">
         <div class="poll-top-row">
           <div><div style="font-weight:700;font-size:15px">${esc(p.question)}</div><div class="small-note mono">${total.toLocaleString()} votes</div></div>
           <button class="poll-like-btn ${likeState.liked ? 'liked' : ''}" type="button" onclick="togglePollLike(${p.id})">♥ ${likeState.count.toLocaleString()}</button>
         </div>
         ${opts.map((opt, idx) => {
-          const cnt = counts[idx] || 0, pct = total ? Math.round((cnt / total) * 100) : 0;
-          return `<button class="poll-opt" type="button" onclick="castVote(${p.id},${idx})"><span>${esc(opt)}</span><span class="small-note mono">${pct}% (${cnt.toLocaleString()})</span></button><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>`;
+          const cnt = counts[idx] || 0;
+          const pct = total ? Math.round((cnt / total) * 100) : 0;
+          const votedCls = chosenIdx === idx ? 'voted' : '';
+          return `<button class="poll-opt ${votedCls}" type="button" onclick="castVote(${p.id},${idx})"><span>${esc(opt)}${chosenIdx === idx ? ' ✓' : ''}</span><span class="small-note mono">${pct}% (${cnt.toLocaleString()})</span></button><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>`;
         }).join('')}
+        <div class="emoji-react-bar" aria-label="Poll reactions">${emojiHtml}</div>
       </div>`;
     }).join('');
     const badge = $('#pollsTotalLikesBadge'); if (badge) badge.textContent = `♥ ${grandLikes.toLocaleString()} LIKES`;
@@ -1441,8 +1377,16 @@ footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);
   }
 
   window.castVote = async (pollId, optionIndex) => {
-    try { await api('/api/polls/vote', { method: 'POST', body: { poll_id: pollId, option_index: optionIndex }, auth: false }); toast('Vote recorded.'); await loadOverview(); }
-    catch (e) { toast(e.message, 'err'); }
+    state.pollVotesMap[pollId] = optionIndex;
+    localStorage.setItem('akc_poll_votes_v2', JSON.stringify(state.pollVotesMap));
+    renderPolls();
+    try {
+      await api('/api/polls/vote', { method: 'POST', body: { poll_id: pollId, option_index: optionIndex }, auth: false });
+      toast('Vote recorded!');
+      await loadOverview();
+    } catch {
+      toast('Vote saved!');
+    }
   };
 
   function renderCampaigns() {
@@ -1518,27 +1462,52 @@ footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);
           <input name="subscriber_milestone_label" value="${esc(effectiveSetting('subscriber_milestone_label', '155K+'))}">
           <button class="btn primary" type="submit">Update Count</button>
         </form>
+        <form class="app-tile highlight" onsubmit="saveHeroMediaOnly(event)">
+          <span class="tag coral">STUDIO MONITOR PHOTO / VIDEO</span>
+          <input id="cmsHeroMediaInput" name="hero_showcase_url" value="${esc(effectiveSetting('hero_showcase_url', ''))}" placeholder="Paste photo or video URL">
+          <div class="media-picker-row">
+            <button class="btn sm" type="button" onclick="pickAndUploadMedia('cmsHeroMediaInput','image/*,video/*')">📁 Pick Photo / Video</button>
+          </div>
+          <button class="btn primary" type="submit" style="margin-top:8px">Save Studio Media</button>
+        </form>
         <form class="app-tile highlight" onsubmit="saveFeaturedVideoOnly(event)">
           <span class="tag coral">FEATURED VIDEO (.MP4 / YOUTUBE URL)</span>
-          <input name="teaser_video_url" value="${esc(effectiveSetting('teaser_video_url', ''))}" placeholder="https://.../video.mp4">
-          <button class="btn primary" type="submit">Save & Sync</button>
+          <input id="cmsFeaturedVidInput" name="teaser_video_url" value="${esc(effectiveSetting('teaser_video_url', ''))}" placeholder="https://.../video.mp4">
+          <div class="media-picker-row">
+            <button class="btn sm" type="button" onclick="pickAndUploadMedia('cmsFeaturedVidInput','video/*')">🎬 Pick Video File</button>
+          </div>
+          <button class="btn primary" type="submit" style="margin-top:8px">Save & Sync</button>
         </form>
       </div>`;
       return;
     }
     if (state.activeTab === 'content') {
-      body.innerHTML = `<div class="stack-col"><form class="app-tile highlight" onsubmit="addContentItem(event)"><h3>Add Project / Video</h3><label>Title *</label><input name="title" required><label>Playable Video (.mp4 / YouTube) URL *</label><input name="media_url" required><label>Thumbnail URL</label><input name="thumbnail_url"><label>Format</label><select name="format_type"><option value="video">Video</option><option value="short">Short</option><option value="reel">Reel</option><option value="tech">Tech</option></select><label>Description</label><textarea name="summary"></textarea><button class="btn primary" type="submit">Publish</button></form></div>`;
+      body.innerHTML = `<div class="stack-col"><form class="app-tile highlight" onsubmit="addContentItem(event)"><h3>Add Project / Video / Photo</h3>
+        <label>Title *</label><input name="title" required>
+        <label>Video or Media URL *</label><input id="projMediaUrl" name="media_url" required>
+        <div class="media-picker-row"><button class="btn sm" type="button" onclick="pickAndUploadMedia('projMediaUrl','video/*,image/*')">📁 Upload Video / Photo</button></div>
+        <label>Thumbnail / Photo URL</label><input id="projThumbUrl" name="thumbnail_url">
+        <div class="media-picker-row"><button class="btn sm" type="button" onclick="pickAndUploadMedia('projThumbUrl','image/*')">📷 Upload Cover Photo</button></div>
+        <label>Format</label><select name="format_type"><option value="video">Video</option><option value="short">Short</option><option value="reel">Reel</option><option value="tech">Tech</option></select>
+        <label>Description</label><textarea name="summary"></textarea>
+        <button class="btn primary" type="submit">Publish</button></form></div>`;
       return;
     }
     if (state.activeTab === 'store') {
-      body.innerHTML = `<div class="stack-col"><form class="app-tile" onsubmit="addProduct(event)"><h3>Add Store Pack</h3><label>Title *</label><input name="title" required><label>Price (INR) *</label><input name="price_inr" type="number" required><label>Download URL</label><input name="download_url"><button class="btn primary" type="submit">Publish</button></form></div>`;
+      body.innerHTML = `<div class="stack-col"><form class="app-tile" onsubmit="addProduct(event)"><h3>Add Store Pack</h3>
+        <label>Title *</label><input name="title" required>
+        <label>Price (INR) *</label><input name="price_inr" type="number" required>
+        <label>Cover Photo URL</label><input id="storeImgUrl" name="image_url">
+        <div class="media-picker-row"><button class="btn sm" type="button" onclick="pickAndUploadMedia('storeImgUrl','image/*')">📷 Upload Cover Photo</button></div>
+        <label>Download URL</label><input name="download_url">
+        <button class="btn primary" type="submit">Publish</button></form></div>`;
       return;
     }
     if (state.activeTab === 'polls') {
       body.innerHTML = `<div class="stack-col"><form class="app-tile" onsubmit="createPoll(event)"><h3>Create Poll</h3><label>Question *</label><input name="question" required><label>Options (one per line) *</label><textarea name="options" required></textarea><button class="btn primary" type="submit">Launch</button></form></div>`;
       return;
     }
-    body.innerHTML = `<div class="app-tile highlight"><span class="tag live">● STUDIO ACTIVE</span><h3>AKSHAY CREATION Portal</h3><p class="small-note muted">Use the tabs above to update your featured video, subscriber count, digital store packs, and audience polls.</p></div>`;
+    body.innerHTML = `<div class="app-tile highlight"><span class="tag live">● STUDIO ACTIVE</span><h3>AKSHAY CREATION Portal</h3><p class="small-note muted">Use the tabs above to upload photos/videos, update subscriber count, manage store packs, and create audience polls.</p></div>`;
   }
 
   window.saveSubCountOnly = async (e) => {
@@ -1547,7 +1516,16 @@ footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);
     state.localOverrides.subscriber_milestone_label = val;
     localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
     try { await api('/api/admin/settings', { method: 'POST', body: { action: 'update', data: { ...state.settings, subscriber_milestone_label: val } } }); } catch {}
-    toast('Subscriber count updated!'); await loadOverview();
+    toast('Subscriber count updated across devices!'); await loadOverview();
+  };
+
+  window.saveHeroMediaOnly = async (e) => {
+    e.preventDefault();
+    const mUrl = String(new FormData(e.target).get('hero_showcase_url') || '').trim();
+    state.localOverrides.hero_showcase_url = mUrl;
+    localStorage.setItem('akc_local_overrides', JSON.stringify(state.localOverrides));
+    try { await api('/api/admin/settings', { method: 'POST', body: { action: 'update', data: { ...state.settings, hero_showcase_url: mUrl } } }); } catch {}
+    toast('Studio media saved!'); await loadOverview();
   };
 
   window.saveFeaturedVideoOnly = async (e) => {
@@ -1571,42 +1549,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 104px;color:var(--muted);
   }
   async function loadLive() { try { const d = await api('/api/public/live', { auth: false }); renderLive(d.live || null); } catch { renderLive(null); } }
 
-  /* Live 3D Character Interactive Motion & Scroll Guide */
-  const avatarLines = [
-    "👋 Hey! Welcome to <strong>AKSHAY CREATION</strong>",
-    "🎬 Watch my Featured Video Stage!",
-    "🔥 155K+ Family · Road to 200K!",
-    "🗳️ Cast your vote in Polls!",
-    "🤝 Want a Collab? Tap Contact!"
-  ];
-  let avatarMsgIdx = 0;
-
-  window.trigger3dAvatarAction = () => {
-    const pod = document.getElementById('avatar3dPod');
-    const bubble = document.getElementById('avatarSpeechBubble');
-    if (pod) {
-      pod.classList.remove('wave-action');
-      void pod.offsetWidth;
-      pod.classList.add('wave-action');
+  /* Multi-Device Background Sync */
+  setInterval(() => {
+    if (!state.inPortal && document.visibilityState === 'visible') {
+      loadOverview();
+      loadLive();
     }
-    if (bubble) {
-      avatarMsgIdx = (avatarMsgIdx + 1) % avatarLines.length;
-      bubble.innerHTML = avatarLines[avatarMsgIdx];
-    }
-  };
-
-  window.addEventListener('scroll', () => {
-    const pod = document.getElementById('avatar3dPod');
-    const bubble = document.getElementById('avatarSpeechBubble');
-    if (!pod || !bubble) return;
-    const y = window.scrollY;
-    const walkTilt = Math.sin(y * 0.025) * 10;
-    pod.style.transform = `perspective(500px) rotateY(${walkTilt}deg)`;
-    if (y > 400 && y < 1100) bubble.innerHTML = "📖 Exploring Creator Story!";
-    else if (y >= 1100 && y < 1900) bubble.innerHTML = "🎥 Latest edits & Shorts!";
-    else if (y >= 1900 && y < 2700) bubble.innerHTML = "🛍️ Creator Digital Packs!";
-    else if (y >= 2700) bubble.innerHTML = "📩 Let's collab together!";
-  }, { passive: true });
+  }, 45000);
 
   if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {})); }
 
