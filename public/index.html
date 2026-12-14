@@ -3,66 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0B0C0E">
-<meta name="description" content="AKSHAY CREATION — Independent Creator Studio, Tech Insights, Visual Storytelling & Collaborations from Kerala, India.">
+<meta name="theme-color" content="#060711">
+<meta name="description" content="AKSHAY CREATION — 3D Creator Studio, Visual Storytelling, Tech Insights & Collaborations from Kerala, India.">
 <title>AKSHAY CREATION — Creator Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 /* ==========================================================================
-   MODULE 1: THEME TOKENS (Change theme presets independently)
+   MODULE 1: THEME TOKENS & NEW COLOR COMBINATIONS
    ========================================================================== */
 :root {
-  --bg-base: #0A0B0D;
-  --surface-1: rgba(16, 18, 22, 0.72);
-  --surface-2: rgba(24, 27, 33, 0.86);
-  --surface-solid: #121418;
-  --text-primary: #F4F4F6;
-  --text-secondary: #A1A6B3;
-  --text-muted: #6E7482;
-  --accent: #E2C799;        /* Warm Champagne / Editorial Sand */
-  --accent-ink: #0A0B0D;
-  --border-subtle: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.18);
-  --vignette-opacity: 0.76;
+  --bg-base: #060711;
+  --surface-1: rgba(14, 17, 32, 0.74);
+  --surface-2: rgba(23, 27, 48, 0.88);
+  --surface-solid: #0D1020;
+  --text-primary: #F8FAFC;
+  --text-secondary: #B4BDD6;
+  --text-muted: #7681A3;
+  --accent: #8B5CF6;          /* Electric Violet */
+  --accent-2: #F59E0B;        /* Warm Amber VFX Highlight */
+  --accent-ink: #FFFFFF;
+  --border-subtle: rgba(167, 139, 250, 0.14);
+  --border-strong: rgba(167, 139, 250, 0.34);
+  --vignette-opacity: 0.74;
   --wallpaper-blur: 0px;
   --wallpaper-scale: 1.08;
-  --radius-lg: 20px;
-  --radius-md: 14px;
-  --max-width: 1140px;
+  --radius-lg: 22px;
+  --radius-md: 15px;
+  --max-width: 1160px;
   --scroll-offset: 0px;
+  --glow-x: 50%;
+  --glow-y: 25%;
 }
 
-/* Light Editorial Theme Preset (Switchable via Portal) */
-[data-theme="editorial-stone"] {
-  --bg-base: #141413;
-  --surface-1: rgba(28, 27, 25, 0.76);
-  --surface-2: rgba(38, 36, 33, 0.9);
-  --surface-solid: #1D1C1A;
-  --text-primary: #F7F5F0;
-  --text-secondary: #B8B2A6;
-  --text-muted: #857F74;
-  --accent: #D6A86C;
-  --accent-ink: #141413;
-  --border-subtle: rgba(247, 245, 240, 0.1);
-  --border-strong: rgba(247, 245, 240, 0.22);
+/* Theme Preset 2: Emerald & Gold Cinema */
+[data-theme="emerald-gold"] {
+  --bg-base: #050D0B;
+  --surface-1: rgba(10, 24, 21, 0.76);
+  --surface-2: rgba(16, 36, 31, 0.88);
+  --surface-solid: #091714;
+  --text-primary: #F2FBF8;
+  --text-secondary: #A5C4BA;
+  --text-muted: #678B80;
+  --accent: #10B981;
+  --accent-2: #FBBF24;
+  --accent-ink: #04130E;
+  --border-subtle: rgba(52, 211, 153, 0.15);
+  --border-strong: rgba(52, 211, 153, 0.35);
 }
 
-/* Deep Slate Cinema Preset */
-[data-theme="slate-cinema"] {
-  --bg-base: #080A0E;
-  --surface-1: rgba(13, 17, 24, 0.74);
-  --surface-2: rgba(20, 26, 36, 0.88);
-  --surface-solid: #0E131B;
-  --text-primary: #F1F5F9;
-  --text-secondary: #94A3B8;
-  --text-muted: #64748B;
-  --accent: #93C5FD;
-  --accent-ink: #080A0E;
-  --border-subtle: rgba(148, 163, 184, 0.12);
-  --border-strong: rgba(148, 163, 184, 0.24);
+/* Theme Preset 3: Crimson Sunset & Rose */
+[data-theme="crimson-rose"] {
+  --bg-base: #0D0609;
+  --surface-1: rgba(24, 11, 17, 0.76);
+  --surface-2: rgba(36, 16, 25, 0.88);
+  --surface-solid: #170910;
+  --text-primary: #FFF5F7;
+  --text-secondary: #D4AEBA;
+  --text-muted: #936B79;
+  --accent: #F43F5E;
+  --accent-2: #FDBA74;
+  --accent-ink: #FFFFFF;
+  --border-subtle: rgba(251, 113, 133, 0.16);
+  --border-strong: rgba(251, 113, 133, 0.36);
 }
 
 /* ==========================================================================
@@ -77,7 +82,7 @@ html {
 body {
   margin: 0;
   color: var(--text-primary);
-  font: 400 15px/1.68 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font: 400 15px/1.68 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   min-height: 100vh;
@@ -90,38 +95,54 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
 .wrap { width: min(var(--max-width), calc(100% - 32px)); margin: 0 auto; }
 
+.grad-text {
+  background: linear-gradient(120deg, #FFFFFF 10%, var(--accent) 55%, var(--accent-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 /* ==========================================================================
-   MODULE 3: REALISTIC 8K LIVE-WALLPAPER & PARALLAX ENGINE
+   MODULE 3: 8K LIVE-WALLPAPER, SCROLL PARALLAX & VFX LIGHT STAGE
    ========================================================================== */
 .wallpaper-stage {
   position: fixed;
   inset: 0;
-  z-index: -2;
+  z-index: -3;
   overflow: hidden;
   background: var(--bg-base);
   pointer-events: none;
 }
 .wallpaper-media {
   position: absolute;
-  inset: -6%;
-  width: 112%;
-  height: 112%;
+  inset: -7%;
+  width: 114%;
+  height: 114%;
   object-fit: cover;
-  filter: blur(var(--wallpaper-blur)) saturate(1.04) contrast(1.03);
+  filter: blur(var(--wallpaper-blur)) saturate(1.08) contrast(1.04);
   transform: translate3d(0, var(--scroll-offset), 0) scale(var(--wallpaper-scale));
-  transition: filter 0.4s ease;
+  transition: filter 0.35s ease;
   will-change: transform;
 }
 .wallpaper-fallback-canvas {
   position: absolute;
-  inset: -6%;
-  width: 112%;
-  height: 112%;
+  inset: -7%;
+  width: 114%;
+  height: 114%;
   background:
-    radial-gradient(circle at 22% 18%, rgba(226, 199, 153, 0.14), transparent 52%),
-    radial-gradient(circle at 78% 72%, rgba(96, 125, 139, 0.14), transparent 55%),
-    linear-gradient(165deg, #13161C 0%, #090A0D 55%, #0D0F12 100%);
+    radial-gradient(circle at 18% 20%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 48%),
+    radial-gradient(circle at 82% 75%, color-mix(in srgb, var(--accent-2) 16%, transparent), transparent 52%),
+    linear-gradient(160deg, var(--surface-solid) 0%, var(--bg-base) 65%);
   transform: translate3d(0, var(--scroll-offset), 0);
+}
+.vfx-light-rays {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(640px circle at var(--glow-x) var(--glow-y), color-mix(in srgb, var(--accent) 16%, transparent), transparent 65%);
+  transition: background 0.15s ease-out;
 }
 .wallpaper-vignette {
   position: fixed;
@@ -129,8 +150,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 50% 35%, rgba(10, 11, 13, 0.35) 0%, rgba(10, 11, 13, var(--vignette-opacity)) 100%),
-    linear-gradient(180deg, rgba(10, 11, 13, 0.52) 0%, rgba(10, 11, 13, 0.68) 50%, rgba(10, 11, 13, 0.92) 100%);
+    radial-gradient(ellipse at 50% 35%, rgba(6, 7, 17, 0.25) 0%, rgba(6, 7, 17, var(--vignette-opacity)) 100%),
+    linear-gradient(180deg, rgba(6, 7, 17, 0.45) 0%, rgba(6, 7, 17, 0.62) 55%, rgba(6, 7, 17, 0.92) 100%);
 }
 
 /* ==========================================================================
@@ -140,9 +161,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(10, 11, 13, 0.72);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(6, 7, 17, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border-subtle);
 }
 .nav-row {
@@ -156,15 +177,16 @@ button, input, select, textarea { font: inherit; color: inherit; }
   display: flex;
   align-items: center;
   gap: 10px;
-  font: 600 14px/1 'Inter', sans-serif;
-  letter-spacing: 0.08em;
+  font: 700 13.5px/1 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
-.brand-dot {
-  width: 8px;
-  height: 8px;
+.brand-orb {
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: var(--accent);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 14px var(--accent);
 }
 .nav-menu {
   display: flex;
@@ -179,7 +201,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .nav-controls { display: flex; align-items: center; gap: 10px; }
 .mobile-toggle {
   display: none;
-  background: transparent;
+  background: var(--surface-1);
   border: 1px solid var(--border-subtle);
   border-radius: 10px;
   padding: 7px 11px;
@@ -193,13 +215,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .mobile-drawer.open { display: grid; gap: 12px; }
 
-/* Buttons */
+/* Buttons with VFX sheen */
 .btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 18px;
+  padding: 10px 19px;
   border-radius: 999px;
   border: 1px solid var(--border-strong);
   background: var(--surface-1);
@@ -207,56 +231,65 @@ button, input, select, textarea { font: inherit; color: inherit; }
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 .btn:hover {
   background: var(--surface-2);
   border-color: var(--accent);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
 }
 .btn.primary {
-  background: var(--accent);
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 72%, var(--accent-2)));
   color: var(--accent-ink);
-  border-color: var(--accent);
+  border-color: transparent;
   font-weight: 600;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 32%, transparent);
 }
-.btn.primary:hover { opacity: 0.92; }
+.btn.primary:hover {
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--accent) 48%, transparent);
+}
 .btn.sm { padding: 7px 14px; font-size: 12px; }
-.btn.danger { border-color: rgba(239, 68, 68, 0.45); color: #FCA5A5; }
+.btn.danger { border-color: rgba(244, 63, 94, 0.5); color: #FDA4AF; }
 
 /* ==========================================================================
-   MODULE 5: HERO & FEATURED MEDIA FRAME
+   MODULE 5: 3D HERO & FEATURED MEDIA STAGE
    ========================================================================== */
 .hero-section {
-  padding: 64px 0 56px;
+  padding: 64px 0 58px;
+  perspective: 1400px;
 }
 .hero-layout {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
-  gap: 40px;
+  gap: 42px;
   align-items: center;
 }
 .kicker {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font: 500 11.5px/1 'JetBrains Mono', monospace;
+  font: 600 11px/1 'JetBrains Mono', monospace;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-2);
   margin-bottom: 16px;
 }
 .hero-title {
-  font: 400 clamp(42px, 6vw, 72px)/1.02 'Instrument Serif', Georgia, serif;
+  font: 400 clamp(44px, 6.2vw, 76px)/1.02 'Instrument Serif', Georgia, serif;
   letter-spacing: -0.01em;
   margin: 0 0 18px;
+  animation: heroRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .hero-title em {
   font-style: italic;
-  color: var(--accent);
+}
+@keyframes heroRise {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 .hero-lead {
-  max-width: 520px;
+  max-width: 525px;
   font-size: 16px;
   color: var(--text-secondary);
   margin: 0 0 26px;
@@ -273,11 +306,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
   gap: 16px;
   padding-top: 22px;
   border-top: 1px solid var(--border-subtle);
-  max-width: 500px;
+  max-width: 510px;
 }
 .metric-item strong {
   display: block;
-  font: 500 20px/1.2 'JetBrains Mono', monospace;
+  font: 600 21px/1.2 'JetBrains Mono', monospace;
   color: var(--text-primary);
 }
 .metric-item span {
@@ -285,13 +318,20 @@ button, input, select, textarea { font: inherit; color: inherit; }
   color: var(--text-muted);
 }
 
-/* Clean Editorial Portrait / Reel Frame */
+/* 3D Interactive Studio Frame */
+.hero-3d-stage {
+  perspective: 1200px;
+}
 .hero-frame-card {
   background: var(--surface-1);
-  backdrop-filter: blur(18px);
-  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   padding: 14px;
+  transform-style: preserve-3d;
+  transition: transform 0.18s ease-out, box-shadow 0.25s ease;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
 }
 .hero-media-box {
   aspect-ratio: 4 / 5;
@@ -300,6 +340,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   background: var(--surface-solid);
   border: 1px solid var(--border-subtle);
   position: relative;
+  transform: translateZ(16px);
 }
 .hero-media-box img,
 .hero-media-box video,
@@ -329,10 +370,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
   padding-top: 12px;
   font-size: 12px;
   color: var(--text-secondary);
+  transform: translateZ(10px);
 }
 
 /* ==========================================================================
-   MODULE 6: SECTIONS, SHOWCASE GRID, STORY & POLLS
+   MODULE 6: SECTIONS, 3D TILT CARDS, STORY & POLLS
    ========================================================================== */
 .section-block {
   padding: 64px 0;
@@ -359,15 +401,16 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .surface-card {
   background: var(--surface-1);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 22px;
-  transition: border-color 0.25s ease, transform 0.25s ease;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
 }
 .surface-card:hover {
   border-color: var(--border-strong);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.38);
 }
 
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
@@ -389,13 +432,17 @@ button, input, select, textarea { font: inherit; color: inherit; }
   height: 100%;
   object-fit: cover;
   border: 0;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.surface-card:hover .project-thumb img {
+  transform: scale(1.04);
 }
 .pill-label {
   display: inline-block;
-  font: 500 11px/1 'JetBrains Mono', monospace;
-  letter-spacing: 0.06em;
+  font: 600 10.5px/1 'JetBrains Mono', monospace;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-2);
   margin-bottom: 8px;
 }
 
@@ -404,7 +451,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   padding: 18px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
-  background: rgba(10, 11, 13, 0.55);
+  background: rgba(6, 7, 17, 0.55);
   margin-bottom: 14px;
 }
 .poll-option-btn {
@@ -415,20 +462,21 @@ button, input, select, textarea { font: inherit; color: inherit; }
   gap: 12px;
   padding: 10px 14px;
   margin-top: 8px;
-  border-radius: 10px;
+  border-radius: 11px;
   border: 1px solid var(--border-subtle);
   background: var(--surface-1);
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
 }
 .poll-option-btn:hover,
 .poll-option-btn.selected {
   border-color: var(--accent);
   background: var(--surface-2);
+  transform: translateX(2px);
 }
 .poll-progress {
-  height: 4px;
+  height: 5px;
   border-radius: 99px;
   background: rgba(255, 255, 255, 0.08);
   margin-top: 6px;
@@ -436,9 +484,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .poll-progress-fill {
   height: 100%;
-  background: var(--accent);
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
   border-radius: 99px;
-  transition: width 0.5s ease;
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .reaction-strip {
   display: flex;
@@ -458,12 +506,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
   background: transparent;
   font: 500 12px/1 'JetBrains Mono', monospace;
   cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
 }
 .react-pill:hover,
 .react-pill.active {
-  border-color: var(--accent);
-  background: rgba(226, 199, 153, 0.12);
+  border-color: var(--accent-2);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  transform: translateY(-1px);
 }
 
 /* Forms */
@@ -478,9 +527,9 @@ label:first-child { margin-top: 0; }
 input, select, textarea {
   width: 100%;
   padding: 10px 14px;
-  border-radius: 10px;
+  border-radius: 11px;
   border: 1px solid var(--border-subtle);
-  background: rgba(10, 11, 13, 0.72);
+  background: rgba(6, 7, 17, 0.72);
   color: var(--text-primary);
   outline: none;
   transition: border-color 0.2s ease;
@@ -491,13 +540,13 @@ input:focus, select:focus, textarea:focus {
 textarea { min-height: 88px; resize: vertical; }
 
 /* ==========================================================================
-   MODULE 7: MODULAR STUDIO PORTAL (Independent Section & Wallpaper Editor)
+   MODULE 7: MODULAR STUDIO PORTAL
    ========================================================================== */
 .studio-portal {
   display: none;
   padding: 36px 0 80px;
 }
-.studio-portal.open { display: block; }
+.studio-portal.open { display: block; animation: heroRise 0.4s ease; }
 .portal-header-bar {
   display: flex;
   flex-wrap: wrap;
@@ -540,7 +589,7 @@ textarea { min-height: 88px; resize: vertical; }
   padding: 14px;
   border-radius: 12px;
   border: 1px solid var(--border-subtle);
-  background: rgba(10, 11, 13, 0.55);
+  background: rgba(6, 7, 17, 0.55);
   margin-top: 10px;
 }
 
@@ -549,8 +598,8 @@ textarea { min-height: 88px; resize: vertical; }
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(6, 7, 9, 0.82);
-  backdrop-filter: blur(12px);
+  background: rgba(4, 5, 12, 0.82);
+  backdrop-filter: blur(14px);
   display: none;
   align-items: center;
   justify-content: center;
@@ -565,6 +614,7 @@ textarea { min-height: 88px; resize: vertical; }
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   padding: 22px;
+  animation: heroRise 0.25s ease;
 }
 .modal-top {
   display: flex;
@@ -597,8 +647,8 @@ textarea { min-height: 88px; resize: vertical; }
 
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform: translateY(20px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .reveal.visible {
   opacity: 1;
@@ -630,11 +680,12 @@ footer {
 <body>
 
 <!-- ========================================================================
-     8K LIVE-WALLPAPER BACKGROUND STAGE (Video or Parallax High-Res Image)
+     8K LIVE-WALLPAPER BACKGROUND STAGE & VFX LIGHT LAYER
      ======================================================================== -->
 <div class="wallpaper-stage" id="wallpaperStage" aria-hidden="true">
   <div class="wallpaper-fallback-canvas"></div>
 </div>
+<div class="vfx-light-rays" aria-hidden="true"></div>
 <div class="wallpaper-vignette" aria-hidden="true"></div>
 
 <!-- ========================================================================
@@ -643,7 +694,7 @@ footer {
 <header class="site-header">
   <div class="wrap nav-row">
     <a class="brand-mark" href="#home" onclick="closePortal()">
-      <span class="brand-dot"></span>
+      <span class="brand-orb"></span>
       <span id="navBrandName">AKSHAY CREATION</span>
     </a>
 
@@ -655,7 +706,7 @@ footer {
     </nav>
 
     <div class="nav-controls">
-      <button class="btn sm" type="button" onclick="openPortalAccess()">Studio Portal</button>
+      <button class="btn sm primary" type="button" onclick="openPortalAccess()">Portal Login</button>
       <button class="mobile-toggle" type="button" aria-label="Menu" onclick="toggleMobileDrawer()">☰</button>
     </div>
   </div>
@@ -668,7 +719,7 @@ footer {
 </header>
 
 <!-- ========================================================================
-     MODULAR CREATOR STUDIO PORTAL (Independent Theme, Wallpaper & Content CMS)
+     MODULAR CREATOR STUDIO PORTAL
      ======================================================================== -->
 <section class="studio-portal" id="studioPortal">
   <div class="wrap">
@@ -680,7 +731,7 @@ footer {
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn sm" type="button" onclick="exportConfigJson()">Export Config JSON</button>
         <button class="btn sm" type="button" onclick="closePortal()">← Back to Site</button>
-        <button class="btn sm danger" type="button" onclick="lockPortal()">Lock</button>
+        <button class="btn sm danger" type="button" onclick="lockPortal()">Logout</button>
       </div>
     </div>
 
@@ -689,6 +740,7 @@ footer {
       <button class="portal-tab" type="button" data-tab="hero" onclick="switchPortalTab('hero')">Hero & Bio</button>
       <button class="portal-tab" type="button" data-tab="showcase" onclick="switchPortalTab('showcase')">Showcase Projects</button>
       <button class="portal-tab" type="button" data-tab="polls" onclick="switchPortalTab('polls')">Polls & Packs</button>
+      <button class="portal-tab" type="button" data-tab="security" onclick="switchPortalTab('security')">Login Credentials</button>
     </div>
 
     <div id="portalTabContent"></div>
@@ -699,12 +751,12 @@ footer {
      PUBLIC CREATOR WEBSITE
      ======================================================================== -->
 <main id="publicSite">
-  <!-- 1. Clean Creator Hero -->
+  <!-- 1. 3D Creator Hero -->
   <section class="hero-section" id="home">
     <div class="wrap hero-layout">
       <div>
-        <div class="kicker" id="heroKicker">KERALA, INDIA · CREATOR STUDIO</div>
-        <h1 class="hero-title" id="heroHeading">Crafting stories through <em>light, sound & code.</em></h1>
+        <div class="kicker" id="heroKicker">✦ KERALA, INDIA · 3D CREATOR STUDIO</div>
+        <h1 class="hero-title" id="heroHeading">Crafting stories through <em class="grad-text">light, sound & motion.</em></h1>
         <p class="hero-lead" id="heroLead">
           Independent creator sharing tech insights, short-form visual stories, and digital resources from Kerala to a community of 155K+ subscribers.
         </p>
@@ -731,11 +783,13 @@ footer {
         </div>
       </div>
 
-      <div class="hero-frame-card">
-        <div class="hero-media-box" id="heroMediaFrame"></div>
-        <div class="frame-caption">
-          <span class="mono" id="heroFrameTag">AKSHAY CREATION · STUDIO</span>
-          <button class="btn sm" type="button" onclick="copyMediaKit()">Copy Media Kit</button>
+      <div class="hero-3d-stage">
+        <div class="hero-frame-card" id="heroTiltCard">
+          <div class="hero-media-box" id="heroMediaFrame"></div>
+          <div class="frame-caption">
+            <span class="mono" id="heroFrameTag">3D STUDIO · AKSHAY CREATION</span>
+            <button class="btn sm" type="button" onclick="copyMediaKit()">Copy Media Kit</button>
+          </div>
         </div>
       </div>
     </div>
@@ -747,7 +801,7 @@ footer {
       <div class="section-header">
         <div>
           <span class="pill-label">SELECTED WORK</span>
-          <h2>Featured Highlights</h2>
+          <h2>Featured <span class="grad-text">Highlights</span></h2>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap" id="showcaseFilterBar">
           <button class="btn sm primary" type="button" onclick="setShowcaseFilter('all', this)">All</button>
@@ -783,13 +837,13 @@ footer {
       <div class="grid-2">
         <div class="surface-card">
           <span class="pill-label">AUDIENCE PULSE</span>
-          <h3 class="serif" style="font-size:30px;margin:0 0 14px">Community Polls</h3>
+          <h3 class="serif" style="font-size:32px;margin:0 0 14px">Community Polls</h3>
           <div id="pollsContainer"></div>
         </div>
 
         <div class="surface-card">
           <span class="pill-label">CREATOR RESOURCES</span>
-          <h3 class="serif" style="font-size:30px;margin:0 0 14px">Digital Packs & Support</h3>
+          <h3 class="serif" style="font-size:32px;margin:0 0 14px">Digital Packs & Support</h3>
           <div id="packsContainer"></div>
         </div>
       </div>
@@ -802,12 +856,12 @@ footer {
       <div class="grid-2">
         <div class="surface-card">
           <span class="pill-label">COLLABORATIONS & PRESS</span>
-          <h2 class="serif" style="font-size:38px;margin:0 0 12px">Work with AKSHAY CREATION</h2>
+          <h2 class="serif" style="font-size:38px;margin:0 0 12px">Work with <span class="grad-text">AKSHAY CREATION</span></h2>
           <p style="color:var(--text-secondary);margin:0 0 20px">
             Available for sponsored integrations, tech reviews, short-form campaigns, and creative consulting.
           </p>
           <div style="display:grid;gap:10px;font-size:14px">
-            <div><span style="color:var(--text-muted)">Business Email:</span> <a id="contactEmailLink" href="mailto:collab.akshaycreation@gmail.com" style="color:var(--accent)">collab.akshaycreation@gmail.com</a></div>
+            <div><span style="color:var(--text-muted)">Business Email:</span> <a id="contactEmailLink" href="mailto:collab.akshaycreation@gmail.com" style="color:var(--accent-2)">collab.akshaycreation@gmail.com</a></div>
             <div><span style="color:var(--text-muted)">YouTube:</span> <a href="https://youtube.com/@akshaycreationshorts" target="_blank" rel="noopener">@akshaycreationshorts ↗</a></div>
             <div><span style="color:var(--text-muted)">Official Instagram:</span> <a href="https://instagram.com/akshaycreation_offl" target="_blank" rel="noopener">@akshaycreation_offl ↗</a></div>
             <div><span style="color:var(--text-muted)">Personal Handle:</span> <a href="https://instagram.com/its.akshay.here_" target="_blank" rel="noopener">@its.akshay.here_ ↗</a></div>
@@ -853,7 +907,7 @@ footer {
     </div>
     <div style="display:flex;gap:16px;align-items:center">
       <a href="#home">Top ↑</a>
-      <button class="btn sm" type="button" onclick="openPortalAccess()">Studio Portal</button>
+      <button class="btn sm" type="button" onclick="openPortalAccess()">Portal Login</button>
     </div>
   </div>
 </footer>
@@ -875,21 +929,21 @@ footer {
   'use strict';
 
   /* ========================================================================
-     MODULAR SITE CONFIGURATION (Editable via Portal or JSON Export)
+     MODULAR SITE CONFIGURATION
      ======================================================================== */
   const DEFAULT_CONFIG = {
-    theme: 'default', // 'default' | 'editorial-stone' | 'slate-cinema'
+    theme: 'default', // 'default' | 'emerald-gold' | 'crimson-rose'
     wallpaper: {
-      type: 'image', // 'image' | 'video' | 'ambient'
-      url: '',       // Paste 8K image URL, looping .mp4 URL, or upload in Studio Portal
-      vignette: 0.76,
+      type: 'image',
+      url: '',
+      vignette: 0.74,
       blur: 0,
       parallaxSpeed: 0.14
     },
     brand: {
       name: 'AKSHAY CREATION',
-      kicker: 'KERALA, INDIA · CREATOR STUDIO',
-      headline: 'Crafting stories through <em>light, sound & code.</em>',
+      kicker: '✦ KERALA, INDIA · 3D CREATOR STUDIO',
+      headline: 'Crafting stories through <em class="grad-text">light, sound & motion.</em>',
       lead: 'Independent creator sharing tech insights, short-form visual stories, and digital resources from Kerala to a community of 155K+ subscribers.',
       subs: '155K+',
       campaigns: '30+',
@@ -964,13 +1018,22 @@ footer {
     ]
   };
 
-  const STORAGE_KEY = 'akc_modular_site_v1';
+  const STORAGE_KEY = 'akc_modular_site_v2';
+  const CREDS_KEY = 'akc_studio_creds_v1';
   let config = loadConfig();
   let showcaseFilter = 'all';
   let portalUnlocked = sessionStorage.getItem('akc_portal_unlocked') === '1';
   let activePortalTab = 'wallpaper';
-  let userVotes = JSON.parse(localStorage.getItem('akc_user_votes_v1') || '{}');
-  let userReacts = JSON.parse(localStorage.getItem('akc_user_reacts_v1') || '{}');
+  let userVotes = JSON.parse(localStorage.getItem('akc_user_votes_v2') || '{}');
+  let userReacts = JSON.parse(localStorage.getItem('akc_user_reacts_v2') || '{}');
+
+  function getCreds() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(CREDS_KEY) || 'null');
+      if (saved && saved.username && saved.password) return saved;
+    } catch {}
+    return { username: 'akshay', password: 'password123' };
+  }
 
   function loadConfig() {
     try {
@@ -1001,27 +1064,30 @@ footer {
   }
 
   /* ========================================================================
-     8K LIVE WALLPAPER & SCROLL PARALLAX CONTROLLER
+     VFX LIGHT RAYS, 3D CARD TILT & 8K PARALLAX ENGINE
      ======================================================================== */
-  function renderWallpaper() {
-    const stage = $('#wallpaperStage');
-    const wp = config.wallpaper || DEFAULT_CONFIG.wallpaper;
-    document.documentElement.setAttribute('data-theme', config.theme || 'default');
-    document.documentElement.style.setProperty('--vignette-opacity', String(wp.vignette ?? 0.76));
-    document.documentElement.style.setProperty('--wallpaper-blur', `${wp.blur ?? 0}px`);
+  window.addEventListener('pointermove', (e) => {
+    const gx = ((e.clientX / Math.max(1, window.innerWidth)) * 100).toFixed(1) + '%';
+    const gy = ((e.clientY / Math.max(1, window.innerHeight)) * 100).toFixed(1) + '%';
+    document.documentElement.style.setProperty('--glow-x', gx);
+    document.documentElement.style.setProperty('--glow-y', gy);
 
-    if (!wp.url) {
-      stage.innerHTML = `<div class="wallpaper-fallback-canvas" id="wallpaperParallaxTarget"></div>`;
-      return;
+    const tiltCard = $('#heroTiltCard');
+    if (tiltCard && window.innerWidth > 880) {
+      const rect = tiltCard.getBoundingClientRect();
+      const inside = e.clientX >= rect.left - 80 && e.clientX <= rect.right + 80 &&
+                     e.clientY >= rect.top - 80 && e.clientY <= rect.bottom + 80;
+      if (inside) {
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const ry = ((e.clientX - cx) / (rect.width / 2)) * 7;
+        const rx = -((e.clientY - cy) / (rect.height / 2)) * 7;
+        tiltCard.style.transform = `perspective(1200px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      } else {
+        tiltCard.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg)';
+      }
     }
-
-    const isVideo = wp.type === 'video' || /\.(mp4|webm|ogg|mov)(\?|$)/i.test(wp.url) || wp.url.startsWith('data:video/');
-    if (isVideo) {
-      stage.innerHTML = `<video class="wallpaper-media" id="wallpaperParallaxTarget" src="${esc(wp.url)}" autoplay loop muted playsinline></video>`;
-    } else {
-      stage.innerHTML = `<img class="wallpaper-media" id="wallpaperParallaxTarget" src="${esc(wp.url)}" alt="" decoding="async">`;
-    }
-  }
+  }, { passive: true });
 
   let parallaxTicking = false;
   window.addEventListener('scroll', () => {
@@ -1034,6 +1100,26 @@ footer {
       parallaxTicking = false;
     });
   }, { passive: true });
+
+  function renderWallpaper() {
+    const stage = $('#wallpaperStage');
+    const wp = config.wallpaper || DEFAULT_CONFIG.wallpaper;
+    document.documentElement.setAttribute('data-theme', config.theme || 'default');
+    document.documentElement.style.setProperty('--vignette-opacity', String(wp.vignette ?? 0.74));
+    document.documentElement.style.setProperty('--wallpaper-blur', `${wp.blur ?? 0}px`);
+
+    if (!wp.url) {
+      stage.innerHTML = `<div class="wallpaper-fallback-canvas"></div>`;
+      return;
+    }
+
+    const isVideo = wp.type === 'video' || /\.(mp4|webm|ogg|mov)(\?|$)/i.test(wp.url) || wp.url.startsWith('data:video/');
+    if (isVideo) {
+      stage.innerHTML = `<video class="wallpaper-media" src="${esc(wp.url)}" autoplay loop muted playsinline></video>`;
+    } else {
+      stage.innerHTML = `<img class="wallpaper-media" src="${esc(wp.url)}" alt="" decoding="async">`;
+    }
+  }
 
   /* ========================================================================
      HERO, SHOWCASE, STORY, POLLS & COLLAB RENDERERS
@@ -1071,8 +1157,8 @@ footer {
     if (!url) {
       frame.innerHTML = `
         <div class="empty-media-placeholder">
-          <span class="mono" style="font-size:12px;color:var(--accent)">STUDIO PORTRAIT / REEL</span>
-          <span style="font-size:12.5px">Upload a portrait photo or looping reel via Studio Portal</span>
+          <span class="mono" style="font-size:12px;color:var(--accent-2)">3D STUDIO MEDIA FRAME</span>
+          <span style="font-size:12.5px">Upload a portrait photo or reel via Portal Login</span>
         </div>`;
       return;
     }
@@ -1111,7 +1197,7 @@ footer {
       } else if (p.thumbUrl) {
         mediaHtml = `<img src="${esc(p.thumbUrl)}" alt="${esc(p.title)}" loading="lazy">`;
       } else {
-        mediaHtml = `<div class="empty-media-placeholder"><span class="mono" style="font-size:11px;color:var(--accent)">${esc(p.category.toUpperCase())}</span></div>`;
+        mediaHtml = `<div class="empty-media-placeholder"><span class="mono" style="font-size:11px;color:var(--accent-2)">${esc(p.category.toUpperCase())}</span></div>`;
       }
 
       return `
@@ -1141,7 +1227,7 @@ footer {
 
   window.votePollOption = (pollId, idx) => {
     userVotes[pollId] = idx;
-    localStorage.setItem('akc_user_votes_v1', JSON.stringify(userVotes));
+    localStorage.setItem('akc_user_votes_v2', JSON.stringify(userVotes));
     renderPollsAndPacks();
     toast('Vote recorded');
   };
@@ -1150,7 +1236,7 @@ footer {
     const rec = userReacts[pollId] || { active: null };
     rec.active = rec.active === emoji ? null : emoji;
     userReacts[pollId] = rec;
-    localStorage.setItem('akc_user_reacts_v1', JSON.stringify(userReacts));
+    localStorage.setItem('akc_user_reacts_v2', JSON.stringify(userReacts));
     renderPollsAndPacks();
   };
 
@@ -1203,7 +1289,7 @@ footer {
         <div class="poll-box">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px">
             <strong style="font-size:15.5px">${esc(pk.title)}</strong>
-            <span class="mono" style="color:var(--accent);font-weight:600">${esc(pk.price)}</span>
+            <span class="mono" style="color:var(--accent-2);font-weight:600">${esc(pk.price)}</span>
           </div>
           <p style="margin:0 0 12px;font-size:13.5px;color:var(--text-secondary)">${esc(pk.description)}</p>
           <a class="btn sm primary" href="upi://pay?pa=akshaycreation7@naviaxis&pn=AKSHAY%20CREATION&cu=INR&tn=${encodeURIComponent(pk.title)}">Request via UPI ↗</a>
@@ -1232,34 +1318,44 @@ footer {
   };
 
   /* ========================================================================
-     MODULAR STUDIO PORTAL (Independent Theme, 8K Wallpaper & Content Editor)
+     PORTAL LOGIN (SEPARATE USERNAME & PASSWORD FIELDS)
      ======================================================================== */
   window.openPortalAccess = () => {
     if (portalUnlocked) {
       openPortalView();
       return;
     }
-    openModal('Studio Portal Access', `
-      <form onsubmit="verifyPortalPasscode(event)">
-        <label>Creator Passcode</label>
-        <input type="password" name="passcode" required placeholder="Enter studio passcode (default: akshay2026)">
-        <p style="font-size:12px;color:var(--text-muted);margin:8px 0 0">Tip: You can customize the passcode inside the portal.</p>
-        <button class="btn primary" type="submit" style="margin-top:14px;width:100%">Enter Studio Portal</button>
+    const creds = getCreds();
+    openModal('AKSHAY CREATION · PORTAL LOGIN', `
+      <form onsubmit="verifyPortalLogin(event)">
+        <label for="loginUser">Username</label>
+        <input id="loginUser" name="username" type="text" required autocomplete="username" placeholder="Enter username">
+
+        <label for="loginPass">Password</label>
+        <input id="loginPass" name="password" type="password" required autocomplete="current-password" placeholder="Enter password">
+
+        <p style="font-size:11.5px;color:var(--text-muted);margin:10px 0 0">
+          Default demo credentials: <span class="mono">${esc(creds.username)}</span> / <span class="mono">${esc(creds.password)}</span>
+        </p>
+        <button class="btn primary" type="submit" style="margin-top:14px;width:100%">Login to Studio Portal →</button>
       </form>`);
   };
 
-  window.verifyPortalPasscode = (e) => {
+  window.verifyPortalLogin = (e) => {
     e.preventDefault();
-    const entered = String(new FormData(e.target).get('passcode') || '').trim();
-    const expected = localStorage.getItem('akc_studio_pass') || 'akshay2026';
-    if (entered === expected) {
+    const fd = new FormData(e.target);
+    const u = String(fd.get('username') || '').trim();
+    const p = String(fd.get('password') || '').trim();
+    const creds = getCreds();
+
+    if (u === creds.username && p === creds.password) {
       portalUnlocked = true;
       sessionStorage.setItem('akc_portal_unlocked', '1');
       closeModal();
       openPortalView();
-      toast('Studio Portal unlocked');
+      toast(`Welcome, ${u}`);
     } else {
-      toast('Incorrect passcode');
+      toast('Invalid username or password');
     }
   };
 
@@ -1278,7 +1374,7 @@ footer {
     portalUnlocked = false;
     sessionStorage.removeItem('akc_portal_unlocked');
     closePortal();
-    toast('Portal locked');
+    toast('Logged out of Studio Portal');
   };
 
   window.switchPortalTab = (tab) => {
@@ -1297,7 +1393,7 @@ footer {
       const file = picker.files?.[0];
       if (!file) return;
       if (file.size > 4500000) {
-        toast('For 8K videos/photos >4.5MB, host in your GitHub repo (e.g. ./assets/bg-8k.jpg) and paste the path.');
+        toast('For large 8K files (>4.5MB), host in your GitHub repo (e.g. ./assets/bg-8k.jpg) and paste the path.');
         return;
       }
       const reader = new FileReader();
@@ -1305,7 +1401,7 @@ footer {
         const el = document.getElementById(targetInputId);
         if (el && typeof reader.result === 'string') {
           el.value = reader.result;
-          toast('File loaded — click Save to apply');
+          toast('File ready — click Save to apply');
         }
       };
       reader.readAsDataURL(file);
@@ -1321,13 +1417,13 @@ footer {
       box.innerHTML = `
         <form class="surface-card" onsubmit="saveWallpaperAndTheme(event)">
           <span class="pill-label">INDEPENDENT VISUAL LAYER</span>
-          <h3 class="serif" style="font-size:28px;margin:0 0 12px">8K Live-Wallpaper & Theme Preset</h3>
+          <h3 class="serif" style="font-size:28px;margin:0 0 12px">8K Live-Wallpaper & Color Theme</h3>
 
           <label>Color Theme Preset</label>
           <select name="theme">
-            <option value="default" ${config.theme === 'default' ? 'selected' : ''}>Obsidian Champagne (Default)</option>
-            <option value="editorial-stone" ${config.theme === 'editorial-stone' ? 'selected' : ''}>Warm Editorial Stone</option>
-            <option value="slate-cinema" ${config.theme === 'slate-cinema' ? 'selected' : ''}>Deep Slate Cinema</option>
+            <option value="default" ${config.theme === 'default' ? 'selected' : ''}>Midnight Indigo & Electric Violet (Default)</option>
+            <option value="emerald-gold" ${config.theme === 'emerald-gold' ? 'selected' : ''}>Emerald & Warm Gold</option>
+            <option value="crimson-rose" ${config.theme === 'crimson-rose' ? 'selected' : ''}>Crimson Sunset & Rose</option>
           </select>
 
           <label>Background Mode</label>
@@ -1345,15 +1441,15 @@ footer {
 
           <div class="grid-3" style="margin-top:12px">
             <div>
-              <label>Dark Vignette Strength (0.4 – 0.92)</label>
+              <label>Dark Vignette (0.3 – 0.95)</label>
               <input name="vignette" type="number" step="0.02" min="0.3" max="0.95" value="${esc(wp.vignette)}">
             </div>
             <div>
-              <label>Soft Focus Blur (px)</label>
+              <label>Soft Blur (px)</label>
               <input name="blur" type="number" min="0" max="20" value="${esc(wp.blur)}">
             </div>
             <div>
-              <label>Parallax Depth (0 – 0.35)</label>
+              <label>Parallax Speed (0 – 0.35)</label>
               <input name="parallaxSpeed" type="number" step="0.02" min="0" max="0.35" value="${esc(wp.parallaxSpeed)}">
             </div>
           </div>
@@ -1376,7 +1472,7 @@ footer {
           <label>Hero Lead Bio</label>
           <textarea name="lead">${esc(b.lead)}</textarea>
 
-          <label>Hero Portrait Photo or Reel Video URL</label>
+          <label>Hero 3D Frame Photo or Reel Video URL</label>
           <input id="heroMediaInput" name="heroMediaUrl" value="${esc(b.heroMediaUrl)}" placeholder="https://... or ./assets/portrait.jpg">
           <div style="margin-top:8px">
             <button class="btn sm" type="button" onclick="uploadLocalAsset('heroMediaInput', 'image/*,video/*')">Upload Portrait / Video</button>
@@ -1387,9 +1483,6 @@ footer {
             <div><label>Campaigns Label</label><input name="campaigns" value="${esc(b.campaigns)}"></div>
             <div><label>Collab Email</label><input name="email" value="${esc(b.email)}"></div>
           </div>
-
-          <label>Update Studio Passcode (Optional)</label>
-          <input name="newPasscode" type="password" placeholder="Leave blank to keep current passcode">
 
           <button class="btn primary" type="submit" style="margin-top:16px">Save Hero Settings</button>
         </form>`;
@@ -1418,7 +1511,7 @@ footer {
               <option value="short">Short</option>
               <option value="tech">Tech</option>
             </select>
-            <label>YouTube / Video / Link URL</label><input id="newProjMedia" name="mediaUrl">
+            <label>YouTube / Video / Link URL</label><input name="mediaUrl">
             <label>Thumbnail Photo URL</label><input id="newProjThumb" name="thumbUrl">
             <div style="margin-top:8px"><button class="btn sm" type="button" onclick="uploadLocalAsset('newProjThumb', 'image/*')">Upload Thumbnail</button></div>
             <label>Summary</label><textarea name="summary"></textarea>
@@ -1460,6 +1553,21 @@ footer {
             ${pollsHtml || '<p style="color:var(--text-muted)">No active polls.</p>'}
           </div>
         </div>`;
+      return;
+    }
+
+    if (activePortalTab === 'security') {
+      const creds = getCreds();
+      box.innerHTML = `
+        <form class="surface-card" onsubmit="saveCredentials(event)">
+          <span class="pill-label">ACCESS CONTROL</span>
+          <h3 class="serif" style="font-size:28px;margin:0 0 12px">Update Portal Username & Password</h3>
+          <label>Username</label>
+          <input name="username" required value="${esc(creds.username)}">
+          <label>New Password</label>
+          <input name="password" type="password" required value="${esc(creds.password)}">
+          <button class="btn primary" type="submit" style="margin-top:16px">Save Credentials</button>
+        </form>`;
     }
   }
 
@@ -1470,7 +1578,7 @@ footer {
     config.wallpaper = {
       type: String(fd.get('wpType') || 'image'),
       url: String(fd.get('wpUrl') || '').trim(),
-      vignette: Math.min(0.95, Math.max(0.3, Number(fd.get('vignette') || 0.76))),
+      vignette: Math.min(0.95, Math.max(0.3, Number(fd.get('vignette') || 0.74))),
       blur: Math.min(20, Math.max(0, Number(fd.get('blur') || 0))),
       parallaxSpeed: Math.min(0.35, Math.max(0, Number(fd.get('parallaxSpeed') || 0.14)))
     };
@@ -1487,10 +1595,18 @@ footer {
     config.brand.subs = String(fd.get('subs') || '155K+').trim();
     config.brand.campaigns = String(fd.get('campaigns') || '30+').trim();
     config.brand.email = String(fd.get('email') || '').trim();
-    const newPass = String(fd.get('newPasscode') || '').trim();
-    if (newPass) localStorage.setItem('akc_studio_pass', newPass);
     saveConfig();
     toast('Hero settings saved');
+  };
+
+  window.saveCredentials = (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const username = String(fd.get('username') || '').trim();
+    const password = String(fd.get('password') || '').trim();
+    if (!username || !password) return toast('Enter both username and password');
+    localStorage.setItem(CREDS_KEY, JSON.stringify({ username, password }));
+    toast('Portal credentials updated');
   };
 
   window.createProject = (e) => {
