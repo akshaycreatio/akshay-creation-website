@@ -3,1595 +3,942 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#060711">
-<meta name="description" content="AKSHAY CREATION — Creator Studio, Visual Storytelling, Tech Insights & Collaborations from Kerala, India.">
-<title>AKSHAY CREATION — Creator Studio</title>
+<meta name="theme-color" content="#050508">
+<meta name="description" content="AKSHAY CREATION — Creator Web-App, Visual Storytelling, Tech Insights & Collaborations from Kerala, India.">
+<title>AKSHAY CREATION — Creator Studio App</title>
+<link rel="manifest" href="./public/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 
 <style>
 /* ==========================================================================
-   MODULE 1: THEME TOKENS & COLOR COMBINATIONS
+   1. DESIGN TOKENS & ACCENT SWITCHER
    ========================================================================== */
 :root {
-  --bg-base: #060711;
-  --surface-1: rgba(14, 17, 32, 0.76);
-  --surface-2: rgba(23, 27, 48, 0.90);
-  --surface-solid: #0D1020;
+  --bg-oled: #050508;
+  --bg-elevated: #0B0C14;
+  --surface-glass: rgba(16, 18, 29, 0.72);
+  --surface-card: rgba(22, 25, 40, 0.78);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(139, 92, 246, 0.42);
   --text-primary: #F8FAFC;
-  --text-secondary: #B4BDD6;
-  --text-muted: #7681A3;
-  --accent: #8B5CF6;
-  --accent-2: #F59E0B;
+  --text-secondary: #A5B0C9;
+  --text-muted: #68738E;
+  --accent: #8B5CF6;         /* Electric Violet */
+  --accent-2: #F59E0B;       /* Warm Amber */
   --accent-ink: #FFFFFF;
-  --border-subtle: rgba(167, 139, 250, 0.15);
-  --border-strong: rgba(167, 139, 250, 0.35);
-  --vignette-opacity: 0.72;
-  --wallpaper-blur: 0px;
-  --wallpaper-scale: 1.08;
-  --radius-lg: 22px;
-  --radius-md: 15px;
-  --max-width: 1160px;
-  --scroll-offset: 0px;
-  --glow-x: 50%;
-  --glow-y: 25%;
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 13px;
+  --nav-height: 72px;
+  --sidebar-width: 240px;
+  --mx: 50%;
+  --my: 25%;
 }
 
-[data-theme="emerald-gold"] {
-  --bg-base: #050D0B;
-  --surface-1: rgba(10, 24, 21, 0.78);
-  --surface-2: rgba(16, 36, 31, 0.90);
-  --surface-solid: #091714;
-  --text-primary: #F2FBF8;
-  --text-secondary: #A5C4BA;
-  --text-muted: #678B80;
+[data-accent="emerald"] {
   --accent: #10B981;
   --accent-2: #FBBF24;
-  --accent-ink: #04130E;
-  --border-subtle: rgba(52, 211, 153, 0.16);
-  --border-strong: rgba(52, 211, 153, 0.36);
+  --border-glow: rgba(16, 185, 129, 0.42);
 }
 
-[data-theme="crimson-rose"] {
-  --bg-base: #0D0609;
-  --surface-1: rgba(24, 11, 17, 0.78);
-  --surface-2: rgba(36, 16, 25, 0.90);
-  --surface-solid: #170910;
-  --text-primary: #FFF5F7;
-  --text-secondary: #D4AEBA;
-  --text-muted: #936B79;
-  --accent: #F43F5E;
-  --accent-2: #FDBA74;
-  --accent-ink: #FFFFFF;
-  --border-subtle: rgba(251, 113, 133, 0.16);
-  --border-strong: rgba(251, 113, 133, 0.36);
+[data-accent="cyan"] {
+  --accent: #38BDF8;
+  --accent-2: #818CF8;
+  --border-glow: rgba(56, 189, 248, 0.42);
 }
 
 /* ==========================================================================
-   MODULE 2: BASE RESET & TYPOGRAPHY
+   2. RESET & BASE
    ========================================================================== */
 *, *::before, *::after { box-sizing: border-box; }
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 84px;
-  background: var(--bg-base);
-}
-body {
+html, body {
   margin: 0;
+  padding: 0;
+  background: var(--bg-oled);
   color: var(--text-primary);
-  font: 400 15px/1.68 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font: 400 14.5px/1.6 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   min-height: 100vh;
 }
+button, input, select, textarea { font: inherit; color: inherit; }
 a { color: inherit; text-decoration: none; }
 img, video, iframe { display: block; max-width: 100%; }
-button, input, select, textarea { font: inherit; color: inherit; }
 
+.display-font { font-family: 'Syne', sans-serif; letter-spacing: -0.02em; }
 .serif { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
 .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
-.wrap { width: min(var(--max-width), calc(100% - 32px)); margin: 0 auto; }
 
 .grad-text {
-  background: linear-gradient(120deg, #FFFFFF 10%, var(--accent) 55%, var(--accent-2) 100%);
+  background: linear-gradient(125deg, #FFFFFF 10%, var(--accent) 55%, var(--accent-2) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* ==========================================================================
-   MODULE 3: 8K LIVE-WALLPAPER, SCROLL PARALLAX & VFX LIGHT STAGE
-   ========================================================================== */
-.wallpaper-stage {
-  position: fixed;
-  inset: 0;
-  z-index: -3;
-  overflow: hidden;
-  background: var(--bg-base);
-  pointer-events: none;
-}
-.wallpaper-media {
-  position: absolute;
-  inset: -7%;
-  width: 114%;
-  height: 114%;
-  object-fit: cover;
-  filter: blur(var(--wallpaper-blur)) saturate(1.08) contrast(1.04);
-  transform: translate3d(0, var(--scroll-offset), 0) scale(var(--wallpaper-scale));
-  transition: opacity 0.45s ease, filter 0.35s ease;
-  will-change: transform;
-}
-.wallpaper-fallback-canvas {
-  position: absolute;
-  inset: -7%;
-  width: 114%;
-  height: 114%;
-  background:
-    radial-gradient(circle at 18% 20%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 48%),
-    radial-gradient(circle at 82% 75%, color-mix(in srgb, var(--accent-2) 20%, transparent), transparent 52%),
-    radial-gradient(circle at 50% 50%, rgba(30, 35, 65, 0.45), transparent 70%),
-    linear-gradient(160deg, var(--surface-solid) 0%, var(--bg-base) 65%);
-  transform: translate3d(0, var(--scroll-offset), 0);
-}
-.vfx-light-rays {
+/* Ambient VFX Spotlight & Wallpaper Stage */
+.ambient-bg {
   position: fixed;
   inset: 0;
   z-index: -2;
   pointer-events: none;
   background:
-    radial-gradient(640px circle at var(--glow-x) var(--glow-y), color-mix(in srgb, var(--accent) 16%, transparent), transparent 65%);
-  transition: background 0.15s ease-out;
+    radial-gradient(650px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent) 14%, transparent), transparent 65%),
+    radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--accent-2) 10%, transparent), transparent 45%),
+    var(--bg-oled);
 }
-.wallpaper-vignette {
+.wallpaper-layer {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: -3;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse at 50% 35%, rgba(6, 7, 17, 0.25) 0%, rgba(6, 7, 17, var(--vignette-opacity)) 100%),
-    linear-gradient(180deg, rgba(6, 7, 17, 0.45) 0%, rgba(6, 7, 17, 0.62) 55%, rgba(6, 7, 17, 0.92) 100%);
+  opacity: 0.34;
+}
+.wallpaper-layer img, .wallpaper-layer video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* ==========================================================================
-   MODULE 4: HEADER & NAVIGATION
+   3. SPLASH SCREEN & MANDATORY AUTH GATE
    ========================================================================== */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(6, 7, 17, 0.75);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--border-subtle);
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: var(--bg-oled);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
 }
-.nav-row {
-  height: 68px;
+.splash-screen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+.splash-orb {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  display: grid;
+  place-items: center;
+  font: 800 22px/1 'Syne', sans-serif;
+  box-shadow: 0 0 40px color-mix(in srgb, var(--accent) 55%, transparent);
+  animation: pulseOrb 1.3s ease-in-out infinite alternate;
+}
+@keyframes pulseOrb {
+  from { transform: scale(0.95); }
+  to { transform: scale(1.06); }
+}
+
+.auth-gate {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+.auth-card {
+  width: min(430px, 100%);
+  background: var(--surface-card);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 28px 24px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+}
+.auth-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(5, 5, 8, 0.7);
+  border: 1px solid var(--border-subtle);
+  margin: 18px 0;
+}
+.auth-switch button {
+  padding: 8px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.auth-switch button.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* ==========================================================================
+   4. NATIVE APP SHELL (DESKTOP SIDEBAR + MOBILE FLOATING BOTTOM NAV)
+   ========================================================================== */
+.app-shell {
+  display: none;
+  min-height: 100vh;
+}
+.app-shell.ready { display: flex; }
+
+.desktop-sidebar {
+  width: var(--sidebar-width);
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 60;
+  background: rgba(9, 10, 18, 0.86);
+  backdrop-filter: blur(22px);
+  border-right: 1px solid var(--border-subtle);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.sidebar-nav { display: grid; gap: 6px; margin-top: 24px; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+.nav-item:hover { background: rgba(255, 255, 255, 0.04); color: var(--text-primary); }
+.nav-item.active {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  border-color: var(--border-glow);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.main-viewport {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  padding: 18px 24px calc(var(--nav-height) + 34px);
+  max-width: 100%;
+}
+.container { width: min(1040px, 100%); margin: 0 auto; }
+
+/* Mobile Floating Bottom Bar */
+.bottom-nav {
+  display: none;
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 90;
+  height: 64px;
+  border-radius: 22px;
+  background: rgba(13, 15, 26, 0.86);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+  padding: 6px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+.bnav-btn {
+  border: 0;
+  background: transparent;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--text-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.2s ease, color 0.2s ease;
+}
+.bnav-btn:active { transform: scale(0.92); }
+.bnav-btn.active {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: var(--text-primary);
+}
+.bnav-icon { font-size: 17px; line-height: 1; }
+
+/* ==========================================================================
+   5. TOP APP HEADER, BENTO CARDS, STORIES & CAROUSELS
+   ========================================================================== */
+.app-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 20px;
+  background: var(--surface-glass);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 18px;
 }
-.brand-mark {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font: 700 13.5px/1 'Plus Jakarta Sans', sans-serif;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.brand-orb {
-  width: 10px;
-  height: 10px;
+.creator-chip { display: flex; align-items: center; gap: 11px; }
+.avatar-circle {
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  box-shadow: 0 0 14px var(--accent);
-}
-.nav-menu {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  font-size: 13.5px;
-  color: var(--text-secondary);
-}
-.nav-menu a { transition: color 0.2s ease; }
-.nav-menu a:hover { color: var(--text-primary); }
-
-.nav-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.mobile-toggle {
-  display: none;
-  background: var(--surface-1);
-  border: 1px solid var(--border-subtle);
-  border-radius: 10px;
-  padding: 7px 11px;
-  cursor: pointer;
-}
-.mobile-drawer {
-  display: none;
-  padding: 14px 20px 20px;
-  border-bottom: 1px solid var(--border-subtle);
-  background: var(--surface-solid);
-}
-.mobile-drawer.open { display: grid; gap: 12px; }
-
-.btn {
-  position: relative;
+  display: grid;
+  place-items: center;
+  font: 700 14px/1 'Syne', sans-serif;
   overflow: hidden;
+  flex-shrink: 0;
+}
+.avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
+.status-pill {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 10px 18px;
-  border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background: var(--surface-1);
-  color: var(--text-primary);
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  gap: 5px;
+  font-size: 11px;
+  color: #6EE7B7;
 }
-.btn:hover {
-  background: var(--surface-2);
-  border-color: var(--accent);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
-}
-.btn.primary {
-  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 72%, var(--accent-2)));
-  color: var(--accent-ink);
-  border-color: transparent;
-  font-weight: 600;
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 32%, transparent);
-}
-.btn.amber {
-  background: linear-gradient(135deg, var(--accent-2), #D97706);
-  color: #060711;
-  border-color: transparent;
-  font-weight: 600;
-}
-.btn.sm { padding: 7px 13px; font-size: 12px; }
-.btn.danger { border-color: rgba(244, 63, 94, 0.5); color: #FDA4AF; }
 
-/* ==========================================================================
-   MODULE 5: 3D HERO & FAIL-SAFE MEDIA STAGE
-   ========================================================================== */
-.hero-section {
-  padding: 58px 0 54px;
-  perspective: 1400px;
+.bento-card {
+  background: var(--surface-card);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
 }
-.hero-layout {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 42px;
-  align-items: center;
+.bento-card:hover {
+  border-color: var(--border-glow);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
 }
-.kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font: 600 11px/1 'JetBrains Mono', monospace;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent-2);
-  margin-bottom: 16px;
-}
-.hero-title {
-  font: 400 clamp(44px, 6.2vw, 76px)/1.02 'Instrument Serif', Georgia, serif;
-  letter-spacing: -0.01em;
-  margin: 0 0 18px;
-  animation: heroRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.hero-title em { font-style: italic; }
-@keyframes heroRise {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.hero-lead {
-  max-width: 525px;
-  font-size: 16px;
-  color: var(--text-secondary);
-  margin: 0 0 24px;
-}
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 30px;
-}
-.metrics-strip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border-subtle);
-  max-width: 510px;
-}
-.metric-item strong {
-  display: block;
-  font: 600 21px/1.2 'JetBrains Mono', monospace;
-  color: var(--text-primary);
-}
-.metric-item span { font-size: 12px; color: var(--text-muted); }
 
-.hero-3d-stage { perspective: 1200px; }
-.hero-frame-card {
-  background: var(--surface-1);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--border-strong);
+.hero-bento {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 22px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.hero-visual-box {
+  aspect-ratio: 4 / 3;
   border-radius: var(--radius-lg);
-  padding: 14px;
-  transform-style: preserve-3d;
-  transition: transform 0.18s ease-out, box-shadow 0.25s ease;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: #0D0F1C;
+  position: relative;
 }
-.hero-media-box {
-  aspect-ratio: 4 / 5;
+.hero-visual-box img, .hero-visual-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Stories Row */
+.stories-row {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 4px 2px 14px;
+  margin-bottom: 14px;
+  scrollbar-width: none;
+}
+.stories-row::-webkit-scrollbar { display: none; }
+.story-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.story-ring {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  padding: 2.5px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  transition: transform 0.18s ease;
+}
+.story-item:active .story-ring { transform: scale(0.93); }
+.story-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  border: 2px solid var(--bg-oled);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+.story-label { font-size: 11px; color: var(--text-secondary); }
+
+/* Stats Bento Grid */
+.stats-bento {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.stat-tile {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+}
+.stat-tile strong {
+  display: block;
+  font: 700 22px/1.15 'JetBrains Mono', monospace;
+  margin-bottom: 4px;
+}
+.stat-tile span { font-size: 11.5px; color: var(--text-muted); }
+
+/* Marquee */
+.marquee-wrap {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: rgba(10, 11, 19, 0.65);
+  padding: 12px 0;
+  margin-bottom: 18px;
+}
+.marquee-track {
+  display: flex;
+  gap: 36px;
+  width: max-content;
+  animation: scrollMarquee 22s linear infinite;
+  font: 600 12px/1 'JetBrains Mono', monospace;
+  color: var(--text-secondary);
+  letter-spacing: 0.08em;
+}
+@keyframes scrollMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Grids & Feed Cards */
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+
+.media-thumb {
+  aspect-ratio: 16 / 9;
   border-radius: var(--radius-md);
   overflow: hidden;
-  background: var(--surface-solid);
+  background: #0D0F1C;
   border: 1px solid var(--border-subtle);
-  position: relative;
-  transform: translateZ(16px);
+  margin-bottom: 12px;
 }
-.hero-media-box img,
-.hero-media-box video,
-.hero-media-box iframe {
+.media-thumb img, .media-thumb video, .media-thumb iframe {
   width: 100%;
   height: 100%;
   object-fit: cover;
   border: 0;
 }
 
-/* Rich Fail-Safe Studio Artwork (Shown seamlessly if no image URL or if URL fails) */
-.studio-art-fallback {
+.fallback-art {
   width: 100%;
   height: 100%;
-  padding: 24px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 10px;
+  gap: 6px;
   background:
-    radial-gradient(circle at 25% 20%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 55%),
-    radial-gradient(circle at 80% 80%, color-mix(in srgb, var(--accent-2) 28%, transparent), transparent 55%),
-    linear-gradient(145deg, #12162D 0%, #090B17 100%);
-  position: relative;
-}
-.studio-art-ring {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  border: 1px solid var(--border-strong);
-  display: grid;
-  place-items: center;
-  font: 400 26px/1 'Instrument Serif', Georgia, serif;
-  color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.04);
-  box-shadow: 0 0 30px color-mix(in srgb, var(--accent) 35%, transparent);
+    radial-gradient(circle at 25% 25%, color-mix(in srgb, var(--accent) 32%, transparent), transparent 58%),
+    radial-gradient(circle at 80% 80%, color-mix(in srgb, var(--accent-2) 24%, transparent), transparent 58%),
+    #0E1020;
 }
 
-.frame-caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-top: 12px;
-  font-size: 12px;
-  color: var(--text-secondary);
-  transform: translateZ(10px);
-}
-
-/* ==========================================================================
-   MODULE 6: SECTIONS, CARDS, POLLS & FORMS
-   ========================================================================== */
-.section-block {
-  padding: 60px 0;
-  border-top: 1px solid var(--border-subtle);
-}
-.section-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 26px;
-}
-.section-header h2 {
-  font: 400 clamp(30px, 4.2vw, 46px)/1.08 'Instrument Serif', Georgia, serif;
-  margin: 6px 0 0;
-}
-.section-header p {
-  max-width: 520px;
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: 14.5px;
-}
-
-.surface-card {
-  background: var(--surface-1);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 22px;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
-}
-.surface-card:hover { border-color: var(--border-strong); }
-
-.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-
-.project-thumb {
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  background: var(--surface-solid);
-  border: 1px solid var(--border-subtle);
-  margin-bottom: 14px;
-  position: relative;
-}
-.project-thumb img,
-.project-thumb video,
-.project-thumb iframe {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border: 0;
-}
-.pill-label {
-  display: inline-block;
-  font: 600 10.5px/1 'JetBrains Mono', monospace;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent-2);
-  margin-bottom: 8px;
-}
-
-.poll-box {
-  padding: 18px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
-  background: rgba(6, 7, 17, 0.55);
-  margin-bottom: 14px;
-}
-.poll-option-btn {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 14px;
-  margin-top: 8px;
-  border-radius: 11px;
-  border: 1px solid var(--border-subtle);
-  background: var(--surface-1);
-  text-align: left;
-  cursor: pointer;
-}
-.poll-option-btn:hover,
-.poll-option-btn.selected {
-  border-color: var(--accent);
-  background: var(--surface-2);
-}
-.poll-progress {
-  height: 5px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.08);
-  margin-top: 6px;
-  overflow: hidden;
-}
-.poll-progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  border-radius: 99px;
-  transition: width 0.5s ease;
-}
-.reaction-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border-subtle);
-}
-.react-pill {
+/* Tactile Buttons & Inputs */
+.btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 11px;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 16px;
   border-radius: 999px;
   border: 1px solid var(--border-subtle);
-  background: transparent;
-  font: 500 12px/1 'JetBrains Mono', monospace;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
+  transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease;
 }
-.react-pill.active {
-  border-color: var(--accent-2);
-  background: color-mix(in srgb, var(--accent) 16%, transparent);
+.btn:hover { border-color: var(--accent); background: rgba(255, 255, 255, 0.09); }
+.btn:active { transform: scale(0.95); }
+.btn.primary {
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, var(--accent-2)));
+  color: var(--accent-ink);
+  border-color: transparent;
+}
+.btn.sm { padding: 7px 13px; font-size: 12px; }
+.btn.danger { border-color: rgba(244, 63, 94, 0.45); color: #FDA4AF; }
+
+.chip-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; }
+.pill-tag {
+  display: inline-block;
+  font: 600 10.5px/1 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-2);
+  margin-bottom: 6px;
 }
 
-label {
-  display: block;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--text-secondary);
-  margin: 12px 0 6px;
-}
+label { display: block; font-size: 12px; color: var(--text-secondary); margin: 11px 0 5px; }
 label:first-child { margin-top: 0; }
 input, select, textarea {
   width: 100%;
-  padding: 10px 14px;
-  border-radius: 11px;
+  padding: 10px 13px;
+  border-radius: 12px;
   border: 1px solid var(--border-subtle);
-  background: rgba(6, 7, 17, 0.72);
+  background: rgba(6, 7, 14, 0.8);
   color: var(--text-primary);
   outline: none;
 }
 input:focus, select:focus, textarea:focus { border-color: var(--accent); }
-textarea { min-height: 88px; resize: vertical; }
+textarea { min-height: 84px; resize: vertical; }
 
-/* ==========================================================================
-   MODULE 7: STUDIO PORTAL & MODALS
-   ========================================================================== */
-.studio-portal { display: none; padding: 36px 0 80px; }
-.studio-portal.open { display: block; animation: heroRise 0.35s ease; }
-.portal-header-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 20px 24px;
-  border-radius: var(--radius-lg);
-  background: var(--surface-2);
-  border: 1px solid var(--border-strong);
-  margin-bottom: 18px;
-}
-.portal-nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-.portal-tab {
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--border-subtle);
-  background: var(--surface-1);
-  color: var(--text-secondary);
-  font-size: 12.5px;
-  cursor: pointer;
-}
-.portal-tab.active {
-  background: var(--accent);
-  color: var(--accent-ink);
-  border-color: var(--accent);
-  font-weight: 600;
-}
-.manage-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding: 14px;
-  border-radius: 12px;
-  border: 1px solid var(--border-subtle);
-  background: rgba(6, 7, 17, 0.55);
-  margin-top: 10px;
+/* Tab Views & Transitions */
+.tab-view { display: none; animation: tabEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+.tab-view.active { display: block; }
+@keyframes tabEnter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.modal-backdrop {
+/* Bottom Sheet Modal & Toast */
+.sheet-backdrop {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(4, 5, 12, 0.82);
-  backdrop-filter: blur(14px);
+  background: rgba(3, 4, 9, 0.78);
+  backdrop-filter: blur(12px);
   display: none;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  padding: 16px;
 }
-.modal-backdrop.open { display: flex; }
-.modal-panel {
-  width: min(460px, 100%);
-  max-height: 90vh;
+.sheet-backdrop.open { display: flex; }
+.bottom-sheet {
+  width: min(540px, 100%);
+  max-height: 88vh;
   overflow-y: auto;
-  background: var(--surface-solid);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
-  padding: 22px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 26px 26px 0 0;
+  padding: 14px 20px calc(24px + env(safe-area-inset-bottom));
+  animation: sheetUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.modal-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border-subtle);
+@keyframes sheetUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.sheet-handle {
+  width: 42px;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 0 auto 14px;
 }
 
-.toast-msg {
+.toast {
   position: fixed;
   left: 50%;
-  bottom: 24px;
-  transform: translateX(-50%) translateY(12px);
+  top: 18px;
+  transform: translateX(-50%) translateY(-16px);
   z-index: 300;
   padding: 10px 18px;
   border-radius: 999px;
-  background: var(--surface-solid);
+  background: var(--bg-elevated);
   border: 1px solid var(--accent);
-  font-size: 13px;
+  font-size: 12.5px;
+  font-weight: 600;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
-.toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.65s ease, transform 0.65s ease;
-}
-.reveal.visible { opacity: 1; transform: none; }
-
-footer {
-  border-top: 1px solid var(--border-subtle);
-  padding: 32px 0 48px;
-  color: var(--text-muted);
-  font-size: 13px;
-}
-.footer-row {
+/* Polls & Timeline */
+.poll-opt {
+  width: 100%;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  align-items: center;
+  padding: 10px 13px;
+  margin-top: 8px;
+  border-radius: 11px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  text-align: left;
+}
+.poll-opt.selected { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.progress-bar { height: 5px; border-radius: 99px; background: rgba(255,255,255,0.08); margin-top: 5px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.45s ease; }
+
+.timeline-item {
+  position: relative;
+  padding-left: 20px;
+  border-left: 2px solid var(--border-glow);
+  margin-bottom: 16px;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-2);
 }
 
-@media (max-width: 880px) {
-  .hero-layout, .grid-3, .grid-2 { grid-template-columns: 1fr; }
-  .nav-menu { display: none; }
-  .mobile-toggle { display: inline-flex; }
-  .hero-section { padding: 38px 0 42px; }
+@media (max-width: 900px) {
+  .desktop-sidebar { display: none; }
+  .main-viewport { margin-left: 0; padding: 12px 14px 96px; }
+  .bottom-nav { display: grid; }
+  .hero-bento, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .stats-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 901px) {
+  .sheet-backdrop { align-items: center; padding: 16px; }
+  .bottom-sheet { border-radius: 24px; }
 }
 </style>
 </head>
 <body>
 
-<div class="wallpaper-stage" id="wallpaperStage" aria-hidden="true">
-  <div class="wallpaper-fallback-canvas"></div>
+<div class="wallpaper-layer" id="wallpaperLayer" aria-hidden="true"></div>
+<div class="ambient-bg" aria-hidden="true"></div>
+
+<!-- Splash Screen -->
+<div class="splash-screen" id="splashScreen">
+  <div class="splash-orb">AC</div>
+  <div class="display-font" style="font-size:15px;letter-spacing:0.14em">AKSHAY CREATION</div>
+  <div class="mono" style="font-size:11px;color:var(--text-muted)">LOADING CREATOR STUDIO...</div>
 </div>
-<div class="vfx-light-rays" aria-hidden="true"></div>
-<div class="wallpaper-vignette" aria-hidden="true"></div>
 
-<header class="site-header">
-  <div class="wrap nav-row">
-    <a class="brand-mark" href="#home" onclick="closePortal()">
-      <span class="brand-orb"></span>
-      <span id="navBrandName">AKSHAY CREATION</span>
-    </a>
-
-    <nav class="nav-menu" aria-label="Primary">
-      <a href="#showcase" onclick="closePortal()">Showcase</a>
-      <a href="#story" onclick="closePortal()">Story</a>
-      <a href="#community" onclick="closePortal()">Community</a>
-      <a href="#collab" onclick="closePortal()">Collaborate</a>
-    </nav>
-
-    <div class="nav-controls" id="authHeaderControls">
-      <button class="btn sm" type="button" id="gmailSignInBtn" onclick="openGmailSignModal()">Gmail Sign In</button>
-      <button class="btn sm primary" type="button" onclick="openPortalAccess()">Portal Login</button>
-      <button class="mobile-toggle" type="button" aria-label="Menu" onclick="toggleMobileDrawer()">☰</button>
-    </div>
-  </div>
-  <div class="mobile-drawer" id="mobileDrawer">
-    <a href="#showcase" onclick="toggleMobileDrawer();closePortal()">Featured Showcase</a>
-    <a href="#story" onclick="toggleMobileDrawer();closePortal()">Creator Story</a>
-    <a href="#community" onclick="toggleMobileDrawer();closePortal()">Polls & Digital Packs</a>
-    <a href="#collab" onclick="toggleMobileDrawer();closePortal()">Collab & Contact</a>
-  </div>
-</header>
-
-<section class="studio-portal" id="studioPortal">
-  <div class="wrap">
-    <div class="portal-header-bar">
+<!-- Mandatory Auth Gate (Sign Up / Login before accessing app) -->
+<section class="auth-gate" id="authGate">
+  <div class="auth-card">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+      <div class="avatar-circle">AC</div>
       <div>
-        <span class="pill-label">MODULAR STUDIO CONTROL</span>
-        <h2 class="serif" style="margin:0;font-size:32px">AKSHAY CREATION — Workspace</h2>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn sm" type="button" onclick="exportConfigJson()">Export Config JSON</button>
-        <button class="btn sm" type="button" onclick="closePortal()">← Back to Site</button>
-        <button class="btn sm danger" type="button" onclick="lockPortal()">Logout</button>
+        <div class="display-font" style="font-weight:700;font-size:15px">AKSHAY CREATION</div>
+        <div style="font-size:12px;color:var(--text-muted)">Creator App · Member Access</div>
       </div>
     </div>
 
-    <div class="portal-nav-tabs" id="portalTabsBar">
-      <button class="portal-tab active" type="button" data-tab="wallpaper" onclick="switchPortalTab('wallpaper')">8K Wallpaper & Theme</button>
-      <button class="portal-tab" type="button" data-tab="hero" onclick="switchPortalTab('hero')">Hero & Bio</button>
-      <button class="portal-tab" type="button" data-tab="app_apk" onclick="switchPortalTab('app_apk')">APK & Gmail Auth</button>
-      <button class="portal-tab" type="button" data-tab="showcase" onclick="switchPortalTab('showcase')">Showcase Projects</button>
-      <button class="portal-tab" type="button" data-tab="polls" onclick="switchPortalTab('polls')">Polls & Packs</button>
-      <button class="portal-tab" type="button" data-tab="security" onclick="switchPortalTab('security')">Login Credentials</button>
+    <h1 class="serif" style="font-size:34px;line-height:1.08;margin:8px 0 6px">Welcome to the <span class="grad-text">Studio App.</span></h1>
+    <p style="margin:0;font-size:13px;color:var(--text-secondary)">Sign up or log in to explore videos, vote on polls, list your YouTube channel, and message directly.</p>
+
+    <div class="auth-switch">
+      <button type="button" id="tabSignUpBtn" class="active" onclick="setAuthMode('signup')">Sign Up</button>
+      <button type="button" id="tabLoginBtn" onclick="setAuthMode('login')">Login</button>
     </div>
 
-    <div id="portalTabContent"></div>
+    <form id="authForm" onsubmit="handleUserAuth(event)">
+      <div id="signUpNameField">
+        <label for="authName">Full Name / Creator Name</label>
+        <input id="authName" name="name" placeholder="Enter your name">
+      </div>
+      <label for="authEmail">Gmail / Email Address</label>
+      <input id="authEmail" name="email" type="email" required placeholder="you@gmail.com">
+      <label for="authPass">Password</label>
+      <input id="authPass" name="password" type="password" required minlength="4" placeholder="Create or enter password">
+      <button class="btn primary" type="submit" style="width:100%;margin-top:16px" id="authSubmitBtn">Create Account & Enter App →</button>
+    </form>
   </div>
 </section>
 
-<main id="publicSite">
-  <section class="hero-section" id="home">
-    <div class="wrap hero-layout">
-      <div>
-        <div class="kicker" id="heroKicker">✦ KERALA, INDIA · CREATOR STUDIO</div>
-        <h1 class="hero-title" id="heroHeading">Crafting stories through <em class="grad-text">light, sound & motion.</em></h1>
-        <p class="hero-lead" id="heroLead">
-          Independent creator sharing tech insights, short-form visual stories, and digital resources from Kerala to a community of 155K+ subscribers.
-        </p>
-
-        <div class="hero-actions">
-          <a class="btn primary" id="heroYoutubeBtn" href="https://youtube.com/@akshaycreationshorts" target="_blank" rel="noopener">YouTube Channel ↗</a>
-          <button class="btn amber" type="button" onclick="handleApkDownload()">⬇ Download App (.APK)</button>
-          <button class="btn" type="button" onclick="openAppShareGuide()">Share via Xender / WhatsApp</button>
-        </div>
-
-        <div class="metrics-strip">
-          <div class="metric-item">
-            <strong id="statSubs">155K+</strong>
-            <span>Subscribers</span>
-          </div>
-          <div class="metric-item">
-            <strong id="statCampaigns">30+</strong>
-            <span>Brand Campaigns</span>
-          </div>
-          <div class="metric-item">
-            <strong id="statLocation">KL · IN</strong>
-            <span>Home Studio</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-3d-stage">
-        <div class="hero-frame-card" id="heroTiltCard">
-          <div class="hero-media-box" id="heroMediaFrame"></div>
-          <div class="frame-caption">
-            <span class="mono" id="heroFrameTag">3D STUDIO · AKSHAY CREATION</span>
-            <button class="btn sm" type="button" onclick="copyMediaKit()">Copy Media Kit</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-block reveal" id="showcase">
-    <div class="wrap">
-      <div class="section-header">
-        <div>
-          <span class="pill-label">SELECTED WORK</span>
-          <h2>Featured <span class="grad-text">Highlights</span></h2>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap" id="showcaseFilterBar">
-          <button class="btn sm primary" type="button" onclick="setShowcaseFilter('all', this)">All</button>
-          <button class="btn sm" type="button" onclick="setShowcaseFilter('video', this)">Videos</button>
-          <button class="btn sm" type="button" onclick="setShowcaseFilter('short', this)">Shorts</button>
-          <button class="btn sm" type="button" onclick="setShowcaseFilter('tech', this)">Tech</button>
-        </div>
-      </div>
-      <div class="grid-3" id="showcaseGrid"></div>
-    </div>
-  </section>
-
-  <section class="section-block reveal" id="story">
-    <div class="wrap">
-      <div class="section-header">
-        <div>
-          <span class="pill-label">ABOUT & JOURNEY</span>
-          <h2>Building independently, frame by frame.</h2>
-        </div>
-        <p id="storyIntro">
-          Started with a single smartphone and a curiosity for visual storytelling — growing into a solo studio blending technology, practical advice, and creative production.
-        </p>
-      </div>
-      <div class="grid-3" id="storyChaptersGrid"></div>
-    </div>
-  </section>
-
-  <section class="section-block reveal" id="community">
-    <div class="wrap">
-      <div class="grid-2">
-        <div class="surface-card">
-          <span class="pill-label">AUDIENCE PULSE</span>
-          <h3 class="serif" style="font-size:32px;margin:0 0 14px">Community Polls</h3>
-          <div id="pollsContainer"></div>
-        </div>
-
-        <div class="surface-card">
-          <span class="pill-label">CREATOR RESOURCES</span>
-          <h3 class="serif" style="font-size:32px;margin:0 0 14px">Digital Packs & Support</h3>
-          <div id="packsContainer"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-block reveal" id="collab">
-    <div class="wrap">
-      <div class="grid-2">
-        <div class="surface-card">
-          <span class="pill-label">COLLABORATIONS & PRESS</span>
-          <h2 class="serif" style="font-size:38px;margin:0 0 12px">Work with <span class="grad-text">AKSHAY CREATION</span></h2>
-          <p style="color:var(--text-secondary);margin:0 0 20px">
-            Available for sponsored integrations, tech reviews, short-form campaigns, and creative consulting.
-          </p>
-          <div style="display:grid;gap:10px;font-size:14px">
-            <div><span style="color:var(--text-muted)">Business Email:</span> <a id="contactEmailLink" href="mailto:collab.akshaycreation@gmail.com" style="color:var(--accent-2)">collab.akshaycreation@gmail.com</a></div>
-            <div><span style="color:var(--text-muted)">YouTube:</span> <a href="https://youtube.com/@akshaycreationshorts" target="_blank" rel="noopener">@akshaycreationshorts ↗</a></div>
-            <div><span style="color:var(--text-muted)">Official Instagram:</span> <a href="https://instagram.com/akshaycreation_offl" target="_blank" rel="noopener">@akshaycreation_offl ↗</a></div>
-            <div><span style="color:var(--text-muted)">Personal Handle:</span> <a href="https://instagram.com/its.akshay.here_" target="_blank" rel="noopener">@its.akshay.here_ ↗</a></div>
-          </div>
-          <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
-            <button class="btn sm primary" type="button" onclick="copyMediaKit()">Copy Press & Media Kit</button>
-          </div>
-        </div>
-
-        <form class="surface-card" onsubmit="handleCollabSubmit(event)">
-          <span class="pill-label">DIRECT BRIEF</span>
-          <label for="collabType">Inquiry Category</label>
-          <select id="collabType" name="type">
-            <option value="Brand Sponsorship">Brand Sponsorship / Integration</option>
-            <option value="Tech Review">Product / Tech Review</option>
-            <option value="Creative Production">Video & Creative Production</option>
-            <option value="General">General Inquiry</option>
-          </select>
-
-          <label for="collabName">Your Name / Brand</label>
-          <input id="collabName" name="name" required placeholder="Enter name or company">
-
-          <label for="collabEmail">Email Address</label>
-          <input id="collabEmail" name="email" type="email" required placeholder="name@company.com">
-
-          <label for="collabBrief">Project Details</label>
-          <textarea id="collabBrief" name="brief" required placeholder="Share deliverables, timeline, or campaign goals..."></textarea>
-
-          <button class="btn primary" type="submit" style="margin-top:14px;width:100%">Send Brief via Email ↗</button>
-        </form>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap footer-row">
+<!-- Main Native-Style App Shell -->
+<div class="app-shell" id="appShell">
+  <!-- Desktop Sidebar -->
+  <aside class="desktop-sidebar">
     <div>
-      <strong style="color:var(--text-primary)" id="footerBrandName">AKSHAY CREATION</strong> · Kerala, India
-    </div>
-    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-      <button class="btn sm" type="button" onclick="handleApkDownload()">Download .APK</button>
-      <a href="#home">Top ↑</a>
-      <button class="btn sm primary" type="button" onclick="openPortalAccess()">Portal Login</button>
-    </div>
-  </div>
-</footer>
+      <div class="creator-chip">
+        <div class="avatar-circle" id="sideAvatar">AC</div>
+        <div>
+          <div class="display-font" style="font-size:13.5px;font-weight:700">AKSHAY CREATION</div>
+          <div class="status-pill">● Open for Collabs</div>
+        </div>
+      </div>
 
-<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()">
-  <div class="modal-panel">
-    <div class="modal-top">
-      <strong id="modalTitle">Modal</strong>
-      <button class="btn sm" type="button" onclick="closeModal()">✕</button>
+      <nav class="sidebar-nav" aria-label="App Navigation">
+        <button class="nav-item active" data-nav="home" onclick="switchTab('home')">⌂ Home / Discover</button>
+        <button class="nav-item" data-nav="feed" onclick="switchTab('feed')">▶ Feed & Polls</button>
+        <button class="nav-item" data-nav="store" onclick="switchTab('store')">✦ Creator Store</button>
+        <button class="nav-item" data-nav="collab" onclick="switchTab('collab')">✉ Collab & Message</button>
+        <button class="nav-item" data-nav="profile" onclick="switchTab('profile')">◉ Profile & Creators</button>
+      </nav>
     </div>
-    <div id="modalBody"></div>
+
+    <div style="display:grid;gap:8px">
+      <button class="btn sm" type="button" onclick="openCmsAccess()">⚙ Creator CMS</button>
+      <button class="btn sm danger" type="button" onclick="signOutApp()">Sign Out</button>
+    </div>
+  </aside>
+
+  <!-- Main Viewport -->
+  <main class="main-viewport">
+    <div class="container">
+      <!-- Top App Bar -->
+      <header class="app-topbar">
+        <div class="creator-chip">
+          <div class="avatar-circle" id="topAvatar">AC</div>
+          <div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <strong class="display-font" style="font-size:13.5px" id="topBrandTitle">AKSHAY CREATION</strong>
+              <span style="color:var(--accent-2);font-size:12px" title="Verified Creator">✔</span>
+            </div>
+            <div class="status-pill" id="topUserBadge">● Signed In</div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:8px">
+          <button class="btn sm" type="button" onclick="cycleAccentTheme()" title="Switch Accent Glow">🎨</button>
+          <button class="btn sm" type="button" onclick="openInstallSheet()" title="Install App">⬇ App</button>
+          <button class="btn sm primary" type="button" onclick="openCmsAccess()">CMS</button>
+        </div>
+      </header>
+
+      <!-- TAB 1: HOME / DISCOVER -->
+      <section class="tab-view active" id="view-home">
+        <div class="bento-card hero-bento">
+          <div>
+            <span class="pill-tag" id="homeKicker">KERALA, INDIA · CREATOR STUDIO</span>
+            <h1 class="serif" style="font-size:clamp(34px,5vw,52px);line-height:1.05;margin:4px 0 12px" id="homeHeadline">
+              Stories crafted with <span class="grad-text">light, sound & motion.</span>
+            </h1>
+            <p style="margin:0 0 18px;color:var(--text-secondary);font-size:14px" id="homeBio">
+              Independent creator sharing tech insights, short-form visual stories, and digital resources from Kerala to 155K+ subscribers.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <button class="btn primary sm" type="button" onclick="switchTab('feed')">▶ Latest Videos</button>
+              <button class="btn sm" type="button" onclick="copyMediaKit()">Media Kit</button>
+              <button class="btn sm" type="button" onclick="switchTab('collab')">Book Collab</button>
+            </div>
+          </div>
+          <div class="hero-visual-box" id="homeHeroMedia"></div>
+        </div>
+
+        <!-- Instagram-style Stories Row -->
+        <div class="stories-row" id="storiesRow"></div>
+
+        <!-- Live Stats Bento Grid -->
+        <div class="stats-bento" id="statsBento"></div>
+
+        <!-- Brand Trust Marquee -->
+        <div class="marquee-wrap" aria-hidden="true">
+          <div class="marquee-track">
+            <span>★ 30+ BRAND CAMPAIGNS COMPLETED</span>
+            <span>★ 155K+ YOUTUBE SUBSCRIBERS</span>
+            <span>★ @AKSHAYCREATIONSHORTS</span>
+            <span>★ @AKSHAYCREATION_OFFL</span>
+            <span>★ KERALA CREATOR STUDIO</span>
+            <span>★ 30+ BRAND CAMPAIGNS COMPLETED</span>
+            <span>★ 155K+ YOUTUBE SUBSCRIBERS</span>
+            <span>★ @AKSHAYCREATIONSHORTS</span>
+          </div>
+        </div>
+
+        <!-- Featured Drops Preview -->
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <h2 class="display-font" style="font-size:17px;margin:0">Featured Drops</h2>
+          <button class="btn sm" type="button" onclick="switchTab('feed')">View All →</button>
+        </div>
+        <div class="grid-3" id="homeFeaturedGrid"></div>
+      </section>
+
+      <!-- TAB 2: FEED / CONTENT HUB & POLLS -->
+      <section class="tab-view" id="view-feed">
+        <div class="chip-bar" id="feedFilterChips">
+          <button class="btn sm primary" type="button" onclick="filterFeed('all', this)">All</button>
+          <button class="btn sm" type="button" onclick="filterFeed('youtube', this)">YouTube</button>
+          <button class="btn sm" type="button" onclick="filterFeed('reels', this)">Reels</button>
+          <button class="btn sm" type="button" onclick="filterFeed('shorts', this)">Shorts</button>
+          <button class="btn sm" type="button" onclick="filterFeed('brand', this)">Brand Work</button>
+        </div>
+
+        <div class="grid-3" id="feedGrid" style="margin-bottom:22px"></div>
+
+        <div class="bento-card">
+          <span class="pill-tag">COMMUNITY PULSE</span>
+          <h2 class="serif" style="font-size:28px;margin:0 0 12px">Interactive Polls</h2>
+          <div id="feedPollsBox"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: CREATOR STORE / RESOURCES -->
+      <section class="tab-view" id="view-store">
+        <div class="bento-card" style="margin-bottom:18px">
+          <span class="pill-tag">DIGITAL PACKS & ASSETS</span>
+          <h2 class="serif" style="font-size:32px;margin:0 0 6px">Creator Store & Resources</h2>
+          <p style="margin:0;color:var(--text-secondary)">Instant LUTs, sound packs, templates, and 1-on-1 creator sessions.</p>
+        </div>
+
+        <div class="grid-2" id="storeProductsGrid" style="margin-bottom:18px"></div>
+
+        <div class="bento-card">
+          <span class="pill-tag">1-ON-1 BOOKING</span>
+          <h3 class="display-font" style="font-size:17px;margin:0 0 10px">Book a Creator Call or Shoutout</h3>
+          <form class="grid-2" onsubmit="handleBookingSubmit(event)">
+            <div>
+              <label>Session Type</label>
+              <select name="session">
+                <option value="1-on-1 Channel Audit (30 min)">1-on-1 Channel Audit (30 min)</option>
+                <option value="Story Shoutout Feature">Story Shoutout Feature</option>
+                <option value="Editing & Workflow Consultation">Editing & Workflow Consultation</option>
+              </select>
+            </div>
+            <div>
+              <label>Preferred Date</label>
+              <input type="date" name="date" required>
+            </div>
+            <div style="grid-column:1/-1">
+              <button class="btn primary" type="submit">Request Slot via Email ↗</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 4: COLLAB / DIRECT MESSAGE PORTAL -->
+      <section class="tab-view" id="view-collab">
+        <div class="grid-2">
+          <div class="bento-card">
+            <span class="pill-tag">MEDIA KIT & PACKAGES</span>
+            <h2 class="serif" style="font-size:32px;margin:0 0 10px">Collaborate with <span class="grad-text">AKSHAY CREATION</span></h2>
+            <p style="color:var(--text-secondary);font-size:13.5px;margin:0 0 16px">
+              30+ completed brand campaigns across tech, lifestyle, and creator apps.
+            </p>
+            <div class="stat-tile" style="margin-bottom:10px">
+              <span class="pill-tag">PACKAGE 01</span>
+              <strong>Integrated YouTube Short / Reel</strong>
+              <span>60-sec vertical story with pinned link & cross-posting</span>
+            </div>
+            <div class="stat-tile" style="margin-bottom:14px">
+              <span class="pill-tag">PACKAGE 02</span>
+              <strong>Dedicated Tech / App Review</strong>
+              <span>Full walkthrough, honest insights & call-to-action</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn primary sm" type="button" onclick="copyMediaKit()">Copy Media Kit</button>
+              <button class="btn sm" type="button" onclick="copyEmail()">Copy Email</button>
+            </div>
+          </div>
+
+          <form class="bento-card" onsubmit="handleDirectMessage(event)">
+            <span class="pill-tag">DIRECT MESSAGE INBOX</span>
+            <h3 class="display-font" style="font-size:18px;margin:0 0 10px">Send a Message to Akshay</h3>
+            <label>Topic</label>
+            <select name="topic">
+              <option value="Brand Sponsorship">Brand Sponsorship</option>
+              <option value="Creator Collab">Creator Collaboration</option>
+              <option value="Fan / Community Message">Fan / Community Message</option>
+            </select>
+            <label>Your Name</label>
+            <input name="sender" required placeholder="Your name or brand">
+            <label>Your Email / Instagram Handle</label>
+            <input name="contact" required placeholder="you@gmail.com or @handle">
+            <label>Message</label>
+            <textarea name="message" required placeholder="Write your message or campaign brief..."></textarea>
+            <button class="btn primary" type="submit" style="width:100%;margin-top:14px">Send Message →</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 5: PROFILE, CREATORS DIRECTORY & JOURNEY -->
+      <section class="tab-view" id="view-profile">
+        <div class="bento-card" style="margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+          <div>
+            <span class="pill-tag">SIGNED-IN MEMBER</span>
+            <h2 class="display-font" style="font-size:20px;margin:0" id="profileMemberName">Creator Member</h2>
+            <div class="mono" style="font-size:12px;color:var(--text-muted)" id="profileMemberEmail">member@gmail.com</div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn sm" type="button" onclick="openCmsAccess()">⚙ Creator CMS</button>
+            <button class="btn sm danger" type="button" onclick="signOutApp()">Sign Out</button>
+          </div>
+        </div>
+
+        <!-- Community Creators Directory (Users list their own YouTube channels) -->
+        <div class="bento-card" style="margin-bottom:18px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+            <div>
+              <span class="pill-tag">COMMUNITY DIRECTORY</span>
+              <h3 class="serif" style="font-size:28px;margin:0">List Your YouTube Channel & Profile</h3>
+            </div>
+            <button class="btn primary sm" type="button" onclick="openCreatorListingSheet()">+ List My Channel</button>
+          </div>
+          <input id="creatorSearchInput" placeholder="Search creators by name or niche..." oninput="renderCreatorsDirectory()" style="margin-bottom:14px">
+          <div class="grid-3" id="creatorsDirectoryGrid"></div>
+        </div>
+
+        <!-- Creator Journey & Social Dock -->
+        <div class="grid-2">
+          <div class="bento-card">
+            <span class="pill-tag">JOURNEY</span>
+            <h3 class="serif" style="font-size:26px;margin:0 0 14px">Creator Timeline</h3>
+            <div class="timeline-item"><strong>155K+ Subscribers</strong><div style="font-size:13px;color:var(--text-secondary)">Built @akshaycreationshorts from Kerala with consistent tech & visual content.</div></div>
+            <div class="timeline-item"><strong>30+ Brand Campaigns</strong><div style="font-size:13px;color:var(--text-secondary)">Delivered high-performing creator integrations across platforms.</div></div>
+            <div class="timeline-item"><strong>AKSHAY CREATION App</strong><div style="font-size:13px;color:var(--text-secondary)">Launched direct community hub, creator directory, and digital packs.</div></div>
+          </div>
+
+          <div class="bento-card">
+            <span class="pill-tag">OFFICIAL CHANNELS</span>
+            <h3 class="serif" style="font-size:26px;margin:0 0 14px">Social Dock</h3>
+            <div style="display:grid;gap:10px">
+              <a class="btn" href="https://youtube.com/@akshaycreationshorts" target="_blank" rel="noopener">YouTube · @akshaycreationshorts ↗</a>
+              <a class="btn" href="https://instagram.com/akshaycreation_offl" target="_blank" rel="noopener">Official Instagram · @akshaycreation_offl ↗</a>
+              <a class="btn" href="https://instagram.com/its.akshay.here_" target="_blank" rel="noopener">Personal · @its.akshay.here_ ↗</a>
+              <button class="btn primary" type="button" onclick="openInstallSheet()">📲 Install App on Phone</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Mobile Floating Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Mobile Navigation">
+    <button class="bnav-btn active" data-nav="home" onclick="switchTab('home')"><span class="bnav-icon">⌂</span><span>Home</span></button>
+    <button class="bnav-btn" data-nav="feed" onclick="switchTab('feed')"><span class="bnav-icon">▶</span><span>Feed</span></button>
+    <button class="bnav-btn" data-nav="store" onclick="switchTab('store')"><span class="bnav-icon">✦</span><span>Store</span></button>
+    <button class="bnav-btn" data-nav="collab" onclick="switchTab('collab')"><span class="bnav-icon">✉</span><span>Collab</span></button>
+    <button class="bnav-btn" data-nav="profile" onclick="switchTab('profile')"><span class="bnav-icon">◉</span><span>Profile</span></button>
+  </nav>
+</div>
+
+<!-- Bottom Sheet Modal -->
+<div class="sheet-backdrop" id="sheetBackdrop" onclick="if(event.target===this)closeSheet()">
+  <div class="bottom-sheet">
+    <div class="sheet-handle"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <strong class="display-font" id="sheetTitle">Sheet</strong>
+      <button class="btn sm" type="button" onclick="closeSheet()">✕</button>
+    </div>
+    <div id="sheetBody"></div>
   </div>
 </div>
-<div class="toast-msg" id="toastMsg" role="status"></div>
 
-<script>
-(() => {
-  'use strict';
+<div class="toast" id="toast" role="status"></div>
 
-  /* ========================================================================
-     BULLETPROOF URL NORMALIZER & IMAGE FAIL-SAFE ENGINE
-     ======================================================================== */
-  function normalizeMediaUrl(rawUrl) {
-    const url = String(rawUrl || '').trim();
-    if (!url) return '';
-    if (url.startsWith('data:') || url.startsWith('./') || url.startsWith('../') || url.startsWith('/')) return url;
-
-    // Convert Google Drive share links into direct high-res image links
-    const gdriveMatch = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([a-zA-Z0-9_-]+)/);
-    if (gdriveMatch && gdriveMatch[1]) {
-      return `https://lh3.googleusercontent.com/d/${gdriveMatch[1]}=s2560`;
-    }
-
-    // Convert GitHub blob links into raw CDN links
-    if (url.includes('github.com/') && url.includes('/blob/')) {
-      return url.replace('github.com/', 'raw.githubusercontent.com/').replace('/blob/', '/');
-    }
-
-    return url;
-  }
-
-  function renderFallbackArtwork(tag, subtitle) {
-    return `
-      <div class="studio-art-fallback">
-        <div class="studio-art-ring">AC</div>
-        <span class="mono" style="font-size:11px;letter-spacing:0.12em;color:var(--accent-2)">${esc(tag || 'AKSHAY CREATION')}</span>
-        <span style="font-size:12px;color:var(--text-secondary);max-width:240px">${esc(subtitle || 'Visual Storytelling · Kerala')}</span>
-      </div>`;
-  }
-
-  // Global handler called whenever any <img> fails to load — prevents broken icons completely
-  window.handleBrokenMedia = (imgEl, tag, subtitle) => {
-    if (!imgEl || !imgEl.parentElement) return;
-    imgEl.parentElement.innerHTML = renderFallbackArtwork(tag, subtitle);
-  };
-
-  /* ========================================================================
-     MODULAR SITE CONFIGURATION
-     ======================================================================== */
-  const DEFAULT_CONFIG = {
-    theme: 'default',
-    wallpaper: {
-      type: 'image',
-      url: '',
-      vignette: 0.72,
-      blur: 0,
-      parallaxSpeed: 0.14
-    },
-    appConfig: {
-      apkUrl: './akshay-creation.apk'
-    },
-    brand: {
-      name: 'AKSHAY CREATION',
-      kicker: '✦ KERALA, INDIA · CREATOR STUDIO',
-      headline: 'Crafting stories through <em class="grad-text">light, sound & motion.</em>',
-      lead: 'Independent creator sharing tech insights, short-form visual stories, and digital resources from Kerala to a community of 155K+ subscribers.',
-      subs: '155K+',
-      campaigns: '30+',
-      location: 'KL · IN',
-      heroMediaUrl: '',
-      youtubeUrl: 'https://youtube.com/@akshaycreationshorts',
-      instagramUrl: 'https://instagram.com/akshaycreation_offl',
-      email: 'collab.akshaycreation@gmail.com'
-    },
-    storyChapters: [
-      { label: '01 · ORIGIN', title: 'Resourceful Beginnings', text: 'Started creating solo with minimal gear—focusing on clarity, pacing, and practical value.' },
-      { label: '02 · CRAFT', title: 'Tech, Advice & Visuals', text: 'Built a dedicated audience across YouTube Shorts and Instagram with clean edits and authentic storytelling.' },
-      { label: '03 · COLLABORATIONS', title: '30+ Brand Campaigns', text: 'Partnered with 30+ brands while building zero-cost web experiences and original creative projects from Kerala.' }
-    ],
-    projects: [
-      { id: 101, title: 'YouTube Shorts — Tech & Creator Insights', category: 'short', summary: 'High-retention vertical stories, practical tech tips, and creator workflows.', mediaUrl: 'https://youtube.com/@akshaycreationshorts', thumbUrl: '' },
-      { id: 102, title: 'Visual Storytelling & Reels Archive', category: 'video', summary: 'Curated edits and behind-the-scenes production logs on @akshaycreation_offl.', mediaUrl: 'https://instagram.com/akshaycreation_offl', thumbUrl: '' },
-      { id: 103, title: 'Minimal Web & Studio Architecture', category: 'tech', summary: 'Fast, lightweight creator web tools hosted on GitHub Pages.', mediaUrl: 'https://youtube.com/@akshaycreationshorts', thumbUrl: '' }
-    ],
-    polls: [
-      {
-        id: 201,
-        question: 'What should our next deep-dive video cover?',
-        options: ['Mobile Video Editing & Color Grading Workflow', 'Budget Creator Desk & Audio Setup', 'Building Fast Creator Websites on GitHub'],
-        baseCounts: [184, 142, 165]
-      }
-    ],
-    packs: [
-      { id: 301, title: 'Minimal Creator LUTs & Sound Pack', price: '₹199', description: 'Clean filmic color profiles and subtle transition SFX used in daily edits.' }
-    ]
-  };
-
-  const STORAGE_KEY = 'akc_modular_site_v4';
-  const CREDS_KEY = 'akc_studio_creds_v1';
-  const GMAIL_USER_KEY = 'akc_gmail_member_v1';
-
-  let config = loadConfig();
-  let showcaseFilter = 'all';
-  let portalUnlocked = sessionStorage.getItem('akc_portal_unlocked') === '1';
-  let activePortalTab = 'wallpaper';
-  let userVotes = JSON.parse(localStorage.getItem('akc_user_votes_v2') || '{}');
-  let userReacts = JSON.parse(localStorage.getItem('akc_user_reacts_v2') || '{}');
-  let gmailMember = JSON.parse(localStorage.getItem(GMAIL_USER_KEY) || 'null');
-
-  function getCreds() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(CREDS_KEY) || 'null');
-      if (saved && saved.username && saved.password) return saved;
-    } catch {}
-    return { username: 'akshay', password: 'password123' };
-  }
-
-  function loadConfig() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-      if (saved && saved.brand) return { ...DEFAULT_CONFIG, ...saved, appConfig: { ...DEFAULT_CONFIG.appConfig, ...(saved.appConfig || {}) } };
-    } catch {}
-    return structuredClone(DEFAULT_CONFIG);
-  }
-
-  function saveConfig() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(config)); }
-    catch { toast('Storage limit reached — host very large files in your GitHub repo.'); }
-    renderAll();
-  }
-
-  const $ = (sel) => document.querySelector(sel);
-  const esc = (str) => String(str ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-
-  function toast(text) {
-    const el = $('#toastMsg');
-    el.textContent = text;
-    el.classList.add('show');
-    clearTimeout(toast._timer);
-    toast._timer = setTimeout(() => el.classList.remove('show'), 2800);
-  }
-
-  /* ========================================================================
-     GMAIL ACCOUNT SIGN-IN
-     ======================================================================== */
-  function renderAuthHeader() {
-    const btn = $('#gmailSignInBtn');
-    if (!btn) return;
-    if (gmailMember && gmailMember.email) {
-      const shortName = gmailMember.name || gmailMember.email.split('@')[0];
-      btn.textContent = `✓ ${shortName}`;
-      btn.classList.add('primary');
-    } else {
-      btn.textContent = 'Gmail Sign In';
-      btn.classList.remove('primary');
-    }
-  }
-
-  window.openGmailSignModal = () => {
-    if (gmailMember && gmailMember.email) {
-      openModal('Signed in with Gmail', `
-        <p style="margin-top:0;color:var(--text-secondary)">Account: <strong style="color:var(--text-primary)">${esc(gmailMember.email)}</strong></p>
-        <p style="font-size:13px;color:var(--text-muted)">Name: ${esc(gmailMember.name || 'Creator Member')}</p>
-        <button class="btn danger sm" type="button" onclick="signOutGmailMember()">Sign Out Gmail</button>
-      `);
-      return;
-    }
-    openModal('Sign In / Sign Up with Gmail', `
-      <form onsubmit="completeGmailSignIn(event)">
-        <label for="gmName">Your Name</label>
-        <input id="gmName" name="name" required placeholder="e.g. Akshay">
-        <label for="gmEmail">Gmail Address</label>
-        <input id="gmEmail" name="email" type="email" required placeholder="yourname@gmail.com">
-        <button class="btn primary" type="submit" style="margin-top:14px;width:100%">Continue with Gmail →</button>
-      </form>`);
-  };
-
-  window.completeGmailSignIn = (e) => {
-    e.preventDefault();
-    const fd = new FormData(e.target);
-    const name = String(fd.get('name') || '').trim();
-    const email = String(fd.get('email') || '').trim();
-    if (!email) return;
-    gmailMember = { name, email, signedAt: Date.now() };
-    localStorage.setItem(GMAIL_USER_KEY, JSON.stringify(gmailMember));
-    closeModal();
-    renderAuthHeader();
-    toast(`Signed in as ${email}`);
-  };
-
-  window.signOutGmailMember = () => {
-    gmailMember = null;
-    localStorage.removeItem(GMAIL_USER_KEY);
-    closeModal();
-    renderAuthHeader();
-    toast('Signed out');
-  };
-
-  /* ========================================================================
-     DIRECT .APK DOWNLOAD & XENDER / WHATSAPP GUIDE
-     ======================================================================== */
-  window.handleApkDownload = () => {
-    const apkUrl = (config.appConfig?.apkUrl || './akshay-creation.apk').trim();
-    const link = document.createElement('a');
-    link.href = apkUrl;
-    link.download = 'akshay-creation.apk';
-    link.target = '_blank';
-    link.rel = 'noopener';
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    toast('Downloading akshay-creation.apk...');
-  };
-
-  window.openAppShareGuide = () => {
-    openModal('Share App via Xender / WhatsApp', `
-      <p style="margin-top:0;font-size:13.5px;color:var(--text-secondary)">
-        Download <strong>akshay-creation.apk</strong> once on Android, then share the <code>.apk</code> file directly via <strong>Xender</strong> or <strong>WhatsApp</strong>:
-      </p>
-      <div class="poll-box">
-        <strong>1. Download APK</strong>
-        <p style="margin:4px 0 0;font-size:12.5px;color:var(--text-muted)">Tap <em>Download App (.APK)</em> to save the installer to your Downloads folder.</p>
-      </div>
-      <div class="poll-box">
-        <strong>2. Send via Xender or WhatsApp</strong>
-        <p style="margin:4px 0 0;font-size:12.5px;color:var(--text-muted)">Select <code>akshay-creation.apk</code> from Xender's App/File tab or WhatsApp Document share.</p>
-      </div>
-      <div class="poll-box" style="margin-bottom:0">
-        <strong>3. Install on Target Phone</strong>
-        <p style="margin:4px 0 0;font-size:12.5px;color:var(--text-muted)">Tap the received APK and allow installation from that app/browser once.</p>
-      </div>
-      <button class="btn primary" type="button" style="margin-top:14px;width:100%" onclick="closeModal();handleApkDownload()">⬇ Download APK Now</button>
-    `);
-  };
-
-  /* ========================================================================
-     3D TILT, VFX LIGHT RAYS & 8K FAIL-SAFE WALLPAPER ENGINE
-     ======================================================================== */
-  window.addEventListener('pointermove', (e) => {
-    const gx = ((e.clientX / Math.max(1, window.innerWidth)) * 100).toFixed(1) + '%';
-    const gy = ((e.clientY / Math.max(1, window.innerHeight)) * 100).toFixed(1) + '%';
-    document.documentElement.style.setProperty('--glow-x', gx);
-    document.documentElement.style.setProperty('--glow-y', gy);
-
-    const tiltCard = $('#heroTiltCard');
-    if (tiltCard && window.innerWidth > 880) {
-      const rect = tiltCard.getBoundingClientRect();
-      const inside = e.clientX >= rect.left - 80 && e.clientX <= rect.right + 80 &&
-                     e.clientY >= rect.top - 80 && e.clientY <= rect.bottom + 80;
-      if (inside) {
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        const ry = ((e.clientX - cx) / (rect.width / 2)) * 7;
-        const rx = -((e.clientY - cy) / (rect.height / 2)) * 7;
-        tiltCard.style.transform = `perspective(1200px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-      } else {
-        tiltCard.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg)';
-      }
-    }
-  }, { passive: true });
-
-  let parallaxTicking = false;
-  window.addEventListener('scroll', () => {
-    if (parallaxTicking) return;
-    parallaxTicking = true;
-    requestAnimationFrame(() => {
-      const speed = Number(config.wallpaper?.parallaxSpeed ?? 0.14);
-      const offset = -(window.scrollY * speed);
-      document.documentElement.style.setProperty('--scroll-offset', `${offset.toFixed(1)}px`);
-      parallaxTicking = false;
-    });
-  }, { passive: true });
-
-  function renderWallpaper() {
-    const stage = $('#wallpaperStage');
-    const wp = config.wallpaper || DEFAULT_CONFIG.wallpaper;
-    document.documentElement.setAttribute('data-theme', config.theme || 'default');
-    document.documentElement.style.setProperty('--vignette-opacity', String(wp.vignette ?? 0.72));
-    document.documentElement.style.setProperty('--wallpaper-blur', `${wp.blur ?? 0}px`);
-
-    const cleanUrl = normalizeMediaUrl(wp.url);
-    if (!cleanUrl) {
-      stage.innerHTML = `<div class="wallpaper-fallback-canvas"></div>`;
-      return;
-    }
-
-    const isVideo = wp.type === 'video' || /\.(mp4|webm|ogg|mov)(\?|$)/i.test(cleanUrl) || cleanUrl.startsWith('data:video/');
-    if (isVideo) {
-      stage.innerHTML = `<div class="wallpaper-fallback-canvas"></div><video class="wallpaper-media" src="${esc(cleanUrl)}" autoplay loop muted playsinline onerror="this.remove()"></video>`;
-    } else {
-      stage.innerHTML = `<div class="wallpaper-fallback-canvas"></div><img class="wallpaper-media" src="${esc(cleanUrl)}" alt="" decoding="async" onerror="this.remove()">`;
-    }
-  }
-
-  /* ========================================================================
-     CONTENT RENDERERS (WITH ZERO BROKEN-IMAGE FALLBACKS)
-     ======================================================================== */
-  function ytEmbed(url) {
-    try {
-      const u = new URL(url);
-      const host = u.hostname.replace(/^www\./, '');
-      let id = '';
-      if (host === 'youtu.be') id = u.pathname.slice(1).split('/')[0];
-      else if (host.includes('youtube.com')) {
-        id = (u.pathname.match(/^\/(?:shorts|embed|live)\/([^/?]+)/) || [])[1] || u.searchParams.get('v') || '';
-      }
-      return /^[\w-]{11}$/.test(id) ? `https://www.youtube.com/embed/${id}?rel=0&playsinline=1` : '';
-    } catch { return ''; }
-  }
-
-  function renderHero() {
-    const b = config.brand;
-    $('#navBrandName').textContent = b.name;
-    $('#footerBrandName').textContent = b.name;
-    $('#heroKicker').textContent = b.kicker;
-    $('#heroHeading').innerHTML = b.headline;
-    $('#heroLead').textContent = b.lead;
-    $('#statSubs').textContent = b.subs;
-    $('#statCampaigns').textContent = b.campaigns;
-    $('#statLocation').textContent = b.location;
-    $('#heroYoutubeBtn').href = b.youtubeUrl;
-    $('#contactEmailLink').href = `mailto:${b.email}`;
-    $('#contactEmailLink').textContent = b.email;
-
-    const frame = $('#heroMediaFrame');
-    const url = normalizeMediaUrl(b.heroMediaUrl);
-    if (!url) {
-      frame.innerHTML = renderFallbackArtwork('AKSHAY CREATION · STUDIO', '155K+ Community · Tech & Visual Stories');
-      return;
-    }
-    const emb = ytEmbed(url);
-    if (emb) {
-      frame.innerHTML = `<iframe src="${esc(emb)}" allowfullscreen title="Hero reel"></iframe>`;
-    } else if (/\.(mp4|webm|mov)(\?|$)/i.test(url) || url.startsWith('data:video/')) {
-      frame.innerHTML = `<video src="${esc(url)}" autoplay loop muted playsinline onerror="handleBrokenMedia(this,'AKSHAY CREATION','Studio Reel')"></video>`;
-    } else {
-      frame.innerHTML = `<img src="${esc(url)}" alt="${esc(b.name)}" onerror="handleBrokenMedia(this,'AKSHAY CREATION','155K+ Community · Studio')">`;
-    }
-  }
-
-  window.setShowcaseFilter = (cat, btn) => {
-    showcaseFilter = cat;
-    document.querySelectorAll('#showcaseFilterBar .btn').forEach((el) => el.classList.remove('primary'));
-    if (btn) btn.classList.add('primary');
-    renderShowcase();
-  };
-
-  function renderShowcase() {
-    const grid = $('#showcaseGrid');
-    const list = (config.projects || []).filter((p) => showcaseFilter === 'all' || p.category === showcaseFilter);
-    if (!list.length) {
-      grid.innerHTML = `<div class="surface-card"><p style="color:var(--text-secondary);margin:0">No items in this category yet.</p></div>`;
-      return;
-    }
-    grid.innerHTML = list.map((p) => {
-      const cleanMedia = normalizeMediaUrl(p.mediaUrl);
-      const cleanThumb = normalizeMediaUrl(p.thumbUrl);
-      const emb = ytEmbed(cleanMedia);
-      const isDirectVid = /\.(mp4|webm|mov)(\?|$)/i.test(cleanMedia) || cleanMedia.startsWith('data:video/');
-      let mediaHtml = '';
-
-      if (emb) {
-        mediaHtml = `<iframe src="${esc(emb)}" loading="lazy" allowfullscreen title="${esc(p.title)}"></iframe>`;
-      } else if (isDirectVid) {
-        mediaHtml = `<video src="${esc(cleanMedia)}" controls playsinline preload="metadata" onerror="handleBrokenMedia(this,'${esc(p.category.toUpperCase())}','${esc(p.title)}')"></video>`;
-      } else if (cleanThumb) {
-        mediaHtml = `<img src="${esc(cleanThumb)}" alt="${esc(p.title)}" loading="lazy" onerror="handleBrokenMedia(this,'${esc(p.category.toUpperCase())}','${esc(p.title)}')">`;
-      } else {
-        mediaHtml = renderFallbackArtwork(p.category.toUpperCase(), p.title);
-      }
-
-      return `<article class="surface-card"><div class="project-thumb">${mediaHtml}</div><span class="pill-label">${esc(p.category)}</span><h3 style="margin:0 0 8px;font-size:17px;font-weight:600">${esc(p.title)}</h3><p style="margin:0 0 14px;font-size:13.5px;color:var(--text-secondary)">${esc(p.summary)}</p>${cleanMedia && !emb && !isDirectVid ? `<a class="btn sm" href="${esc(cleanMedia)}" target="_blank" rel="noopener">Open Link ↗</a>` : ''}</article>`;
-    }).join('');
-  }
-
-  function renderStory() {
-    $('#storyChaptersGrid').innerHTML = (config.storyChapters || []).map((ch) => `<div class="surface-card"><span class="pill-label">${esc(ch.label)}</span><h3 style="margin:0 0 8px;font-size:18px;font-weight:600">${esc(ch.title)}</h3><p style="margin:0;font-size:14px;color:var(--text-secondary)">${esc(ch.text)}</p></div>`).join('');
-  }
-
-  const REACTION_SET = ['🔥', '❤️', '🎬', '👏'];
-  const organicHours = Math.max(0, Math.floor((Date.now() - new Date('2026-12-01T00:00:00Z').getTime()) / (45 * 60 * 1000)));
-
-  window.votePollOption = (pollId, idx) => {
-    userVotes[pollId] = idx;
-    localStorage.setItem('akc_user_votes_v2', JSON.stringify(userVotes));
-    renderPollsAndPacks();
-    toast('Vote recorded');
-  };
-
-  window.toggleReaction = (pollId, emoji) => {
-    const rec = userReacts[pollId] || { active: null };
-    rec.active = rec.active === emoji ? null : emoji;
-    userReacts[pollId] = rec;
-    localStorage.setItem('akc_user_reacts_v2', JSON.stringify(userReacts));
-    renderPollsAndPacks();
-  };
-
-  function renderPollsAndPacks() {
-    const pollsBox = $('#pollsContainer');
-    const polls = config.polls || [];
-    if (!polls.length) {
-      pollsBox.innerHTML = `<p style="color:var(--text-secondary);font-size:14px">No active polls right now.</p>`;
-    } else {
-      pollsBox.innerHTML = polls.map((poll) => {
-        const picked = userVotes[poll.id];
-        const counts = (poll.options || []).map((_, i) => Number(poll.baseCounts?.[i] ?? 80) + Math.floor(organicHours * (1 + ((poll.id + i) % 2))) + (picked === i ? 14 : 0));
-        const total = counts.reduce((a, b) => a + b, 0);
-        const reactRec = userReacts[poll.id] || { active: null };
-
-        return `<div class="poll-box"><div style="font-weight:600;font-size:15px;margin-bottom:4px">${esc(poll.question)}</div><div class="mono" style="font-size:11.5px;color:var(--text-muted);margin-bottom:8px">${total.toLocaleString()} community votes</div>${(poll.options || []).map((opt, idx) => {
-          const pct = total ? Math.round((counts[idx] / total) * 100) : 0;
-          return `<button class="poll-option-btn ${picked === idx ? 'selected' : ''}" type="button" onclick="votePollOption(${poll.id}, ${idx})"><span>${esc(opt)}${picked === idx ? ' ✓' : ''}</span><span class="mono" style="font-size:12px;color:var(--text-secondary)">${pct}%</span></button><div class="poll-progress"><div class="poll-progress-fill" style="width:${pct}%"></div></div>`;
-        }).join('')}<div class="reaction-strip">${REACTION_SET.map((em, eIdx) => {
-          const count = 24 + ((poll.id + eIdx * 9) % 35) + Math.floor(organicHours * 0.3) + (reactRec.active === em ? 1 : 0);
-          return `<button class="react-pill ${reactRec.active === em ? 'active' : ''}" type="button" onclick="toggleReaction(${poll.id}, '${em}')">${em} ${count}</button>`;
-        }).join('')}</div></div>`;
-      }).join('');
-    }
-
-    const packsBox = $('#packsContainer');
-    const packs = config.packs || [];
-    packsBox.innerHTML = !packs.length
-      ? `<p style="color:var(--text-secondary);font-size:14px">Digital resources coming soon.</p>`
-      : packs.map((pk) => `<div class="poll-box"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px"><strong style="font-size:15.5px">${esc(pk.title)}</strong><span class="mono" style="color:var(--accent-2);font-weight:600">${esc(pk.price)}</span></div><p style="margin:0 0 12px;font-size:13.5px;color:var(--text-secondary)">${esc(pk.description)}</p><a class="btn sm primary" href="upi://pay?pa=akshaycreation7@naviaxis&pn=AKSHAY%20CREATION&cu=INR&tn=${encodeURIComponent(pk.title)}">Request via UPI ↗</a></div>`).join('');
-  }
-
-  window.handleCollabSubmit = (e) => {
-    e.preventDefault();
-    const fd = new FormData(e.target);
-    window.location.href = `mailto:${encodeURIComponent(config.brand.email)}?subject=${encodeURIComponent(`[${fd.get('type')}] Collab Inquiry from ${fd.get('name')}`)}&body=${encodeURIComponent(`Name/Brand: ${fd.get('name')}\nEmail: ${fd.get('email')}\nCategory: ${fd.get('type')}\n\nBrief:\n${fd.get('brief')}`)}`;
-    toast('Opening email client...');
-    e.target.reset();
-  };
-
-  window.copyMediaKit = () => {
-    const b = config.brand;
-    navigator.clipboard?.writeText(`${b.name} — Creator Media Kit\nSubscribers: ${b.subs} | Completed Campaigns: ${b.campaigns}\nYouTube: ${b.youtubeUrl}\nInstagram: ${b.instagramUrl}\nContact: ${b.email}`).catch(() => {});
-    toast('Media kit copied to clipboard');
-  };
-
-  /* ========================================================================
-     PORTAL LOGIN & SMART IMAGE COMPRESSING UPLOADER
-     ======================================================================== */
-  window.openPortalAccess = () => {
-    if (portalUnlocked) { openPortalView(); return; }
-    const creds = getCreds();
-    openModal('AKSHAY CREATION · PORTAL LOGIN', `
-      <form onsubmit="verifyPortalLogin(event)">
-        <label for="loginUser">Username</label>
-        <input id="loginUser" name="username" type="text" required autocomplete="username" placeholder="Enter username">
-        <label for="loginPass">Password</label>
-        <input id="loginPass" name="password" type="password" required autocomplete="current-password" placeholder="Enter password">
-        <p style="font-size:11.5px;color:var(--text-muted);margin:10px 0 0">Default: <span class="mono">${esc(creds.username)}</span> / <span class="mono">${esc(creds.password)}</span></p>
-        <button class="btn primary" type="submit" style="margin-top:14px;width:100%">Login to Studio Portal →</button>
-      </form>`);
-  };
-
-  window.verifyPortalLogin = (e) => {
-    e.preventDefault();
-    const fd = new FormData(e.target);
-    const u = String(fd.get('username') || '').trim();
-    const p = String(fd.get('password') || '').trim();
-    const creds = getCreds();
-    if (u === creds.username && p === creds.password) {
-      portalUnlocked = true;
-      sessionStorage.setItem('akc_portal_unlocked', '1');
-      closeModal();
-      openPortalView();
-      toast(`Welcome, ${u}`);
-    } else {
-      toast('Invalid username or password');
-    }
-  };
-
-  function openPortalView() { $('#publicSite').style.display = 'none'; $('#studioPortal').classList.add('open'); renderPortalTab(); }
-  window.closePortal = () => { $('#studioPortal').classList.remove('open'); $('#publicSite').style.display = ''; };
-  window.lockPortal = () => { portalUnlocked = false; sessionStorage.removeItem('akc_portal_unlocked'); closePortal(); toast('Logged out'); };
-  window.switchPortalTab = (tab) => { activePortalTab = tab; document.querySelectorAll('.portal-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab)); renderPortalTab(); };
-
-  // Smart Image Optimizer: compresses large 8K photos cleanly so they ALWAYS load & save reliably
-  window.uploadLocalAsset = (targetInputId, accept) => {
-    const picker = document.createElement('input');
-    picker.type = 'file';
-    picker.accept = accept;
-    picker.onchange = () => {
-      const file = picker.files?.[0];
-      if (!file) return;
-
-      if (file.type.startsWith('image/')) {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const maxDim = 2560;
-            let w = img.width;
-            let h = img.height;
-            if (w > maxDim || h > maxDim) {
-              const ratio = Math.min(maxDim / w, maxDim / h);
-              w = Math.round(w * ratio);
-              h = Math.round(h * ratio);
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            const optimizedDataUrl = canvas.toDataURL('image/webp', 0.88);
-            const el = document.getElementById(targetInputId);
-            if (el) {
-              el.value = optimizedDataUrl;
-              toast('Image optimized & loaded — click Save to apply');
-            }
-          };
-          img.onerror = () => toast('Could not read image file');
-          if (typeof reader.result === 'string') img.src = reader.result;
-        };
-        reader.readAsDataURL(file);
-        return;
-      }
-
-      if (file.size > 4500000) {
-        toast('For videos >4.5MB, upload to your GitHub repo (e.g. ./assets/bg.mp4) and paste the path.');
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = () => {
-        const el = document.getElementById(targetInputId);
-        if (el && typeof reader.result === 'string') {
-          el.value = reader.result;
-          toast('Video loaded — click Save to apply');
-        }
-      };
-      reader.readAsDataURL(file);
-    };
-    picker.click();
-  };
-
-  function renderPortalTab() {
-    const box = $('#portalTabContent');
-
-    if (activePortalTab === 'wallpaper') {
-      const wp = config.wallpaper;
-      box.innerHTML = `
-        <form class="surface-card" onsubmit="saveWallpaperAndTheme(event)">
-          <span class="pill-label">INDEPENDENT VISUAL LAYER</span>
-          <h3 class="serif" style="font-size:28px;margin:0 0 12px">8K Live-Wallpaper & Color Theme</h3>
-          <label>Color Theme Preset</label>
-          <select name="theme">
-            <option value="default" ${config.theme === 'default' ? 'selected' : ''}>Midnight Indigo & Electric Violet (Default)</option>
-            <option value="emerald-gold" ${config.theme === 'emerald-gold' ? 'selected' : ''}>Emerald & Warm Gold</option>
-            <option value="crimson-rose" ${config.theme === 'crimson-rose' ? 'selected' : ''}>Crimson Sunset & Rose</option>
-          </select>
-          <label>Background Mode</label>
-          <select name="wpType">
-            <option value="image" ${wp.type === 'image' ? 'selected' : ''}>8K High-Res Image (Scroll Parallax)</option>
-            <option value="video" ${wp.type === 'video' ? 'selected' : ''}>Looping Background Video (.mp4 / .webm)</option>
-          </select>
-          <label>8K Image or Video URL / Google Drive Link / Repo Path</label>
-          <input id="wpUrlInput" name="wpUrl" value="${esc(wp.url)}" placeholder="https://... or ./assets/wallpaper-8k.jpg">
-          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn sm" type="button" onclick="uploadLocalAsset('wpUrlInput', 'image/*,video/*')">Upload & Optimize File</button>
-            <button class="btn sm" type="button" onclick="document.getElementById('wpUrlInput').value=''">Clear</button>
-          </div>
-          <div class="grid-3" style="margin-top:12px">
-            <div><label>Vignette (0.3–0.95)</label><input name="vignette" type="number" step="0.02" min="0.3" max="0.95" value="${esc(wp.vignette)}"></div>
-            <div><label>Blur (px)</label><input name="blur" type="number" min="0" max="20" value="${esc(wp.blur)}"></div>
-            <div><label>Parallax (0–0.35)</label><input name="parallaxSpeed" type="number" step="0.02" min="0" max="0.35" value="${esc(wp.parallaxSpeed)}"></div>
-          </div>
-          <button class="btn primary" type="submit" style="margin-top:16px">Apply Wallpaper & Theme</button>
-        </form>`;
-      return;
-    }
-
-    if (activePortalTab === 'app_apk') {
-      box.innerHTML = `
-        <form class="surface-card" onsubmit="saveAppConfig(event)">
-          <span class="pill-label">APK DISTRIBUTION & GMAIL SIGN-IN</span>
-          <h3 class="serif" style="font-size:28px;margin:0 0 12px">Direct APK Download & Account Settings</h3>
-          <label>Direct .APK Download URL (e.g., ./akshay-creation.apk or GitHub Release link)</label>
-          <input name="apkUrl" value="${esc(config.appConfig?.apkUrl || './akshay-creation.apk')}" placeholder="./akshay-creation.apk">
-          <button class="btn primary" type="submit" style="margin-top:16px">Save App Settings</button>
-        </form>`;
-      return;
-    }
-
-    if (activePortalTab === 'hero') {
-      const b = config.brand;
-      box.innerHTML = `
-        <form class="surface-card" onsubmit="saveHeroSettings(event)">
-          <span class="pill-label">CREATOR IDENTITY</span>
-          <h3 class="serif" style="font-size:28px;margin:0 0 12px">Hero & Contact Details</h3>
-          <label>Studio / Brand Name</label><input name="name" value="${esc(b.name)}" required>
-          <label>Hero Lead Bio</label><textarea name="lead">${esc(b.lead)}</textarea>
-          <label>Hero 3D Frame Photo or Reel Video URL</label><input id="heroMediaInput" name="heroMediaUrl" value="${esc(b.heroMediaUrl)}">
-          <div style="margin-top:8px"><button class="btn sm" type="button" onclick="uploadLocalAsset('heroMediaInput', 'image/*,video/*')">Upload & Optimize Portrait</button></div>
-          <div class="grid-3">
-            <div><label>Subscribers</label><input name="subs" value="${esc(b.subs)}"></div>
-            <div><label>Campaigns</label><input name="campaigns" value="${esc(b.campaigns)}"></div>
-            <div><label>Collab Email</label><input name="email" value="${esc(b.email)}"></div>
-          </div>
-          <button class="btn primary" type="submit" style="margin-top:16px">Save Hero Settings</button>
-        </form>`;
-      return;
-    }
-
-    if (activePortalTab === 'showcase') {
-      const listHtml = (config.projects || []).map((p) => `<div class="manage-row"><div><span class="pill-label">${esc(p.category)}</span><strong style="display:block">${esc(p.title)}</strong></div><button class="btn sm danger" type="button" onclick="removeProject(${p.id})">Delete</button></div>`).join('');
-      box.innerHTML = `<div class="grid-2"><form class="surface-card" onsubmit="createProject(event)"><span class="pill-label">ADD HIGHLIGHT</span><h3 class="serif" style="font-size:26px;margin:0 0 10px">New Showcase Item</h3><label>Title *</label><input name="title" required><label>Category</label><select name="category"><option value="video">Video</option><option value="short">Short</option><option value="tech">Tech</option></select><label>YouTube / Video / Link URL</label><input name="mediaUrl"><label>Thumbnail Photo URL</label><input id="newProjThumb" name="thumbUrl"><div style="margin-top:8px"><button class="btn sm" type="button" onclick="uploadLocalAsset('newProjThumb', 'image/*')">Upload & Optimize Thumbnail</button></div><label>Summary</label><textarea name="summary"></textarea><button class="btn primary" type="submit" style="margin-top:14px">Publish Item</button></form><div class="surface-card"><span class="pill-label">ACTIVE ITEMS</span><h3 class="serif" style="font-size:26px;margin:0 0 10px">Manage Showcase</h3>${listHtml || '<p style="color:var(--text-muted)">No items yet.</p>'}</div></div>`;
-      return;
-    }
-
-    if (activePortalTab === 'polls') {
-      const pollsHtml = (config.polls || []).map((p) => `<div class="manage-row"><div><strong>${esc(p.question)}</strong><div style="font-size:12px;color:var(--text-muted)">${esc((p.options || []).join(' · '))}</div></div><button class="btn sm danger" type="button" onclick="removePoll(${p.id})">Delete</button></div>`).join('');
-      box.innerHTML = `<div class="grid-2"><form class="surface-card" onsubmit="createNewPoll(event)"><span class="pill-label">COMMUNITY POLL</span><h3 class="serif" style="font-size:26px;margin:0 0 10px">Launch New Poll</h3><label>Question *</label><input name="question" required><label>Options (one per line) *</label><textarea name="options" required placeholder="Option A&#10;Option B"></textarea><button class="btn primary" type="submit" style="margin-top:14px">Publish Poll</button></form><div class="surface-card"><span class="pill-label">MANAGE POLLS</span><h3 class="serif" style="font-size:26px;margin:0 0 10px">Active Polls</h3>${pollsHtml || '<p style="color:var(--text-muted)">No active polls.</p>'}</div></div>`;
-      return;
-    }
-
-    if (activePortalTab === 'security') {
-      const creds = getCreds();
-      box.innerHTML = `<form class="surface-card" onsubmit="saveCredentials(event)"><span class="pill-label">ACCESS CONTROL</span><h3 class="serif" style="font-size:28px;margin:0 0 12px">Update Portal Username & Password</h3><label>Username</label><input name="username" required value="${esc(creds.username)}"><label>New Password</label><input name="password" type="password" required value="${esc(creds.password)}"><button class="btn primary" type="submit" style="margin-top:16px">Save Credentials</button></form>`;
-    }
-  }
-
-  window.saveWallpaperAndTheme = (e) => {
-    e.preventDefault();
-    const fd = new FormData(e.target);
-    config.theme = String(fd.get('theme') || 'default');
-    config.wallpaper = {
-      type: String(fd.get('wpType') || 'image'),
-      url: String(fd.get('wpUrl') || '').trim(),
-      vignette: Math.min(0.95, Math.max(0.3, Number(fd.get('vignette') || 0.72))),
-      blur: Math.min(20, Math.max(0, Number(fd.get('blur') || 0))),
-      parallaxSpeed: Math.min(0.35, Math.max(0, Number(fd.get('parallaxSpeed') || 0.14)))
-    };
-    saveConfig(); toast('8K Wallpaper & Theme updated');
-  };
-
-  window.saveAppConfig = (e) => {
-    e.preventDefault();
-    const fd = new FormData(e.target);
-    config.appConfig = { ...config.appConfig, apkUrl: String(fd.get('apkUrl') || './akshay-creation.apk').trim() };
-    saveConfig(); toast('APK download URL saved');
-  };
-
-  window.saveHeroSettings = (e) => {
-    e.preventDefault();
-    const fd = new FormData(e.target);
-    config.brand.name = String(fd.get('name') || 'AKSHAY CREATION').trim();
-    config.brand.lead = String(fd.get('lead') || '').trim();
-    config.brand.heroMediaUrl = String(fd.get('heroMediaUrl') || '').trim();
-    config.brand.subs = String(fd.get('subs') || '155K+').trim();
-    config.brand.campaigns = String(fd.get('campaigns') || '30+').trim();
-    config.brand.email = String(fd.get('email') || '').trim();
-    saveConfig(); toast('Hero settings saved');
-  };
-
-  window.saveCredentials = (e) => {
-    e.preventDefault();
-    const fd = new FormData(e.target);
-    const username = String(fd.get('username') || '').trim();
-    const password = String(fd.get('password') || '').trim();
-    if (!username || !password) return toast('Enter both username and password');
-    localStorage.setItem(CREDS_KEY, JSON.stringify({ username, password }));
-    toast('Portal credentials updated');
-  };
-
-  window.createProject = (e) => {
-    e.preventDefault();
-    const fd = new FormData(e.target);
-    config.projects.unshift({ id: Date.now(), title: String(fd.get('title') || '').trim(), category: String(fd.get('category') || 'video'), mediaUrl: String(fd.get('mediaUrl') || '').trim(), thumbUrl: String(fd.get('thumbUrl') || '').trim(), summary: String(fd.get('summary') || '').trim() });
-    saveConfig(); renderPortalTab(); toast('Project added');
-  };
-
-  window.removeProject = (id) => { config.projects = config.projects.filter((p) => p.id !== id); saveConfig(); renderPortalTab(); toast('Project deleted'); };
-
-  window.createNewPoll = (e) => {
-    e.preventDefault();
-    const fd = new FormData(e.target);
-    const question = String(fd.get('question') || '').trim();
-    const options = String(fd.get('options') || '').split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
-    if (options.length < 2) return toast('Add at least 2 options');
-    config.polls.unshift({ id: Date.now(), question, options, baseCounts: options.map((_, i) => 65 + i * 12) });
-    saveConfig(); renderPortalTab(); toast('Poll launched');
-  };
-
-  window.removePoll = (id) => { config.polls = config.polls.filter((p) => p.id !== id); saveConfig(); renderPortalTab(); toast('Poll deleted'); };
-
-  window.exportConfigJson = () => {
-    const blob = new Blob([JSON.stringify(config, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'site-config.json'; a.click();
-    toast('Exported site-config.json');
-  };
-
-  function openModal(title, html) { $('#modalTitle').textContent = title; $('#modalBody').innerHTML = html; $('#modalBackdrop').classList.add('open'); }
-  window.closeModal = () => $('#modalBackdrop').classList.remove('open');
-  window.toggleMobileDrawer = () => $('#mobileDrawer').classList.toggle('open');
-
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('visible'); io.unobserve(entry.target); } });
-  }, { threshold: 0.08 });
-  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-
-  function renderAll() {
-    renderAuthHeader();
-    renderWallpaper();
-    renderHero();
-    renderShowcase();
-    renderStory();
-    renderPollsAndPacks();
-  }
-
-  renderAll();
-})();
-</script>
+<script src="./public/app.js"></script>
 </body>
 </html>
