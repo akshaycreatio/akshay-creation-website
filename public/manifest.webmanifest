@@ -1,14 +1,14 @@
 {
   "name": "AKSHAY CREATION",
-  "short_name": "Akshay Studio",
-  "start_url": "./",
-  "scope": "./",
+  "short_name": "AKSHAY",
+  "start_url": "../index.html",
+  "scope": "../",
   "display": "standalone",
-  "background_color": "#060711",
-  "theme_color": "#060711",
+  "background_color": "#050508",
+  "theme_color": "#050508",
   "icons": [
     {
-      "src": "./assets/icon-512.png",
+      "src": "../assets/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
