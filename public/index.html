@@ -3,942 +3,324 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050508">
-<meta name="description" content="AKSHAY CREATION — Creator Web-App, Visual Storytelling, Tech Insights & Collaborations from Kerala, India.">
-<title>AKSHAY CREATION — Creator Studio App</title>
-<link rel="manifest" href="./public/manifest.webmanifest">
+<meta name="theme-color" content="#08090c">
+<title>AKSHAY CREATION | Akshay, Kerala Creator</title>
+<meta name="description" content="Official website of Akshay (AKSHAY CREATION), a creator from Kerala making entertainment and creative content for a 150K+ family.">
+<meta property="og:title" content="AKSHAY CREATION | Akshay, Kerala Creator">
+<meta property="og:description" content="Entertainment and creative content from Kerala. Create, Connect, Grow.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%23c6ff3d'/%3E%3Ctext x='50' y='66' font-size='46' font-weight='800' text-anchor='middle' fill='%2308090c' font-family='sans-serif'%3EAC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700&family=Fraunces:ital,wght@1,400;1,600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Akshay","alternateName":"AKSHAY CREATION","description":"Kerala-based creator behind AKSHAY CREATION, making entertainment and creative content.","homeLocation":{"@type":"Place","name":"Kerala, India"},"url":"https://akshay-creation-website.akshaycreation.workers.dev","email":"collab.akshaycreation@gmail.com","sameAs":["https://www.youtube.com/@akshaycreationshorts","https://www.instagram.com/akshaycreation_offl","https://www.instagram.com/its.akshay.here_"]}
+</script>
 <style>
-/* ==========================================================================
-   1. DESIGN TOKENS & ACCENT SWITCHER
-   ========================================================================== */
-:root {
-  --bg-oled: #050508;
-  --bg-elevated: #0B0C14;
-  --surface-glass: rgba(16, 18, 29, 0.72);
-  --surface-card: rgba(22, 25, 40, 0.78);
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-glow: rgba(139, 92, 246, 0.42);
-  --text-primary: #F8FAFC;
-  --text-secondary: #A5B0C9;
-  --text-muted: #68738E;
-  --accent: #8B5CF6;         /* Electric Violet */
-  --accent-2: #F59E0B;       /* Warm Amber */
-  --accent-ink: #FFFFFF;
-  --radius-xl: 24px;
-  --radius-lg: 18px;
-  --radius-md: 13px;
-  --nav-height: 72px;
-  --sidebar-width: 240px;
-  --mx: 50%;
-  --my: 25%;
+:root{--bg:#08090c;--ink:#f4f6ef;--mut:#9ba1a8;--a1:#c6ff3d;--a2:#ff7ac6;--a3:#6c5cff;--on:#08090c;--glass:rgba(255,255,255,.055);--line:rgba(255,255,255,.11);--d:'Unbounded',sans-serif;--s:'Fraunces',serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--ink);font:400 15px/1.55 'Bricolage Grotesque',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+#stars{position:fixed;inset:0;z-index:0}
+.aur{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.aur i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.38;animation:dr 20s ease-in-out infinite alternate}
+.aur i:nth-child(1){width:65vmax;height:65vmax;background:var(--a3);top:-30vmax;left:-25vmax}
+.aur i:nth-child(2){width:55vmax;height:55vmax;background:var(--a1);bottom:-32vmax;right:-22vmax;opacity:.2;animation-duration:26s}
+.aur i:nth-child(3){width:38vmax;height:38vmax;background:var(--a2);top:40%;left:45%;opacity:.14;animation-duration:32s}
+@keyframes dr{to{transform:translate(14vw,12vh) scale(1.25) rotate(40deg)}}
+.noise{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+.stage{position:relative;z-index:2;height:100%;display:flex;justify-content:center;align-items:center;gap:7vw}
+.side{display:none}
+.app{position:relative;width:100%;height:100%;display:flex;flex-direction:column;background:rgba(8,9,12,.4);overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 18px 10px}
+.logo{font:800 12px var(--d);letter-spacing:.12em;user-select:none}.logo b{color:var(--a1)}
+.tools{display:flex;gap:8px}
+.ib{width:38px;height:38px;border-radius:50%;background:var(--glass);border:1px solid var(--line);display:grid;place-items:center;font-size:15px;backdrop-filter:blur(12px);transition:.2s}
+.ib:active{transform:scale(.86)}.sw{width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 0 14px var(--a1)}
+.scroller{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain;padding:4px 16px 24px}.scroller::-webkit-scrollbar{display:none}
+.view{display:none}.view.on{display:block}
+.view.on>.rv{animation:up .65s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--n)*70ms)}
+@keyframes up{from{opacity:0;transform:translateY(26px) scale(.98)}to{opacity:1;transform:none}}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:26px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);position:relative;overflow:hidden;transition:transform .2s}
+.glass:active{transform:scale(.98)}
+.glass::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.07) 50%,transparent 65%);transform:translateX(-120%);animation:sh 7s infinite}
+@keyframes sh{40%,100%{transform:translateX(120%)}}
+.ban{display:none;padding:11px 16px;margin-bottom:12px;border-radius:18px;background:linear-gradient(120deg,var(--a1),var(--a2));color:var(--on);font-weight:700;font-size:13.5px;text-align:center}
+.hi{font:italic 600 18px var(--s);color:var(--mut);margin:6px 2px 10px}
+.prof{padding:22px 18px;text-align:center;margin-bottom:12px}
+.av{width:104px;height:104px;margin:0 auto 14px;border-radius:50%;padding:3px;background:conic-gradient(var(--a1),var(--a2),var(--a3),var(--a1));animation:rt 8s linear infinite;position:relative}
+@keyframes rt{to{transform:rotate(360deg)}}
+.av>div{width:100%;height:100%;border-radius:50%;background:#12141a;display:grid;place-items:center;overflow:hidden;animation:rt 8s linear infinite reverse;font:800 36px var(--d);position:relative}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+h1{font:800 clamp(19px,5.6vw,25px)/1.15 var(--d);letter-spacing:-.01em;text-transform:uppercase}
+h1 .v{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--a1);color:var(--on);font-size:11px;vertical-align:middle;margin-left:6px}
+.hd{color:var(--mut);font-size:13px;margin-top:4px}
+.pill{display:inline-flex;gap:7px;align-items:center;margin-top:10px;padding:5px 12px;border-radius:99px;border:1px solid var(--line);font-size:12px;font-weight:700;background:var(--glass)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--a1);animation:pu 1.8s infinite}.pill.off i{background:#777;animation:none}
+.role{font:italic 600 24px var(--s);margin-top:10px;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent;min-height:32px}
+.role::after{content:'|';-webkit-text-fill-color:var(--ink);animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.bio{color:var(--mut);margin-top:8px;font-size:14px}
+.row{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;padding:13px 14px;border-radius:16px;font-weight:700;font-size:14px;text-align:center;background:var(--glass);border:1px solid var(--line);transition:.2s}
+.btn:active{transform:scale(.94)}
+.btn.p{background:linear-gradient(135deg,var(--a1),var(--a2));border-color:transparent;color:var(--on);box-shadow:0 10px 28px -10px var(--a1)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.st{padding:16px 6px;text-align:center;border-radius:22px}.st b{display:block;font:800 19px/1.1 var(--d)}.st span{font-size:11px;color:var(--mut)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:22px 2px 10px}
+.sec h2{font:600 26px/1 var(--s);font-style:italic}.sec h2 em{color:var(--a1)}.sec small{color:var(--mut);font-size:12px}
+.hl{display:flex;gap:16px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}.hl::-webkit-scrollbar{display:none}
+.hl a{flex:none;text-align:center;font-size:11.5px;color:var(--mut)}
+.hl .c{width:64px;height:64px;border-radius:50%;padding:2.5px;background:conic-gradient(var(--a1),var(--a2),var(--a3),var(--a1));margin:0 auto 6px;transition:.2s}
+.hl a:active .c{transform:scale(.88)}
+.hl .c div{width:100%;height:100%;border-radius:50%;background:#12141a;display:grid;place-items:center;font-size:24px;border:2px solid var(--bg)}
+.feat{height:170px;padding:0;display:flex;align-items:flex-end;background:linear-gradient(160deg,color-mix(in srgb,var(--a3) 75%,#000),color-mix(in srgb,var(--a2) 55%,#000))}
+.feat .pl{position:absolute;top:50%;left:50%;width:64px;height:64px;margin:-42px 0 0 -32px;border-radius:50%;background:rgba(255,255,255,.2);backdrop-filter:blur(10px);display:grid;place-items:center;font-size:24px;animation:pu 2.2s infinite}
+@keyframes pu{0%{box-shadow:0 0 0 0 rgba(255,255,255,.4)}80%,100%{box-shadow:0 0 0 24px transparent}}
+.feat .t{padding:16px 18px;position:relative;z-index:2;background:linear-gradient(transparent,rgba(0,0,0,.6));width:100%}
+.feat small{letter-spacing:.16em;font-size:10px;text-transform:uppercase;opacity:.85}.feat h3{font:800 15px var(--d)}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 10px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+.vid{flex:0 0 78%;scroll-snap-align:center;aspect-ratio:16/9;padding:0;cursor:pointer;background:#000}
+.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.vid .pl{position:absolute;top:50%;left:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:var(--a1);color:var(--on);display:grid;place-items:center;font-size:20px;animation:pu 2.2s infinite;z-index:2}
+.pil{flex:0 0 72%;scroll-snap-align:center;padding:20px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between}
+.pil .e{font-size:36px}.pil h3{font:800 15px var(--d)}.pil p{color:var(--mut);font-size:13.5px;margin-top:4px}
+.pil:nth-child(1){background:linear-gradient(150deg,color-mix(in srgb,var(--a1) 26%,transparent),var(--glass))}
+.pil:nth-child(2){background:linear-gradient(150deg,color-mix(in srgb,var(--a2) 26%,transparent),var(--glass))}
+.pil:nth-child(3){background:linear-gradient(150deg,color-mix(in srgb,var(--a3) 34%,transparent),var(--glass))}
+.pil:nth-child(4){background:linear-gradient(150deg,color-mix(in srgb,var(--a1) 18%,transparent),var(--glass))}
+.gal{columns:2;gap:10px}.gal img{width:100%;border-radius:18px;margin-bottom:10px;display:block;border:1px solid var(--line)}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bento .glass{padding:18px}.bento .w{grid-column:1/-1}
+.bento small{color:var(--mut);font-size:11px;letter-spacing:.12em;text-transform:uppercase}.bento h3{font:800 14px var(--d);margin-top:4px}.bento p{color:var(--mut);font-size:13px;margin-top:2px}
+.svc{padding:18px;margin-bottom:10px;display:flex;gap:14px}.svc b{font:800 22px var(--d);color:var(--a1)}.svc h3{font:800 14px var(--d)}.svc p{color:var(--mut);font-size:13px;margin-top:3px}
+.q{font:italic 600 26px/1.2 var(--s);padding:22px;margin-bottom:12px}.q em{color:var(--a1)}
+.story{padding:20px;color:var(--mut);font-size:14.5px;margin-bottom:12px}.story p+p{margin-top:10px}.story b{color:var(--ink)}
+.tl{border-left:1px solid var(--line);margin:6px 0 0 8px}.tl>div{position:relative;padding:0 0 24px 22px}
+.tl>div::before{content:'';position:absolute;left:-6px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--a1);box-shadow:0 0 0 5px color-mix(in srgb,var(--a1) 22%,transparent)}
+.tl small{color:var(--a2);letter-spacing:.14em;font-size:10.5px;text-transform:uppercase}.tl h3{font:800 14px var(--d);margin:3px 0}.tl p{color:var(--mut);font-size:13.5px}
+details{padding:16px 18px;margin-bottom:8px}summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between}summary::after{content:'+';color:var(--a1);font-size:20px;line-height:1}details[open] summary::after{content:'–'}details p{color:var(--mut);margin-top:8px;font-size:14px}
+.lk{display:flex;align-items:center;gap:14px;padding:16px;margin-bottom:10px}
+.lk .i{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,var(--a1),var(--a2));flex:none}
+.lk div{flex:1;min-width:0}.lk h3{font:800 13px var(--d)}.lk p{color:var(--mut);font-size:12.5px;overflow:hidden;text-overflow:ellipsis}.lk .ar{color:var(--a1);font-size:22px;flex:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.chip{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--glass);font-size:12.5px;font-weight:700;transition:.2s}
+.chip.on{background:linear-gradient(135deg,var(--a1),var(--a2));border-color:transparent;color:var(--on)}
+.form{padding:18px;margin-bottom:12px}.form h3{font:600 24px var(--s);font-style:italic}
+input,textarea{width:100%;padding:13px 14px;margin-bottom:10px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.35);outline:none;font-size:15px}
+input:focus,textarea:focus{border-color:var(--a1)}textarea{min-height:90px;resize:none}
+.love{text-align:center;padding:20px}.heart{font-size:56px;animation:hb 1.4s infinite;filter:drop-shadow(0 0 18px var(--a2));user-select:none}
+.heart:active{transform:scale(.8)}@keyframes hb{50%{transform:scale(1.12)}}
+.love p{color:var(--mut);font-size:13px}.love b{font:800 24px var(--d)}
+.fx{position:fixed;pointer-events:none;z-index:90;font-size:22px;animation:fx 1.2s ease-out forwards}
+@keyframes fx{to{transform:translate(var(--dx),-170px) scale(1.5) rotate(var(--r));opacity:0}}
+.foot{text-align:center;color:var(--mut);font-size:12px;padding:18px 0 4px}
+.tabs{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin:0 14px calc(12px + env(safe-area-inset-bottom));padding:6px;border-radius:26px;background:rgba(14,16,22,.85);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.tabs .pg{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/4);border-radius:20px;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 8px 22px -8px var(--a1);transition:transform .4s cubic-bezier(.3,1.3,.5,1)}
+.tabs button{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 0;font-size:10.5px;font-weight:700;color:var(--mut);transition:color .3s}
+.tabs button span{font-size:19px;line-height:1.2}.tabs button.on{color:var(--on)}
+.splash{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .6s,visibility .6s}
+.splash.x{opacity:0;visibility:hidden}
+.splash .o{width:84px;height:84px;border-radius:26px;background:linear-gradient(135deg,var(--a1),var(--a2));color:var(--on);display:grid;place-items:center;font:800 28px var(--d);animation:sp 1.2s ease-in-out infinite alternate;box-shadow:0 0 60px var(--a1)}
+@keyframes sp{from{transform:scale(.92) rotate(-4deg)}to{transform:scale(1.06) rotate(4deg)}}
+.splash b{font:800 12px var(--d);letter-spacing:.26em}.splash i{width:120px;height:3px;border-radius:9px;background:var(--line);overflow:hidden;position:relative}
+.splash i::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--a1),var(--a2));animation:ld 1.3s forwards}@keyframes ld{from{transform:translateX(-100%)}to{transform:none}}
+.toast{position:fixed;left:50%;top:calc(66px + env(safe-area-inset-top));transform:translate(-50%,-12px);z-index:130;background:#15171d;border:1px solid var(--a1);padding:9px 18px;border-radius:99px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.adm{position:fixed;inset:0;z-index:120;background:rgba(6,7,9,.95);backdrop-filter:blur(14px);display:none;overflow:auto;padding:calc(20px + env(safe-area-inset-top)) 18px 40px}
+.adm.on{display:block}.adm>div{max-width:480px;margin:0 auto}.adm h2{font:800 20px var(--d);margin-bottom:4px}.adm p{color:var(--mut);font-size:13px;margin-bottom:14px}
+.adm label{display:block;font-size:12px;color:var(--mut);margin:10px 0 5px}.adm .ck{display:flex;gap:10px;align-items:center}.adm .ck input{width:auto;margin:0}
+@media(min-width:900px){
+.side{display:block;max-width:430px}
+.side small{color:var(--a1);letter-spacing:.24em;font-size:12px;text-transform:uppercase}
+.side h2{font:800 58px/1 var(--d);letter-spacing:-.04em;text-transform:uppercase;margin:16px 0}
+.side h2 span{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.side p{color:var(--mut);font-size:17px;max-width:360px}
+.app{width:420px;height:min(860px,94vh);border-radius:46px;border:1px solid var(--line);box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 120px -30px var(--a1)}
+.top{padding-top:18px}
 }
-
-[data-accent="emerald"] {
-  --accent: #10B981;
-  --accent-2: #FBBF24;
-  --border-glow: rgba(16, 185, 129, 0.42);
-}
-
-[data-accent="cyan"] {
-  --accent: #38BDF8;
-  --accent-2: #818CF8;
-  --border-glow: rgba(56, 189, 248, 0.42);
-}
-
-/* ==========================================================================
-   2. RESET & BASE
-   ========================================================================== */
-*, *::before, *::after { box-sizing: border-box; }
-html, body {
-  margin: 0;
-  padding: 0;
-  background: var(--bg-oled);
-  color: var(--text-primary);
-  font: 400 14.5px/1.6 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-  min-height: 100vh;
-}
-button, input, select, textarea { font: inherit; color: inherit; }
-a { color: inherit; text-decoration: none; }
-img, video, iframe { display: block; max-width: 100%; }
-
-.display-font { font-family: 'Syne', sans-serif; letter-spacing: -0.02em; }
-.serif { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
-.mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
-
-.grad-text {
-  background: linear-gradient(125deg, #FFFFFF 10%, var(--accent) 55%, var(--accent-2) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Ambient VFX Spotlight & Wallpaper Stage */
-.ambient-bg {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background:
-    radial-gradient(650px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent) 14%, transparent), transparent 65%),
-    radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--accent-2) 10%, transparent), transparent 45%),
-    var(--bg-oled);
-}
-.wallpaper-layer {
-  position: fixed;
-  inset: 0;
-  z-index: -3;
-  pointer-events: none;
-  opacity: 0.34;
-}
-.wallpaper-layer img, .wallpaper-layer video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* ==========================================================================
-   3. SPLASH SCREEN & MANDATORY AUTH GATE
-   ========================================================================== */
-.splash-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 999;
-  background: var(--bg-oled);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  transition: opacity 0.45s ease, visibility 0.45s ease;
-}
-.splash-screen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-.splash-orb {
-  width: 64px;
-  height: 64px;
-  border-radius: 20px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  display: grid;
-  place-items: center;
-  font: 800 22px/1 'Syne', sans-serif;
-  box-shadow: 0 0 40px color-mix(in srgb, var(--accent) 55%, transparent);
-  animation: pulseOrb 1.3s ease-in-out infinite alternate;
-}
-@keyframes pulseOrb {
-  from { transform: scale(0.95); }
-  to { transform: scale(1.06); }
-}
-
-.auth-gate {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px 16px;
-}
-.auth-card {
-  width: min(430px, 100%);
-  background: var(--surface-card);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xl);
-  padding: 28px 24px;
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
-}
-.auth-switch {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  padding: 5px;
-  border-radius: 999px;
-  background: rgba(5, 5, 8, 0.7);
-  border: 1px solid var(--border-subtle);
-  margin: 18px 0;
-}
-.auth-switch button {
-  padding: 8px;
-  border-radius: 999px;
-  border: 0;
-  background: transparent;
-  color: var(--text-secondary);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-.auth-switch button.active {
-  background: var(--accent);
-  color: var(--accent-ink);
-}
-
-/* ==========================================================================
-   4. NATIVE APP SHELL (DESKTOP SIDEBAR + MOBILE FLOATING BOTTOM NAV)
-   ========================================================================== */
-.app-shell {
-  display: none;
-  min-height: 100vh;
-}
-.app-shell.ready { display: flex; }
-
-.desktop-sidebar {
-  width: var(--sidebar-width);
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 60;
-  background: rgba(9, 10, 18, 0.86);
-  backdrop-filter: blur(22px);
-  border-right: 1px solid var(--border-subtle);
-  padding: 24px 16px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-.sidebar-nav { display: grid; gap: 6px; margin-top: 24px; }
-.nav-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 11px 14px;
-  border-radius: 14px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--text-secondary);
-  font-size: 13.5px;
-  font-weight: 500;
-  cursor: pointer;
-  text-align: left;
-  transition: all 0.2s ease;
-}
-.nav-item:hover { background: rgba(255, 255, 255, 0.04); color: var(--text-primary); }
-.nav-item.active {
-  background: color-mix(in srgb, var(--accent) 18%, transparent);
-  border-color: var(--border-glow);
-  color: var(--text-primary);
-  font-weight: 600;
-}
-
-.main-viewport {
-  flex: 1;
-  margin-left: var(--sidebar-width);
-  padding: 18px 24px calc(var(--nav-height) + 34px);
-  max-width: 100%;
-}
-.container { width: min(1040px, 100%); margin: 0 auto; }
-
-/* Mobile Floating Bottom Bar */
-.bottom-nav {
-  display: none;
-  position: fixed;
-  left: 12px;
-  right: 12px;
-  bottom: max(12px, env(safe-area-inset-bottom));
-  z-index: 90;
-  height: 64px;
-  border-radius: 22px;
-  background: rgba(13, 15, 26, 0.86);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid var(--border-subtle);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
-  padding: 6px;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 4px;
-}
-.bnav-btn {
-  border: 0;
-  background: transparent;
-  border-radius: 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  color: var(--text-muted);
-  font-size: 10.5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 0.16s ease, background 0.2s ease, color 0.2s ease;
-}
-.bnav-btn:active { transform: scale(0.92); }
-.bnav-btn.active {
-  background: color-mix(in srgb, var(--accent) 22%, transparent);
-  color: var(--text-primary);
-}
-.bnav-icon { font-size: 17px; line-height: 1; }
-
-/* ==========================================================================
-   5. TOP APP HEADER, BENTO CARDS, STORIES & CAROUSELS
-   ========================================================================== */
-.app-topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 14px;
-  border-radius: 20px;
-  background: var(--surface-glass);
-  backdrop-filter: blur(18px);
-  border: 1px solid var(--border-subtle);
-  margin-bottom: 18px;
-}
-.creator-chip { display: flex; align-items: center; gap: 11px; }
-.avatar-circle {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  display: grid;
-  place-items: center;
-  font: 700 14px/1 'Syne', sans-serif;
-  overflow: hidden;
-  flex-shrink: 0;
-}
-.avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 11px;
-  color: #6EE7B7;
-}
-
-.bento-card {
-  background: var(--surface-card);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xl);
-  padding: 20px;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
-}
-.bento-card:hover {
-  border-color: var(--border-glow);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
-}
-
-.hero-bento {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 22px;
-  align-items: center;
-  margin-bottom: 18px;
-}
-.hero-visual-box {
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  background: #0D0F1C;
-  position: relative;
-}
-.hero-visual-box img, .hero-visual-box video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Stories Row */
-.stories-row {
-  display: flex;
-  gap: 14px;
-  overflow-x: auto;
-  padding: 4px 2px 14px;
-  margin-bottom: 14px;
-  scrollbar-width: none;
-}
-.stories-row::-webkit-scrollbar { display: none; }
-.story-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-.story-ring {
-  width: 62px;
-  height: 62px;
-  border-radius: 50%;
-  padding: 2.5px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  transition: transform 0.18s ease;
-}
-.story-item:active .story-ring { transform: scale(0.93); }
-.story-inner {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: var(--bg-elevated);
-  border: 2px solid var(--bg-oled);
-  display: grid;
-  place-items: center;
-  font-size: 20px;
-}
-.story-label { font-size: 11px; color: var(--text-secondary); }
-
-/* Stats Bento Grid */
-.stats-bento {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 18px;
-}
-.stat-tile {
-  background: var(--surface-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 16px;
-}
-.stat-tile strong {
-  display: block;
-  font: 700 22px/1.15 'JetBrains Mono', monospace;
-  margin-bottom: 4px;
-}
-.stat-tile span { font-size: 11.5px; color: var(--text-muted); }
-
-/* Marquee */
-.marquee-wrap {
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-subtle);
-  background: rgba(10, 11, 19, 0.65);
-  padding: 12px 0;
-  margin-bottom: 18px;
-}
-.marquee-track {
-  display: flex;
-  gap: 36px;
-  width: max-content;
-  animation: scrollMarquee 22s linear infinite;
-  font: 600 12px/1 'JetBrains Mono', monospace;
-  color: var(--text-secondary);
-  letter-spacing: 0.08em;
-}
-@keyframes scrollMarquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-/* Grids & Feed Cards */
-.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-
-.media-thumb {
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  background: #0D0F1C;
-  border: 1px solid var(--border-subtle);
-  margin-bottom: 12px;
-}
-.media-thumb img, .media-thumb video, .media-thumb iframe {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border: 0;
-}
-
-.fallback-art {
-  width: 100%;
-  height: 100%;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 6px;
-  background:
-    radial-gradient(circle at 25% 25%, color-mix(in srgb, var(--accent) 32%, transparent), transparent 58%),
-    radial-gradient(circle at 80% 80%, color-mix(in srgb, var(--accent-2) 24%, transparent), transparent 58%),
-    #0E1020;
-}
-
-/* Tactile Buttons & Inputs */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 10px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-primary);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease;
-}
-.btn:hover { border-color: var(--accent); background: rgba(255, 255, 255, 0.09); }
-.btn:active { transform: scale(0.95); }
-.btn.primary {
-  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, var(--accent-2)));
-  color: var(--accent-ink);
-  border-color: transparent;
-}
-.btn.sm { padding: 7px 13px; font-size: 12px; }
-.btn.danger { border-color: rgba(244, 63, 94, 0.45); color: #FDA4AF; }
-
-.chip-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; }
-.pill-tag {
-  display: inline-block;
-  font: 600 10.5px/1 'JetBrains Mono', monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent-2);
-  margin-bottom: 6px;
-}
-
-label { display: block; font-size: 12px; color: var(--text-secondary); margin: 11px 0 5px; }
-label:first-child { margin-top: 0; }
-input, select, textarea {
-  width: 100%;
-  padding: 10px 13px;
-  border-radius: 12px;
-  border: 1px solid var(--border-subtle);
-  background: rgba(6, 7, 14, 0.8);
-  color: var(--text-primary);
-  outline: none;
-}
-input:focus, select:focus, textarea:focus { border-color: var(--accent); }
-textarea { min-height: 84px; resize: vertical; }
-
-/* Tab Views & Transitions */
-.tab-view { display: none; animation: tabEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
-.tab-view.active { display: block; }
-@keyframes tabEnter {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Bottom Sheet Modal & Toast */
-.sheet-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  background: rgba(3, 4, 9, 0.78);
-  backdrop-filter: blur(12px);
-  display: none;
-  align-items: flex-end;
-  justify-content: center;
-}
-.sheet-backdrop.open { display: flex; }
-.bottom-sheet {
-  width: min(540px, 100%);
-  max-height: 88vh;
-  overflow-y: auto;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: 26px 26px 0 0;
-  padding: 14px 20px calc(24px + env(safe-area-inset-bottom));
-  animation: sheetUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-@keyframes sheetUp {
-  from { transform: translateY(100%); }
-  to { transform: translateY(0); }
-}
-.sheet-handle {
-  width: 42px;
-  height: 4px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.2);
-  margin: 0 auto 14px;
-}
-
-.toast {
-  position: fixed;
-  left: 50%;
-  top: 18px;
-  transform: translateX(-50%) translateY(-16px);
-  z-index: 300;
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--accent);
-  font-size: 12.5px;
-  font-weight: 600;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-/* Polls & Timeline */
-.poll-opt {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 13px;
-  margin-top: 8px;
-  border-radius: 11px;
-  border: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.03);
-  cursor: pointer;
-  text-align: left;
-}
-.poll-opt.selected { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
-.progress-bar { height: 5px; border-radius: 99px; background: rgba(255,255,255,0.08); margin-top: 5px; overflow: hidden; }
-.progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.45s ease; }
-
-.timeline-item {
-  position: relative;
-  padding-left: 20px;
-  border-left: 2px solid var(--border-glow);
-  margin-bottom: 16px;
-}
-.timeline-item::before {
-  content: '';
-  position: absolute;
-  left: -6px;
-  top: 4px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--accent-2);
-}
-
-@media (max-width: 900px) {
-  .desktop-sidebar { display: none; }
-  .main-viewport { margin-left: 0; padding: 12px 14px 96px; }
-  .bottom-nav { display: grid; }
-  .hero-bento, .grid-3, .grid-2 { grid-template-columns: 1fr; }
-  .stats-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 901px) {
-  .sheet-backdrop { align-items: center; padding: 16px; }
-  .bottom-sheet { border-radius: 24px; }
-}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<canvas id="stars"></canvas><div class="aur"><i></i><i></i><i></i></div><div class="noise"></div>
+<div class="splash" id="sp"><div class="o">AC</div><b>AKSHAY CREATION</b><i></i></div>
+<div class="toast" id="ts"></div>
 
-<div class="wallpaper-layer" id="wallpaperLayer" aria-hidden="true"></div>
-<div class="ambient-bg" aria-hidden="true"></div>
+<div class="adm" id="adm"><div>
+  <div id="al"><h2>Owner portal</h2><p>Only Akshay can sign in here.</p>
+    <input id="au" placeholder="Username" autocomplete="username" autocapitalize="off"><input id="ap" type="password" placeholder="Password" autocomplete="current-password">
+    <div class="row"><button class="btn p" id="alg">Sign in</button><button class="btn" id="ax1">Close</button></div></div>
+  <div id="ae" style="display:none"><h2>Edit your site</h2><p>Changes go live for everyone the moment you save.</p>
+    <label>Announcement banner (empty = hidden)</label><input id="f_banner">
+    <div class="ck"><input type="checkbox" id="f_open"><label style="margin:0">Open for collabs</label></div>
+    <label>Subscribers (K)</label><input id="f_subs" type="number"><label>Brand campaigns</label><input id="f_camp" type="number">
+    <label>Short bio</label><textarea id="f_bio"></textarea>
+    <label>Featured card title</label><input id="f_ft"><label>Featured card link (https)</label><input id="f_fu">
+    <label>Videos: one YouTube link per line (newest first)</label><textarea id="f_vids"></textarea>
+    <label>Gallery: one https image link per line</label><textarea id="f_gal"></textarea>
+    <div class="row"><button class="btn p" id="asv">Save &amp; publish</button><button class="btn" id="ax2">Close</button></div></div>
+</div></div>
 
-<!-- Splash Screen -->
-<div class="splash-screen" id="splashScreen">
-  <div class="splash-orb">AC</div>
-  <div class="display-font" style="font-size:15px;letter-spacing:0.14em">AKSHAY CREATION</div>
-  <div class="mono" style="font-size:11px;color:var(--text-muted)">LOADING CREATOR STUDIO...</div>
-</div>
+<div class="stage">
+  <div class="side"><small>Kerala · India</small><h2>Create<br><span>Connect</span><br>Grow.</h2><p>Entertainment and creative content for a 150K+ family. Best experienced on your phone.</p></div>
+  <div class="app">
+    <div class="top"><div class="logo" id="lg">AKSHAY<b>.</b>CREATION</div><div class="tools"><button class="ib" id="th" aria-label="Change colours"><span class="sw"></span></button><button class="ib" id="shr" aria-label="Share">↗</button></div></div>
+    <div class="scroller" id="sc">
 
-<!-- Mandatory Auth Gate (Sign Up / Login before accessing app) -->
-<section class="auth-gate" id="authGate">
-  <div class="auth-card">
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
-      <div class="avatar-circle">AC</div>
-      <div>
-        <div class="display-font" style="font-weight:700;font-size:15px">AKSHAY CREATION</div>
-        <div style="font-size:12px;color:var(--text-muted)">Creator App · Member Access</div>
-      </div>
-    </div>
-
-    <h1 class="serif" style="font-size:34px;line-height:1.08;margin:8px 0 6px">Welcome to the <span class="grad-text">Studio App.</span></h1>
-    <p style="margin:0;font-size:13px;color:var(--text-secondary)">Sign up or log in to explore videos, vote on polls, list your YouTube channel, and message directly.</p>
-
-    <div class="auth-switch">
-      <button type="button" id="tabSignUpBtn" class="active" onclick="setAuthMode('signup')">Sign Up</button>
-      <button type="button" id="tabLoginBtn" onclick="setAuthMode('login')">Login</button>
-    </div>
-
-    <form id="authForm" onsubmit="handleUserAuth(event)">
-      <div id="signUpNameField">
-        <label for="authName">Full Name / Creator Name</label>
-        <input id="authName" name="name" placeholder="Enter your name">
-      </div>
-      <label for="authEmail">Gmail / Email Address</label>
-      <input id="authEmail" name="email" type="email" required placeholder="you@gmail.com">
-      <label for="authPass">Password</label>
-      <input id="authPass" name="password" type="password" required minlength="4" placeholder="Create or enter password">
-      <button class="btn primary" type="submit" style="width:100%;margin-top:16px" id="authSubmitBtn">Create Account & Enter App →</button>
-    </form>
-  </div>
-</section>
-
-<!-- Main Native-Style App Shell -->
-<div class="app-shell" id="appShell">
-  <!-- Desktop Sidebar -->
-  <aside class="desktop-sidebar">
-    <div>
-      <div class="creator-chip">
-        <div class="avatar-circle" id="sideAvatar">AC</div>
-        <div>
-          <div class="display-font" style="font-size:13.5px;font-weight:700">AKSHAY CREATION</div>
-          <div class="status-pill">● Open for Collabs</div>
+      <div class="view on" id="v0">
+        <div class="ban rv" id="ban"></div>
+        <div class="hi rv">Welcome 👋 glad you're here</div>
+        <div class="glass prof rv">
+          <div class="av"><div>A<img src="akshay.jpg" alt="Akshay" onerror="this.remove()"></div></div>
+          <h1>Akshay Creation<span class="v">✓</span></h1>
+          <div class="hd">@akshaycreationshorts</div>
+          <div class="pill" id="op"><i></i><span></span></div>
+          <div class="role" id="role"></div>
+          <p class="bio" id="bio"></p>
+          <div class="row"><a class="btn p" href="https://www.youtube.com/@akshaycreationshorts" target="_blank" rel="noopener">▶ Subscribe</a><a class="btn" data-go="3">✉ Collab</a></div>
         </div>
+        <div class="stats rv">
+          <div class="glass st"><b><span id="n1">0</span>K+</b><span>Subscribers</span></div>
+          <div class="glass st"><b><span id="n2">0</span>+</b><span>Brand collabs</span></div>
+          <div class="glass st"><b>2025</b><span>Since</span></div>
+        </div>
+        <div class="sec rv"><h2>Find <em>me</em></h2><small>tap to open</small></div>
+        <div class="hl rv">
+          <a href="https://www.youtube.com/@akshaycreationshorts" target="_blank" rel="noopener"><div class="c"><div>▶️</div></div>YouTube</a>
+          <a href="https://www.instagram.com/akshaycreation_offl" target="_blank" rel="noopener"><div class="c"><div>📸</div></div>Official</a>
+          <a href="https://www.instagram.com/its.akshay.here_" target="_blank" rel="noopener"><div class="c"><div>🙋‍♂️</div></div>Personal</a>
+          <a href="mailto:collab.akshaycreation@gmail.com"><div class="c"><div>💌</div></div>Business</a>
+          <a data-go="1"><div class="c"><div>🎞️</div></div>Watch</a>
+        </div>
+        <a class="glass feat rv" id="ft" href="#" target="_blank" rel="noopener"><div class="pl">▶</div><div class="t"><small>Featured</small><h3 id="ftt"></h3></div></a>
+        <div class="foot rv">Made in Kerala 🌴 · © <span class="yr"></span> AKSHAY CREATION</div>
       </div>
 
-      <nav class="sidebar-nav" aria-label="App Navigation">
-        <button class="nav-item active" data-nav="home" onclick="switchTab('home')">⌂ Home / Discover</button>
-        <button class="nav-item" data-nav="feed" onclick="switchTab('feed')">▶ Feed & Polls</button>
-        <button class="nav-item" data-nav="store" onclick="switchTab('store')">✦ Creator Store</button>
-        <button class="nav-item" data-nav="collab" onclick="switchTab('collab')">✉ Collab & Message</button>
-        <button class="nav-item" data-nav="profile" onclick="switchTab('profile')">◉ Profile & Creators</button>
-      </nav>
+      <div class="view" id="v1">
+        <div class="sec rv"><h2>Latest <em>videos</em></h2><small>tap to play</small></div>
+        <div class="rail rv" id="vids"></div>
+        <div class="sec rv"><h2>What I <em>create</em></h2><small>swipe →</small></div>
+        <div class="rail rv">
+          <div class="glass pil"><span class="e">🎬</span><div><h3>Entertainment</h3><p>Fun, fast and made to be shared with friends.</p></div></div>
+          <div class="glass pil"><span class="e">✨</span><div><h3>Creative Content</h3><p>Fresh ideas told with light, sound and motion.</p></div></div>
+          <div class="glass pil"><span class="e">🌴</span><div><h3>Kerala Vibes</h3><p>Proudly local, built for the whole world.</p></div></div>
+          <div class="glass pil"><span class="e">🤝</span><div><h3>Community</h3><p>150K+ people. One vision, one journey.</p></div></div>
+        </div>
+        <div id="gw"><div class="sec rv"><h2>Moments</h2></div><div class="gal rv" id="gal"></div></div>
+        <div class="sec rv"><h2>Where to <em>watch</em></h2></div>
+        <div class="bento rv">
+          <a class="glass w" href="https://www.youtube.com/@akshaycreationshorts" target="_blank" rel="noopener"><small>YouTube</small><h3>AKSHAY CREATION</h3><p>Videos and Shorts. Join the family.</p></a>
+          <a class="glass" href="https://www.instagram.com/akshaycreation_offl" target="_blank" rel="noopener"><small>Instagram</small><h3>Official</h3><p>@akshaycreation_offl</p></a>
+          <a class="glass" href="https://www.instagram.com/its.akshay.here_" target="_blank" rel="noopener"><small>Instagram</small><h3>Personal</h3><p>@its.akshay.here_</p></a>
+        </div>
+      </div>
+
+      <div class="view" id="v2">
+        <div class="glass q rv">Made in <em>Kerala.</em><br>Creating for the world.</div>
+        <div class="glass story rv"><p>Hey, I'm <b>Akshay</b>. I started AKSHAY CREATION with a passion for making videos, entertaining people and sharing ideas with the world.</p><p>What began as a passion has grown into a community of <b>150K+ people</b>, and this is only the beginning. You're not just a subscriber, you're part of my story.</p></div>
+        <div class="sec rv"><h2>The <em>journey</em></h2></div>
+        <div class="tl rv">
+          <div><small>Jun 2025</small><h3>The first upload</h3><p>A camera, a big idea and a lot of passion.</p></div>
+          <div><small>Growth</small><h3>A 150K+ family</h3><p>Strangers turned into a community.</p></div>
+          <div><small>Collabs</small><h3>30+ brand campaigns</h3><p>Brands that match the vibe and respect the audience.</p></div>
+          <div><small>Next</small><h3>The best chapter is yet to come</h3><p>Bigger dreams. Better content. Stay close.</p></div>
+        </div>
+        <div class="sec rv"><h2>Quick <em>answers</em></h2></div>
+        <div class="rv">
+          <details class="glass"><summary>What content do you make?</summary><p>Entertainment and creative content, built around fresh ideas and a Kerala vibe.</p></details>
+          <details class="glass"><summary>How can brands work with you?</summary><p>Use the form in the Connect tab or email collab.akshaycreation@gmail.com with your idea.</p></details>
+          <details class="glass"><summary>Where are you based?</summary><p>Kerala, India, creating for people everywhere.</p></details>
+        </div>
+      </div>
+
+      <div class="view" id="v3">
+        <div class="sec rv"><h2>Work <em>with me</em></h2></div>
+        <div class="rv">
+          <div class="glass svc"><b>01</b><div><h3>Short-form integration</h3><p>A Short or Reel that fits your brand into the story.</p></div></div>
+          <div class="glass svc"><b>02</b><div><h3>Dedicated feature</h3><p>A full video built around your product or idea.</p></div></div>
+          <div class="glass svc"><b>03</b><div><h3>Long-term partnership</h3><p>Ongoing content with a brand that matches my audience.</p></div></div>
+        </div>
+        <div class="glass form rv">
+          <h3>Send a message</h3>
+          <div class="chips" id="chips"><button class="chip on">Brand deal</button><button class="chip">Collab</button><button class="chip">Say hi</button></div>
+          <input id="fn" placeholder="Your name or brand"><textarea id="fm" placeholder="Tell me about your idea..."></textarea>
+          <div class="row"><button class="btn p" id="send">Send via email</button><button class="btn" id="cp">Copy email</button></div>
+          <div class="row"><button class="btn" id="mk">📋 Copy media kit</button></div>
+        </div>
+        <div class="sec rv"><h2>Let's <em>connect</em></h2></div>
+        <a class="glass lk rv" href="https://www.youtube.com/@akshaycreationshorts" target="_blank" rel="noopener"><span class="i">▶️</span><div><h3>YouTube</h3><p>@akshaycreationshorts</p></div><span class="ar">↗</span></a>
+        <a class="glass lk rv" href="https://www.instagram.com/akshaycreation_offl" target="_blank" rel="noopener"><span class="i">📸</span><div><h3>Official Instagram</h3><p>@akshaycreation_offl</p></div><span class="ar">↗</span></a>
+        <a class="glass lk rv" href="https://www.instagram.com/its.akshay.here_" target="_blank" rel="noopener"><span class="i">🙋‍♂️</span><div><h3>Personal Instagram</h3><p>@its.akshay.here_</p></div><span class="ar">↗</span></a>
+        <div class="glass love rv"><button class="heart" id="hb" aria-label="Send love">❤️</button><p>Tap to send some love</p><b id="hc">0</b></div>
+      </div>
     </div>
-
-    <div style="display:grid;gap:8px">
-      <button class="btn sm" type="button" onclick="openCmsAccess()">⚙ Creator CMS</button>
-      <button class="btn sm danger" type="button" onclick="signOutApp()">Sign Out</button>
-    </div>
-  </aside>
-
-  <!-- Main Viewport -->
-  <main class="main-viewport">
-    <div class="container">
-      <!-- Top App Bar -->
-      <header class="app-topbar">
-        <div class="creator-chip">
-          <div class="avatar-circle" id="topAvatar">AC</div>
-          <div>
-            <div style="display:flex;align-items:center;gap:6px">
-              <strong class="display-font" style="font-size:13.5px" id="topBrandTitle">AKSHAY CREATION</strong>
-              <span style="color:var(--accent-2);font-size:12px" title="Verified Creator">✔</span>
-            </div>
-            <div class="status-pill" id="topUserBadge">● Signed In</div>
-          </div>
-        </div>
-
-        <div style="display:flex;align-items:center;gap:8px">
-          <button class="btn sm" type="button" onclick="cycleAccentTheme()" title="Switch Accent Glow">🎨</button>
-          <button class="btn sm" type="button" onclick="openInstallSheet()" title="Install App">⬇ App</button>
-          <button class="btn sm primary" type="button" onclick="openCmsAccess()">CMS</button>
-        </div>
-      </header>
-
-      <!-- TAB 1: HOME / DISCOVER -->
-      <section class="tab-view active" id="view-home">
-        <div class="bento-card hero-bento">
-          <div>
-            <span class="pill-tag" id="homeKicker">KERALA, INDIA · CREATOR STUDIO</span>
-            <h1 class="serif" style="font-size:clamp(34px,5vw,52px);line-height:1.05;margin:4px 0 12px" id="homeHeadline">
-              Stories crafted with <span class="grad-text">light, sound & motion.</span>
-            </h1>
-            <p style="margin:0 0 18px;color:var(--text-secondary);font-size:14px" id="homeBio">
-              Independent creator sharing tech insights, short-form visual stories, and digital resources from Kerala to 155K+ subscribers.
-            </p>
-            <div style="display:flex;flex-wrap:wrap;gap:8px">
-              <button class="btn primary sm" type="button" onclick="switchTab('feed')">▶ Latest Videos</button>
-              <button class="btn sm" type="button" onclick="copyMediaKit()">Media Kit</button>
-              <button class="btn sm" type="button" onclick="switchTab('collab')">Book Collab</button>
-            </div>
-          </div>
-          <div class="hero-visual-box" id="homeHeroMedia"></div>
-        </div>
-
-        <!-- Instagram-style Stories Row -->
-        <div class="stories-row" id="storiesRow"></div>
-
-        <!-- Live Stats Bento Grid -->
-        <div class="stats-bento" id="statsBento"></div>
-
-        <!-- Brand Trust Marquee -->
-        <div class="marquee-wrap" aria-hidden="true">
-          <div class="marquee-track">
-            <span>★ 30+ BRAND CAMPAIGNS COMPLETED</span>
-            <span>★ 155K+ YOUTUBE SUBSCRIBERS</span>
-            <span>★ @AKSHAYCREATIONSHORTS</span>
-            <span>★ @AKSHAYCREATION_OFFL</span>
-            <span>★ KERALA CREATOR STUDIO</span>
-            <span>★ 30+ BRAND CAMPAIGNS COMPLETED</span>
-            <span>★ 155K+ YOUTUBE SUBSCRIBERS</span>
-            <span>★ @AKSHAYCREATIONSHORTS</span>
-          </div>
-        </div>
-
-        <!-- Featured Drops Preview -->
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-          <h2 class="display-font" style="font-size:17px;margin:0">Featured Drops</h2>
-          <button class="btn sm" type="button" onclick="switchTab('feed')">View All →</button>
-        </div>
-        <div class="grid-3" id="homeFeaturedGrid"></div>
-      </section>
-
-      <!-- TAB 2: FEED / CONTENT HUB & POLLS -->
-      <section class="tab-view" id="view-feed">
-        <div class="chip-bar" id="feedFilterChips">
-          <button class="btn sm primary" type="button" onclick="filterFeed('all', this)">All</button>
-          <button class="btn sm" type="button" onclick="filterFeed('youtube', this)">YouTube</button>
-          <button class="btn sm" type="button" onclick="filterFeed('reels', this)">Reels</button>
-          <button class="btn sm" type="button" onclick="filterFeed('shorts', this)">Shorts</button>
-          <button class="btn sm" type="button" onclick="filterFeed('brand', this)">Brand Work</button>
-        </div>
-
-        <div class="grid-3" id="feedGrid" style="margin-bottom:22px"></div>
-
-        <div class="bento-card">
-          <span class="pill-tag">COMMUNITY PULSE</span>
-          <h2 class="serif" style="font-size:28px;margin:0 0 12px">Interactive Polls</h2>
-          <div id="feedPollsBox"></div>
-        </div>
-      </section>
-
-      <!-- TAB 3: CREATOR STORE / RESOURCES -->
-      <section class="tab-view" id="view-store">
-        <div class="bento-card" style="margin-bottom:18px">
-          <span class="pill-tag">DIGITAL PACKS & ASSETS</span>
-          <h2 class="serif" style="font-size:32px;margin:0 0 6px">Creator Store & Resources</h2>
-          <p style="margin:0;color:var(--text-secondary)">Instant LUTs, sound packs, templates, and 1-on-1 creator sessions.</p>
-        </div>
-
-        <div class="grid-2" id="storeProductsGrid" style="margin-bottom:18px"></div>
-
-        <div class="bento-card">
-          <span class="pill-tag">1-ON-1 BOOKING</span>
-          <h3 class="display-font" style="font-size:17px;margin:0 0 10px">Book a Creator Call or Shoutout</h3>
-          <form class="grid-2" onsubmit="handleBookingSubmit(event)">
-            <div>
-              <label>Session Type</label>
-              <select name="session">
-                <option value="1-on-1 Channel Audit (30 min)">1-on-1 Channel Audit (30 min)</option>
-                <option value="Story Shoutout Feature">Story Shoutout Feature</option>
-                <option value="Editing & Workflow Consultation">Editing & Workflow Consultation</option>
-              </select>
-            </div>
-            <div>
-              <label>Preferred Date</label>
-              <input type="date" name="date" required>
-            </div>
-            <div style="grid-column:1/-1">
-              <button class="btn primary" type="submit">Request Slot via Email ↗</button>
-            </div>
-          </form>
-        </div>
-      </section>
-
-      <!-- TAB 4: COLLAB / DIRECT MESSAGE PORTAL -->
-      <section class="tab-view" id="view-collab">
-        <div class="grid-2">
-          <div class="bento-card">
-            <span class="pill-tag">MEDIA KIT & PACKAGES</span>
-            <h2 class="serif" style="font-size:32px;margin:0 0 10px">Collaborate with <span class="grad-text">AKSHAY CREATION</span></h2>
-            <p style="color:var(--text-secondary);font-size:13.5px;margin:0 0 16px">
-              30+ completed brand campaigns across tech, lifestyle, and creator apps.
-            </p>
-            <div class="stat-tile" style="margin-bottom:10px">
-              <span class="pill-tag">PACKAGE 01</span>
-              <strong>Integrated YouTube Short / Reel</strong>
-              <span>60-sec vertical story with pinned link & cross-posting</span>
-            </div>
-            <div class="stat-tile" style="margin-bottom:14px">
-              <span class="pill-tag">PACKAGE 02</span>
-              <strong>Dedicated Tech / App Review</strong>
-              <span>Full walkthrough, honest insights & call-to-action</span>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="btn primary sm" type="button" onclick="copyMediaKit()">Copy Media Kit</button>
-              <button class="btn sm" type="button" onclick="copyEmail()">Copy Email</button>
-            </div>
-          </div>
-
-          <form class="bento-card" onsubmit="handleDirectMessage(event)">
-            <span class="pill-tag">DIRECT MESSAGE INBOX</span>
-            <h3 class="display-font" style="font-size:18px;margin:0 0 10px">Send a Message to Akshay</h3>
-            <label>Topic</label>
-            <select name="topic">
-              <option value="Brand Sponsorship">Brand Sponsorship</option>
-              <option value="Creator Collab">Creator Collaboration</option>
-              <option value="Fan / Community Message">Fan / Community Message</option>
-            </select>
-            <label>Your Name</label>
-            <input name="sender" required placeholder="Your name or brand">
-            <label>Your Email / Instagram Handle</label>
-            <input name="contact" required placeholder="you@gmail.com or @handle">
-            <label>Message</label>
-            <textarea name="message" required placeholder="Write your message or campaign brief..."></textarea>
-            <button class="btn primary" type="submit" style="width:100%;margin-top:14px">Send Message →</button>
-          </form>
-        </div>
-      </section>
-
-      <!-- TAB 5: PROFILE, CREATORS DIRECTORY & JOURNEY -->
-      <section class="tab-view" id="view-profile">
-        <div class="bento-card" style="margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
-          <div>
-            <span class="pill-tag">SIGNED-IN MEMBER</span>
-            <h2 class="display-font" style="font-size:20px;margin:0" id="profileMemberName">Creator Member</h2>
-            <div class="mono" style="font-size:12px;color:var(--text-muted)" id="profileMemberEmail">member@gmail.com</div>
-          </div>
-          <div style="display:flex;gap:8px">
-            <button class="btn sm" type="button" onclick="openCmsAccess()">⚙ Creator CMS</button>
-            <button class="btn sm danger" type="button" onclick="signOutApp()">Sign Out</button>
-          </div>
-        </div>
-
-        <!-- Community Creators Directory (Users list their own YouTube channels) -->
-        <div class="bento-card" style="margin-bottom:18px">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
-            <div>
-              <span class="pill-tag">COMMUNITY DIRECTORY</span>
-              <h3 class="serif" style="font-size:28px;margin:0">List Your YouTube Channel & Profile</h3>
-            </div>
-            <button class="btn primary sm" type="button" onclick="openCreatorListingSheet()">+ List My Channel</button>
-          </div>
-          <input id="creatorSearchInput" placeholder="Search creators by name or niche..." oninput="renderCreatorsDirectory()" style="margin-bottom:14px">
-          <div class="grid-3" id="creatorsDirectoryGrid"></div>
-        </div>
-
-        <!-- Creator Journey & Social Dock -->
-        <div class="grid-2">
-          <div class="bento-card">
-            <span class="pill-tag">JOURNEY</span>
-            <h3 class="serif" style="font-size:26px;margin:0 0 14px">Creator Timeline</h3>
-            <div class="timeline-item"><strong>155K+ Subscribers</strong><div style="font-size:13px;color:var(--text-secondary)">Built @akshaycreationshorts from Kerala with consistent tech & visual content.</div></div>
-            <div class="timeline-item"><strong>30+ Brand Campaigns</strong><div style="font-size:13px;color:var(--text-secondary)">Delivered high-performing creator integrations across platforms.</div></div>
-            <div class="timeline-item"><strong>AKSHAY CREATION App</strong><div style="font-size:13px;color:var(--text-secondary)">Launched direct community hub, creator directory, and digital packs.</div></div>
-          </div>
-
-          <div class="bento-card">
-            <span class="pill-tag">OFFICIAL CHANNELS</span>
-            <h3 class="serif" style="font-size:26px;margin:0 0 14px">Social Dock</h3>
-            <div style="display:grid;gap:10px">
-              <a class="btn" href="https://youtube.com/@akshaycreationshorts" target="_blank" rel="noopener">YouTube · @akshaycreationshorts ↗</a>
-              <a class="btn" href="https://instagram.com/akshaycreation_offl" target="_blank" rel="noopener">Official Instagram · @akshaycreation_offl ↗</a>
-              <a class="btn" href="https://instagram.com/its.akshay.here_" target="_blank" rel="noopener">Personal · @its.akshay.here_ ↗</a>
-              <button class="btn primary" type="button" onclick="openInstallSheet()">📲 Install App on Phone</button>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-  </main>
-
-  <!-- Mobile Floating Bottom Navigation -->
-  <nav class="bottom-nav" aria-label="Mobile Navigation">
-    <button class="bnav-btn active" data-nav="home" onclick="switchTab('home')"><span class="bnav-icon">⌂</span><span>Home</span></button>
-    <button class="bnav-btn" data-nav="feed" onclick="switchTab('feed')"><span class="bnav-icon">▶</span><span>Feed</span></button>
-    <button class="bnav-btn" data-nav="store" onclick="switchTab('store')"><span class="bnav-icon">✦</span><span>Store</span></button>
-    <button class="bnav-btn" data-nav="collab" onclick="switchTab('collab')"><span class="bnav-icon">✉</span><span>Collab</span></button>
-    <button class="bnav-btn" data-nav="profile" onclick="switchTab('profile')"><span class="bnav-icon">◉</span><span>Profile</span></button>
-  </nav>
-</div>
-
-<!-- Bottom Sheet Modal -->
-<div class="sheet-backdrop" id="sheetBackdrop" onclick="if(event.target===this)closeSheet()">
-  <div class="bottom-sheet">
-    <div class="sheet-handle"></div>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <strong class="display-font" id="sheetTitle">Sheet</strong>
-      <button class="btn sm" type="button" onclick="closeSheet()">✕</button>
-    </div>
-    <div id="sheetBody"></div>
+    <nav class="tabs" id="tabs"><i class="pg" id="pg"></i>
+      <button class="on"><span>🏠</span>Home</button><button><span>🎞️</span>Watch</button><button><span>✨</span>Story</button><button><span>💬</span>Connect</button>
+    </nav>
   </div>
 </div>
-
-<div class="toast" id="toast" role="status"></div>
-
-<script src="./public/app.js"></script>
+<script>
+var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)};
+var pal=[['#c6ff3d','#ff7ac6','#6c5cff'],['#ffb02e','#ff5d73','#8b5cf6'],['#3df5d0','#4dabff','#a78bfa'],['#ff8a5b','#ffd166','#ef476f']],pi=0;
+try{pi=+localStorage.getItem('akp')||0}catch(e){}
+function setP(){var p=pal[pi%pal.length],s=document.documentElement.style;s.setProperty('--a1',p[0]);s.setProperty('--a2',p[1]);s.setProperty('--a3',p[2])}setP();
+function toast(t){var e=$('#ts');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('show')},1900)}
+function vib(){if(navigator.vibrate)navigator.vibrate(12)}
+$('#th').onclick=function(){pi++;setP();try{localStorage.setItem('akp',pi)}catch(e){}vib();toast('New colours ✨')};
+$('#shr').onclick=function(){var d={title:'AKSHAY CREATION',text:'Check out Akshay, Kerala creator',url:location.href};if(navigator.share)navigator.share(d).catch(function(){});else{try{navigator.clipboard.writeText(location.href)}catch(e){}toast('Link copied')}};
+$$('.yr').forEach(function(e){e.textContent=new Date().getFullYear()});
+setTimeout(function(){$('#sp').classList.add('x')},1500);
+// ---- content (editable from owner portal) ----
+var D={banner:'',open:true,subs:155,camp:30,bio:'Kerala-born creator turning fresh ideas into entertainment you\u2019ll want to share.',ft:'Watch the newest drops',fu:'https://www.youtube.com/@akshaycreationshorts/videos',vids:[],gal:[]},Cn=JSON.parse(JSON.stringify(D));
+function ok(u){return /^https:\/\//.test(u||'')}
+function yid(s){var m=String(s).match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/|^)([\w-]{11})(?:[?&#\/]|$)/);return m&&m[1]}
+function render(){
+ var b=$('#ban');b.textContent=Cn.banner||'';b.style.display=Cn.banner?'block':'none';
+ $('#op').className='pill'+(Cn.open?'':' off');$('#op span').textContent=Cn.open?'Open for collabs':'Collabs paused';
+ $('#bio').textContent=Cn.bio;$('#n1').textContent=Cn.subs;$('#n2').textContent=Cn.camp;
+ $('#ftt').textContent=Cn.ft;$('#ft').href=ok(Cn.fu)?Cn.fu:D.fu;
+ var v=$('#vids');v.innerHTML='';var ids=(Cn.vids||[]).map(yid).filter(Boolean);
+ if(!ids.length){var a=document.createElement('a');a.className='glass vid';a.href=D.fu;a.target='_blank';a.rel='noopener';a.style.cssText+=';display:grid;place-items:center;text-align:center;background:linear-gradient(150deg,var(--a3),var(--a2))';a.innerHTML='<div class="pl">▶</div>';v.appendChild(a)}
+ ids.forEach(function(id){var d=document.createElement('div');d.className='glass vid';d.innerHTML='<img loading="lazy" alt="Video thumbnail" src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg"><div class="pl">▶</div>';d.onclick=function(){d.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" allow="autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe>'};v.appendChild(d)});
+ var g=$('#gal');g.innerHTML='';var gs=(Cn.gal||[]).filter(ok);$('#gw').style.display=gs.length?'block':'none';
+ gs.forEach(function(u){var i=new Image();i.loading='lazy';i.alt='Akshay Creation';i.src=u;i.referrerPolicy='no-referrer';g.appendChild(i)})}
+render();
+fetch('/api/content').then(function(r){return r.json()}).then(function(d){Object.assign(Cn,d);render();cnt($('#n1'));cnt($('#n2'))}).catch(function(){});
+// ---- tabs ----
+var tb=$$('#tabs button'),vs=$$('.view');
+function cnt(c){var t=+c.textContent,s=performance.now();(function f(x){var p=Math.min((x-s)/1300,1);c.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f);else c.textContent=t})(s)}
+function go(i){tb.forEach(function(b,k){b.classList.toggle('on',k===i)});$('#pg').style.transform='translateX('+(i*100)+'%)';vs.forEach(function(v,k){v.classList.toggle('on',k===i)});
+ [].forEach.call(vs[i].children,function(c,k){c.style.setProperty('--n',k)});$('#sc').scrollTo({top:0});if(i===0){cnt($('#n1'));cnt($('#n2'))}}
+tb.forEach(function(b,i){b.onclick=function(){vib();go(i)}});
+$$('[data-go]').forEach(function(a){a.onclick=function(){go(+a.dataset.go)}});
+setTimeout(function(){go(0)},50);
+// ---- typewriter ----
+var roles=['Entertainer.','Storyteller.','Creative mind.','Kerala\u2019s own.'],ri=0,rc=0,dl=0,re=$('#role');
+(function tw(){var w=roles[ri];re.textContent=w.slice(0,rc);if(!dl&&rc<w.length){rc++;setTimeout(tw,95)}else if(!dl){dl=1;setTimeout(tw,1300)}else if(rc>0){rc--;setTimeout(tw,45)}else{dl=0;ri=(ri+1)%roles.length;setTimeout(tw,300)}})();
+// ---- connect tab ----
+var kind='Brand deal';$$('#chips .chip').forEach(function(c){c.onclick=function(){$$('#chips .chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');kind=c.textContent;vib()}});
+$('#send').onclick=function(){var n=$('#fn').value.trim(),m=$('#fm').value.trim();if(!n||!m){toast('Add your name and message');return}location.href='mailto:collab.akshaycreation@gmail.com?subject='+encodeURIComponent(kind+' | '+n)+'&body='+encodeURIComponent(m+'\n\n- '+n)};
+function cp(t,m){try{navigator.clipboard.writeText(t);toast(m)}catch(e){toast(t.slice(0,40))}}
+$('#cp').onclick=function(){cp('collab.akshaycreation@gmail.com','Email copied ✉️')};
+$('#mk').onclick=function(){cp('AKSHAY CREATION | Akshay, Kerala creator\nEntertainment and creative content\nYouTube: '+Cn.subs+'K+ subscribers (@akshaycreationshorts)\nBrand campaigns: '+Cn.camp+'+\nInstagram: @akshaycreation_offl\nBusiness: collab.akshaycreation@gmail.com','Media kit copied 📋')};
+var hc=0;$('#hb').onclick=function(e){hc++;$('#hc').textContent=hc;vib();var r=e.currentTarget.getBoundingClientRect();for(var i=0;i<6;i++){var s=document.createElement('span');s.className='fx';s.textContent=['❤️','🔥','✨','💜','🌴'][i%5];s.style.left=(r.left+r.width/2-10)+'px';s.style.top=(r.top+10)+'px';s.style.setProperty('--dx',(Math.random()*160-80)+'px');s.style.setProperty('--r',(Math.random()*60-30)+'deg');document.body.appendChild(s);setTimeout(function(x){x.remove()},1200,s)}};
+// ---- owner portal (open with #admin or tap the logo 5 times) ----
+var au=null,lt=0,lc=0;
+function adm(){$('#adm').classList.add('on');$('#al').style.display=au?'none':'block';$('#ae').style.display=au?'block':'none'}
+$('#lg').onclick=function(){var n=Date.now();lc=n-lt<800?lc+1:1;lt=n;if(lc>=5){lc=0;adm()}};
+if(location.hash==='#admin')adm();
+function shut(){$('#adm').classList.remove('on')}$('#ax1').onclick=shut;$('#ax2').onclick=shut;
+function post(t,body){return fetch('/api/content',{method:'POST',headers:{Authorization:t},body:JSON.stringify(body)}).catch(function(){return null})}
+$('#alg').onclick=function(){var t='Basic '+btoa($('#au').value+':'+$('#ap').value);post(t,{check:1}).then(function(r){if(r&&r.ok){au=t;$('#ap').value='';
+ $('#f_banner').value=Cn.banner;$('#f_open').checked=!!Cn.open;$('#f_subs').value=Cn.subs;$('#f_camp').value=Cn.camp;$('#f_bio').value=Cn.bio;$('#f_ft').value=Cn.ft;$('#f_fu').value=Cn.fu;$('#f_vids').value=(Cn.vids||[]).join('\n');$('#f_gal').value=(Cn.gal||[]).join('\n');adm()}else toast('Wrong username or password')})};
+function ln(id){return $(id).value.split('\n').map(function(s){return s.trim()}).filter(Boolean).slice(0,12)}
+$('#asv').onclick=function(){var d={banner:$('#f_banner').value.trim().slice(0,140),open:$('#f_open').checked,subs:+$('#f_subs').value||D.subs,camp:+$('#f_camp').value||D.camp,bio:$('#f_bio').value.trim().slice(0,220)||D.bio,ft:$('#f_ft').value.trim().slice(0,60)||D.ft,fu:$('#f_fu').value.trim(),vids:ln('#f_vids'),gal:ln('#f_gal')};
+ post(au,{data:d}).then(function(r){if(r&&r.ok){Object.assign(Cn,d);render();toast('Published ✅')}else toast('Save failed, sign in again')})};
+// ---- twinkling stars ----
+(function(){var c=$('#stars'),x=c.getContext('2d'),W,H,S=[],D=Math.min(devicePixelRatio||1,2),run=1;
+function rs(){W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;c.style.width=W+'px';c.style.height=H+'px';x.setTransform(D,0,0,D,0,0);S=[];for(var i=0;i<90;i++)S.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,p:Math.random()*6.3,s:Math.random()*.02+.005,v:Math.random()*.15+.03})}
+rs();addEventListener('resize',rs);document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)f()});
+function f(){if(!run)return;x.clearRect(0,0,W,H);x.fillStyle='#fff';S.forEach(function(s){s.p+=s.s;s.y-=s.v;if(s.y<0){s.y=H;s.x=Math.random()*W}x.globalAlpha=.25+.5*Math.abs(Math.sin(s.p));x.beginPath();x.arc(s.x,s.y,s.r,0,6.3);x.fill()});requestAnimationFrame(f)}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)f();
+})();
+</script>
 </body>
 </html>
